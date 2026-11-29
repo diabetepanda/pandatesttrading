@@ -2,40 +2,50 @@
   "version": 1,
   "latest_issue": "2026-11-29-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-11-29T12:59:23Z",
-  "updated_at_taipei": "2026-11-29 20:59",
-  "last_updated_utc": "2026-11-29T12:59:23Z",
-  "last_updated_taipei": "2026-11-29 20:59",
-  "next_update_hint": "約台北時間 21:02（每 15 分鐘更新）",
+  "updated_at_utc": "2026-11-29T13:14:29Z",
+  "updated_at_taipei": "2026-11-29 21:14",
+  "last_updated_utc": "2026-11-29T13:14:29Z",
+  "last_updated_taipei": "2026-11-29 21:14",
+  "next_update_hint": "約台北時間 21:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
-      "id": "fed_press",
-      "name": "Federal Reserve",
-      "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+      "id": "binance_derivatives",
+      "name": "Binance 永續合約",
+      "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+    },
+    {
+      "id": "bybit_derivatives",
+      "name": "Bybit 永續合約",
+      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+    },
+    {
+      "id": "bybit_announcements",
+      "name": "Bybit 公告",
+      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 25.852,
-    "sources_ok": 25,
-    "sources_failed": 1,
+    "total_elapsed_sec": 17.913,
+    "sources_ok": 23,
+    "sources_failed": 3,
     "new_items_added": 3,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
-        "status": "failed",
-        "elapsed_sec": 0.356,
-        "raw_count": 0,
+        "status": "ok",
+        "elapsed_sec": 0.046,
+        "raw_count": 20,
         "items_kept": 0,
-        "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+        "error": null
       },
       "cnbc_top": {
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.284,
+        "elapsed_sec": 0.136,
         "raw_count": 30,
         "items_kept": 9,
         "error": null
@@ -44,7 +54,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.157,
+        "elapsed_sec": 0.058,
         "raw_count": 30,
         "items_kept": 1,
         "error": null
@@ -53,7 +63,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.074,
+        "elapsed_sec": 0.042,
         "raw_count": 10,
         "items_kept": 2,
         "error": null
@@ -62,7 +72,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.364,
+        "elapsed_sec": 0.158,
         "raw_count": 19,
         "items_kept": 15,
         "error": null
@@ -71,7 +81,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.176,
+        "elapsed_sec": 0.157,
         "raw_count": 25,
         "items_kept": 22,
         "error": null
@@ -80,7 +90,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.145,
+        "elapsed_sec": 0.121,
         "raw_count": 30,
         "items_kept": 18,
         "error": null
@@ -89,7 +99,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.106,
+        "elapsed_sec": 0.077,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -98,16 +108,16 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.121,
+        "elapsed_sec": 0.084,
         "raw_count": 36,
-        "items_kept": 14,
+        "items_kept": 13,
         "error": null
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.757,
+        "elapsed_sec": 0.531,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -116,25 +126,25 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.598,
+        "elapsed_sec": 0.611,
         "raw_count": 20,
-        "items_kept": 17,
+        "items_kept": 18,
         "error": null
       },
       "cnyes_macro": {
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.503,
+        "elapsed_sec": 0.299,
         "raw_count": 20,
-        "items_kept": 3,
+        "items_kept": 4,
         "error": null
       },
       "cnyes_crypto": {
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.744,
+        "elapsed_sec": 0.804,
         "raw_count": 15,
         "items_kept": 6,
         "error": null
@@ -143,7 +153,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.592,
+        "elapsed_sec": 0.355,
         "raw_count": 20,
         "items_kept": 7,
         "error": null
@@ -152,7 +162,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.544,
+        "elapsed_sec": 0.126,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -161,7 +171,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.727,
+        "elapsed_sec": 0.112,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -170,7 +180,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.999,
+        "elapsed_sec": 0.346,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -179,7 +189,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.867,
+        "elapsed_sec": 0.04,
         "raw_count": 1380,
         "items_kept": 0,
         "error": null
@@ -188,7 +198,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.572,
+        "elapsed_sec": 1.544,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -196,17 +206,17 @@
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
-        "status": "ok",
-        "elapsed_sec": 1.627,
-        "raw_count": 6,
+        "status": "failed",
+        "elapsed_sec": 0.407,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
       },
       "okx_derivatives": {
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.346,
+        "elapsed_sec": 1.543,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -214,17 +224,17 @@
       "bybit_derivatives": {
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
-        "status": "ok",
-        "elapsed_sec": 1.833,
-        "raw_count": 6,
+        "status": "failed",
+        "elapsed_sec": 0.406,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
       },
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.902,
+        "elapsed_sec": 0.662,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -233,7 +243,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.306,
+        "elapsed_sec": 0.433,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -242,26 +252,26 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.53,
-        "raw_count": 40,
+        "elapsed_sec": 0.588,
+        "raw_count": 38,
         "items_kept": 0,
         "error": null
       },
       "bybit_announcements": {
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
-        "status": "ok",
-        "elapsed_sec": 0.65,
-        "raw_count": 20,
-        "items_kept": 4,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.363,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
       }
     }
   },
   "data_metrics_snapshot": {
     "stablecoins": {
       "total_usd_b": 282.55,
-      "change_1d_usd_m": -537.4,
+      "change_1d_usd_m": -536.0,
       "change_1d_pct": -0.19,
       "alert_key": "stablecoins_supply:down"
     },
@@ -293,48 +303,65 @@
     },
     "btc_spot_etf": {
       "date": "Nov 25, 2026",
-      "net_flow_usd_m": -371.8,
+      "net_flow_usd_m": -372.0,
       "alert_key": "btc_spot_etf:outflow"
-    },
-    "binance_derivatives": {
-      "BTCUSDT": {
-        "funding_rate_pct": 0.0027,
-        "oi_24h_pct": -0.63
-      },
-      "ETHUSDT": {
-        "funding_rate_pct": -0.0004,
-        "oi_24h_pct": 0.81
-      }
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0002,
+        "funding_rate_pct": 0.0001,
         "oi_usd_b": 1.96
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.0041,
+        "funding_rate_pct": -0.0038,
         "oi_usd_b": 1.16
       }
     },
-    "bybit_derivatives": {
-      "BTCUSDT": {
-        "funding_rate_pct": 0.0003,
-        "oi_24h_pct": 3.43
-      },
-      "ETHUSDT": {
-        "funding_rate_pct": -0.0013,
-        "oi_24h_pct": 2.55
-      }
-    },
     "mempool": {
-      "fastest_fee_sat_vb": 3,
+      "fastest_fee_sat_vb": 2,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 31.3,
-      "tx_count": 70162,
+      "mempool_vsize_mb": 31.2,
+      "tx_count": 69382,
       "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
+    {
+      "id": "news-20261129-9616638068",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-29T13:00:05Z",
+      "published_at_taipei": "2026-11-29 21:00",
+      "published_at_taipei_iso": "2026-11-29T21:00:05+08:00",
+      "first_seen_at_utc": "2026-11-29T13:14:29Z",
+      "first_seen_at_taipei": "2026-11-29 21:14",
+      "month": "2026-11",
+      "title": "美股一週展望｜標普單週漲5.6%後迎兩道考驗非農牽動升息預期，黃仁勳赴國會作證",
+      "url": "https://news.cnyes.com/news/id/6674913",
+      "canonical_url": "https://news.cnyes.com/news/id/6674913",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（升息）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "反轉：否定「升息」",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261129-3de60e48ca",
       "issue": "2026-11-29-PM",
@@ -402,6 +429,42 @@
       "sentiment_reason": "命中：交易所下架公告",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261129-feaa2ed514",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-29T13:10:05Z",
+      "published_at_taipei": "2026-11-29 21:10",
+      "published_at_taipei_iso": "2026-11-29T21:10:05+08:00",
+      "first_seen_at_utc": "2026-11-29T13:14:29Z",
+      "first_seen_at_taipei": "2026-11-29 21:14",
+      "month": "2026-11",
+      "title": "德州急恢復1800項數據中心審批！SpaceX 240億美元設施獲准、新州長上任恐祭停建令",
+      "url": "https://news.cnyes.com/news/id/6674766",
+      "canonical_url": "https://news.cnyes.com/news/id/6674766",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SPCX"
       ],
       "sentiment_method": "rule"
     },
@@ -641,6 +704,40 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261129-96a4214da8",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-29T13:00:05Z",
+      "published_at_taipei": "2026-11-29 21:00",
+      "published_at_taipei_iso": "2026-11-29T21:00:05+08:00",
+      "first_seen_at_utc": "2026-11-29T13:14:29Z",
+      "first_seen_at_taipei": "2026-11-29 21:14",
+      "month": "2026-11",
+      "title": "Geleximco攜奇瑞切入越南半導體封測興安新廠拚2028年投產",
+      "url": "https://news.cnyes.com/news/id/6674916",
+      "canonical_url": "https://news.cnyes.com/news/id/6674916",
+      "source": "鉅亨網（總經）",
+      "source_id": "cnyes_macro",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261129-c96d77c37a",
       "issue": "2026-11-29-PM",
       "published_at_utc": "2026-11-29T12:50:02Z",
@@ -682,6 +779,113 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261129-feaa2ed514",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-29T13:10:05Z",
+      "published_at_taipei": "2026-11-29 21:10",
+      "published_at_taipei_iso": "2026-11-29T21:10:05+08:00",
+      "first_seen_at_utc": "2026-11-29T13:14:29Z",
+      "first_seen_at_taipei": "2026-11-29 21:14",
+      "month": "2026-11",
+      "title": "德州急恢復1800項數據中心審批！SpaceX 240億美元設施獲准、新州長上任恐祭停建令",
+      "url": "https://news.cnyes.com/news/id/6674766",
+      "canonical_url": "https://news.cnyes.com/news/id/6674766",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261129-9616638068",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-29T13:00:05Z",
+      "published_at_taipei": "2026-11-29 21:00",
+      "published_at_taipei_iso": "2026-11-29T21:00:05+08:00",
+      "first_seen_at_utc": "2026-11-29T13:14:29Z",
+      "first_seen_at_taipei": "2026-11-29 21:14",
+      "month": "2026-11",
+      "title": "美股一週展望｜標普單週漲5.6%後迎兩道考驗非農牽動升息預期，黃仁勳赴國會作證",
+      "url": "https://news.cnyes.com/news/id/6674913",
+      "canonical_url": "https://news.cnyes.com/news/id/6674913",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（升息）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "反轉：否定「升息」",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261129-96a4214da8",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-29T13:00:05Z",
+      "published_at_taipei": "2026-11-29 21:00",
+      "published_at_taipei_iso": "2026-11-29T21:00:05+08:00",
+      "first_seen_at_utc": "2026-11-29T13:14:29Z",
+      "first_seen_at_taipei": "2026-11-29 21:14",
+      "month": "2026-11",
+      "title": "Geleximco攜奇瑞切入越南半導體封測興安新廠拚2028年投產",
+      "url": "https://news.cnyes.com/news/id/6674916",
+      "canonical_url": "https://news.cnyes.com/news/id/6674916",
+      "source": "鉅亨網（總經）",
+      "source_id": "cnyes_macro",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261129-c96d77c37a",
       "issue": "2026-11-29-PM",
@@ -161779,14 +161983,24 @@
       "month": "2026-11",
       "date": "2026-11-29",
       "half": "PM",
-      "updated_at_taipei": "2026-11-29 20:59",
-      "count": 9,
-      "star3_count": 2,
+      "updated_at_taipei": "2026-11-29 21:14",
+      "count": 12,
+      "star3_count": 3,
       "failed_sources": [
         {
-          "id": "fed_press",
-          "name": "Federal Reserve",
-          "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+          "id": "binance_derivatives",
+          "name": "Binance 永續合約",
+          "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+        },
+        {
+          "id": "bybit_derivatives",
+          "name": "Bybit 永續合約",
+          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "bybit_announcements",
+          "name": "Bybit 公告",
+          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
         }
       ]
     },
