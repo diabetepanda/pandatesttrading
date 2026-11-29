@@ -2,50 +2,40 @@
   "version": 1,
   "latest_issue": "2026-11-29-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-11-29T12:44:11Z",
-  "updated_at_taipei": "2026-11-29 20:44",
-  "last_updated_utc": "2026-11-29T12:44:11Z",
-  "last_updated_taipei": "2026-11-29 20:44",
-  "next_update_hint": "約台北時間 20:47（每 15 分鐘更新）",
+  "updated_at_utc": "2026-11-29T12:59:23Z",
+  "updated_at_taipei": "2026-11-29 20:59",
+  "last_updated_utc": "2026-11-29T12:59:23Z",
+  "last_updated_taipei": "2026-11-29 20:59",
+  "next_update_hint": "約台北時間 21:02（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
-      "id": "binance_derivatives",
-      "name": "Binance 永續合約",
-      "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
-    },
-    {
-      "id": "bybit_derivatives",
-      "name": "Bybit 永續合約",
-      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
-    },
-    {
-      "id": "bybit_announcements",
-      "name": "Bybit 公告",
-      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
+      "id": "fed_press",
+      "name": "Federal Reserve",
+      "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 18.888,
-    "sources_ok": 23,
-    "sources_failed": 3,
-    "new_items_added": 0,
+    "total_elapsed_sec": 25.852,
+    "sources_ok": 25,
+    "sources_failed": 1,
+    "new_items_added": 3,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.103,
-        "raw_count": 20,
+        "status": "failed",
+        "elapsed_sec": 0.356,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
       },
       "cnbc_top": {
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.128,
+        "elapsed_sec": 0.284,
         "raw_count": 30,
         "items_kept": 9,
         "error": null
@@ -54,16 +44,16 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.089,
+        "elapsed_sec": 0.157,
         "raw_count": 30,
-        "items_kept": 2,
+        "items_kept": 1,
         "error": null
       },
       "marketwatch_top": {
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.102,
+        "elapsed_sec": 0.074,
         "raw_count": 10,
         "items_kept": 2,
         "error": null
@@ -72,16 +62,16 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.222,
+        "elapsed_sec": 0.364,
         "raw_count": 19,
-        "items_kept": 16,
+        "items_kept": 15,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.261,
+        "elapsed_sec": 0.176,
         "raw_count": 25,
         "items_kept": 22,
         "error": null
@@ -90,7 +80,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.095,
+        "elapsed_sec": 0.145,
         "raw_count": 30,
         "items_kept": 18,
         "error": null
@@ -99,7 +89,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.097,
+        "elapsed_sec": 0.106,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -108,7 +98,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.103,
+        "elapsed_sec": 0.121,
         "raw_count": 36,
         "items_kept": 14,
         "error": null
@@ -117,7 +107,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.475,
+        "elapsed_sec": 0.757,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -126,7 +116,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.545,
+        "elapsed_sec": 0.598,
         "raw_count": 20,
         "items_kept": 17,
         "error": null
@@ -135,7 +125,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.495,
+        "elapsed_sec": 0.503,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -144,7 +134,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.739,
+        "elapsed_sec": 0.744,
         "raw_count": 15,
         "items_kept": 6,
         "error": null
@@ -153,7 +143,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.317,
+        "elapsed_sec": 0.592,
         "raw_count": 20,
         "items_kept": 7,
         "error": null
@@ -162,7 +152,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.482,
+        "elapsed_sec": 0.544,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -171,7 +161,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.208,
+        "elapsed_sec": 0.727,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -180,7 +170,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 3.398,
+        "elapsed_sec": 0.999,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -189,7 +179,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.675,
+        "elapsed_sec": 0.867,
         "raw_count": 1380,
         "items_kept": 0,
         "error": null
@@ -198,7 +188,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.394,
+        "elapsed_sec": 1.572,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -206,17 +196,17 @@
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
-        "status": "failed",
-        "elapsed_sec": 0.519,
-        "raw_count": 0,
+        "status": "ok",
+        "elapsed_sec": 1.627,
+        "raw_count": 6,
         "items_kept": 0,
-        "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+        "error": null
       },
       "okx_derivatives": {
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.356,
+        "elapsed_sec": 1.346,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -224,17 +214,17 @@
       "bybit_derivatives": {
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
-        "status": "failed",
-        "elapsed_sec": 0.46,
-        "raw_count": 0,
+        "status": "ok",
+        "elapsed_sec": 1.833,
+        "raw_count": 6,
         "items_kept": 0,
-        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        "error": null
       },
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.617,
+        "elapsed_sec": 0.902,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -243,7 +233,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.298,
+        "elapsed_sec": 0.306,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -252,19 +242,19 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.496,
-        "raw_count": 38,
+        "elapsed_sec": 0.53,
+        "raw_count": 40,
         "items_kept": 0,
         "error": null
       },
       "bybit_announcements": {
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
-        "status": "failed",
-        "elapsed_sec": 0.364,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
+        "status": "ok",
+        "elapsed_sec": 0.65,
+        "raw_count": 20,
+        "items_kept": 4,
+        "error": null
       }
     }
   },
@@ -277,50 +267,70 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 35.73,
-        "change_1d_pct": -1.74
-      },
-      "Solana": {
-        "tvl_b": 4.52,
-        "change_1d_pct": -2.08
+        "tvl_b": 35.79,
+        "change_1d_pct": -1.56
       },
       "Base": {
-        "tvl_b": 4.54,
-        "change_1d_pct": -1.69
+        "tvl_b": 4.57,
+        "change_1d_pct": -0.95
+      },
+      "Solana": {
+        "tvl_b": 4.53,
+        "change_1d_pct": -1.82
       },
       "Tron": {
         "tvl_b": 4.25,
-        "change_1d_pct": -1.7
+        "change_1d_pct": -1.65
       },
       "BSC": {
-        "tvl_b": 4.18,
-        "change_1d_pct": -2.86
+        "tvl_b": 4.2,
+        "change_1d_pct": -2.32
       },
       "Hyperliquid L1": {
-        "tvl_b": 2.2,
-        "change_1d_pct": -1.89
+        "tvl_b": 2.21,
+        "change_1d_pct": -1.69
       }
     },
     "btc_spot_etf": {
       "date": "Nov 25, 2026",
-      "net_flow_usd_m": -370.9,
+      "net_flow_usd_m": -371.8,
       "alert_key": "btc_spot_etf:outflow"
+    },
+    "binance_derivatives": {
+      "BTCUSDT": {
+        "funding_rate_pct": 0.0027,
+        "oi_24h_pct": -0.63
+      },
+      "ETHUSDT": {
+        "funding_rate_pct": -0.0004,
+        "oi_24h_pct": 0.81
+      }
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0007,
-        "oi_usd_b": 1.95
+        "funding_rate_pct": -0.0002,
+        "oi_usd_b": 1.96
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.004,
+        "funding_rate_pct": -0.0041,
         "oi_usd_b": 1.16
       }
     },
+    "bybit_derivatives": {
+      "BTCUSDT": {
+        "funding_rate_pct": 0.0003,
+        "oi_24h_pct": 3.43
+      },
+      "ETHUSDT": {
+        "funding_rate_pct": -0.0013,
+        "oi_24h_pct": 2.55
+      }
+    },
     "mempool": {
-      "fastest_fee_sat_vb": 4,
-      "half_hour_fee_sat_vb": 3,
-      "mempool_vsize_mb": 30.8,
-      "tx_count": 68411,
+      "fastest_fee_sat_vb": 3,
+      "half_hour_fee_sat_vb": 1,
+      "mempool_vsize_mb": 31.3,
+      "tx_count": 70162,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -358,6 +368,78 @@
       "sentiment_reason": "安全事件一律偏空（駭客／漏洞風險）",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261127-ae0ae894c2",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-27T00:00:00Z",
+      "published_at_taipei": "2026-11-27 08:00",
+      "published_at_taipei_iso": "2026-11-27T08:00:00+08:00",
+      "first_seen_at_utc": "2026-11-29T12:59:23Z",
+      "first_seen_at_taipei": "2026-11-29 20:59",
+      "month": "2026-11",
+      "title": "[下架] Delisting of ETCUSD, APTUSD & OPUSD Inverse Perpetual Contracts",
+      "url": "https://announcements.bybit.com/en-US/article/delisting-of-etcusd-aptusd-opusd-inverse-perpetual-contracts--art57df71a05a5c/",
+      "canonical_url": "https://announcements.bybit.com/en-US/article/delisting-of-etcusd-aptusd-opusd-inverse-perpetual-contracts--art57df71a05a5c",
+      "source": "Bybit 公告",
+      "source_id": "bybit_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "命中：交易所下架公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261129-2249a1dba2",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-29T12:27:02Z",
+      "published_at_taipei": "2026-11-29 20:27",
+      "published_at_taipei_iso": "2026-11-29T20:27:02+08:00",
+      "first_seen_at_utc": "2026-11-29T12:59:23Z",
+      "first_seen_at_taipei": "2026-11-29 20:59",
+      "month": "2026-11",
+      "title": "Once Upon a Time, Google Helped Create SpaceX Starlink. Google's Next Move: Use Blue Origin to Put AI in Space.",
+      "url": "https://www.fool.com/investing/2026/11/29/google-helped-create-spacex-starlink-next-move-use-blue-origin-to-put-ai-in-space/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/11/29/google-helped-create-spacex-starlink-next-move-use-blue-origin-to-put-ai-in-space?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL",
+        "SPCX"
       ],
       "sentiment_method": "rule"
     },
@@ -557,9 +639,127 @@
         "BTCUSDT"
       ],
       "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261129-c96d77c37a",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-29T12:50:02Z",
+      "published_at_taipei": "2026-11-29 20:50",
+      "published_at_taipei_iso": "2026-11-29T20:50:02+08:00",
+      "first_seen_at_utc": "2026-11-29T12:59:23Z",
+      "first_seen_at_taipei": "2026-11-29 20:59",
+      "month": "2026-11",
+      "title": "The Stock Market Fear Index Is Sending a Clear Signal to Investors: The Pain Might Not Be Over, but Buy Anyway",
+      "url": "https://www.fool.com/investing/2026/11/29/the-stock-market-fear-index-is-sending-a-clear-signal-to-investors/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/11/29/the-stock-market-fear-index-is-sending-a-clear-signal-to-investors?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261124-e610d0879f",
+        "issue": "2026-11-24-AM",
+        "title": "The Stock Market Just Entered a Correction. History Says Investors Who Make This 1 Move Right Now Will Win Out.",
+        "published_at_taipei": "2026-11-24 16:20",
+        "url": "https://www.fool.com/investing/2026/11/24/the-stock-market-just-entered-a-correction-history-says-investors-who-make-this-1-move-right-now-will-win-out/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261129-c96d77c37a",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-29T12:50:02Z",
+      "published_at_taipei": "2026-11-29 20:50",
+      "published_at_taipei_iso": "2026-11-29T20:50:02+08:00",
+      "first_seen_at_utc": "2026-11-29T12:59:23Z",
+      "first_seen_at_taipei": "2026-11-29 20:59",
+      "month": "2026-11",
+      "title": "The Stock Market Fear Index Is Sending a Clear Signal to Investors: The Pain Might Not Be Over, but Buy Anyway",
+      "url": "https://www.fool.com/investing/2026/11/29/the-stock-market-fear-index-is-sending-a-clear-signal-to-investors/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/11/29/the-stock-market-fear-index-is-sending-a-clear-signal-to-investors?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261124-e610d0879f",
+        "issue": "2026-11-24-AM",
+        "title": "The Stock Market Just Entered a Correction. History Says Investors Who Make This 1 Move Right Now Will Win Out.",
+        "published_at_taipei": "2026-11-24 16:20",
+        "url": "https://www.fool.com/investing/2026/11/24/the-stock-market-just-entered-a-correction-history-says-investors-who-make-this-1-move-right-now-will-win-out/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261129-2249a1dba2",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-29T12:27:02Z",
+      "published_at_taipei": "2026-11-29 20:27",
+      "published_at_taipei_iso": "2026-11-29T20:27:02+08:00",
+      "first_seen_at_utc": "2026-11-29T12:59:23Z",
+      "first_seen_at_taipei": "2026-11-29 20:59",
+      "month": "2026-11",
+      "title": "Once Upon a Time, Google Helped Create SpaceX Starlink. Google's Next Move: Use Blue Origin to Put AI in Space.",
+      "url": "https://www.fool.com/investing/2026/11/29/google-helped-create-spacex-starlink-next-move-use-blue-origin-to-put-ai-in-space/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/11/29/google-helped-create-spacex-starlink-next-move-use-blue-origin-to-put-ai-in-space?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL",
+        "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261129-174117396f",
       "issue": "2026-11-29-PM",
@@ -31475,6 +31675,40 @@
       "sentiment_reason": "數據：公鏈 TVL 資金淨流出",
       "sentiment_targets": [
         "ETHUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261127-ae0ae894c2",
+      "issue": "2026-11-29-PM",
+      "published_at_utc": "2026-11-27T00:00:00Z",
+      "published_at_taipei": "2026-11-27 08:00",
+      "published_at_taipei_iso": "2026-11-27T08:00:00+08:00",
+      "first_seen_at_utc": "2026-11-29T12:59:23Z",
+      "first_seen_at_taipei": "2026-11-29 20:59",
+      "month": "2026-11",
+      "title": "[下架] Delisting of ETCUSD, APTUSD & OPUSD Inverse Perpetual Contracts",
+      "url": "https://announcements.bybit.com/en-US/article/delisting-of-etcusd-aptusd-opusd-inverse-perpetual-contracts--art57df71a05a5c/",
+      "canonical_url": "https://announcements.bybit.com/en-US/article/delisting-of-etcusd-aptusd-opusd-inverse-perpetual-contracts--art57df71a05a5c",
+      "source": "Bybit 公告",
+      "source_id": "bybit_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "命中：交易所下架公告",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -161545,24 +161779,14 @@
       "month": "2026-11",
       "date": "2026-11-29",
       "half": "PM",
-      "updated_at_taipei": "2026-11-29 20:44",
-      "count": 6,
-      "star3_count": 1,
+      "updated_at_taipei": "2026-11-29 20:59",
+      "count": 9,
+      "star3_count": 2,
       "failed_sources": [
         {
-          "id": "binance_derivatives",
-          "name": "Binance 永續合約",
-          "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
-        },
-        {
-          "id": "bybit_derivatives",
-          "name": "Bybit 永續合約",
-          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
-        },
-        {
-          "id": "bybit_announcements",
-          "name": "Bybit 公告",
-          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
+          "id": "fed_press",
+          "name": "Federal Reserve",
+          "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
         }
       ]
     },
