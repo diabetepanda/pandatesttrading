@@ -2,13 +2,18 @@
   "version": 1,
   "latest_issue": "2026-12-04-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-04T15:04:35Z",
-  "updated_at_taipei": "2026-12-04 23:04",
-  "last_updated_utc": "2026-12-04T15:04:35Z",
-  "last_updated_taipei": "2026-12-04 23:04",
-  "next_update_hint": "約台北時間 23:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-04T15:19:51Z",
+  "updated_at_taipei": "2026-12-04 23:19",
+  "last_updated_utc": "2026-12-04T15:19:51Z",
+  "last_updated_taipei": "2026-12-04 23:19",
+  "next_update_hint": "約台北時間 23:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
+    {
+      "id": "decrypt",
+      "name": "Decrypt",
+      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
+    },
     {
       "id": "binance_derivatives",
       "name": "Binance 永續合約",
@@ -26,17 +31,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 30.839,
-    "sources_ok": 23,
-    "sources_failed": 3,
-    "new_items_added": 17,
+    "total_elapsed_sec": 51.803,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 16,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.064,
+        "elapsed_sec": 0.07,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -45,7 +50,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.908,
+        "elapsed_sec": 0.098,
         "raw_count": 30,
         "items_kept": 12,
         "error": null
@@ -54,7 +59,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 1.154,
+        "elapsed_sec": 0.06,
         "raw_count": 30,
         "items_kept": 8,
         "error": null
@@ -63,25 +68,25 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.064,
+        "elapsed_sec": 0.065,
         "raw_count": 10,
-        "items_kept": 5,
+        "items_kept": 4,
         "error": null
       },
       "yahoo_finance_us": {
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.195,
-        "raw_count": 18,
-        "items_kept": 16,
+        "elapsed_sec": 0.855,
+        "raw_count": 20,
+        "items_kept": 18,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.119,
+        "elapsed_sec": 0.287,
         "raw_count": 25,
         "items_kept": 21,
         "error": null
@@ -90,7 +95,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.119,
+        "elapsed_sec": 0.126,
         "raw_count": 30,
         "items_kept": 22,
         "error": null
@@ -99,7 +104,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.103,
+        "elapsed_sec": 0.105,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -107,17 +112,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.292,
-        "raw_count": 39,
-        "items_kept": 19,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.297,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.398,
+        "elapsed_sec": 0.352,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -126,7 +131,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 5.482,
+        "elapsed_sec": 8.854,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -135,7 +140,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.441,
+        "elapsed_sec": 0.332,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -144,7 +149,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.866,
+        "elapsed_sec": 0.488,
         "raw_count": 15,
         "items_kept": 7,
         "error": null
@@ -153,7 +158,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.358,
+        "elapsed_sec": 0.756,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -162,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.438,
+        "elapsed_sec": 0.435,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -171,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.2,
+        "elapsed_sec": 0.083,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -180,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.005,
+        "elapsed_sec": 0.267,
         "raw_count": 6,
         "items_kept": 3,
         "error": null
@@ -189,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.127,
+        "elapsed_sec": 0.066,
         "raw_count": 1388,
         "items_kept": 1,
         "error": null
@@ -198,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.41,
+        "elapsed_sec": 1.554,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -207,7 +212,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.465,
+        "elapsed_sec": 0.398,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -216,7 +221,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.333,
+        "elapsed_sec": 1.414,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -225,7 +230,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.386,
+        "elapsed_sec": 0.37,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -234,7 +239,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.717,
+        "elapsed_sec": 0.84,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -243,7 +248,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.193,
+        "elapsed_sec": 0.225,
         "raw_count": 20,
         "items_kept": 4,
         "error": null
@@ -252,7 +257,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.576,
+        "elapsed_sec": 0.532,
         "raw_count": 39,
         "items_kept": 1,
         "error": null
@@ -261,7 +266,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.335,
+        "elapsed_sec": 0.359,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -270,8 +275,8 @@
   },
   "data_metrics_snapshot": {
     "stablecoins": {
-      "total_usd_b": 281.23,
-      "change_1d_usd_m": -814.5,
+      "total_usd_b": 281.22,
+      "change_1d_usd_m": -826.3,
       "change_1d_pct": -0.29,
       "alert_key": "stablecoins_supply:down"
     },
@@ -303,24 +308,24 @@
     },
     "btc_spot_etf": {
       "date": "Dec 02, 2026",
-      "net_flow_usd_m": 176.9,
+      "net_flow_usd_m": 175.5,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0075,
-        "oi_usd_b": 1.9
+        "funding_rate_pct": 0.0074,
+        "oi_usd_b": 1.89
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0026,
-        "oi_usd_b": 1.12
+        "funding_rate_pct": 0.0022,
+        "oi_usd_b": 1.13
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 6,
+      "fastest_fee_sat_vb": 5,
       "half_hour_fee_sat_vb": 5,
-      "mempool_vsize_mb": 34.9,
-      "tx_count": 88631,
+      "mempool_vsize_mb": 34.7,
+      "tx_count": 88927,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -742,6 +747,272 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261204-0fd162dc9e",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:10:49Z",
+      "published_at_taipei": "2026-12-04 23:10",
+      "published_at_taipei_iso": "2026-12-04T23:10:49+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Anthropic Credit Problem Triggers a Stunning Move From Google",
+      "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-credit-problem-triggers-stunning-151049490.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/anthropic-credit-problem-triggers-stunning-151049490.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-f8dc1292e3",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:10:31Z",
+      "published_at_taipei": "2026-12-04 23:10",
+      "published_at_taipei_iso": "2026-12-04T23:10:31+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Ethereum puts quantum security first, shelves centerpiece of its 2027 upgrade",
+      "url": "https://www.coindesk.com/tech/2026/12/04/ethereum-puts-quantum-security-first-shelves-centerpiece-of-its-2027-upgrade",
+      "canonical_url": "https://coindesk.com/tech/2026/12/04/ethereum-puts-quantum-security-first-shelves-centerpiece-of-its-2027-upgrade",
+      "source": "CoinDesk",
+      "source_id": "coindesk",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "ETHUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（upgrade）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-c30646f7da",
+        "issue": "2026-12-02-PM",
+        "title": "Ethereum Treasury Firm Sells 97% of Its Holding After Just 18 Months",
+        "published_at_taipei": "2026-12-03 04:58",
+        "url": "https://beincrypto.com/gamesquare-sells-97-percent-ethereum-holdings/?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 3,
+      "sentiment_reason": "命中：upgrade",
+      "sentiment_targets": [
+        "ETHUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-80976028f7",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:10:03Z",
+      "published_at_taipei": "2026-12-04 23:10",
+      "published_at_taipei_iso": "2026-12-04T23:10:03+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "德銀預測AI股「2028年5月1日」見頂！2032年前恐回吐一半漲幅",
+      "url": "https://news.cnyes.com/news/id/6680263",
+      "canonical_url": "https://news.cnyes.com/news/id/6680263",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-f3928d02c9",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:10:00Z",
+      "published_at_taipei": "2026-12-04 23:10",
+      "published_at_taipei_iso": "2026-12-04T23:10:00+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "ServiceNow (NOW) Positioned to Benefit from AI Adoption",
+      "url": "https://finance.yahoo.com/technology/ai/articles/servicenow-now-positioned-benefit-ai-151000840.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/servicenow-now-positioned-benefit-ai-151000840.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-59f0595d4d",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:08:33Z",
+      "published_at_taipei": "2026-12-04 23:08",
+      "published_at_taipei_iso": "2026-12-04T23:08:33+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "SanDisk (SNDK) Pulled Back Despite Strong Results",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-sndk-pulled-back-despite-150833908.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-sndk-pulled-back-despite-150833908.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500",
+        "SNDK"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500",
+        "SNDK"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-bbec492125",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:07:36Z",
+      "published_at_taipei": "2026-12-04 23:07",
+      "published_at_taipei_iso": "2026-12-04T23:07:36+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Tesla Stock Fans Just Got Good News From China",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-fans-just-got-150736727.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-fans-just-got-150736727.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261130-8b46eac187",
+        "issue": "2026-11-30-PM",
+        "title": "Tesla At $400 Is A Bet, Not Today's Cash",
+        "published_at_taipei": "2026-11-30 23:33",
+        "url": "https://www.trefis.com/stock/tsla/articles/629623/tesla-at-400-is-a-bet-not-today-s-cash/2026-11-30?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-e9c43b6199",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:02:46Z",
+      "published_at_taipei": "2026-12-04 23:02",
+      "published_at_taipei_iso": "2026-12-04T23:02:46+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Ambulatory Care Growth and Surgical Demand Drive Tenet Healthcare’s (THC) Outperformance",
+      "url": "https://finance.yahoo.com/healthcare/articles/ambulatory-care-growth-surgical-demand-150246640.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/healthcare/articles/ambulatory-care-growth-surgical-demand-150246640.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261204-022c66b58f",
       "issue": "2026-12-04-PM",
       "published_at_utc": "2026-12-04T15:01:23Z",
@@ -780,6 +1051,282 @@
       "sentiment_reason": "命中：不如預期",
       "sentiment_targets": [
         "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-c91ae3ffb8",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:01:00Z",
+      "published_at_taipei": "2026-12-04 23:01",
+      "published_at_taipei_iso": "2026-12-04T23:01:00+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "AI in Precision Medicine - Global Strategic Business Report 2026 Forecasts Growth from $3 Billion (2025) to $24.9 Billion by 2032, Profiling Alphabet, AstraZeneca, IBM, GE HealthCare & Other Key Players",
+      "url": "https://finance.yahoo.com/healthcare/articles/ai-precision-medicine-global-strategic-150100495.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/healthcare/articles/ai-precision-medicine-global-strategic-150100495.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（forecast）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-efe9e02e12",
+        "issue": "2026-12-03-PM",
+        "title": "Collaboration Suites Market Report 2026 Forecasts Growth from $28.28 Billion (2025) to $59.08 Billion by 2030, Profiling Microsoft, Google, Cisco, Zoom, Atlassian, Zoho & Other Key Players",
+        "published_at_taipei": "2026-12-03 22:39",
+        "url": "https://finance.yahoo.com/technology/articles/collaboration-suites-market-report-2026-143900600.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-62e0758821",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:00:34Z",
+      "published_at_taipei": "2026-12-04 23:00",
+      "published_at_taipei_iso": "2026-12-04T23:00:34+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Yum! Brands (YUM): Can a Recovery From Temporary Food Safety Issues Restore Growth Momentum?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/yum-brands-yum-recovery-temporary-150034342.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/yum-brands-yum-recovery-temporary-150034342.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-aacc7d0a55",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T14:59:00Z",
+      "published_at_taipei": "2026-12-04 22:59",
+      "published_at_taipei_iso": "2026-12-04T22:59:00+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Bitcoin Is Pushed Near a ‘Death Cross’ Amid AI Security Fears",
+      "url": "https://finance.yahoo.com/m/abd4dab2-e372-332c-8065-acdf0cd049bf/bitcoin-is-pushed-near-a.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/abd4dab2-e372-332c-8065-acdf0cd049bf/bitcoin-is-pushed-near-a.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-239605434e",
+        "issue": "2026-12-03-PM",
+        "title": "Bitcoin falls to 28-month low of $52K on quantum, AI security fears",
+        "published_at_taipei": "2026-12-03 20:02",
+        "url": "https://cointelegraph.com/markets/bitcoin-crashes-28-month-low-52-crypto-diverges-security-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：selloff",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-8770f46ea9",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T14:58:08Z",
+      "published_at_taipei": "2026-12-04 22:58",
+      "published_at_taipei_iso": "2026-12-04T22:58:08+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Musk Sees Optimus as “Probably 80% of Tesla’s Revenue.” Its Fremont Line Is Built for 1 Million a Year",
+      "url": "https://www.tikr.com/blog/musk-sees-optimus-as-probably-80-of-teslas-revenue-its-fremont-line-is-built-for-1-million-a-year?ref=yahoofinance&tlnk=yf-261204-x6r3m366&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/musk-sees-optimus-as-probably-80-of-teslas-revenue-its-fremont-line-is-built-for-1-million-a-year?tlnk=yf-261204-x6r3m366&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-6b9cd4349e",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T14:57:39Z",
+      "published_at_taipei": "2026-12-04 22:57",
+      "published_at_taipei_iso": "2026-12-04T22:57:39+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Entergy Corp (ETR) Positioned to Benefit from Increased Demand Driven by AI",
+      "url": "https://finance.yahoo.com/energy/articles/entergy-corp-etr-positioned-benefit-145739627.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/entergy-corp-etr-positioned-benefit-145739627.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261128-b4147a93d5",
+        "issue": "2026-11-27-PM",
+        "title": "Bloom Energy Corporation (BE) is Positioned for Margin Expansion",
+        "published_at_taipei": "2026-11-28 00:32",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-corporation-positioned-margin-163255806.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-151aca9de1",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T14:54:32Z",
+      "published_at_taipei": "2026-12-04 22:54",
+      "published_at_taipei_iso": "2026-12-04T22:54:32+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Applied Materials (AMAT) Declined Despite Robust Results and AI Momentum",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/applied-materials-amat-declined-despite-145432532.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/applied-materials-amat-declined-despite-145432532.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-239df9dee3",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T14:51:48Z",
+      "published_at_taipei": "2026-12-04 22:51",
+      "published_at_taipei_iso": "2026-12-04T22:51:48+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Could Bitcoin’s biggest strength become its biggest weakness? BCA explains",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/could-bitcoin-biggest-strength-become-145148390.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/crypto/articles/could-bitcoin-biggest-strength-become-145148390.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-213ebb454a",
+        "issue": "2026-12-03-PM",
+        "title": "How Long Did Bitcoin Take to Recover From Its Last 3 Bear Market Lows?",
+        "published_at_taipei": "2026-12-03 22:47",
+        "url": "https://247wallst.com/investing/cryptocurrency/2026/12/03/how-long-did-bitcoin-take-to-recover-from-its-last-3-bear-market-lows/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -5777,6 +6324,87 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261204-2b7415c2d6",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:17:28Z",
+      "published_at_taipei": "2026-12-04 23:17",
+      "published_at_taipei_iso": "2026-12-04T23:17:28+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "The US lost 6,000 jobs in November: The Fed will hike anyway",
+      "url": "https://finance.yahoo.com/video/the-us-lost-6000-jobs-in-november-the-fed-will-hike-anyway-151728182.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/video/the-us-lost-6000-jobs-in-november-the-fed-will-hike-anyway-151728182.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "聯準會",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261202-ec9237e9a2",
+        "issue": "2026-12-02-PM",
+        "title": "Private companies added 76,000 jobs in November, close to expectations",
+        "published_at_taipei": "2026-12-02 21:15",
+        "url": "https://www.cnbc.com/2026/12/02/private-companies-added-76000-jobs-in-november-close-to-expectations.html"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "反轉：否定「rate hike」",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-4df8bb26ed",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:02:40Z",
+      "published_at_taipei": "2026-12-04 23:02",
+      "published_at_taipei_iso": "2026-12-04T23:02:40+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Big Tech, Crypto stocks get hit hard as encryption concerns rise",
+      "url": "https://finance.yahoo.com/video/big-tech-crypto-stocks-get-hit-hard-as-encryption-concerns-rise-150240013.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/video/big-tech-crypto-stocks-get-hit-hard-as-encryption-concerns-rise-150240013.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股",
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-51dc240ab0",
+        "issue": "2026-12-03-PM",
+        "title": "Crypto stocks slide as quantum and cybersecurity shares rally on encryption fears",
+        "published_at_taipei": "2026-12-03 21:01",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-stocks-slide-quantum-cybersecurity-130119769.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261204-48e6eb341c",
       "issue": "2026-12-04-PM",
       "published_at_utc": "2026-12-04T15:01:32Z",
@@ -7291,6 +7919,353 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261204-2b7415c2d6",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:17:28Z",
+      "published_at_taipei": "2026-12-04 23:17",
+      "published_at_taipei_iso": "2026-12-04T23:17:28+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "The US lost 6,000 jobs in November: The Fed will hike anyway",
+      "url": "https://finance.yahoo.com/video/the-us-lost-6000-jobs-in-november-the-fed-will-hike-anyway-151728182.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/video/the-us-lost-6000-jobs-in-november-the-fed-will-hike-anyway-151728182.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "聯準會",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261202-ec9237e9a2",
+        "issue": "2026-12-02-PM",
+        "title": "Private companies added 76,000 jobs in November, close to expectations",
+        "published_at_taipei": "2026-12-02 21:15",
+        "url": "https://www.cnbc.com/2026/12/02/private-companies-added-76000-jobs-in-november-close-to-expectations.html"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "反轉：否定「rate hike」",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-0fd162dc9e",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:10:49Z",
+      "published_at_taipei": "2026-12-04 23:10",
+      "published_at_taipei_iso": "2026-12-04T23:10:49+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Anthropic Credit Problem Triggers a Stunning Move From Google",
+      "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-credit-problem-triggers-stunning-151049490.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/anthropic-credit-problem-triggers-stunning-151049490.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-f8dc1292e3",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:10:31Z",
+      "published_at_taipei": "2026-12-04 23:10",
+      "published_at_taipei_iso": "2026-12-04T23:10:31+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Ethereum puts quantum security first, shelves centerpiece of its 2027 upgrade",
+      "url": "https://www.coindesk.com/tech/2026/12/04/ethereum-puts-quantum-security-first-shelves-centerpiece-of-its-2027-upgrade",
+      "canonical_url": "https://coindesk.com/tech/2026/12/04/ethereum-puts-quantum-security-first-shelves-centerpiece-of-its-2027-upgrade",
+      "source": "CoinDesk",
+      "source_id": "coindesk",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "ETHUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（upgrade）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-c30646f7da",
+        "issue": "2026-12-02-PM",
+        "title": "Ethereum Treasury Firm Sells 97% of Its Holding After Just 18 Months",
+        "published_at_taipei": "2026-12-03 04:58",
+        "url": "https://beincrypto.com/gamesquare-sells-97-percent-ethereum-holdings/?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 3,
+      "sentiment_reason": "命中：upgrade",
+      "sentiment_targets": [
+        "ETHUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-80976028f7",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:10:03Z",
+      "published_at_taipei": "2026-12-04 23:10",
+      "published_at_taipei_iso": "2026-12-04T23:10:03+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "德銀預測AI股「2028年5月1日」見頂！2032年前恐回吐一半漲幅",
+      "url": "https://news.cnyes.com/news/id/6680263",
+      "canonical_url": "https://news.cnyes.com/news/id/6680263",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-f3928d02c9",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:10:00Z",
+      "published_at_taipei": "2026-12-04 23:10",
+      "published_at_taipei_iso": "2026-12-04T23:10:00+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "ServiceNow (NOW) Positioned to Benefit from AI Adoption",
+      "url": "https://finance.yahoo.com/technology/ai/articles/servicenow-now-positioned-benefit-ai-151000840.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/servicenow-now-positioned-benefit-ai-151000840.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-59f0595d4d",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:08:33Z",
+      "published_at_taipei": "2026-12-04 23:08",
+      "published_at_taipei_iso": "2026-12-04T23:08:33+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "SanDisk (SNDK) Pulled Back Despite Strong Results",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-sndk-pulled-back-despite-150833908.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-sndk-pulled-back-despite-150833908.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500",
+        "SNDK"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500",
+        "SNDK"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-bbec492125",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:07:36Z",
+      "published_at_taipei": "2026-12-04 23:07",
+      "published_at_taipei_iso": "2026-12-04T23:07:36+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Tesla Stock Fans Just Got Good News From China",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-fans-just-got-150736727.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-fans-just-got-150736727.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261130-8b46eac187",
+        "issue": "2026-11-30-PM",
+        "title": "Tesla At $400 Is A Bet, Not Today's Cash",
+        "published_at_taipei": "2026-11-30 23:33",
+        "url": "https://www.trefis.com/stock/tsla/articles/629623/tesla-at-400-is-a-bet-not-today-s-cash/2026-11-30?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-e9c43b6199",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:02:46Z",
+      "published_at_taipei": "2026-12-04 23:02",
+      "published_at_taipei_iso": "2026-12-04T23:02:46+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Ambulatory Care Growth and Surgical Demand Drive Tenet Healthcare’s (THC) Outperformance",
+      "url": "https://finance.yahoo.com/healthcare/articles/ambulatory-care-growth-surgical-demand-150246640.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/healthcare/articles/ambulatory-care-growth-surgical-demand-150246640.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-4df8bb26ed",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:02:40Z",
+      "published_at_taipei": "2026-12-04 23:02",
+      "published_at_taipei_iso": "2026-12-04T23:02:40+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Big Tech, Crypto stocks get hit hard as encryption concerns rise",
+      "url": "https://finance.yahoo.com/video/big-tech-crypto-stocks-get-hit-hard-as-encryption-concerns-rise-150240013.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/video/big-tech-crypto-stocks-get-hit-hard-as-encryption-concerns-rise-150240013.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股",
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-51dc240ab0",
+        "issue": "2026-12-03-PM",
+        "title": "Crypto stocks slide as quantum and cybersecurity shares rally on encryption fears",
+        "published_at_taipei": "2026-12-03 21:01",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-stocks-slide-quantum-cybersecurity-130119769.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261204-48e6eb341c",
       "issue": "2026-12-04-PM",
       "published_at_utc": "2026-12-04T15:01:32Z",
@@ -7401,6 +8376,84 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261204-c91ae3ffb8",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:01:00Z",
+      "published_at_taipei": "2026-12-04 23:01",
+      "published_at_taipei_iso": "2026-12-04T23:01:00+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "AI in Precision Medicine - Global Strategic Business Report 2026 Forecasts Growth from $3 Billion (2025) to $24.9 Billion by 2032, Profiling Alphabet, AstraZeneca, IBM, GE HealthCare & Other Key Players",
+      "url": "https://finance.yahoo.com/healthcare/articles/ai-precision-medicine-global-strategic-150100495.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/healthcare/articles/ai-precision-medicine-global-strategic-150100495.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（forecast）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-efe9e02e12",
+        "issue": "2026-12-03-PM",
+        "title": "Collaboration Suites Market Report 2026 Forecasts Growth from $28.28 Billion (2025) to $59.08 Billion by 2030, Profiling Microsoft, Google, Cisco, Zoom, Atlassian, Zoho & Other Key Players",
+        "published_at_taipei": "2026-12-03 22:39",
+        "url": "https://finance.yahoo.com/technology/articles/collaboration-suites-market-report-2026-143900600.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-62e0758821",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T15:00:34Z",
+      "published_at_taipei": "2026-12-04 23:00",
+      "published_at_taipei_iso": "2026-12-04T23:00:34+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Yum! Brands (YUM): Can a Recovery From Temporary Food Safety Issues Restore Growth Momentum?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/yum-brands-yum-recovery-temporary-150034342.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/yum-brands-yum-recovery-temporary-150034342.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261204-d93f3e847e",
       "issue": "2026-12-04-PM",
       "published_at_utc": "2026-12-04T14:59:00Z",
@@ -7437,6 +8490,204 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-aacc7d0a55",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T14:59:00Z",
+      "published_at_taipei": "2026-12-04 22:59",
+      "published_at_taipei_iso": "2026-12-04T22:59:00+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Bitcoin Is Pushed Near a ‘Death Cross’ Amid AI Security Fears",
+      "url": "https://finance.yahoo.com/m/abd4dab2-e372-332c-8065-acdf0cd049bf/bitcoin-is-pushed-near-a.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/abd4dab2-e372-332c-8065-acdf0cd049bf/bitcoin-is-pushed-near-a.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-239605434e",
+        "issue": "2026-12-03-PM",
+        "title": "Bitcoin falls to 28-month low of $52K on quantum, AI security fears",
+        "published_at_taipei": "2026-12-03 20:02",
+        "url": "https://cointelegraph.com/markets/bitcoin-crashes-28-month-low-52-crypto-diverges-security-risk?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：selloff",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-8770f46ea9",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T14:58:08Z",
+      "published_at_taipei": "2026-12-04 22:58",
+      "published_at_taipei_iso": "2026-12-04T22:58:08+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Musk Sees Optimus as “Probably 80% of Tesla’s Revenue.” Its Fremont Line Is Built for 1 Million a Year",
+      "url": "https://www.tikr.com/blog/musk-sees-optimus-as-probably-80-of-teslas-revenue-its-fremont-line-is-built-for-1-million-a-year?ref=yahoofinance&tlnk=yf-261204-x6r3m366&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/musk-sees-optimus-as-probably-80-of-teslas-revenue-its-fremont-line-is-built-for-1-million-a-year?tlnk=yf-261204-x6r3m366&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-6b9cd4349e",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T14:57:39Z",
+      "published_at_taipei": "2026-12-04 22:57",
+      "published_at_taipei_iso": "2026-12-04T22:57:39+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Entergy Corp (ETR) Positioned to Benefit from Increased Demand Driven by AI",
+      "url": "https://finance.yahoo.com/energy/articles/entergy-corp-etr-positioned-benefit-145739627.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/entergy-corp-etr-positioned-benefit-145739627.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261128-b4147a93d5",
+        "issue": "2026-11-27-PM",
+        "title": "Bloom Energy Corporation (BE) is Positioned for Margin Expansion",
+        "published_at_taipei": "2026-11-28 00:32",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/bloom-energy-corporation-positioned-margin-163255806.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-151aca9de1",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T14:54:32Z",
+      "published_at_taipei": "2026-12-04 22:54",
+      "published_at_taipei_iso": "2026-12-04T22:54:32+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Applied Materials (AMAT) Declined Despite Robust Results and AI Momentum",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/applied-materials-amat-declined-despite-145432532.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/applied-materials-amat-declined-despite-145432532.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261204-239df9dee3",
+      "issue": "2026-12-04-PM",
+      "published_at_utc": "2026-12-04T14:51:48Z",
+      "published_at_taipei": "2026-12-04 22:51",
+      "published_at_taipei_iso": "2026-12-04T22:51:48+08:00",
+      "first_seen_at_utc": "2026-12-04T15:19:51Z",
+      "first_seen_at_taipei": "2026-12-04 23:19",
+      "month": "2026-12",
+      "title": "Could Bitcoin’s biggest strength become its biggest weakness? BCA explains",
+      "url": "https://finance.yahoo.com/markets/crypto/articles/could-bitcoin-biggest-strength-become-145148390.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/crypto/articles/could-bitcoin-biggest-strength-become-145148390.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-213ebb454a",
+        "issue": "2026-12-03-PM",
+        "title": "How Long Did Bitcoin Take to Recover From Its Last 3 Bear Market Lows?",
+        "published_at_taipei": "2026-12-03 22:47",
+        "url": "https://247wallst.com/investing/cryptocurrency/2026/12/03/how-long-did-bitcoin-take-to-recover-from-its-last-3-bear-market-lows/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -173827,319 +175078,6 @@
         "SP500"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261127-3ac7a21e75",
-      "issue": "2026-11-27-PM",
-      "published_at_utc": "2026-11-27T15:17:43Z",
-      "published_at_taipei": "2026-11-27 23:17",
-      "published_at_taipei_iso": "2026-11-27T23:17:43+08:00",
-      "first_seen_at_utc": "2026-11-27T15:33:03Z",
-      "first_seen_at_taipei": "2026-11-27 23:33",
-      "month": "2026-11",
-      "title": "The Strategy Exits Cardinal Infrastructure (CDNL) Following Disappointing Quarter and Margin Compression",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/strategy-exits-cardinal-infrastructure-cdnl-151743045.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/strategy-exits-cardinal-infrastructure-cdnl-151743045.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：all-time high",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261127-a2da028b28",
-      "issue": "2026-11-27-PM",
-      "published_at_utc": "2026-11-27T15:16:07Z",
-      "published_at_taipei": "2026-11-27 23:16",
-      "published_at_taipei_iso": "2026-11-27T23:16:07+08:00",
-      "first_seen_at_utc": "2026-11-27T15:33:03Z",
-      "first_seen_at_taipei": "2026-11-27 23:33",
-      "month": "2026-11",
-      "title": "Robust Results and Raised Guidance Drove Huron Consulting’s (HURN) Outperformance",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/robust-results-raised-guidance-drove-151607566.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/robust-results-raised-guidance-drove-151607566.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（guidance）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：all-time high",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261127-3185319bab",
-      "issue": "2026-11-27-PM",
-      "published_at_utc": "2026-11-27T15:15:24Z",
-      "published_at_taipei": "2026-11-27 23:15",
-      "published_at_taipei_iso": "2026-11-27T23:15:24+08:00",
-      "first_seen_at_utc": "2026-11-27T15:33:03Z",
-      "first_seen_at_taipei": "2026-11-27 23:33",
-      "month": "2026-11",
-      "title": "Bitcoin Reserve bill advances; ETF outflows top $5.3B",
-      "url": "https://finance.yahoo.com/video/bitcoin-reserve-bill-advances-etf-outflows-top-53b-151524584.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/video/bitcoin-reserve-bill-advances-etf-outflows-top-53b-151524584.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "鏈上資金",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（etf）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261123-4e2eebf909",
-        "issue": "2026-11-23-AM",
-        "title": "Bitcoin Heads For Worst November Since 2018 As ETF Outflows Top $4 Billion",
-        "published_at_taipei": "2026-11-23 12:26",
-        "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/why-is-bitcoin-falling-november-etf-outflows/cNbY8xIR9SE?.tsrc=rss"
-      },
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：outflows",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261127-2ffaa568bc",
-      "issue": "2026-11-27-PM",
-      "published_at_utc": "2026-11-27T15:13:35Z",
-      "published_at_taipei": "2026-11-27 23:13",
-      "published_at_taipei_iso": "2026-11-27T23:13:35+08:00",
-      "first_seen_at_utc": "2026-11-27T15:33:03Z",
-      "first_seen_at_taipei": "2026-11-27 23:33",
-      "month": "2026-11",
-      "title": "5 Cheap Stocks that Will Explode in 2027",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/5-cheap-stocks-explode-2027-151335148.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/5-cheap-stocks-explode-2027-151335148.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "總經",
-      "markets": [
-        "美股",
-        "總經"
-      ],
-      "symbols": [
-        "NAS100",
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261125-0c00b42008",
-        "issue": "2026-11-24-PM",
-        "title": "5 Dirt-Cheap Stocks Positioned to Soar in 2027",
-        "published_at_taipei": "2026-11-25 05:50",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/5-dirt-cheap-stocks-positioned-215028978.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "多空訊號抵銷（命中：tariffs；命中：rally）",
-      "sentiment_targets": [
-        "NAS100",
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261127-ff6de1bb96",
-      "issue": "2026-11-27-PM",
-      "published_at_utc": "2026-11-27T15:12:18Z",
-      "published_at_taipei": "2026-11-27 23:12",
-      "published_at_taipei_iso": "2026-11-27T23:12:18+08:00",
-      "first_seen_at_utc": "2026-11-27T15:18:02Z",
-      "first_seen_at_taipei": "2026-11-27 23:18",
-      "month": "2026-11",
-      "title": "Stocks snap from a $6 trillion washout to a $3 trillion surge as Nvidia, Micron, and SpaceX bounce back",
-      "url": "https://finance.yahoo.com/markets/article/stocks-snap-from-a-6-trillion-washout-to-a-3-trillion-surge-as-nvidia-micron-and-spacex-bounce-back-151218930.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/article/stocks-snap-from-a-6-trillion-washout-to-a-3-trillion-surge-as-nvidia-micron-and-spacex-bounce-back-151218930.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：surge",
-      "sentiment_targets": [
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261127-99218cc970",
-      "issue": "2026-11-27-PM",
-      "published_at_utc": "2026-11-27T15:12:16Z",
-      "published_at_taipei": "2026-11-27 23:12",
-      "published_at_taipei_iso": "2026-11-27T23:12:16+08:00",
-      "first_seen_at_utc": "2026-11-27T15:33:03Z",
-      "first_seen_at_taipei": "2026-11-27 23:33",
-      "month": "2026-11",
-      "title": "This Strategy Exited Stride (LRN) Following Tech Challenges and Leadership Uncertainty",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/strategy-exited-stride-lrn-following-151216921.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/strategy-exited-stride-lrn-following-151216921.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：all-time high",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261127-f38dd86dda",
-      "issue": "2026-11-27-PM",
-      "published_at_utc": "2026-11-27T15:09:00Z",
-      "published_at_taipei": "2026-11-27 23:09",
-      "published_at_taipei_iso": "2026-11-27T23:09:00+08:00",
-      "first_seen_at_utc": "2026-11-27T15:18:02Z",
-      "first_seen_at_taipei": "2026-11-27 23:18",
-      "month": "2026-11",
-      "title": "Anthropic Stock Jumps to Reveal Its True Place in the AI Trade",
-      "url": "https://finance.yahoo.com/m/eac9c281-033c-3c73-8b9a-a27703a8cdc9/anthropic-stock-jumps-to.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/m/eac9c281-033c-3c73-8b9a-a27703a8cdc9/anthropic-stock-jumps-to.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261124-084ba1c92b",
-        "issue": "2026-11-24-PM",
-        "title": "Anthropic’s stock just broke below its IPO price for the first time",
-        "published_at_taipei": "2026-11-24 22:55",
-        "url": "https://www.marketwatch.com/story/anthropics-stock-just-broke-below-its-ipo-price-for-the-first-time-5dc82668?mod=mw_rss_topstories"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：rally",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261127-7d43fa494e",
-      "issue": "2026-11-27-PM",
-      "published_at_utc": "2026-11-27T15:06:00Z",
-      "published_at_taipei": "2026-11-27 23:06",
-      "published_at_taipei_iso": "2026-11-27T23:06:00+08:00",
-      "first_seen_at_utc": "2026-11-27T15:18:02Z",
-      "first_seen_at_taipei": "2026-11-27 23:18",
-      "month": "2026-11",
-      "title": "Tether Buys $10 Million Worth of Bitdeer Stock",
-      "url": "https://www.cryptoprowl.com/releases/tether-buys-10-million-worth-of-bitdeer-stock-8099?.tsrc=rss",
-      "canonical_url": "https://cryptoprowl.com/releases/tether-buys-10-million-worth-of-bitdeer-stock-8099?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261123-4fc999ead8",
-        "issue": "2026-11-22-PM",
-        "title": "Cathie Wood buys $145.9 million of tumbling AI stock",
-        "published_at_taipei": "2026-11-23 00:07",
-        "url": "https://www.thestreet.com/investing/stocks/cathie-wood-buys-145-9-million-of-popular-ai-stock-anthropic-ant?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -174148,10 +175086,15 @@
       "month": "2026-12",
       "date": "2026-12-04",
       "half": "PM",
-      "updated_at_taipei": "2026-12-04 23:04",
-      "count": 175,
+      "updated_at_taipei": "2026-12-04 23:19",
+      "count": 191,
       "star3_count": 11,
       "failed_sources": [
+        {
+          "id": "decrypt",
+          "name": "Decrypt",
+          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
+        },
         {
           "id": "binance_derivatives",
           "name": "Binance 永續合約",
