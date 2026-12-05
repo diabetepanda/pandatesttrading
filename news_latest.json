@@ -2,13 +2,18 @@
   "version": 1,
   "latest_issue": "2026-12-05-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-05T12:10:30Z",
-  "updated_at_taipei": "2026-12-05 20:10",
-  "last_updated_utc": "2026-12-05T12:10:30Z",
-  "last_updated_taipei": "2026-12-05 20:10",
-  "next_update_hint": "約台北時間 20:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-05T12:25:30Z",
+  "updated_at_taipei": "2026-12-05 20:25",
+  "last_updated_utc": "2026-12-05T12:25:30Z",
+  "last_updated_taipei": "2026-12-05 20:25",
+  "next_update_hint": "約台北時間 20:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
+    {
+      "id": "fed_press",
+      "name": "Federal Reserve",
+      "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+    },
     {
       "id": "binance_derivatives",
       "name": "Binance 永續合約",
@@ -26,35 +31,35 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 22.701,
-    "sources_ok": 23,
-    "sources_failed": 3,
-    "new_items_added": 16,
+    "total_elapsed_sec": 20.613,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 5,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.059,
-        "raw_count": 20,
-        "items_kept": 1,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.344,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
       },
       "cnbc_top": {
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.098,
+        "elapsed_sec": 0.109,
         "raw_count": 30,
-        "items_kept": 12,
+        "items_kept": 11,
         "error": null
       },
       "cnbc_economy": {
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.048,
+        "elapsed_sec": 0.062,
         "raw_count": 30,
         "items_kept": 6,
         "error": null
@@ -63,25 +68,25 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.045,
+        "elapsed_sec": 0.041,
         "raw_count": 10,
-        "items_kept": 3,
+        "items_kept": 4,
         "error": null
       },
       "yahoo_finance_us": {
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.223,
-        "raw_count": 19,
-        "items_kept": 14,
+        "elapsed_sec": 0.154,
+        "raw_count": 20,
+        "items_kept": 15,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.111,
+        "elapsed_sec": 0.117,
         "raw_count": 25,
         "items_kept": 22,
         "error": null
@@ -90,7 +95,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.157,
+        "elapsed_sec": 0.084,
         "raw_count": 30,
         "items_kept": 22,
         "error": null
@@ -99,7 +104,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.091,
+        "elapsed_sec": 0.077,
         "raw_count": 20,
         "items_kept": 20,
         "error": null
@@ -108,7 +113,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.091,
+        "elapsed_sec": 0.105,
         "raw_count": 37,
         "items_kept": 22,
         "error": null
@@ -117,7 +122,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.411,
+        "elapsed_sec": 3.478,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -126,7 +131,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.317,
+        "elapsed_sec": 0.299,
         "raw_count": 20,
         "items_kept": 15,
         "error": null
@@ -135,7 +140,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 3.931,
+        "elapsed_sec": 0.292,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -144,7 +149,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.751,
+        "elapsed_sec": 0.546,
         "raw_count": 15,
         "items_kept": 13,
         "error": null
@@ -153,7 +158,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.281,
+        "elapsed_sec": 0.319,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -162,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.381,
+        "elapsed_sec": 0.376,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -171,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.125,
+        "elapsed_sec": 0.071,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -180,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.781,
+        "elapsed_sec": 1.908,
         "raw_count": 6,
         "items_kept": 6,
         "error": null
@@ -189,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.036,
+        "elapsed_sec": 0.061,
         "raw_count": 1391,
         "items_kept": 1,
         "error": null
@@ -198,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.788,
+        "elapsed_sec": 1.23,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -207,7 +212,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.371,
+        "elapsed_sec": 0.33,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -216,7 +221,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 0.989,
+        "elapsed_sec": 0.938,
         "raw_count": 6,
         "items_kept": 6,
         "error": null
@@ -225,7 +230,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.355,
+        "elapsed_sec": 0.309,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -234,7 +239,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.526,
+        "elapsed_sec": 1.142,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -243,7 +248,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.146,
+        "elapsed_sec": 0.084,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -252,7 +257,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.413,
+        "elapsed_sec": 0.396,
         "raw_count": 39,
         "items_kept": 0,
         "error": null
@@ -261,7 +266,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.289,
+        "elapsed_sec": 0.305,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -298,29 +303,29 @@
       },
       "Hyperliquid L1": {
         "tvl_b": 2.09,
-        "change_1d_pct": -8.7
+        "change_1d_pct": -8.69
       }
     },
     "btc_spot_etf": {
       "date": "Dec 02, 2026",
-      "net_flow_usd_m": 148.3,
+      "net_flow_usd_m": 146.8,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0008,
-        "oi_usd_b": 1.39
+        "funding_rate_pct": 0.0012,
+        "oi_usd_b": 1.37
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.002,
-        "oi_usd_b": 0.95
+        "funding_rate_pct": -0.0015,
+        "oi_usd_b": 0.9
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 3,
+      "fastest_fee_sat_vb": 2,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 32.1,
-      "tx_count": 85634,
+      "mempool_vsize_mb": 32.0,
+      "tx_count": 85928,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -783,6 +788,168 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261205-cb9a567497",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T12:04:37Z",
+      "published_at_taipei": "2026-12-05 20:04",
+      "published_at_taipei_iso": "2026-12-05T20:04:37+08:00",
+      "first_seen_at_utc": "2026-12-05T12:25:30Z",
+      "first_seen_at_taipei": "2026-12-05 20:25",
+      "month": "2026-12",
+      "title": "下週台股反彈？「國家隊在顧」完整名單來了 狂掃13檔績優股",
+      "url": "https://tw.news.yahoo.com/%E4%B8%8B%E9%80%B1%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88-%E5%9C%8B%E5%AE%B6%E9%9A%8A%E5%9C%A8%E9%A1%A7-%E5%AE%8C%E6%95%B4%E5%90%8D%E5%96%AE%E4%BE%86%E4%BA%86-%E7%8B%82%E6%8E%8313%E6%AA%94%E7%B8%BE%E5%84%AA%E8%82%A1-120437372.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E4%B8%8B%E9%80%B1%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88-%E5%9C%8B%E5%AE%B6%E9%9A%8A%E5%9C%A8%E9%A1%A7-%E5%AE%8C%E6%95%B4%E5%90%8D%E5%96%AE%E4%BE%86%E4%BA%86-%E7%8B%82%E6%8E%8313%E6%AA%94%E7%B8%BE%E5%84%AA%E8%82%A1-120437372.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：買超；命中：反彈；命中：重挫",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-29beb4bfa6",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T11:54:14Z",
+      "published_at_taipei": "2026-12-05 19:54",
+      "published_at_taipei_iso": "2026-12-05T19:54:14+08:00",
+      "first_seen_at_utc": "2026-12-05T12:25:30Z",
+      "first_seen_at_taipei": "2026-12-05 20:25",
+      "month": "2026-12",
+      "title": "Could Coinbase Really Climb %71? Goldman Sachs Just Cut Its Target for the Third Time Since October",
+      "url": "https://www.tikr.com/blog/could-coinbase-really-climb-%71-goldman-sachs-just-cut-its-target-for-the-third-time-since-october?ref=yahoofinance&tlnk=yf-261205-jrpgfmj2&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/could-coinbase-really-climb-%71-goldman-sachs-just-cut-its-target-for-the-third-time-since-october?tlnk=yf-261205-jrpgfmj2&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-8ce1419a9c",
+        "issue": "2026-12-03-PM",
+        "title": "Micron’s stock is now a ‘buy’ — and more of Goldman Sachs’s new calls on the chip sector",
+        "published_at_taipei": "2026-12-03 22:07",
+        "url": "https://www.marketwatch.com/story/microns-stock-is-now-a-buy-and-more-of-goldman-sachss-new-calls-on-the-chip-sector-d31622b6?mod=mw_rss_topstories"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：sued",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-fe620dd55e",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T11:50:02Z",
+      "published_at_taipei": "2026-12-05 19:50",
+      "published_at_taipei_iso": "2026-12-05T19:50:02+08:00",
+      "first_seen_at_utc": "2026-12-05T12:25:30Z",
+      "first_seen_at_taipei": "2026-12-05 20:25",
+      "month": "2026-12",
+      "title": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027",
+      "url": "https://www.fool.com/investing/2026/12/05/prediction-apple-stock-will-be-worth-this-much-by-the-end-of-2027/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/05/prediction-apple-stock-will-be-worth-this-much-by-the-end-of-2027?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261130-ecb0ecd118",
+        "issue": "2026-11-29-PM",
+        "title": "Prediction market court moves will take some time: State of Crypto",
+        "published_at_taipei": "2026-11-30 06:22",
+        "url": "https://www.coindesk.com/policy/2026/11/29/prediction-market-court-moves-will-take-some-time-state-of-crypto"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-e5deb28860",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T11:44:38Z",
+      "published_at_taipei": "2026-12-05 19:44",
+      "published_at_taipei_iso": "2026-12-05T19:44:38+08:00",
+      "first_seen_at_utc": "2026-12-05T12:25:30Z",
+      "first_seen_at_taipei": "2026-12-05 20:25",
+      "month": "2026-12",
+      "title": "Satoshi Wallet Moves 50 BTC From 2009: Is It Really Him?",
+      "url": "https://beincrypto.com/satoshi-wallet-50-btc-transfer-2009/?.tsrc=rss",
+      "canonical_url": "https://beincrypto.com/satoshi-wallet-50-btc-transfer-2009?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-933e0a92c5",
+        "issue": "2026-12-03-AM",
+        "title": "Four 'Satoshi-era' wallets move 50 BTC each after nearly 17 years",
+        "published_at_taipei": "2026-12-03 16:56",
+        "url": "https://www.coindesk.com/markets/2026/12/03/four-satoshi-era-wallets-move-50-btc-each-after-nearly-17-years"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261205-e25fdaf131",
       "issue": "2026-12-05-PM",
       "published_at_utc": "2026-12-05T11:42:05Z",
@@ -857,6 +1024,45 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-6d07ee81df",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T10:54:42Z",
+      "published_at_taipei": "2026-12-05 18:54",
+      "published_at_taipei_iso": "2026-12-05T18:54:42+08:00",
+      "first_seen_at_utc": "2026-12-05T12:25:30Z",
+      "first_seen_at_taipei": "2026-12-05 20:25",
+      "month": "2026-12",
+      "title": "台積電鳳凰城擴廠 漸形成半導體產業聚落",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%B3%B3%E5%87%B0%E5%9F%8E%E6%93%B4%E5%BB%A0-%E6%BC%B8%E5%BD%A2%E6%88%90%E5%8D%8A%E5%B0%8E%E9%AB%94%E7%94%A2%E6%A5%AD%E8%81%9A%E8%90%BD-105442443.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%B3%B3%E5%87%B0%E5%9F%8E%E6%93%B4%E5%BB%A0-%E6%BC%B8%E5%BD%A2%E6%88%90%E5%8D%8A%E5%B0%8E%E9%AB%94%E7%94%A2%E6%A5%AD%E8%81%9A%E8%90%BD-105442443.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "2330",
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330",
+        "AAPL"
       ],
       "sentiment_method": "rule"
     },
@@ -1238,6 +1444,126 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261205-cb9a567497",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T12:04:37Z",
+      "published_at_taipei": "2026-12-05 20:04",
+      "published_at_taipei_iso": "2026-12-05T20:04:37+08:00",
+      "first_seen_at_utc": "2026-12-05T12:25:30Z",
+      "first_seen_at_taipei": "2026-12-05 20:25",
+      "month": "2026-12",
+      "title": "下週台股反彈？「國家隊在顧」完整名單來了 狂掃13檔績優股",
+      "url": "https://tw.news.yahoo.com/%E4%B8%8B%E9%80%B1%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88-%E5%9C%8B%E5%AE%B6%E9%9A%8A%E5%9C%A8%E9%A1%A7-%E5%AE%8C%E6%95%B4%E5%90%8D%E5%96%AE%E4%BE%86%E4%BA%86-%E7%8B%82%E6%8E%8313%E6%AA%94%E7%B8%BE%E5%84%AA%E8%82%A1-120437372.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E4%B8%8B%E9%80%B1%E5%8F%B0%E8%82%A1%E5%8F%8D%E5%BD%88-%E5%9C%8B%E5%AE%B6%E9%9A%8A%E5%9C%A8%E9%A1%A7-%E5%AE%8C%E6%95%B4%E5%90%8D%E5%96%AE%E4%BE%86%E4%BA%86-%E7%8B%82%E6%8E%8313%E6%AA%94%E7%B8%BE%E5%84%AA%E8%82%A1-120437372.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：買超；命中：反彈；命中：重挫",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-29beb4bfa6",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T11:54:14Z",
+      "published_at_taipei": "2026-12-05 19:54",
+      "published_at_taipei_iso": "2026-12-05T19:54:14+08:00",
+      "first_seen_at_utc": "2026-12-05T12:25:30Z",
+      "first_seen_at_taipei": "2026-12-05 20:25",
+      "month": "2026-12",
+      "title": "Could Coinbase Really Climb %71? Goldman Sachs Just Cut Its Target for the Third Time Since October",
+      "url": "https://www.tikr.com/blog/could-coinbase-really-climb-%71-goldman-sachs-just-cut-its-target-for-the-third-time-since-october?ref=yahoofinance&tlnk=yf-261205-jrpgfmj2&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/could-coinbase-really-climb-%71-goldman-sachs-just-cut-its-target-for-the-third-time-since-october?tlnk=yf-261205-jrpgfmj2&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-8ce1419a9c",
+        "issue": "2026-12-03-PM",
+        "title": "Micron’s stock is now a ‘buy’ — and more of Goldman Sachs’s new calls on the chip sector",
+        "published_at_taipei": "2026-12-03 22:07",
+        "url": "https://www.marketwatch.com/story/microns-stock-is-now-a-buy-and-more-of-goldman-sachss-new-calls-on-the-chip-sector-d31622b6?mod=mw_rss_topstories"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：sued",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-fe620dd55e",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T11:50:02Z",
+      "published_at_taipei": "2026-12-05 19:50",
+      "published_at_taipei_iso": "2026-12-05T19:50:02+08:00",
+      "first_seen_at_utc": "2026-12-05T12:25:30Z",
+      "first_seen_at_taipei": "2026-12-05 20:25",
+      "month": "2026-12",
+      "title": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027",
+      "url": "https://www.fool.com/investing/2026/12/05/prediction-apple-stock-will-be-worth-this-much-by-the-end-of-2027/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/05/prediction-apple-stock-will-be-worth-this-much-by-the-end-of-2027?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261130-ecb0ecd118",
+        "issue": "2026-11-29-PM",
+        "title": "Prediction market court moves will take some time: State of Crypto",
+        "published_at_taipei": "2026-11-30 06:22",
+        "url": "https://www.coindesk.com/policy/2026/11/29/prediction-market-court-moves-will-take-some-time-state-of-crypto"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261205-cd43928b29",
       "issue": "2026-12-05-PM",
       "published_at_utc": "2026-12-05T11:48:16Z",
@@ -1275,6 +1601,48 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-e5deb28860",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T11:44:38Z",
+      "published_at_taipei": "2026-12-05 19:44",
+      "published_at_taipei_iso": "2026-12-05T19:44:38+08:00",
+      "first_seen_at_utc": "2026-12-05T12:25:30Z",
+      "first_seen_at_taipei": "2026-12-05 20:25",
+      "month": "2026-12",
+      "title": "Satoshi Wallet Moves 50 BTC From 2009: Is It Really Him?",
+      "url": "https://beincrypto.com/satoshi-wallet-50-btc-transfer-2009/?.tsrc=rss",
+      "canonical_url": "https://beincrypto.com/satoshi-wallet-50-btc-transfer-2009?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-933e0a92c5",
+        "issue": "2026-12-03-AM",
+        "title": "Four 'Satoshi-era' wallets move 50 BTC each after nearly 17 years",
+        "published_at_taipei": "2026-12-03 16:56",
+        "url": "https://www.coindesk.com/markets/2026/12/03/four-satoshi-era-wallets-move-50-btc-each-after-nearly-17-years"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -1789,6 +2157,45 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-6d07ee81df",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T10:54:42Z",
+      "published_at_taipei": "2026-12-05 18:54",
+      "published_at_taipei_iso": "2026-12-05T18:54:42+08:00",
+      "first_seen_at_utc": "2026-12-05T12:25:30Z",
+      "first_seen_at_taipei": "2026-12-05 20:25",
+      "month": "2026-12",
+      "title": "台積電鳳凰城擴廠 漸形成半導體產業聚落",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%B3%B3%E5%87%B0%E5%9F%8E%E6%93%B4%E5%BB%A0-%E6%BC%B8%E5%BD%A2%E6%88%90%E5%8D%8A%E5%B0%8E%E9%AB%94%E7%94%A2%E6%A5%AD%E8%81%9A%E8%90%BD-105442443.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%B3%B3%E5%87%B0%E5%9F%8E%E6%93%B4%E5%BB%A0-%E6%BC%B8%E5%BD%A2%E6%88%90%E5%8D%8A%E5%B0%8E%E9%AB%94%E7%94%A2%E6%A5%AD%E8%81%9A%E8%90%BD-105442443.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "2330",
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330",
+        "AAPL"
       ],
       "sentiment_method": "rule"
     },
@@ -179412,84 +179819,6 @@
         "2308"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261128-fcef11c67c",
-      "issue": "2026-11-28-PM",
-      "published_at_utc": "2026-11-28T12:20:33Z",
-      "published_at_taipei": "2026-11-28 20:20",
-      "published_at_taipei_iso": "2026-11-28T20:20:33+08:00",
-      "first_seen_at_utc": "2026-11-28T12:38:01Z",
-      "first_seen_at_taipei": "2026-11-28 20:38",
-      "month": "2026-11",
-      "title": "Peter Brandt Says BTC's Four-Year Cycle Is 'Out The Window,' Warns A Slide To The Low $30,000s Would Be 'The Doom Of Bitcoin'",
-      "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/peter-brandt-says-btc-s-four-year-cycle-is-out-the-window-warns-a-slide-to-the-low-30-000s-would-be-the-doom-of-bitcoin/cNRR69rR9nE?.tsrc=rss",
-      "canonical_url": "https://stocktwits.com/news-articles/markets/cryptocurrency/peter-brandt-says-btc-s-four-year-cycle-is-out-the-window-warns-a-slide-to-the-low-30-000s-would-be-the-doom-of-bitcoin/cNRR69rR9nE?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：bullish",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261128-6a5dd1bfd1",
-      "issue": "2026-11-28-PM",
-      "published_at_utc": "2026-11-28T12:18:37Z",
-      "published_at_taipei": "2026-11-28 20:18",
-      "published_at_taipei_iso": "2026-11-28T20:18:37+08:00",
-      "first_seen_at_utc": "2026-11-28T12:38:01Z",
-      "first_seen_at_taipei": "2026-11-28 20:38",
-      "month": "2026-11",
-      "title": "Apple’s COO Has Now Filed to Sell $39 Million of Stock in 3 Days",
-      "url": "https://247wallst.com/investing/2026/11/28/apples-coo-has-now-filed-to-sell-39-million-of-stock-in-3-days/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/11/28/apples-coo-has-now-filed-to-sell-39-million-of-stock-in-3-days?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "AAPL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261126-c171921b73",
-        "issue": "2026-11-26-PM",
-        "title": "An Apple Executive Just Filed to Sell $19 Million of Apple Stock With Shares a Hair Below Their Record",
-        "published_at_taipei": "2026-11-26 20:57",
-        "url": "https://247wallst.com/investing/2026/11/26/an-apple-executive-just-filed-to-sell-19-million-of-apple-stock-with-shares-a-hair-below-their-record/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "多空訊號抵銷（命中：record high；命中：fine）",
-      "sentiment_targets": [
-        "AAPL"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -179498,10 +179827,15 @@
       "month": "2026-12",
       "date": "2026-12-05",
       "half": "PM",
-      "updated_at_taipei": "2026-12-05 20:10",
-      "count": 16,
+      "updated_at_taipei": "2026-12-05 20:25",
+      "count": 21,
       "star3_count": 8,
       "failed_sources": [
+        {
+          "id": "fed_press",
+          "name": "Federal Reserve",
+          "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+        },
         {
           "id": "binance_derivatives",
           "name": "Binance 永續合約",
