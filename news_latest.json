@@ -2,17 +2,33 @@
   "version": 1,
   "latest_issue": "2026-12-05-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-05T13:25:44Z",
-  "updated_at_taipei": "2026-12-05 21:25",
-  "last_updated_utc": "2026-12-05T13:25:44Z",
-  "last_updated_taipei": "2026-12-05 21:25",
-  "next_update_hint": "約台北時間 21:32（每 15 分鐘更新）",
-  "status": "ok",
-  "failed_sources": [],
+  "updated_at_utc": "2026-12-05T13:40:46Z",
+  "updated_at_taipei": "2026-12-05 21:40",
+  "last_updated_utc": "2026-12-05T13:40:46Z",
+  "last_updated_taipei": "2026-12-05 21:40",
+  "next_update_hint": "約台北時間 21:47（每 15 分鐘更新）",
+  "status": "partial",
+  "failed_sources": [
+    {
+      "id": "binance_derivatives",
+      "name": "Binance 永續合約",
+      "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+    },
+    {
+      "id": "bybit_derivatives",
+      "name": "Bybit 永續合約",
+      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+    },
+    {
+      "id": "bybit_announcements",
+      "name": "Bybit 公告",
+      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
+    }
+  ],
   "fetch_report": {
-    "total_elapsed_sec": 34.263,
-    "sources_ok": 26,
-    "sources_failed": 0,
+    "total_elapsed_sec": 19.831,
+    "sources_ok": 23,
+    "sources_failed": 3,
     "new_items_added": 3,
     "reactions_computed": 40,
     "sources": {
@@ -20,7 +36,7 @@
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.118,
+        "elapsed_sec": 0.063,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -29,7 +45,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.278,
+        "elapsed_sec": 0.3,
         "raw_count": 30,
         "items_kept": 11,
         "error": null
@@ -38,7 +54,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.199,
+        "elapsed_sec": 0.058,
         "raw_count": 30,
         "items_kept": 6,
         "error": null
@@ -47,16 +63,16 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.139,
+        "elapsed_sec": 0.133,
         "raw_count": 10,
-        "items_kept": 2,
+        "items_kept": 3,
         "error": null
       },
       "yahoo_finance_us": {
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.39,
+        "elapsed_sec": 0.31,
         "raw_count": 20,
         "items_kept": 15,
         "error": null
@@ -65,7 +81,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.201,
+        "elapsed_sec": 0.209,
         "raw_count": 25,
         "items_kept": 22,
         "error": null
@@ -74,7 +90,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.147,
+        "elapsed_sec": 0.139,
         "raw_count": 30,
         "items_kept": 22,
         "error": null
@@ -83,7 +99,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.146,
+        "elapsed_sec": 0.114,
         "raw_count": 20,
         "items_kept": 20,
         "error": null
@@ -92,7 +108,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.127,
+        "elapsed_sec": 0.118,
         "raw_count": 37,
         "items_kept": 22,
         "error": null
@@ -101,7 +117,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.511,
+        "elapsed_sec": 0.475,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -110,7 +126,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.636,
+        "elapsed_sec": 0.521,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -119,7 +135,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 4.384,
+        "elapsed_sec": 0.404,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -128,7 +144,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 1.268,
+        "elapsed_sec": 0.658,
         "raw_count": 15,
         "items_kept": 13,
         "error": null
@@ -137,7 +153,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.614,
+        "elapsed_sec": 0.462,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -146,7 +162,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.92,
+        "elapsed_sec": 0.353,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -155,7 +171,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.136,
+        "elapsed_sec": 0.098,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -164,7 +180,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 3.292,
+        "elapsed_sec": 2.426,
         "raw_count": 6,
         "items_kept": 6,
         "error": null
@@ -173,7 +189,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.779,
+        "elapsed_sec": 0.064,
         "raw_count": 1391,
         "items_kept": 1,
         "error": null
@@ -182,7 +198,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.485,
+        "elapsed_sec": 1.551,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -190,17 +206,17 @@
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
-        "status": "ok",
-        "elapsed_sec": 1.506,
-        "raw_count": 6,
-        "items_kept": 4,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.508,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
       },
       "okx_derivatives": {
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.361,
+        "elapsed_sec": 1.012,
         "raw_count": 6,
         "items_kept": 6,
         "error": null
@@ -208,17 +224,17 @@
       "bybit_derivatives": {
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
-        "status": "ok",
-        "elapsed_sec": 2.605,
-        "raw_count": 6,
-        "items_kept": 1,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.453,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
       },
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.858,
+        "elapsed_sec": 0.582,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -227,7 +243,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.281,
+        "elapsed_sec": 0.217,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -236,19 +252,19 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.54,
-        "raw_count": 40,
-        "items_kept": 3,
+        "elapsed_sec": 0.486,
+        "raw_count": 39,
+        "items_kept": 0,
         "error": null
       },
       "bybit_announcements": {
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
-        "status": "ok",
-        "elapsed_sec": 0.568,
-        "raw_count": 20,
-        "items_kept": 1,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.386,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
       }
     }
   },
@@ -265,8 +281,8 @@
         "change_1d_pct": -11.03
       },
       "Solana": {
-        "tvl_b": 3.98,
-        "change_1d_pct": -10.37
+        "tvl_b": 3.97,
+        "change_1d_pct": -10.77
       },
       "Base": {
         "tvl_b": 3.55,
@@ -287,44 +303,24 @@
     },
     "btc_spot_etf": {
       "date": "Dec 02, 2026",
-      "net_flow_usd_m": 142.4,
+      "net_flow_usd_m": 142.6,
       "alert_key": "btc_spot_etf:inflow"
-    },
-    "binance_derivatives": {
-      "BTCUSDT": {
-        "funding_rate_pct": 0.0065,
-        "oi_24h_pct": -15.33
-      },
-      "ETHUSDT": {
-        "funding_rate_pct": 0.0052,
-        "oi_24h_pct": -9.19
-      }
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0016,
-        "oi_usd_b": 1.38
+        "funding_rate_pct": 0.0022,
+        "oi_usd_b": 1.39
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0001,
-        "oi_usd_b": 0.88
-      }
-    },
-    "bybit_derivatives": {
-      "BTCUSDT": {
-        "funding_rate_pct": 0.005,
-        "oi_24h_pct": 1.58
-      },
-      "ETHUSDT": {
-        "funding_rate_pct": 0.006,
-        "oi_24h_pct": 12.6
+        "funding_rate_pct": 0.0002,
+        "oi_usd_b": 0.89
       }
     },
     "mempool": {
       "fastest_fee_sat_vb": 15,
-      "half_hour_fee_sat_vb": 13,
-      "mempool_vsize_mb": 35.2,
-      "tx_count": 97458,
+      "half_hour_fee_sat_vb": 11,
+      "mempool_vsize_mb": 34.6,
+      "tx_count": 94932,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -692,6 +688,120 @@
       "sentiment_reason": "數據：公鏈 TVL 資金淨流出",
       "sentiment_targets": [
         "BNBUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-8064d52e06",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T13:31:00Z",
+      "published_at_taipei": "2026-12-05 21:31",
+      "published_at_taipei_iso": "2026-12-05T21:31:00+08:00",
+      "first_seen_at_utc": "2026-12-05T13:40:46Z",
+      "first_seen_at_taipei": "2026-12-05 21:40",
+      "month": "2026-12",
+      "title": "Tired of AI whiplash? Buy these 4 ‘chokepoint’ stocks instead, according to one fund manager.",
+      "url": "https://www.marketwatch.com/story/tired-of-ai-whiplash-buy-these-4-chokepoint-stocks-instead-according-to-one-fund-manager-49d48298?mod=mw_rss_topstories",
+      "canonical_url": "https://marketwatch.com/story/tired-of-ai-whiplash-buy-these-4-chokepoint-stocks-instead-according-to-one-fund-manager-49d48298?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "source_id": "marketwatch_top",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-cbaf7be0c0",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T13:27:32Z",
+      "published_at_taipei": "2026-12-05 21:27",
+      "published_at_taipei_iso": "2026-12-05T21:27:32+08:00",
+      "first_seen_at_utc": "2026-12-05T13:40:46Z",
+      "first_seen_at_taipei": "2026-12-05 21:40",
+      "month": "2026-12",
+      "title": "Tesla’s Megafactory Texas Builds “200 Megapack 3s/Week.” Here’s Why That Matters for Tesla’s Margins",
+      "url": "https://www.tikr.com/blog/teslas-megafactory-texas-builds-200-megapack-3s-week-heres-why-that-matters-for-teslas-margins?ref=yahoofinance&tlnk=yf-261205-f7g8vc8q&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/teslas-megafactory-texas-builds-200-megapack-3s-week-heres-why-that-matters-for-teslas-margins?tlnk=yf-261205-f7g8vc8q&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-2e59aac0ef",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T13:11:14Z",
+      "published_at_taipei": "2026-12-05 21:11",
+      "published_at_taipei_iso": "2026-12-05T21:11:14+08:00",
+      "first_seen_at_utc": "2026-12-05T13:40:46Z",
+      "first_seen_at_taipei": "2026-12-05 21:40",
+      "month": "2026-12",
+      "title": "Tesla Has “1.7 Million Customers” Paying for FSD as China Gives a Partial Nod. Jim Chanos Isn’t Impressed",
+      "url": "https://www.tikr.com/blog/tesla-has-1-7-million-customers-paying-for-fsd-as-china-gives-a-partial-nod-jim-chanos-isnt-impressed?ref=yahoofinance&tlnk=yf-261205-mx83j2mg&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/tesla-has-1-7-million-customers-paying-for-fsd-as-china-gives-a-partial-nod-jim-chanos-isnt-impressed?tlnk=yf-261205-mx83j2mg&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261201-ee11049cbb",
+        "issue": "2026-12-01-PM",
+        "title": "Tesla’s $3.2 Billion of Free Cash Flow Covers “About One Month’s Cash Burn” at SpaceX, per Jim Chanos",
+        "published_at_taipei": "2026-12-01 20:28",
+        "url": "https://www.tikr.com/blog/tesla-free-cash-flow-spacex-cash-burn-chanos?ref=yahoofinance&tlnk=yf-261201-3qgmvq5w&.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：approval",
+      "sentiment_targets": [
+        "TSLA"
       ],
       "sentiment_method": "rule"
     },
@@ -1623,6 +1733,120 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261205-8064d52e06",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T13:31:00Z",
+      "published_at_taipei": "2026-12-05 21:31",
+      "published_at_taipei_iso": "2026-12-05T21:31:00+08:00",
+      "first_seen_at_utc": "2026-12-05T13:40:46Z",
+      "first_seen_at_taipei": "2026-12-05 21:40",
+      "month": "2026-12",
+      "title": "Tired of AI whiplash? Buy these 4 ‘chokepoint’ stocks instead, according to one fund manager.",
+      "url": "https://www.marketwatch.com/story/tired-of-ai-whiplash-buy-these-4-chokepoint-stocks-instead-according-to-one-fund-manager-49d48298?mod=mw_rss_topstories",
+      "canonical_url": "https://marketwatch.com/story/tired-of-ai-whiplash-buy-these-4-chokepoint-stocks-instead-according-to-one-fund-manager-49d48298?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "source_id": "marketwatch_top",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-cbaf7be0c0",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T13:27:32Z",
+      "published_at_taipei": "2026-12-05 21:27",
+      "published_at_taipei_iso": "2026-12-05T21:27:32+08:00",
+      "first_seen_at_utc": "2026-12-05T13:40:46Z",
+      "first_seen_at_taipei": "2026-12-05 21:40",
+      "month": "2026-12",
+      "title": "Tesla’s Megafactory Texas Builds “200 Megapack 3s/Week.” Here’s Why That Matters for Tesla’s Margins",
+      "url": "https://www.tikr.com/blog/teslas-megafactory-texas-builds-200-megapack-3s-week-heres-why-that-matters-for-teslas-margins?ref=yahoofinance&tlnk=yf-261205-f7g8vc8q&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/teslas-megafactory-texas-builds-200-megapack-3s-week-heres-why-that-matters-for-teslas-margins?tlnk=yf-261205-f7g8vc8q&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-2e59aac0ef",
+      "issue": "2026-12-05-PM",
+      "published_at_utc": "2026-12-05T13:11:14Z",
+      "published_at_taipei": "2026-12-05 21:11",
+      "published_at_taipei_iso": "2026-12-05T21:11:14+08:00",
+      "first_seen_at_utc": "2026-12-05T13:40:46Z",
+      "first_seen_at_taipei": "2026-12-05 21:40",
+      "month": "2026-12",
+      "title": "Tesla Has “1.7 Million Customers” Paying for FSD as China Gives a Partial Nod. Jim Chanos Isn’t Impressed",
+      "url": "https://www.tikr.com/blog/tesla-has-1-7-million-customers-paying-for-fsd-as-china-gives-a-partial-nod-jim-chanos-isnt-impressed?ref=yahoofinance&tlnk=yf-261205-mx83j2mg&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/tesla-has-1-7-million-customers-paying-for-fsd-as-china-gives-a-partial-nod-jim-chanos-isnt-impressed?tlnk=yf-261205-mx83j2mg&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261201-ee11049cbb",
+        "issue": "2026-12-01-PM",
+        "title": "Tesla’s $3.2 Billion of Free Cash Flow Covers “About One Month’s Cash Burn” at SpaceX, per Jim Chanos",
+        "published_at_taipei": "2026-12-01 20:28",
+        "url": "https://www.tikr.com/blog/tesla-free-cash-flow-spacex-cash-burn-chanos?ref=yahoofinance&tlnk=yf-261201-3qgmvq5w&.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：approval",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261205-4cce67243a",
       "issue": "2026-12-05-PM",
@@ -180091,166 +180315,6 @@
         "TWII"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261128-5ce457e345",
-      "issue": "2026-11-28-PM",
-      "published_at_utc": "2026-11-28T13:34:02Z",
-      "published_at_taipei": "2026-11-28 21:34",
-      "published_at_taipei_iso": "2026-11-28T21:34:02+08:00",
-      "first_seen_at_utc": "2026-11-28T14:08:27Z",
-      "first_seen_at_taipei": "2026-11-28 22:08",
-      "month": "2026-11",
-      "title": "VGT vs. QQQ: Which Tech ETF Is the Better Buy for 2027?",
-      "url": "https://www.fool.com/investing/2026/11/28/vgt-vs-qqq-which-tech-etf-is-the-better-buy-for-2027/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/11/28/vgt-vs-qqq-which-tech-etf-is-the-better-buy-for-2027?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（etf）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261122-0ce2ea59ac",
-        "issue": "2026-11-22-AM",
-        "title": "AppLovin vs. Reddit: Which Technology Stock Is a Better Buy for 2027?",
-        "published_at_taipei": "2026-11-22 07:39",
-        "url": "https://www.fool.com/coverage/better-buy/2026/11/21/applovin-vs-reddit-which-technology-stock-is-a-better-buy-for-2027/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261128-9404ff138a",
-      "issue": "2026-11-28-PM",
-      "published_at_utc": "2026-11-28T13:30:00Z",
-      "published_at_taipei": "2026-11-28 21:30",
-      "published_at_taipei_iso": "2026-11-28T21:30:00+08:00",
-      "first_seen_at_utc": "2026-11-28T13:53:15Z",
-      "first_seen_at_taipei": "2026-11-28 21:53",
-      "month": "2026-11",
-      "title": "2027年殖利率上看8.6%！外資撤2818億元血洗台股股災「卻118億掃這檔」 國泰金、中租-KY也上榜",
-      "url": "https://tw.stock.yahoo.com/news/2027%E5%B9%B4%E6%AE%96%E5%88%A9%E7%8E%87%E4%B8%8A%E7%9C%8B8-6-%E5%A4%96%E8%B3%87%E6%92%A42818%E5%84%84%E5%85%83%E8%A1%80%E6%B4%97%E5%8F%B0%E8%82%A1%E8%82%A1%E7%81%BD-%E5%8D%BB118%E5%84%84%E6%8E%83%E9%80%99%E6%AA%94-%E5%9C%8B%E6%B3%B0%E9%87%91-133000917.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/2027%E5%B9%B4%E6%AE%96%E5%88%A9%E7%8E%87%E4%B8%8A%E7%9C%8B8-6-%E5%A4%96%E8%B3%87%E6%92%A42818%E5%84%84%E5%85%83%E8%A1%80%E6%B4%97%E5%8F%B0%E8%82%A1%E8%82%A1%E7%81%BD-%E5%8D%BB118%E5%84%84%E6%8E%83%E9%80%99%E6%AA%94-%E5%9C%8B%E6%B3%B0%E9%87%91-133000917.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII",
-        "2882"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（外資）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "多空訊號抵銷（命中：買超；命中：賣超）",
-      "sentiment_targets": [
-        "TWII",
-        "2882"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261128-e99a9e5375",
-      "issue": "2026-11-28-PM",
-      "published_at_utc": "2026-11-28T13:28:00Z",
-      "published_at_taipei": "2026-11-28 21:28",
-      "published_at_taipei_iso": "2026-11-28T21:28:00+08:00",
-      "first_seen_at_utc": "2026-11-28T13:38:19Z",
-      "first_seen_at_taipei": "2026-11-28 21:38",
-      "month": "2026-11",
-      "title": "Justin Sun calls for Trump family-linked WLFI token to be delisted",
-      "url": "https://cointelegraph.com/news/justin-sun-calls-for-trump-family-linked-wlfi-token-to-be-delisted?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "canonical_url": "https://cointelegraph.com/news/justin-sun-calls-for-trump-family-linked-wlfi-token-to-be-delisted",
-      "source": "Cointelegraph",
-      "source_id": "cointelegraph",
-      "category": "交易所公告",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "重大關鍵字（delist）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261128-dc3550a325",
-        "issue": "2026-11-28-AM",
-        "title": "WLFI Crashes: Justin Sun Accuses Trump-Backed World Liberty Financial Of Fraud, Demands Exchange Delistings",
-        "published_at_taipei": "2026-11-28 19:25",
-        "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/wlfi-crashes-justin-sun-accuses-trump-backed-world-liberty-financial-of-fraud-demands-exchange-delistings/cNRRyMyR9n2?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261128-c5f9c2a370",
-      "issue": "2026-11-28-PM",
-      "published_at_utc": "2026-11-28T13:27:21Z",
-      "published_at_taipei": "2026-11-28 21:27",
-      "published_at_taipei_iso": "2026-11-28T21:27:21+08:00",
-      "first_seen_at_utc": "2026-11-28T14:08:27Z",
-      "first_seen_at_taipei": "2026-11-28 22:08",
-      "month": "2026-11",
-      "title": "Could Bitcoin Reach Brian Armstrong’s $400,000 Target by 2030?",
-      "url": "https://247wallst.com/investing/cryptocurrency/2026/11/28/could-bitcoin-reach-brian-armstrongs-400000-target-by-2030/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/cryptocurrency/2026/11/28/could-bitcoin-reach-brian-armstrongs-400000-target-by-2030?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261126-5087a9b822",
-        "issue": "2026-11-25-PM",
-        "title": "Can XRP Reach Standard Chartered’s $12.60 Target by 2028?",
-        "published_at_taipei": "2026-11-26 01:59",
-        "url": "https://247wallst.com/investing/cryptocurrency/2026/11/25/can-xrp-reach-standard-chartereds-12-60-target-by-2028/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -180259,10 +180323,26 @@
       "month": "2026-12",
       "date": "2026-12-05",
       "half": "PM",
-      "updated_at_taipei": "2026-12-05 21:25",
-      "count": 32,
+      "updated_at_taipei": "2026-12-05 21:40",
+      "count": 35,
       "star3_count": 9,
-      "failed_sources": []
+      "failed_sources": [
+        {
+          "id": "binance_derivatives",
+          "name": "Binance 永續合約",
+          "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+        },
+        {
+          "id": "bybit_derivatives",
+          "name": "Bybit 永續合約",
+          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "bybit_announcements",
+          "name": "Bybit 公告",
+          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
+        }
+      ]
     },
     {
       "issue": "2026-12-05-AM",
