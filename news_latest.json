@@ -2,13 +2,23 @@
   "version": 1,
   "latest_issue": "2026-12-05-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-05T02:53:14Z",
-  "updated_at_taipei": "2026-12-05 10:53",
-  "last_updated_utc": "2026-12-05T02:53:14Z",
-  "last_updated_taipei": "2026-12-05 10:53",
-  "next_update_hint": "約台北時間 11:02（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-05T03:08:15Z",
+  "updated_at_taipei": "2026-12-05 11:08",
+  "last_updated_utc": "2026-12-05T03:08:15Z",
+  "last_updated_taipei": "2026-12-05 11:08",
+  "next_update_hint": "約台北時間 11:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
+    {
+      "id": "cnyes_tw_stock",
+      "name": "鉅亨網（台股）",
+      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "id": "cnyes_us_stock",
+      "name": "鉅亨網（美股）",
+      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+    },
     {
       "id": "binance_derivatives",
       "name": "Binance 永續合約",
@@ -26,17 +36,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 23.114,
-    "sources_ok": 23,
-    "sources_failed": 3,
-    "new_items_added": 3,
+    "total_elapsed_sec": 66.029,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 5,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.099,
+        "elapsed_sec": 0.066,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -45,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.3,
+        "elapsed_sec": 0.188,
         "raw_count": 30,
         "items_kept": 14,
         "error": null
@@ -54,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.082,
+        "elapsed_sec": 0.054,
         "raw_count": 30,
         "items_kept": 7,
         "error": null
@@ -63,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.067,
+        "elapsed_sec": 0.061,
         "raw_count": 10,
         "items_kept": 3,
         "error": null
@@ -72,8 +82,8 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.527,
-        "raw_count": 20,
+        "elapsed_sec": 0.32,
+        "raw_count": 19,
         "items_kept": 17,
         "error": null
       },
@@ -81,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.166,
+        "elapsed_sec": 0.162,
         "raw_count": 25,
         "items_kept": 23,
         "error": null
@@ -90,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.154,
+        "elapsed_sec": 0.131,
         "raw_count": 30,
         "items_kept": 22,
         "error": null
@@ -99,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.147,
+        "elapsed_sec": 0.093,
         "raw_count": 20,
         "items_kept": 20,
         "error": null
@@ -108,7 +118,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.137,
+        "elapsed_sec": 0.119,
         "raw_count": 38,
         "items_kept": 22,
         "error": null
@@ -116,26 +126,26 @@
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
-        "status": "ok",
-        "elapsed_sec": 0.476,
-        "raw_count": 20,
-        "items_kept": 17,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.599,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_us_stock": {
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
-        "status": "ok",
-        "elapsed_sec": 0.357,
-        "raw_count": 20,
-        "items_kept": 18,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.373,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_macro": {
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.309,
+        "elapsed_sec": 4.402,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -144,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.668,
+        "elapsed_sec": 9.133,
         "raw_count": 15,
         "items_kept": 8,
         "error": null
@@ -153,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.353,
+        "elapsed_sec": 0.33,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -162,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.324,
+        "elapsed_sec": 0.179,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -171,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.352,
+        "elapsed_sec": 0.082,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -180,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.529,
+        "elapsed_sec": 0.269,
         "raw_count": 6,
         "items_kept": 3,
         "error": null
@@ -189,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.088,
+        "elapsed_sec": 0.047,
         "raw_count": 1391,
         "items_kept": 1,
         "error": null
@@ -198,16 +208,16 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.397,
+        "elapsed_sec": 1.445,
         "raw_count": 1,
-        "items_kept": 0,
+        "items_kept": 1,
         "error": null
       },
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.378,
+        "elapsed_sec": 0.62,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -216,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.172,
+        "elapsed_sec": 1.488,
         "raw_count": 6,
         "items_kept": 6,
         "error": null
@@ -225,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.363,
+        "elapsed_sec": 0.438,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -234,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.424,
+        "elapsed_sec": 0.773,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -243,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.146,
+        "elapsed_sec": 0.268,
         "raw_count": 20,
         "items_kept": 4,
         "error": null
@@ -252,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.522,
+        "elapsed_sec": 0.615,
         "raw_count": 39,
         "items_kept": 1,
         "error": null
@@ -261,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.287,
+        "elapsed_sec": 0.315,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -271,7 +281,7 @@
   "data_metrics_snapshot": {
     "stablecoins": {
       "total_usd_b": 280.66,
-      "change_1d_usd_m": -601.9,
+      "change_1d_usd_m": -600.1,
       "change_1d_pct": -0.21,
       "alert_key": "stablecoins_supply:down"
     },
@@ -303,28 +313,64 @@
     },
     "btc_spot_etf": {
       "date": "Dec 02, 2026",
-      "net_flow_usd_m": 149.5,
+      "net_flow_usd_m": 151.1,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0059,
-        "oi_usd_b": 1.44
+        "funding_rate_pct": 0.0064,
+        "oi_usd_b": 1.43
       },
       "ETHUSDT": {
         "funding_rate_pct": 0.01,
-        "oi_usd_b": 0.94
+        "oi_usd_b": 0.95
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 3,
-      "half_hour_fee_sat_vb": 3,
-      "mempool_vsize_mb": 35.4,
-      "tx_count": 86298,
+      "fastest_fee_sat_vb": 5,
+      "half_hour_fee_sat_vb": 4,
+      "mempool_vsize_mb": 36.1,
+      "tx_count": 87481,
       "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
+    {
+      "id": "news-20261205-be66992ee3",
+      "issue": "2026-12-05-AM",
+      "published_at_utc": "2026-12-05T03:00:54Z",
+      "published_at_taipei": "2026-12-05 11:00",
+      "published_at_taipei_iso": "2026-12-05T11:00:54+08:00",
+      "first_seen_at_utc": "2026-12-05T03:08:15Z",
+      "first_seen_at_taipei": "2026-12-05 11:08",
+      "month": "2026-12",
+      "title": "比特幣跌破4.3萬美元！單日暴跌逾16% 創近22個月新低 量子運算威脅引爆拋售潮",
+      "url": "https://news.cnyes.com/news/id/6681410",
+      "canonical_url": "https://news.cnyes.com/news/id/6681410",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（暴跌）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（命中：大漲；命中：暴跌）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261205-0c04733cc4",
       "issue": "2026-12-05-AM",
@@ -613,6 +659,122 @@
       "sentiment_reason": "數據：公鏈 TVL 資金淨流出",
       "sentiment_targets": [
         "BNBUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-a43c8ad2dc",
+      "issue": "2026-12-05-AM",
+      "published_at_utc": "2026-12-05T02:57:35Z",
+      "published_at_taipei": "2026-12-05 10:57",
+      "published_at_taipei_iso": "2026-12-05T10:57:35+08:00",
+      "first_seen_at_utc": "2026-12-05T03:08:15Z",
+      "first_seen_at_taipei": "2026-12-05 11:08",
+      "month": "2026-12",
+      "title": "藥華藥營收／11月突破31億元、年增再度翻倍 雙引擎成長動能全面釋放",
+      "url": "https://money.udn.com/money/story/5710/9921760",
+      "canonical_url": "https://money.udn.com/money/story/5710/9921760",
+      "source": "經濟日報",
+      "source_id": "udn_money_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-2eb9ae58f0",
+        "issue": "2026-12-03-PM",
+        "title": "佳世達營收／11月197億元、年增21% 四大 AI 業務全面雙位數成長",
+        "published_at_taipei": "2026-12-03 21:01",
+        "url": "https://money.udn.com/money/story/5710/9918850"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：歷史新高",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-198d471990",
+      "issue": "2026-12-05-AM",
+      "published_at_utc": "2026-12-05T02:52:07Z",
+      "published_at_taipei": "2026-12-05 10:52",
+      "published_at_taipei_iso": "2026-12-05T10:52:07+08:00",
+      "first_seen_at_utc": "2026-12-05T03:08:15Z",
+      "first_seen_at_taipei": "2026-12-05 11:08",
+      "month": "2026-12",
+      "title": "大立光營收／11月49.79億元、月減15% 估12月出貨動能下滑",
+      "url": "https://money.udn.com/money/story/5710/9921745",
+      "canonical_url": "https://money.udn.com/money/story/5710/9921745",
+      "source": "經濟日報",
+      "source_id": "udn_money_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-330d846e3e",
+        "issue": "2026-12-03-AM",
+        "title": "南亞科營收／11月473億元、年增365% 連13個月創新高",
+        "published_at_taipei": "2026-12-03 15:24",
+        "url": "https://money.udn.com/money/story/5710/9918178"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-c1ccb7a8bc",
+      "issue": "2026-12-05-AM",
+      "published_at_utc": "2026-12-05T02:39:07Z",
+      "published_at_taipei": "2026-12-05 10:39",
+      "published_at_taipei_iso": "2026-12-05T10:39:07+08:00",
+      "first_seen_at_utc": "2026-12-05T03:08:15Z",
+      "first_seen_at_taipei": "2026-12-05 11:08",
+      "month": "2026-12",
+      "title": "速食業轉戰半導體 台積電美廠員工買下人生第一間房！大批退伍軍人也加入",
+      "url": "https://tw.news.yahoo.com/%E9%80%9F%E9%A3%9F%E6%A5%AD%E8%BD%89%E6%88%B0%E5%8D%8A%E5%B0%8E%E9%AB%94-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%BB%A0%E5%93%A1%E5%B7%A5%E8%B2%B7%E4%B8%8B%E4%BA%BA%E7%94%9F%E7%AC%AC-%E9%96%93%E6%88%BF-%E5%A4%A7%E6%89%B9%E9%80%80%E4%BC%8D%E8%BB%8D%E4%BA%BA%E4%B9%9F%E5%8A%A0%E5%85%A5-023907121.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E9%80%9F%E9%A3%9F%E6%A5%AD%E8%BD%89%E6%88%B0%E5%8D%8A%E5%B0%8E%E9%AB%94-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%BB%A0%E5%93%A1%E5%B7%A5%E8%B2%B7%E4%B8%8B%E4%BA%BA%E7%94%9F%E7%AC%AC-%E9%96%93%E6%88%BF-%E5%A4%A7%E6%89%B9%E9%80%80%E4%BC%8D%E8%BB%8D%E4%BA%BA%E4%B9%9F%E5%8A%A0%E5%85%A5-023907121.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
       ],
       "sentiment_method": "rule"
     },
@@ -3389,6 +3551,40 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261205-97d6a5db72",
+      "issue": "2026-12-05-AM",
+      "published_at_utc": "2026-12-05T02:47:00Z",
+      "published_at_taipei": "2026-12-05 10:47",
+      "published_at_taipei_iso": "2026-12-05T10:47:00+08:00",
+      "first_seen_at_utc": "2026-12-05T03:08:15Z",
+      "first_seen_at_taipei": "2026-12-05 11:08",
+      "month": "2026-12",
+      "title": "Warren Buffett Said ‘I Was Wrong’ About IBM and Sold Every Share. A 72-Year-Old Who Kept Her 1,000 Shares Just Watched Them Jump 9% in a Day, and She Has Collected $85,000 in Dividends",
+      "url": "https://247wallst.com/investing/2026/12/04/warren-buffett-said-i-was-wrong-about-ibm-and-sold-every-share-a-72-year-old-who-kept-her-1000-shares-just-watched-them-jump-9-in-a-day-and-she-has-collected-85000-in-dividends/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/2026/12/04/warren-buffett-said-i-was-wrong-about-ibm-and-sold-every-share-a-72-year-old-who-kept-her-1000-shares-just-watched-them-jump-9-in-a-day-and-she-has-collected-85000-in-dividends?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261205-e178d1949b",
       "issue": "2026-12-05-AM",
       "published_at_utc": "2026-12-05T02:20:41Z",
@@ -3640,6 +3836,192 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261205-be66992ee3",
+      "issue": "2026-12-05-AM",
+      "published_at_utc": "2026-12-05T03:00:54Z",
+      "published_at_taipei": "2026-12-05 11:00",
+      "published_at_taipei_iso": "2026-12-05T11:00:54+08:00",
+      "first_seen_at_utc": "2026-12-05T03:08:15Z",
+      "first_seen_at_taipei": "2026-12-05 11:08",
+      "month": "2026-12",
+      "title": "比特幣跌破4.3萬美元！單日暴跌逾16% 創近22個月新低 量子運算威脅引爆拋售潮",
+      "url": "https://news.cnyes.com/news/id/6681410",
+      "canonical_url": "https://news.cnyes.com/news/id/6681410",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（暴跌）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（命中：大漲；命中：暴跌）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-a43c8ad2dc",
+      "issue": "2026-12-05-AM",
+      "published_at_utc": "2026-12-05T02:57:35Z",
+      "published_at_taipei": "2026-12-05 10:57",
+      "published_at_taipei_iso": "2026-12-05T10:57:35+08:00",
+      "first_seen_at_utc": "2026-12-05T03:08:15Z",
+      "first_seen_at_taipei": "2026-12-05 11:08",
+      "month": "2026-12",
+      "title": "藥華藥營收／11月突破31億元、年增再度翻倍 雙引擎成長動能全面釋放",
+      "url": "https://money.udn.com/money/story/5710/9921760",
+      "canonical_url": "https://money.udn.com/money/story/5710/9921760",
+      "source": "經濟日報",
+      "source_id": "udn_money_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-2eb9ae58f0",
+        "issue": "2026-12-03-PM",
+        "title": "佳世達營收／11月197億元、年增21% 四大 AI 業務全面雙位數成長",
+        "published_at_taipei": "2026-12-03 21:01",
+        "url": "https://money.udn.com/money/story/5710/9918850"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：歷史新高",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-198d471990",
+      "issue": "2026-12-05-AM",
+      "published_at_utc": "2026-12-05T02:52:07Z",
+      "published_at_taipei": "2026-12-05 10:52",
+      "published_at_taipei_iso": "2026-12-05T10:52:07+08:00",
+      "first_seen_at_utc": "2026-12-05T03:08:15Z",
+      "first_seen_at_taipei": "2026-12-05 11:08",
+      "month": "2026-12",
+      "title": "大立光營收／11月49.79億元、月減15% 估12月出貨動能下滑",
+      "url": "https://money.udn.com/money/story/5710/9921745",
+      "canonical_url": "https://money.udn.com/money/story/5710/9921745",
+      "source": "經濟日報",
+      "source_id": "udn_money_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-330d846e3e",
+        "issue": "2026-12-03-AM",
+        "title": "南亞科營收／11月473億元、年增365% 連13個月創新高",
+        "published_at_taipei": "2026-12-03 15:24",
+        "url": "https://money.udn.com/money/story/5710/9918178"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-97d6a5db72",
+      "issue": "2026-12-05-AM",
+      "published_at_utc": "2026-12-05T02:47:00Z",
+      "published_at_taipei": "2026-12-05 10:47",
+      "published_at_taipei_iso": "2026-12-05T10:47:00+08:00",
+      "first_seen_at_utc": "2026-12-05T03:08:15Z",
+      "first_seen_at_taipei": "2026-12-05 11:08",
+      "month": "2026-12",
+      "title": "Warren Buffett Said ‘I Was Wrong’ About IBM and Sold Every Share. A 72-Year-Old Who Kept Her 1,000 Shares Just Watched Them Jump 9% in a Day, and She Has Collected $85,000 in Dividends",
+      "url": "https://247wallst.com/investing/2026/12/04/warren-buffett-said-i-was-wrong-about-ibm-and-sold-every-share-a-72-year-old-who-kept-her-1000-shares-just-watched-them-jump-9-in-a-day-and-she-has-collected-85000-in-dividends/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/2026/12/04/warren-buffett-said-i-was-wrong-about-ibm-and-sold-every-share-a-72-year-old-who-kept-her-1000-shares-just-watched-them-jump-9-in-a-day-and-she-has-collected-85000-in-dividends?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261205-c1ccb7a8bc",
+      "issue": "2026-12-05-AM",
+      "published_at_utc": "2026-12-05T02:39:07Z",
+      "published_at_taipei": "2026-12-05 10:39",
+      "published_at_taipei_iso": "2026-12-05T10:39:07+08:00",
+      "first_seen_at_utc": "2026-12-05T03:08:15Z",
+      "first_seen_at_taipei": "2026-12-05 11:08",
+      "month": "2026-12",
+      "title": "速食業轉戰半導體 台積電美廠員工買下人生第一間房！大批退伍軍人也加入",
+      "url": "https://tw.news.yahoo.com/%E9%80%9F%E9%A3%9F%E6%A5%AD%E8%BD%89%E6%88%B0%E5%8D%8A%E5%B0%8E%E9%AB%94-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%BB%A0%E5%93%A1%E5%B7%A5%E8%B2%B7%E4%B8%8B%E4%BA%BA%E7%94%9F%E7%AC%AC-%E9%96%93%E6%88%BF-%E5%A4%A7%E6%89%B9%E9%80%80%E4%BC%8D%E8%BB%8D%E4%BA%BA%E4%B9%9F%E5%8A%A0%E5%85%A5-023907121.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E9%80%9F%E9%A3%9F%E6%A5%AD%E8%BD%89%E6%88%B0%E5%8D%8A%E5%B0%8E%E9%AB%94-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%BE%8E%E5%BB%A0%E5%93%A1%E5%B7%A5%E8%B2%B7%E4%B8%8B%E4%BA%BA%E7%94%9F%E7%AC%AC-%E9%96%93%E6%88%BF-%E5%A4%A7%E6%89%B9%E9%80%80%E4%BC%8D%E8%BB%8D%E4%BA%BA%E4%B9%9F%E5%8A%A0%E5%85%A5-023907121.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261205-21c75a3969",
       "issue": "2026-12-05-AM",
@@ -180116,84 +180498,6 @@
         "TWII"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261128-e107b690b7",
-      "issue": "2026-11-28-AM",
-      "published_at_utc": "2026-11-28T03:00:00Z",
-      "published_at_taipei": "2026-11-28 11:00",
-      "published_at_taipei_iso": "2026-11-28T11:00:00+08:00",
-      "first_seen_at_utc": "2026-11-28T03:05:43Z",
-      "first_seen_at_taipei": "2026-11-28 11:05",
-      "month": "2026-11",
-      "title": "郭哲榮：最壞時間已過！預言台股「年底迎紅包行情」",
-      "url": "https://tw.stock.yahoo.com/news/%E9%83%AD%E5%93%B2%E6%A6%AE-%E6%9C%80%E5%A3%9E%E6%99%82%E9%96%93%E5%B7%B2%E9%81%8E-%E9%A0%90%E8%A8%80%E5%8F%B0%E8%82%A1-%E5%B9%B4%E5%BA%95%E8%BF%8E%E7%B4%85%E5%8C%85%E8%A1%8C%E6%83%85-030000106.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E9%83%AD%E5%93%B2%E6%A6%AE-%E6%9C%80%E5%A3%9E%E6%99%82%E9%96%93%E5%B7%B2%E9%81%8E-%E9%A0%90%E8%A8%80%E5%8F%B0%E8%82%A1-%E5%B9%B4%E5%BA%95%E8%BF%8E%E7%B4%85%E5%8C%85%E8%A1%8C%E6%83%85-030000106.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261128-bfefd0cbc3",
-        "issue": "2026-11-27-PM",
-        "title": "最壞時間已過！台股迎年底紅包行情 郭哲榮：這兩類標的要盯緊",
-        "published_at_taipei": "2026-11-28 03:09",
-        "url": "https://tw.news.yahoo.com/%E6%9C%80%E5%A3%9E%E6%99%82%E9%96%93%E5%B7%B2%E9%81%8E-%E5%8F%B0%E8%82%A1%E8%BF%8E%E5%B9%B4%E5%BA%95%E7%B4%85%E5%8C%85%E8%A1%8C%E6%83%85-%E9%83%AD%E5%93%B2%E6%A6%AE-%E9%80%99%E5%85%A9%E9%A1%9E%E6%A8%99%E7%9A%84%E8%A6%81%E7%9B%AF%E7%B7%8A-190900031.html"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261128-693316ef4d",
-      "issue": "2026-11-28-AM",
-      "published_at_utc": "2026-11-28T02:57:21Z",
-      "published_at_taipei": "2026-11-28 10:57",
-      "published_at_taipei_iso": "2026-11-28T10:57:21+08:00",
-      "first_seen_at_utc": "2026-11-28T03:20:53Z",
-      "first_seen_at_taipei": "2026-11-28 11:20",
-      "month": "2026-11",
-      "title": "台積電A14製程就緒！1.4奈米晶片設計啟動 2028下半年量產",
-      "url": "https://news.cnyes.com/news/id/6674317",
-      "canonical_url": "https://news.cnyes.com/news/id/6674317",
-      "source": "鉅亨網（美股）",
-      "source_id": "cnyes_us_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2330"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "2330"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -180202,10 +180506,20 @@
       "month": "2026-12",
       "date": "2026-12-05",
       "half": "AM",
-      "updated_at_taipei": "2026-12-05 10:53",
-      "count": 83,
-      "star3_count": 7,
+      "updated_at_taipei": "2026-12-05 11:08",
+      "count": 88,
+      "star3_count": 8,
       "failed_sources": [
+        {
+          "id": "cnyes_tw_stock",
+          "name": "鉅亨網（台股）",
+          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        },
+        {
+          "id": "cnyes_us_stock",
+          "name": "鉅亨網（美股）",
+          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        },
         {
           "id": "binance_derivatives",
           "name": "Binance 永續合約",
