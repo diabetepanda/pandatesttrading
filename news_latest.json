@@ -2,13 +2,18 @@
   "version": 1,
   "latest_issue": "2026-12-06-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-06T12:16:38Z",
-  "updated_at_taipei": "2026-12-06 20:16",
-  "last_updated_utc": "2026-12-06T12:16:38Z",
-  "last_updated_taipei": "2026-12-06 20:16",
-  "next_update_hint": "約台北時間 20:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-06T12:31:50Z",
+  "updated_at_taipei": "2026-12-06 20:31",
+  "last_updated_utc": "2026-12-06T12:31:50Z",
+  "last_updated_taipei": "2026-12-06 20:31",
+  "next_update_hint": "約台北時間 20:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
+    {
+      "id": "fed_press",
+      "name": "Federal Reserve",
+      "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+    },
     {
       "id": "binance_derivatives",
       "name": "Binance 永續合約",
@@ -26,26 +31,26 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 23.569,
-    "sources_ok": 23,
-    "sources_failed": 3,
-    "new_items_added": 3,
+    "total_elapsed_sec": 19.164,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 2,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.107,
-        "raw_count": 20,
-        "items_kept": 1,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.337,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
       },
       "cnbc_top": {
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.254,
+        "elapsed_sec": 0.131,
         "raw_count": 30,
         "items_kept": 5,
         "error": null
@@ -54,7 +59,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.129,
+        "elapsed_sec": 0.076,
         "raw_count": 30,
         "items_kept": 5,
         "error": null
@@ -63,7 +68,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.152,
+        "elapsed_sec": 0.158,
         "raw_count": 10,
         "items_kept": 3,
         "error": null
@@ -72,7 +77,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.269,
+        "elapsed_sec": 0.289,
         "raw_count": 20,
         "items_kept": 15,
         "error": null
@@ -81,7 +86,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.209,
+        "elapsed_sec": 0.181,
         "raw_count": 25,
         "items_kept": 22,
         "error": null
@@ -90,7 +95,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.111,
+        "elapsed_sec": 0.133,
         "raw_count": 30,
         "items_kept": 21,
         "error": null
@@ -99,7 +104,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.108,
+        "elapsed_sec": 0.097,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -108,7 +113,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.126,
+        "elapsed_sec": 0.099,
         "raw_count": 37,
         "items_kept": 22,
         "error": null
@@ -117,7 +122,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.495,
+        "elapsed_sec": 0.45,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -126,7 +131,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.629,
+        "elapsed_sec": 0.608,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -135,7 +140,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.437,
+        "elapsed_sec": 0.353,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -144,7 +149,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.718,
+        "elapsed_sec": 0.521,
         "raw_count": 15,
         "items_kept": 11,
         "error": null
@@ -153,7 +158,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.505,
+        "elapsed_sec": 0.628,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -162,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.281,
+        "elapsed_sec": 0.169,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -171,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.121,
+        "elapsed_sec": 0.126,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -180,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 3.145,
+        "elapsed_sec": 1.306,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -189,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.63,
+        "elapsed_sec": 0.043,
         "raw_count": 1391,
         "items_kept": 0,
         "error": null
@@ -198,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.405,
+        "elapsed_sec": 1.961,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -207,7 +212,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.491,
+        "elapsed_sec": 0.588,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -216,7 +221,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.324,
+        "elapsed_sec": 1.368,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -225,7 +230,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.486,
+        "elapsed_sec": 0.366,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -234,7 +239,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.781,
+        "elapsed_sec": 0.796,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -243,7 +248,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.266,
+        "elapsed_sec": 0.157,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -252,7 +257,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.572,
+        "elapsed_sec": 0.514,
         "raw_count": 39,
         "items_kept": 0,
         "error": null
@@ -261,7 +266,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.376,
+        "elapsed_sec": 0.309,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -282,7 +287,7 @@
       },
       "Solana": {
         "tvl_b": 4.05,
-        "change_1d_pct": 2.35
+        "change_1d_pct": 2.36
       },
       "Tron": {
         "tvl_b": 3.67,
@@ -303,24 +308,24 @@
     },
     "btc_spot_etf": {
       "date": "Dec 02, 2026",
-      "net_flow_usd_m": 154.7,
+      "net_flow_usd_m": 156.1,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0087,
-        "oi_usd_b": 1.47
+        "funding_rate_pct": -0.0093,
+        "oi_usd_b": 1.46
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.0044,
+        "funding_rate_pct": -0.0043,
         "oi_usd_b": 0.99
       }
     },
     "mempool": {
       "fastest_fee_sat_vb": 2,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 31.6,
-      "tx_count": 74620,
+      "mempool_vsize_mb": 31.8,
+      "tx_count": 74609,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -357,6 +362,49 @@
       "sentiment_reason": "命中：升息；命中：緊縮",
       "sentiment_targets": [
         "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261206-c1cecf67fd",
+      "issue": "2026-12-06-PM",
+      "published_at_utc": "2026-12-06T12:13:00Z",
+      "published_at_taipei": "2026-12-06 20:13",
+      "published_at_taipei_iso": "2026-12-06T20:13:00+08:00",
+      "first_seen_at_utc": "2026-12-06T12:31:50Z",
+      "first_seen_at_taipei": "2026-12-06 20:31",
+      "month": "2026-12",
+      "title": "Business People: C.H. Robinson taps former Tesla exec to lead HR",
+      "url": "https://www.twincities.com/2026/12/06/business-people-general-mills-announces-senior-leadership-appointments/?.tsrc=rss",
+      "canonical_url": "https://twincities.com/2026/12/06/business-people-general-mills-announces-senior-leadership-appointments?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261130-6883b3920d",
+        "issue": "2026-11-29-PM",
+        "title": "CZ-backed YZi Labs sent more capital to robotics startups than crypto firms over the last two years",
+        "published_at_taipei": "2026-11-30 05:21",
+        "url": "https://www.theblock.co/news/deals/2026-11-29-cz-backed-yzi-labs-sent-more-capital-to-robotics-startups-than-crypto-firms-over-the-last-two-years-447626"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
       ],
       "sentiment_method": "rule"
     },
@@ -696,6 +744,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261206-b0c2a327f5",
+      "issue": "2026-12-06-PM",
+      "published_at_utc": "2026-12-06T12:19:21Z",
+      "published_at_taipei": "2026-12-06 20:19",
+      "published_at_taipei_iso": "2026-12-06T20:19:21+08:00",
+      "first_seen_at_utc": "2026-12-06T12:31:50Z",
+      "first_seen_at_taipei": "2026-12-06 20:31",
+      "month": "2026-12",
+      "title": "Dow Jones Futures Loom; Nvidia Accounting, 23-Hour Stock Market Trading In Focus",
+      "url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures-loom%3B.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures-loom%3B.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-349873e74a",
+        "issue": "2026-12-04-PM",
+        "title": "Dow Jones Futures: S&P 500 Breaks Support On OpenAI, Nvidia; Fed Rate Hike, 23-Hour Trading Ahead",
+        "published_at_taipei": "2026-12-05 05:36",
+        "url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261206-6e8ab0d34a",
       "issue": "2026-12-06-PM",
       "published_at_utc": "2026-12-06T11:32:02Z",
@@ -737,6 +825,89 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261206-b0c2a327f5",
+      "issue": "2026-12-06-PM",
+      "published_at_utc": "2026-12-06T12:19:21Z",
+      "published_at_taipei": "2026-12-06 20:19",
+      "published_at_taipei_iso": "2026-12-06T20:19:21+08:00",
+      "first_seen_at_utc": "2026-12-06T12:31:50Z",
+      "first_seen_at_taipei": "2026-12-06 20:31",
+      "month": "2026-12",
+      "title": "Dow Jones Futures Loom; Nvidia Accounting, 23-Hour Stock Market Trading In Focus",
+      "url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures-loom%3B.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures-loom%3B.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-349873e74a",
+        "issue": "2026-12-04-PM",
+        "title": "Dow Jones Futures: S&P 500 Breaks Support On OpenAI, Nvidia; Fed Rate Hike, 23-Hour Trading Ahead",
+        "published_at_taipei": "2026-12-05 05:36",
+        "url": "https://finance.yahoo.com/m/2a4af5f2-5e3e-3b8f-a403-909c0670157a/dow-jones-futures%3A-s%26p-500.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261206-c1cecf67fd",
+      "issue": "2026-12-06-PM",
+      "published_at_utc": "2026-12-06T12:13:00Z",
+      "published_at_taipei": "2026-12-06 20:13",
+      "published_at_taipei_iso": "2026-12-06T20:13:00+08:00",
+      "first_seen_at_utc": "2026-12-06T12:31:50Z",
+      "first_seen_at_taipei": "2026-12-06 20:31",
+      "month": "2026-12",
+      "title": "Business People: C.H. Robinson taps former Tesla exec to lead HR",
+      "url": "https://www.twincities.com/2026/12/06/business-people-general-mills-announces-senior-leadership-appointments/?.tsrc=rss",
+      "canonical_url": "https://twincities.com/2026/12/06/business-people-general-mills-announces-senior-leadership-appointments?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261130-6883b3920d",
+        "issue": "2026-11-29-PM",
+        "title": "CZ-backed YZi Labs sent more capital to robotics startups than crypto firms over the last two years",
+        "published_at_taipei": "2026-11-30 05:21",
+        "url": "https://www.theblock.co/news/deals/2026-11-29-cz-backed-yzi-labs-sent-more-capital-to-robotics-startups-than-crypto-firms-over-the-last-two-years-447626"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261206-6669e5db1b",
       "issue": "2026-12-06-PM",
@@ -182980,84 +183151,6 @@
         "SPCX"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261129-2249a1dba2",
-      "issue": "2026-11-29-PM",
-      "published_at_utc": "2026-11-29T12:27:02Z",
-      "published_at_taipei": "2026-11-29 20:27",
-      "published_at_taipei_iso": "2026-11-29T20:27:02+08:00",
-      "first_seen_at_utc": "2026-11-29T12:59:23Z",
-      "first_seen_at_taipei": "2026-11-29 20:59",
-      "month": "2026-11",
-      "title": "Once Upon a Time, Google Helped Create SpaceX Starlink. Google's Next Move: Use Blue Origin to Put AI in Space.",
-      "url": "https://www.fool.com/investing/2026/11/29/google-helped-create-spacex-starlink-next-move-use-blue-origin-to-put-ai-in-space/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/11/29/google-helped-create-spacex-starlink-next-move-use-blue-origin-to-put-ai-in-space?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "GOOGL",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261129-174117396f",
-      "issue": "2026-11-29-PM",
-      "published_at_utc": "2026-11-29T12:26:00Z",
-      "published_at_taipei": "2026-11-29 20:26",
-      "published_at_taipei_iso": "2026-11-29T20:26:00+08:00",
-      "first_seen_at_utc": "2026-11-29T12:29:04Z",
-      "first_seen_at_taipei": "2026-11-29 20:29",
-      "month": "2026-11",
-      "title": "Salesforce earnings will give a status check on how software stocks are coping with AI turmoil",
-      "url": "https://www.marketwatch.com/story/salesforce-earnings-will-give-a-status-check-on-how-software-stocks-are-coping-with-ai-turmoil-fcd62871?mod=mw_rss_topstories",
-      "canonical_url": "https://marketwatch.com/story/salesforce-earnings-will-give-a-status-check-on-how-software-stocks-are-coping-with-ai-turmoil-fcd62871?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "source_id": "marketwatch_top",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（earnings）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261128-b8a1ef1537",
-        "issue": "2026-11-27-PM",
-        "title": "Jim Cramer Is Still Bullish On These 5 Tech Stocks Despite AI Bear Market",
-        "published_at_taipei": "2026-11-28 02:49",
-        "url": "https://finance.yahoo.com/technology/articles/jim-cramer-still-bullish-5-184921596.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -183066,10 +183159,15 @@
       "month": "2026-12",
       "date": "2026-12-06",
       "half": "PM",
-      "updated_at_taipei": "2026-12-06 20:16",
-      "count": 10,
+      "updated_at_taipei": "2026-12-06 20:31",
+      "count": 12,
       "star3_count": 1,
       "failed_sources": [
+        {
+          "id": "fed_press",
+          "name": "Federal Reserve",
+          "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+        },
         {
           "id": "binance_derivatives",
           "name": "Binance 永續合約",
