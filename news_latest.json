@@ -2,13 +2,18 @@
   "version": 1,
   "latest_issue": "2026-12-06-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-06T07:45:33Z",
-  "updated_at_taipei": "2026-12-06 15:45",
-  "last_updated_utc": "2026-12-06T07:45:33Z",
-  "last_updated_taipei": "2026-12-06 15:45",
-  "next_update_hint": "約台北時間 15:47（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-06T08:01:02Z",
+  "updated_at_taipei": "2026-12-06 16:01",
+  "last_updated_utc": "2026-12-06T08:01:02Z",
+  "last_updated_taipei": "2026-12-06 16:01",
+  "next_update_hint": "約台北時間 16:02（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
+    {
+      "id": "decrypt",
+      "name": "Decrypt",
+      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
+    },
     {
       "id": "binance_derivatives",
       "name": "Binance 永續合約",
@@ -26,17 +31,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 17.145,
-    "sources_ok": 23,
-    "sources_failed": 3,
-    "new_items_added": 0,
+    "total_elapsed_sec": 38.32,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 2,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.079,
+        "elapsed_sec": 0.068,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -45,7 +50,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.081,
+        "elapsed_sec": 0.08,
         "raw_count": 30,
         "items_kept": 4,
         "error": null
@@ -54,7 +59,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.056,
+        "elapsed_sec": 0.063,
         "raw_count": 30,
         "items_kept": 5,
         "error": null
@@ -63,7 +68,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.113,
+        "elapsed_sec": 0.063,
         "raw_count": 10,
         "items_kept": 2,
         "error": null
@@ -72,7 +77,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.302,
+        "elapsed_sec": 0.406,
         "raw_count": 19,
         "items_kept": 18,
         "error": null
@@ -81,7 +86,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.19,
+        "elapsed_sec": 0.14,
         "raw_count": 25,
         "items_kept": 22,
         "error": null
@@ -90,16 +95,16 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.14,
+        "elapsed_sec": 0.112,
         "raw_count": 30,
-        "items_kept": 21,
+        "items_kept": 22,
         "error": null
       },
       "theblock": {
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.094,
+        "elapsed_sec": 0.085,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -107,17 +112,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.098,
-        "raw_count": 37,
-        "items_kept": 22,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.306,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.608,
+        "elapsed_sec": 0.411,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -126,7 +131,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.622,
+        "elapsed_sec": 0.467,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -135,7 +140,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.5,
+        "elapsed_sec": 5.979,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -144,7 +149,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.592,
+        "elapsed_sec": 1.679,
         "raw_count": 15,
         "items_kept": 9,
         "error": null
@@ -153,7 +158,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.391,
+        "elapsed_sec": 0.355,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -162,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.44,
+        "elapsed_sec": 0.559,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -171,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.169,
+        "elapsed_sec": 0.115,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -180,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.435,
+        "elapsed_sec": 2.172,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -189,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.523,
+        "elapsed_sec": 0.048,
         "raw_count": 1391,
         "items_kept": 0,
         "error": null
@@ -198,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.529,
+        "elapsed_sec": 1.371,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -207,7 +212,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.614,
+        "elapsed_sec": 0.35,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -216,7 +221,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.377,
+        "elapsed_sec": 1.035,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -225,7 +230,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.433,
+        "elapsed_sec": 0.352,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -234,7 +239,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.922,
+        "elapsed_sec": 0.532,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -243,7 +248,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.194,
+        "elapsed_sec": 0.1,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -252,7 +257,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.494,
+        "elapsed_sec": 0.436,
         "raw_count": 39,
         "items_kept": 0,
         "error": null
@@ -261,7 +266,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.42,
+        "elapsed_sec": 0.315,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -277,28 +282,28 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 31.24,
-        "change_1d_pct": -1.23
+        "tvl_b": 31.25,
+        "change_1d_pct": -1.22
       },
       "Solana": {
-        "tvl_b": 4.03,
-        "change_1d_pct": 1.76
+        "tvl_b": 4.02,
+        "change_1d_pct": 1.64
       },
       "Tron": {
-        "tvl_b": 3.67,
-        "change_1d_pct": -3.16
+        "tvl_b": 3.66,
+        "change_1d_pct": -3.25
       },
       "Base": {
-        "tvl_b": 3.6,
-        "change_1d_pct": -1.5
+        "tvl_b": 3.59,
+        "change_1d_pct": -1.59
       },
       "BSC": {
         "tvl_b": 3.51,
-        "change_1d_pct": 1.05
+        "change_1d_pct": 0.97
       },
       "Hyperliquid L1": {
-        "tvl_b": 2.12,
-        "change_1d_pct": 0.77
+        "tvl_b": 2.11,
+        "change_1d_pct": 0.56
       }
     },
     "btc_spot_etf": {
@@ -308,19 +313,19 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0014,
-        "oi_usd_b": 1.43
+        "funding_rate_pct": 0.0013,
+        "oi_usd_b": 1.44
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.0079,
-        "oi_usd_b": 0.95
+        "funding_rate_pct": -0.0075,
+        "oi_usd_b": 0.96
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 2,
-      "half_hour_fee_sat_vb": 2,
-      "mempool_vsize_mb": 32.4,
-      "tx_count": 77562,
+      "fastest_fee_sat_vb": 1,
+      "half_hour_fee_sat_vb": 1,
+      "mempool_vsize_mb": 30.5,
+      "tx_count": 74578,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -718,6 +723,50 @@
       "sentiment_reason": "數據：公鏈 TVL 資金淨流出",
       "sentiment_targets": [
         "BNBUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261206-a68b52dba1",
+      "issue": "2026-12-06-AM",
+      "published_at_utc": "2026-12-06T07:50:02Z",
+      "published_at_taipei": "2026-12-06 15:50",
+      "published_at_taipei_iso": "2026-12-06T15:50:02+08:00",
+      "first_seen_at_utc": "2026-12-06T08:01:02Z",
+      "first_seen_at_taipei": "2026-12-06 16:01",
+      "month": "2026-12",
+      "title": "Why Is Nobody Talking About the Hidden Risk in a SpaceX and Tesla Merger?",
+      "url": "https://www.fool.com/investing/2026/12/06/why-is-nobody-talking-about-the-hidden-risk-in-a-spacex-and-tesla-merger/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/06/why-is-nobody-talking-about-the-hidden-risk-in-a-spacex-and-tesla-merger?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261130-ad383bc7c6",
+        "issue": "2026-11-30-PM",
+        "title": "This is how much Elon Musk could receive in a SpaceX-Tesla merger",
+        "published_at_taipei": "2026-11-30 21:17",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/much-elon-musk-could-receive-131727911.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA",
+        "SPCX"
       ],
       "sentiment_method": "rule"
     },
@@ -3330,6 +3379,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261206-333cbb7ed1",
+      "issue": "2026-12-06-AM",
+      "published_at_utc": "2026-12-06T07:40:00Z",
+      "published_at_taipei": "2026-12-06 15:40",
+      "published_at_taipei_iso": "2026-12-06T15:40:00+08:00",
+      "first_seen_at_utc": "2026-12-06T08:01:02Z",
+      "first_seen_at_taipei": "2026-12-06 16:01",
+      "month": "2026-12",
+      "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
+      "url": "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "canonical_url": "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat",
+      "source": "Cointelegraph",
+      "source_id": "cointelegraph",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261201-53dcbafcf3",
+        "issue": "2026-12-01-AM",
+        "title": "Anthropic says cryptography standards are vulnerable, but it poses no immediate threat",
+        "published_at_taipei": "2026-12-01 16:30",
+        "url": "https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261206-02722709ff",
       "issue": "2026-12-06-AM",
       "published_at_utc": "2026-12-06T07:07:29Z",
@@ -3621,6 +3710,90 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261206-a68b52dba1",
+      "issue": "2026-12-06-AM",
+      "published_at_utc": "2026-12-06T07:50:02Z",
+      "published_at_taipei": "2026-12-06 15:50",
+      "published_at_taipei_iso": "2026-12-06T15:50:02+08:00",
+      "first_seen_at_utc": "2026-12-06T08:01:02Z",
+      "first_seen_at_taipei": "2026-12-06 16:01",
+      "month": "2026-12",
+      "title": "Why Is Nobody Talking About the Hidden Risk in a SpaceX and Tesla Merger?",
+      "url": "https://www.fool.com/investing/2026/12/06/why-is-nobody-talking-about-the-hidden-risk-in-a-spacex-and-tesla-merger/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/06/why-is-nobody-talking-about-the-hidden-risk-in-a-spacex-and-tesla-merger?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261130-ad383bc7c6",
+        "issue": "2026-11-30-PM",
+        "title": "This is how much Elon Musk could receive in a SpaceX-Tesla merger",
+        "published_at_taipei": "2026-11-30 21:17",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/much-elon-musk-could-receive-131727911.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA",
+        "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261206-333cbb7ed1",
+      "issue": "2026-12-06-AM",
+      "published_at_utc": "2026-12-06T07:40:00Z",
+      "published_at_taipei": "2026-12-06 15:40",
+      "published_at_taipei_iso": "2026-12-06T15:40:00+08:00",
+      "first_seen_at_utc": "2026-12-06T08:01:02Z",
+      "first_seen_at_taipei": "2026-12-06 16:01",
+      "month": "2026-12",
+      "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
+      "url": "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "canonical_url": "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat",
+      "source": "Cointelegraph",
+      "source_id": "cointelegraph",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261201-53dcbafcf3",
+        "issue": "2026-12-01-AM",
+        "title": "Anthropic says cryptography standards are vulnerable, but it poses no immediate threat",
+        "published_at_taipei": "2026-12-01 16:30",
+        "url": "https://www.cnbc.com/2026/12/01/anthropic-ai-math-security-shortcut.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261206-02722709ff",
       "issue": "2026-12-06-AM",
@@ -185297,128 +185470,6 @@
         "TWII"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261129-034989173e",
-      "issue": "2026-11-29-AM",
-      "published_at_utc": "2026-11-29T08:00:31Z",
-      "published_at_taipei": "2026-11-29 16:00",
-      "published_at_taipei_iso": "2026-11-29T16:00:31+08:00",
-      "first_seen_at_utc": "2026-11-29T08:12:49Z",
-      "first_seen_at_taipei": "2026-11-29 16:12",
-      "month": "2026-11",
-      "title": "紐約時報IPO長文引爆利益衝突 馬斯克宣要每個美國孩子送兩股SpaceX",
-      "url": "https://news.cnyes.com/news/id/6674833",
-      "canonical_url": "https://news.cnyes.com/news/id/6674833",
-      "source": "鉅亨網（加密）",
-      "source_id": "cnyes_crypto",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261126-b975ee297a",
-        "issue": "2026-11-26-PM",
-        "title": "馬斯克宣布向每名美國兒童贈送兩股SpaceX股票：總價值超百億美元",
-        "published_at_taipei": "2026-11-26 21:00",
-        "url": "https://news.cnyes.com/news/id/6673244"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261129-e12d2bb212",
-      "issue": "2026-11-29-AM",
-      "published_at_utc": "2026-11-29T08:00:01Z",
-      "published_at_taipei": "2026-11-29 16:00",
-      "published_at_taipei_iso": "2026-11-29T16:00:01+08:00",
-      "first_seen_at_utc": "2026-11-29T08:12:49Z",
-      "first_seen_at_taipei": "2026-11-29 16:12",
-      "month": "2026-11",
-      "title": "台股單日飆逾3千點、隔天暴跌又吐回！如何守住退休金？達人揭「三桶金」抗震關鍵：股災也能安心過日子",
-      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%96%AE%E6%97%A5%E9%A3%86%E9%80%BE3%E5%8D%83%E9%BB%9E-%E9%9A%94%E5%A4%A9%E6%9A%B4%E8%B7%8C%E5%8F%88%E5%90%90%E5%9B%9E-%E5%A6%82%E4%BD%95%E5%AE%88%E4%BD%8F%E9%80%80%E4%BC%91%E9%87%91-%E9%81%94%E4%BA%BA%E6%8F%AD-%E4%B8%89%E6%A1%B6%E9%87%91-080001635.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%96%AE%E6%97%A5%E9%A3%86%E9%80%BE3%E5%8D%83%E9%BB%9E-%E9%9A%94%E5%A4%A9%E6%9A%B4%E8%B7%8C%E5%8F%88%E5%90%90%E5%9B%9E-%E5%A6%82%E4%BD%95%E5%AE%88%E4%BD%8F%E9%80%80%E4%BC%91%E9%87%91-%E9%81%94%E4%BA%BA%E6%8F%AD-%E4%B8%89%E6%A1%B6%E9%87%91-080001635.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "重大關鍵字（暴跌）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：大漲；命中：暴跌；命中：重挫",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261129-65c88771a1",
-      "issue": "2026-11-29-AM",
-      "published_at_utc": "2026-11-29T07:55:00Z",
-      "published_at_taipei": "2026-11-29 15:55",
-      "published_at_taipei_iso": "2026-11-29T15:55:00+08:00",
-      "first_seen_at_utc": "2026-11-29T08:12:49Z",
-      "first_seen_at_taipei": "2026-11-29 16:12",
-      "month": "2026-11",
-      "title": "Musk says Google is interested in renting more computing capacity from SpaceX",
-      "url": "https://cointelegraph.com/news/musk-says-google-is-interested-in-renting-more-computing-capacity-from-spacex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "canonical_url": "https://cointelegraph.com/news/musk-says-google-is-interested-in-renting-more-computing-capacity-from-spacex",
-      "source": "Cointelegraph",
-      "source_id": "cointelegraph",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261128-ec586a9820",
-        "issue": "2026-11-28-AM",
-        "title": "Elon Musk Says GOOGL Has ‘Expressed Interest’ In Renting More Compute From SPCX",
-        "published_at_taipei": "2026-11-28 15:48",
-        "url": "https://stocktwits.com/news-articles/markets/equity/elon-musk-google-expressed-interest-renting-more-compute-spacex/cNRRtGhR9VH?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "GOOGL",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -185427,10 +185478,15 @@
       "month": "2026-12",
       "date": "2026-12-06",
       "half": "AM",
-      "updated_at_taipei": "2026-12-06 15:45",
-      "count": 84,
+      "updated_at_taipei": "2026-12-06 16:01",
+      "count": 86,
       "star3_count": 10,
       "failed_sources": [
+        {
+          "id": "decrypt",
+          "name": "Decrypt",
+          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
+        },
         {
           "id": "binance_derivatives",
           "name": "Binance 永續合約",
