@@ -2,25 +2,41 @@
   "version": 1,
   "latest_issue": "2026-12-06-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-06T12:01:42Z",
-  "updated_at_taipei": "2026-12-06 20:01",
-  "last_updated_utc": "2026-12-06T12:01:42Z",
-  "last_updated_taipei": "2026-12-06 20:01",
-  "next_update_hint": "約台北時間 20:02（每 15 分鐘更新）",
-  "status": "ok",
-  "failed_sources": [],
+  "updated_at_utc": "2026-12-06T12:16:38Z",
+  "updated_at_taipei": "2026-12-06 20:16",
+  "last_updated_utc": "2026-12-06T12:16:38Z",
+  "last_updated_taipei": "2026-12-06 20:16",
+  "next_update_hint": "約台北時間 20:17（每 15 分鐘更新）",
+  "status": "partial",
+  "failed_sources": [
+    {
+      "id": "binance_derivatives",
+      "name": "Binance 永續合約",
+      "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+    },
+    {
+      "id": "bybit_derivatives",
+      "name": "Bybit 永續合約",
+      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+    },
+    {
+      "id": "bybit_announcements",
+      "name": "Bybit 公告",
+      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
+    }
+  ],
   "fetch_report": {
-    "total_elapsed_sec": 25.765,
-    "sources_ok": 26,
-    "sources_failed": 0,
-    "new_items_added": 7,
+    "total_elapsed_sec": 23.569,
+    "sources_ok": 23,
+    "sources_failed": 3,
+    "new_items_added": 3,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.096,
+        "elapsed_sec": 0.107,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -29,7 +45,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.222,
+        "elapsed_sec": 0.254,
         "raw_count": 30,
         "items_kept": 5,
         "error": null
@@ -38,7 +54,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.101,
+        "elapsed_sec": 0.129,
         "raw_count": 30,
         "items_kept": 5,
         "error": null
@@ -47,16 +63,16 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.075,
+        "elapsed_sec": 0.152,
         "raw_count": 10,
-        "items_kept": 2,
+        "items_kept": 3,
         "error": null
       },
       "yahoo_finance_us": {
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.257,
+        "elapsed_sec": 0.269,
         "raw_count": 20,
         "items_kept": 15,
         "error": null
@@ -65,7 +81,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.241,
+        "elapsed_sec": 0.209,
         "raw_count": 25,
         "items_kept": 22,
         "error": null
@@ -74,7 +90,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.152,
+        "elapsed_sec": 0.111,
         "raw_count": 30,
         "items_kept": 21,
         "error": null
@@ -83,7 +99,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.111,
+        "elapsed_sec": 0.108,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -92,7 +108,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.125,
+        "elapsed_sec": 0.126,
         "raw_count": 37,
         "items_kept": 22,
         "error": null
@@ -101,7 +117,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.562,
+        "elapsed_sec": 0.495,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -110,7 +126,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.624,
+        "elapsed_sec": 0.629,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -119,7 +135,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.383,
+        "elapsed_sec": 0.437,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -128,7 +144,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.689,
+        "elapsed_sec": 0.718,
         "raw_count": 15,
         "items_kept": 11,
         "error": null
@@ -137,7 +153,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.415,
+        "elapsed_sec": 0.505,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -146,7 +162,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.47,
+        "elapsed_sec": 0.281,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -155,7 +171,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.224,
+        "elapsed_sec": 0.121,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -164,7 +180,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 2.576,
+        "elapsed_sec": 3.145,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -173,7 +189,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.084,
+        "elapsed_sec": 0.63,
         "raw_count": 1391,
         "items_kept": 0,
         "error": null
@@ -182,7 +198,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.58,
+        "elapsed_sec": 1.405,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -190,17 +206,17 @@
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
-        "status": "ok",
-        "elapsed_sec": 1.411,
-        "raw_count": 6,
-        "items_kept": 3,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.491,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
       },
       "okx_derivatives": {
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.366,
+        "elapsed_sec": 1.324,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -208,17 +224,17 @@
       "bybit_derivatives": {
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
-        "status": "ok",
-        "elapsed_sec": 1.945,
-        "raw_count": 6,
-        "items_kept": 1,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.486,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
       },
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 1.062,
+        "elapsed_sec": 0.781,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -227,7 +243,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.268,
+        "elapsed_sec": 0.266,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -236,26 +252,26 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.527,
-        "raw_count": 40,
-        "items_kept": 2,
+        "elapsed_sec": 0.572,
+        "raw_count": 39,
+        "items_kept": 0,
         "error": null
       },
       "bybit_announcements": {
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
-        "status": "ok",
-        "elapsed_sec": 0.549,
-        "raw_count": 20,
-        "items_kept": 1,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.376,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
       }
     }
   },
   "data_metrics_snapshot": {
     "stablecoins": {
-      "total_usd_b": 279.82,
-      "change_1d_usd_m": -841.4,
+      "total_usd_b": 279.81,
+      "change_1d_usd_m": -851.1,
       "change_1d_pct": -0.3,
       "alert_key": "stablecoins_supply:down"
     },
@@ -287,48 +303,63 @@
     },
     "btc_spot_etf": {
       "date": "Dec 02, 2026",
-      "net_flow_usd_m": 154.8,
+      "net_flow_usd_m": 154.7,
       "alert_key": "btc_spot_etf:inflow"
-    },
-    "binance_derivatives": {
-      "BTCUSDT": {
-        "funding_rate_pct": -0.0008,
-        "oi_24h_pct": -6.72
-      },
-      "ETHUSDT": {
-        "funding_rate_pct": 0.0022,
-        "oi_24h_pct": -11.65
-      }
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0086,
-        "oi_usd_b": 1.46
+        "funding_rate_pct": -0.0087,
+        "oi_usd_b": 1.47
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.0049,
-        "oi_usd_b": 0.98
-      }
-    },
-    "bybit_derivatives": {
-      "BTCUSDT": {
-        "funding_rate_pct": -0.0054,
-        "oi_24h_pct": -6.16
-      },
-      "ETHUSDT": {
-        "funding_rate_pct": -0.0006,
-        "oi_24h_pct": -9.92
+        "funding_rate_pct": -0.0044,
+        "oi_usd_b": 0.99
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 3,
+      "fastest_fee_sat_vb": 2,
       "half_hour_fee_sat_vb": 1,
       "mempool_vsize_mb": 31.6,
-      "tx_count": 75875,
+      "tx_count": 74620,
       "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
+    {
+      "id": "news-20261206-6669e5db1b",
+      "issue": "2026-12-06-PM",
+      "published_at_utc": "2026-12-06T12:10:06Z",
+      "published_at_taipei": "2026-12-06 20:10",
+      "published_at_taipei_iso": "2026-12-06T20:10:06+08:00",
+      "first_seen_at_utc": "2026-12-06T12:16:38Z",
+      "first_seen_at_taipei": "2026-12-06 20:16",
+      "month": "2026-12",
+      "title": "美銀示警全球升息潮恐引爆美股修正！美債實質殖利率逼近3% AI股面臨考驗",
+      "url": "https://news.cnyes.com/news/id/6681736",
+      "canonical_url": "https://news.cnyes.com/news/id/6681736",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "聯準會",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（升息）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "命中：升息；命中：緊縮",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261206-de9baf3607",
       "issue": "2026-12-06-PM",
@@ -494,6 +525,90 @@
       "sentiment_reason": "數據：未平倉量劇烈變動（方向中性）",
       "sentiment_targets": [
         "SOLUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261206-ebca7d4153",
+      "issue": "2026-12-06-PM",
+      "published_at_utc": "2026-12-06T12:00:00Z",
+      "published_at_taipei": "2026-12-06 20:00",
+      "published_at_taipei_iso": "2026-12-06T20:00:00+08:00",
+      "first_seen_at_utc": "2026-12-06T12:16:38Z",
+      "first_seen_at_taipei": "2026-12-06 20:16",
+      "month": "2026-12",
+      "title": "Analysts see record S&P 500 earnings next year. But history shows they tend to overestimate growth.",
+      "url": "https://www.marketwatch.com/story/analysts-see-record-s-p-500-earnings-next-year-but-history-shows-they-tend-to-overestimate-growth-c9c6e263?mod=mw_rss_topstories",
+      "canonical_url": "https://marketwatch.com/story/analysts-see-record-s-p-500-earnings-next-year-but-history-shows-they-tend-to-overestimate-growth-c9c6e263?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "source_id": "marketwatch_top",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261202-c9b576eb4f",
+        "issue": "2026-12-02-PM",
+        "title": "If the S&P 500 Falls Another 10%, History Says This Is the Smartest Investing Move",
+        "published_at_taipei": "2026-12-02 23:35",
+        "url": "https://www.fool.com/investing/2026/12/02/if-the-sp-500-falls-another-10-history-says-this-is-the-smartest-investing-move/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261206-e97f6c2cfb",
+      "issue": "2026-12-06-PM",
+      "published_at_utc": "2026-12-06T11:55:14Z",
+      "published_at_taipei": "2026-12-06 19:55",
+      "published_at_taipei_iso": "2026-12-06T19:55:14+08:00",
+      "first_seen_at_utc": "2026-12-06T12:16:38Z",
+      "first_seen_at_taipei": "2026-12-06 20:16",
+      "month": "2026-12",
+      "title": "Elon Musk Agrees Bitcoin is ‘Extremely Safe’ From Quantum and AI Encryption Risk",
+      "url": "https://beincrypto.com/elon-musk-bitcoin-security-quantum-proof-test/?.tsrc=rss",
+      "canonical_url": "https://beincrypto.com/elon-musk-bitcoin-security-quantum-proof-test?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-fed1df2d88",
+        "issue": "2026-12-05-AM",
+        "title": "Elon Musk agrees Bitcoin can recover from crash",
+        "published_at_taipei": "2026-12-05 14:28",
+        "url": "https://www.thestreet.com/crypto/markets/elon-musk-agrees-bitcoin-can-recover-from-crash?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -623,6 +738,41 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261206-6669e5db1b",
+      "issue": "2026-12-06-PM",
+      "published_at_utc": "2026-12-06T12:10:06Z",
+      "published_at_taipei": "2026-12-06 20:10",
+      "published_at_taipei_iso": "2026-12-06T20:10:06+08:00",
+      "first_seen_at_utc": "2026-12-06T12:16:38Z",
+      "first_seen_at_taipei": "2026-12-06 20:16",
+      "month": "2026-12",
+      "title": "美銀示警全球升息潮恐引爆美股修正！美債實質殖利率逼近3% AI股面臨考驗",
+      "url": "https://news.cnyes.com/news/id/6681736",
+      "canonical_url": "https://news.cnyes.com/news/id/6681736",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "聯準會",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（升息）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "命中：升息；命中：緊縮",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261206-de9baf3607",
       "issue": "2026-12-06-PM",
       "published_at_utc": "2026-12-06T12:01:42Z",
@@ -787,6 +937,90 @@
       "sentiment_reason": "數據：未平倉量劇烈變動（方向中性）",
       "sentiment_targets": [
         "SOLUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261206-ebca7d4153",
+      "issue": "2026-12-06-PM",
+      "published_at_utc": "2026-12-06T12:00:00Z",
+      "published_at_taipei": "2026-12-06 20:00",
+      "published_at_taipei_iso": "2026-12-06T20:00:00+08:00",
+      "first_seen_at_utc": "2026-12-06T12:16:38Z",
+      "first_seen_at_taipei": "2026-12-06 20:16",
+      "month": "2026-12",
+      "title": "Analysts see record S&P 500 earnings next year. But history shows they tend to overestimate growth.",
+      "url": "https://www.marketwatch.com/story/analysts-see-record-s-p-500-earnings-next-year-but-history-shows-they-tend-to-overestimate-growth-c9c6e263?mod=mw_rss_topstories",
+      "canonical_url": "https://marketwatch.com/story/analysts-see-record-s-p-500-earnings-next-year-but-history-shows-they-tend-to-overestimate-growth-c9c6e263?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "source_id": "marketwatch_top",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261202-c9b576eb4f",
+        "issue": "2026-12-02-PM",
+        "title": "If the S&P 500 Falls Another 10%, History Says This Is the Smartest Investing Move",
+        "published_at_taipei": "2026-12-02 23:35",
+        "url": "https://www.fool.com/investing/2026/12/02/if-the-sp-500-falls-another-10-history-says-this-is-the-smartest-investing-move/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261206-e97f6c2cfb",
+      "issue": "2026-12-06-PM",
+      "published_at_utc": "2026-12-06T11:55:14Z",
+      "published_at_taipei": "2026-12-06 19:55",
+      "published_at_taipei_iso": "2026-12-06T19:55:14+08:00",
+      "first_seen_at_utc": "2026-12-06T12:16:38Z",
+      "first_seen_at_taipei": "2026-12-06 20:16",
+      "month": "2026-12",
+      "title": "Elon Musk Agrees Bitcoin is ‘Extremely Safe’ From Quantum and AI Encryption Risk",
+      "url": "https://beincrypto.com/elon-musk-bitcoin-security-quantum-proof-test/?.tsrc=rss",
+      "canonical_url": "https://beincrypto.com/elon-musk-bitcoin-security-quantum-proof-test?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-fed1df2d88",
+        "issue": "2026-12-05-AM",
+        "title": "Elon Musk agrees Bitcoin can recover from crash",
+        "published_at_taipei": "2026-12-05 14:28",
+        "url": "https://www.thestreet.com/crypto/markets/elon-musk-agrees-bitcoin-can-recover-from-crash?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -182832,10 +183066,26 @@
       "month": "2026-12",
       "date": "2026-12-06",
       "half": "PM",
-      "updated_at_taipei": "2026-12-06 20:01",
-      "count": 7,
-      "star3_count": 0,
-      "failed_sources": []
+      "updated_at_taipei": "2026-12-06 20:16",
+      "count": 10,
+      "star3_count": 1,
+      "failed_sources": [
+        {
+          "id": "binance_derivatives",
+          "name": "Binance 永續合約",
+          "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+        },
+        {
+          "id": "bybit_derivatives",
+          "name": "Bybit 永續合約",
+          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "bybit_announcements",
+          "name": "Bybit 公告",
+          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
+        }
+      ]
     },
     {
       "issue": "2026-12-06-AM",
