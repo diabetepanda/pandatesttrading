@@ -2,17 +2,22 @@
   "version": 1,
   "latest_issue": "2026-12-08-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-08T17:16:28Z",
-  "updated_at_taipei": "2026-12-09 01:16",
-  "last_updated_utc": "2026-12-08T17:16:28Z",
-  "last_updated_taipei": "2026-12-09 01:16",
-  "next_update_hint": "約台北時間 01:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-08T17:31:47Z",
+  "updated_at_taipei": "2026-12-09 01:31",
+  "last_updated_utc": "2026-12-08T17:31:47Z",
+  "last_updated_taipei": "2026-12-09 01:31",
+  "next_update_hint": "約台北時間 01:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "decrypt",
+      "name": "Decrypt",
+      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -31,17 +36,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 28.311,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 9,
+    "total_elapsed_sec": 38.319,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 6,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.055,
+        "elapsed_sec": 0.103,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.137,
+        "elapsed_sec": 0.256,
         "raw_count": 30,
         "items_kept": 8,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.182,
+        "elapsed_sec": 0.276,
         "raw_count": 30,
         "items_kept": 2,
         "error": null
@@ -68,16 +73,16 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.112,
+        "elapsed_sec": 0.053,
         "raw_count": 10,
-        "items_kept": 3,
+        "items_kept": 4,
         "error": null
       },
       "yahoo_finance_us": {
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.516,
+        "elapsed_sec": 0.382,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.384,
+        "elapsed_sec": 0.453,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.112,
+        "elapsed_sec": 0.149,
         "raw_count": 30,
         "items_kept": 22,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.096,
+        "elapsed_sec": 0.141,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -112,17 +117,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.094,
-        "raw_count": 36,
-        "items_kept": 19,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.352,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.509,
+        "elapsed_sec": 0.438,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.618,
+        "elapsed_sec": 0.443,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.384,
+        "elapsed_sec": 0.506,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.772,
+        "elapsed_sec": 0.588,
         "raw_count": 15,
         "items_kept": 9,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.36,
+        "elapsed_sec": 0.488,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.386,
+        "elapsed_sec": 0.626,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.129,
+        "elapsed_sec": 0.19,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.403,
+        "elapsed_sec": 0.672,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.055,
+        "elapsed_sec": 0.085,
         "raw_count": 1400,
         "items_kept": 3,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.296,
+        "elapsed_sec": 1.3,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.49,
+        "elapsed_sec": 0.378,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.41,
+        "elapsed_sec": 1.154,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.499,
+        "elapsed_sec": 0.368,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -239,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.897,
+        "elapsed_sec": 0.652,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.445,
+        "elapsed_sec": 0.177,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.564,
+        "elapsed_sec": 0.491,
         "raw_count": 39,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.369,
+        "elapsed_sec": 0.306,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -282,8 +287,8 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 31.94,
-        "change_1d_pct": -0.51
+        "tvl_b": 31.93,
+        "change_1d_pct": -0.54
       },
       "Solana": {
         "tvl_b": 4.11,
@@ -291,11 +296,11 @@
       },
       "Tron": {
         "tvl_b": 3.75,
-        "change_1d_pct": 0.71
+        "change_1d_pct": 0.7
       },
       "Base": {
         "tvl_b": 3.6,
-        "change_1d_pct": -1.21
+        "change_1d_pct": -1.22
       },
       "BSC": {
         "tvl_b": 3.55,
@@ -308,24 +313,24 @@
     },
     "btc_spot_etf": {
       "date": "Dec 04, 2026",
-      "net_flow_usd_m": -1081.7,
+      "net_flow_usd_m": -1086.1,
       "alert_key": "btc_spot_etf:outflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0044,
-        "oi_usd_b": 1.45
+        "funding_rate_pct": 0.005,
+        "oi_usd_b": 1.46
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0055,
+        "funding_rate_pct": 0.0054,
         "oi_usd_b": 0.95
       }
     },
     "mempool": {
       "fastest_fee_sat_vb": 1,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 31.9,
-      "tx_count": 79915,
+      "mempool_vsize_mb": 32.1,
+      "tx_count": 79836,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -731,6 +736,213 @@
       "sentiment_reason": "數據：BTC 現貨 ETF 淨流出",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-e7b3a81933",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:30:00Z",
+      "published_at_taipei": "2026-12-09 01:30",
+      "published_at_taipei_iso": "2026-12-09T01:30:00+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "Bitcoin treasury companies sell holdings to repay debt and fund data centers",
+      "url": "https://finance.yahoo.com/video/bitcoin-treasury-companies-sell-holdings-173000476.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/video/bitcoin-treasury-companies-sell-holdings-173000476.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（treasury）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-0fec114e75",
+        "issue": "2026-12-07-PM",
+        "title": "A Bitcoin Treasury Company Just Sold 805 BTC at a Loss. Who Could Be Next?",
+        "published_at_taipei": "2026-12-08 01:01",
+        "url": "https://247wallst.com/investing/cryptocurrency/2026/12/07/a-bitcoin-treasury-company-just-sold-805-btc-at-a-loss-who-could-be-next/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-58dfa21e8c",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:19:00Z",
+      "published_at_taipei": "2026-12-09 01:19",
+      "published_at_taipei_iso": "2026-12-09T01:19:00+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "Charter’s stock is leading S&P 500 gainers, and Comcast’s isn’t far behind. Here’s why.",
+      "url": "https://www.marketwatch.com/story/charters-stock-is-leading-s-p-500-gainers-and-comcasts-isnt-far-behind-heres-why-0fd40629?mod=mw_rss_topstories",
+      "canonical_url": "https://marketwatch.com/story/charters-stock-is-leading-s-p-500-gainers-and-comcasts-isnt-far-behind-heres-why-0fd40629?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "source_id": "marketwatch_top",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-af722d8696",
+        "issue": "2026-12-03-AM",
+        "title": "The Stock Market Is Repeating a Pattern That Warren Buffett Has Warned About. Here's What History Says Is Coming.",
+        "published_at_taipei": "2026-12-03 16:20",
+        "url": "https://www.fool.com/investing/2026/12/03/the-stock-market-is-repeating-a-pattern-that-warren-buffett-has-warned-about-here-s-what-history-says-is-coming/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-7f4cd0741d",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:15:50Z",
+      "published_at_taipei": "2026-12-09 01:15",
+      "published_at_taipei_iso": "2026-12-09T01:15:50+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "Apple Stock Holds Tight In Buy Zone During Holiday Shopping Season",
+      "url": "https://finance.yahoo.com/m/462f26e5-0e9c-335c-88a9-d8b26895ca8b/apple-stock-holds-tight-in.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/462f26e5-0e9c-335c-88a9-d8b26895ca8b/apple-stock-holds-tight-in.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-d6763c10f0",
+        "issue": "2026-12-03-PM",
+        "title": "3 Oil Infrastructure Stocks Retail Investors Are Researching As Shipping Risk Returns",
+        "published_at_taipei": "2026-12-04 02:11",
+        "url": "https://finance.yahoo.com/energy/articles/3-oil-infrastructure-stocks-retail-181127998.html?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：all-time high",
+      "sentiment_targets": [
+        "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-7d2e5640f5",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:09:56Z",
+      "published_at_taipei": "2026-12-09 01:09",
+      "published_at_taipei_iso": "2026-12-09T01:09:56+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "Broadcom Turned $1,000 Into $18,893 in 10 Years, 5.7x What the S&P 500 Did",
+      "url": "https://www.tikr.com/blog/broadcom-turned-1000-into-18893-in-10-years-5-7x-what-the-sp-500-did?ref=yahoofinance&tlnk=yf-261208-fg79vwcc&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/broadcom-turned-1000-into-18893-in-10-years-5-7x-what-the-sp-500-did?tlnk=yf-261208-fg79vwcc&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-9e78c6813c",
+        "issue": "2026-12-02-PM",
+        "title": "1 Stock That Turned $10,000 Into $129,000 in 10 Years",
+        "published_at_taipei": "2026-12-03 02:26",
+        "url": "https://www.fool.com/investing/2026/12/02/1-stock-that-turned-10000-into-129000-in-10-years/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-0718e1c307",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:09:49Z",
+      "published_at_taipei": "2026-12-09 01:09",
+      "published_at_taipei_iso": "2026-12-09T01:09:49+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "Musk Says Starlink Will Give Cybercab Riders “Super High Bandwidth WiFi.” The Merger Is Dead, but the Tie-Up Isn’t",
+      "url": "https://www.tikr.com/blog/musk-says-starlink-will-give-cybercab-riders-super-high-bandwidth-wifi-the-merger-is-dead-but-the-tie-up-isnt?ref=yahoofinance&tlnk=yf-261208-76gxprfv&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/musk-says-starlink-will-give-cybercab-riders-super-high-bandwidth-wifi-the-merger-is-dead-but-the-tie-up-isnt?tlnk=yf-261208-76gxprfv&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL",
+        "SPCX"
       ],
       "sentiment_method": "rule"
     },
@@ -8052,6 +8264,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-c6511b6916",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:21:09Z",
+      "published_at_taipei": "2026-12-09 01:21",
+      "published_at_taipei_iso": "2026-12-09T01:21:09+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "SEC closed an inquiry into Trump-backed World Liberty Financial weeks after inauguration, report finds",
+      "url": "https://www.theblock.co/news/regulation/2026-12-08-sec-closed-inquiry-into-trump-world-liberty-financial-weeks-after-inauguration-report-451566",
+      "canonical_url": "https://theblock.co/news/regulation/2026-12-08-sec-closed-inquiry-into-trump-world-liberty-financial-weeks-after-inauguration-report-451566",
+      "source": "The Block",
+      "source_id": "theblock",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-30744e06b6",
+        "issue": "2026-12-04-PM",
+        "title": "Democrats push to block World Liberty Financial bank charter after crypto turmoil",
+        "published_at_taipei": "2026-12-05 04:37",
+        "url": "https://www.theblock.co/news/regulation/2026-12-04-democrats-push-to-block-world-liberty-financial-bank-charter-after-crypto-turmoil-450714"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-363fd2d57e",
       "issue": "2026-12-08-PM",
       "published_at_utc": "2026-12-08T17:03:38Z",
@@ -11050,6 +11302,253 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261209-e7b3a81933",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:30:00Z",
+      "published_at_taipei": "2026-12-09 01:30",
+      "published_at_taipei_iso": "2026-12-09T01:30:00+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "Bitcoin treasury companies sell holdings to repay debt and fund data centers",
+      "url": "https://finance.yahoo.com/video/bitcoin-treasury-companies-sell-holdings-173000476.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/video/bitcoin-treasury-companies-sell-holdings-173000476.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（treasury）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-0fec114e75",
+        "issue": "2026-12-07-PM",
+        "title": "A Bitcoin Treasury Company Just Sold 805 BTC at a Loss. Who Could Be Next?",
+        "published_at_taipei": "2026-12-08 01:01",
+        "url": "https://247wallst.com/investing/cryptocurrency/2026/12/07/a-bitcoin-treasury-company-just-sold-805-btc-at-a-loss-who-could-be-next/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c6511b6916",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:21:09Z",
+      "published_at_taipei": "2026-12-09 01:21",
+      "published_at_taipei_iso": "2026-12-09T01:21:09+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "SEC closed an inquiry into Trump-backed World Liberty Financial weeks after inauguration, report finds",
+      "url": "https://www.theblock.co/news/regulation/2026-12-08-sec-closed-inquiry-into-trump-world-liberty-financial-weeks-after-inauguration-report-451566",
+      "canonical_url": "https://theblock.co/news/regulation/2026-12-08-sec-closed-inquiry-into-trump-world-liberty-financial-weeks-after-inauguration-report-451566",
+      "source": "The Block",
+      "source_id": "theblock",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-30744e06b6",
+        "issue": "2026-12-04-PM",
+        "title": "Democrats push to block World Liberty Financial bank charter after crypto turmoil",
+        "published_at_taipei": "2026-12-05 04:37",
+        "url": "https://www.theblock.co/news/regulation/2026-12-04-democrats-push-to-block-world-liberty-financial-bank-charter-after-crypto-turmoil-450714"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-58dfa21e8c",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:19:00Z",
+      "published_at_taipei": "2026-12-09 01:19",
+      "published_at_taipei_iso": "2026-12-09T01:19:00+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "Charter’s stock is leading S&P 500 gainers, and Comcast’s isn’t far behind. Here’s why.",
+      "url": "https://www.marketwatch.com/story/charters-stock-is-leading-s-p-500-gainers-and-comcasts-isnt-far-behind-heres-why-0fd40629?mod=mw_rss_topstories",
+      "canonical_url": "https://marketwatch.com/story/charters-stock-is-leading-s-p-500-gainers-and-comcasts-isnt-far-behind-heres-why-0fd40629?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "source_id": "marketwatch_top",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-af722d8696",
+        "issue": "2026-12-03-AM",
+        "title": "The Stock Market Is Repeating a Pattern That Warren Buffett Has Warned About. Here's What History Says Is Coming.",
+        "published_at_taipei": "2026-12-03 16:20",
+        "url": "https://www.fool.com/investing/2026/12/03/the-stock-market-is-repeating-a-pattern-that-warren-buffett-has-warned-about-here-s-what-history-says-is-coming/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-7f4cd0741d",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:15:50Z",
+      "published_at_taipei": "2026-12-09 01:15",
+      "published_at_taipei_iso": "2026-12-09T01:15:50+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "Apple Stock Holds Tight In Buy Zone During Holiday Shopping Season",
+      "url": "https://finance.yahoo.com/m/462f26e5-0e9c-335c-88a9-d8b26895ca8b/apple-stock-holds-tight-in.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/462f26e5-0e9c-335c-88a9-d8b26895ca8b/apple-stock-holds-tight-in.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-d6763c10f0",
+        "issue": "2026-12-03-PM",
+        "title": "3 Oil Infrastructure Stocks Retail Investors Are Researching As Shipping Risk Returns",
+        "published_at_taipei": "2026-12-04 02:11",
+        "url": "https://finance.yahoo.com/energy/articles/3-oil-infrastructure-stocks-retail-181127998.html?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：all-time high",
+      "sentiment_targets": [
+        "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-7d2e5640f5",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:09:56Z",
+      "published_at_taipei": "2026-12-09 01:09",
+      "published_at_taipei_iso": "2026-12-09T01:09:56+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "Broadcom Turned $1,000 Into $18,893 in 10 Years, 5.7x What the S&P 500 Did",
+      "url": "https://www.tikr.com/blog/broadcom-turned-1000-into-18893-in-10-years-5-7x-what-the-sp-500-did?ref=yahoofinance&tlnk=yf-261208-fg79vwcc&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/broadcom-turned-1000-into-18893-in-10-years-5-7x-what-the-sp-500-did?tlnk=yf-261208-fg79vwcc&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-9e78c6813c",
+        "issue": "2026-12-02-PM",
+        "title": "1 Stock That Turned $10,000 Into $129,000 in 10 Years",
+        "published_at_taipei": "2026-12-03 02:26",
+        "url": "https://www.fool.com/investing/2026/12/02/1-stock-that-turned-10000-into-129000-in-10-years/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-0718e1c307",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T17:09:49Z",
+      "published_at_taipei": "2026-12-09 01:09",
+      "published_at_taipei_iso": "2026-12-09T01:09:49+08:00",
+      "first_seen_at_utc": "2026-12-08T17:31:47Z",
+      "first_seen_at_taipei": "2026-12-09 01:31",
+      "month": "2026-12",
+      "title": "Musk Says Starlink Will Give Cybercab Riders “Super High Bandwidth WiFi.” The Merger Is Dead, but the Tie-Up Isn’t",
+      "url": "https://www.tikr.com/blog/musk-says-starlink-will-give-cybercab-riders-super-high-bandwidth-wifi-the-merger-is-dead-but-the-tie-up-isnt?ref=yahoofinance&tlnk=yf-261208-76gxprfv&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/musk-says-starlink-will-give-cybercab-riders-super-high-bandwidth-wifi-the-merger-is-dead-but-the-tie-up-isnt?tlnk=yf-261208-76gxprfv&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL",
+        "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261209-1a7a19b848",
       "issue": "2026-12-08-PM",
@@ -204967,126 +205466,6 @@
         "SP500"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-e37777f1b0",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T17:31:00Z",
-      "published_at_taipei": "2026-12-02 01:31",
-      "published_at_taipei_iso": "2026-12-02T01:31:00+08:00",
-      "first_seen_at_utc": "2026-12-01T17:59:18Z",
-      "first_seen_at_taipei": "2026-12-02 01:59",
-      "month": "2026-12",
-      "title": "Should I Buy Meta Stock Now?",
-      "url": "https://www.trefis.com/stock/meta/articles/630142/should-i-buy-meta-stock-now/2026-12-01?.tsrc=rss",
-      "canonical_url": "https://trefis.com/stock/meta/articles/630142/should-i-buy-meta-stock-now/2026-12-01?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261130-834a1ee5bb",
-        "issue": "2026-11-30-AM",
-        "title": "Should You Buy The Dip In Nextpower Stock?",
-        "published_at_taipei": "2026-11-30 19:01",
-        "url": "https://www.trefis.com/stock/nxt/articles/629590/should-you-buy-the-dip-in-nextpower-stock/2026-11-30?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-6c473fdd54",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T17:23:35Z",
-      "published_at_taipei": "2026-12-02 01:23",
-      "published_at_taipei_iso": "2026-12-02T01:23:35+08:00",
-      "first_seen_at_utc": "2026-12-01T17:29:02Z",
-      "first_seen_at_taipei": "2026-12-02 01:29",
-      "month": "2026-12",
-      "title": "Data Center Stock Surges 15%, Even After Drastic Target Cut, On Mystery Deal",
-      "url": "https://finance.yahoo.com/m/b889f06d-2b89-3c25-8007-6446939f83f9/data-center-stock-surges-15%25%2C.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/m/b889f06d-2b89-3c25-8007-6446939f83f9/data-center-stock-surges-15%25%2C.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261130-f53ab0b83e",
-        "issue": "2026-11-30-PM",
-        "title": "Bloom Energy Stock Is on Sale After Its Plunge. Wall Street Is Ready to Pounce.",
-        "published_at_taipei": "2026-11-30 23:46",
-        "url": "https://finance.yahoo.com/m/7a26c2a7-fce6-3790-ba72-131fa4595479/bloom-energy-stock-is-on-sale.html?.tsrc=rss"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：surges",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-f07a84f6d2",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T17:20:05Z",
-      "published_at_taipei": "2026-12-02 01:20",
-      "published_at_taipei_iso": "2026-12-02T01:20:05+08:00",
-      "first_seen_at_utc": "2026-12-01T17:29:02Z",
-      "first_seen_at_taipei": "2026-12-02 01:29",
-      "month": "2026-12",
-      "title": "Musk Says SpaceX and Tesla Are “Probably” Better Together. SpaceX Just Grew Revenue 161%",
-      "url": "https://www.tikr.com/blog/musk-says-spacex-and-tesla-are-probably-better-together-spacex-just-grew-revenue-161?ref=yahoofinance&tlnk=yf-261201-xxm6536v&.tsrc=rss",
-      "canonical_url": "https://tikr.com/blog/musk-says-spacex-and-tesla-are-probably-better-together-spacex-just-grew-revenue-161?tlnk=yf-261201-xxm6536v&.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -205095,14 +205474,19 @@
       "month": "2026-12",
       "date": "2026-12-08",
       "half": "PM",
-      "updated_at_taipei": "2026-12-09 01:16",
-      "count": 271,
+      "updated_at_taipei": "2026-12-09 01:31",
+      "count": 277,
       "star3_count": 11,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "decrypt",
+          "name": "Decrypt",
+          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
