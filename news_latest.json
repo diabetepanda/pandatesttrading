@@ -2,17 +2,22 @@
   "version": 1,
   "latest_issue": "2026-12-08-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-08T20:17:18Z",
-  "updated_at_taipei": "2026-12-09 04:17",
-  "last_updated_utc": "2026-12-08T20:17:18Z",
-  "last_updated_taipei": "2026-12-09 04:17",
-  "next_update_hint": "約台北時間 04:32（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-08T20:32:01Z",
+  "updated_at_taipei": "2026-12-09 04:32",
+  "last_updated_utc": "2026-12-08T20:32:01Z",
+  "last_updated_taipei": "2026-12-09 04:32",
+  "next_update_hint": "約台北時間 04:47（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "decrypt",
+      "name": "Decrypt",
+      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -31,10 +36,10 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 28.749,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 10,
+    "total_elapsed_sec": 40.53,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 2,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.549,
+        "elapsed_sec": 0.503,
         "raw_count": 30,
         "items_kept": 9,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.147,
+        "elapsed_sec": 0.194,
         "raw_count": 30,
         "items_kept": 2,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.07,
+        "elapsed_sec": 0.134,
         "raw_count": 10,
         "items_kept": 6,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.334,
+        "elapsed_sec": 0.22,
         "raw_count": 19,
         "items_kept": 15,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.342,
+        "elapsed_sec": 0.497,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.125,
+        "elapsed_sec": 0.131,
         "raw_count": 30,
         "items_kept": 23,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.115,
+        "elapsed_sec": 0.141,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -112,17 +117,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.115,
-        "raw_count": 37,
-        "items_kept": 20,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.335,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.594,
+        "elapsed_sec": 0.551,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.566,
+        "elapsed_sec": 0.488,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.396,
+        "elapsed_sec": 0.458,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.749,
+        "elapsed_sec": 0.704,
         "raw_count": 15,
         "items_kept": 9,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.53,
+        "elapsed_sec": 2.056,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.474,
+        "elapsed_sec": 0.58,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.222,
+        "elapsed_sec": 0.227,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.544,
+        "elapsed_sec": 2.455,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.066,
+        "elapsed_sec": 0.211,
         "raw_count": 1400,
         "items_kept": 3,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.712,
+        "elapsed_sec": 1.69,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.403,
+        "elapsed_sec": 0.529,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.47,
+        "elapsed_sec": 1.551,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.471,
+        "elapsed_sec": 0.47,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -239,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.675,
+        "elapsed_sec": 0.728,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.434,
+        "elapsed_sec": 0.295,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.601,
+        "elapsed_sec": 0.576,
         "raw_count": 39,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.433,
+        "elapsed_sec": 0.412,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -282,50 +287,50 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 32.23,
-        "change_1d_pct": 0.38
+        "tvl_b": 32.27,
+        "change_1d_pct": 0.53
       },
       "Solana": {
         "tvl_b": 4.16,
-        "change_1d_pct": -0.55
+        "change_1d_pct": -0.42
       },
       "Tron": {
-        "tvl_b": 3.78,
-        "change_1d_pct": 1.35
+        "tvl_b": 3.8,
+        "change_1d_pct": 1.94
       },
       "Base": {
         "tvl_b": 3.67,
-        "change_1d_pct": 0.57
+        "change_1d_pct": 0.55
       },
       "BSC": {
         "tvl_b": 3.59,
-        "change_1d_pct": -2.16
+        "change_1d_pct": -2.15
       },
       "Hyperliquid L1": {
-        "tvl_b": 2.17,
-        "change_1d_pct": -0.55
+        "tvl_b": 2.18,
+        "change_1d_pct": -0.38
       }
     },
     "btc_spot_etf": {
       "date": "Dec 04, 2026",
-      "net_flow_usd_m": -1112.2,
+      "net_flow_usd_m": -1113.2,
       "alert_key": "btc_spot_etf:outflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0,
+        "funding_rate_pct": -0.0006,
         "oi_usd_b": 1.47
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0064,
-        "oi_usd_b": 0.95
+        "funding_rate_pct": 0.0061,
+        "oi_usd_b": 0.94
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 1,
+      "fastest_fee_sat_vb": 2,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 31.7,
-      "tx_count": 74816,
+      "mempool_vsize_mb": 31.3,
+      "tx_count": 73864,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -893,6 +898,42 @@
       "sentiment_reason": "數據：BTC 現貨 ETF 淨流出",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-f057969406",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:20:00Z",
+      "published_at_taipei": "2026-12-09 04:20",
+      "published_at_taipei_iso": "2026-12-09T04:20:00+08:00",
+      "first_seen_at_utc": "2026-12-08T20:32:01Z",
+      "first_seen_at_taipei": "2026-12-09 04:32",
+      "month": "2026-12",
+      "title": "上市市值暴增5.46兆！台股一週狂漲1655點 這族群狂飆逾16％奪冠",
+      "url": "https://tw.news.yahoo.com/%E4%B8%8A%E5%B8%82%E5%B8%82%E5%80%BC%E6%9A%B4%E5%A2%9E5-46%E5%85%86-%E5%8F%B0%E8%82%A1-%E9%80%B1%E7%8B%82%E6%BC%B21655%E9%BB%9E-%E9%80%99%E6%97%8F%E7%BE%A4%E7%8B%82%E9%A3%86%E9%80%BE16-202000604.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E4%B8%8A%E5%B8%82%E5%B8%82%E5%80%BC%E6%9A%B4%E5%A2%9E5-46%E5%85%86-%E5%8F%B0%E8%82%A1-%E9%80%B1%E7%8B%82%E6%BC%B21655%E9%BB%9E-%E9%80%99%E6%97%8F%E7%BE%A4%E7%8B%82%E9%A3%86%E9%80%BE16-202000604.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
       ],
       "sentiment_method": "rule"
     },
@@ -10650,6 +10691,40 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-e45aa0e1a2",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:26:50Z",
+      "published_at_taipei": "2026-12-09 04:26",
+      "published_at_taipei_iso": "2026-12-09T04:26:50+08:00",
+      "first_seen_at_utc": "2026-12-08T20:32:01Z",
+      "first_seen_at_taipei": "2026-12-09 04:32",
+      "month": "2026-12",
+      "title": "美國安局急喊升級加密後 Anthropic再出手！禁止用戶以Claude研發破解加密手法",
+      "url": "https://news.cnyes.com/news/id/6685317",
+      "canonical_url": "https://news.cnyes.com/news/id/6685317",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：上線",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-a41102eb4a",
       "issue": "2026-12-08-PM",
       "published_at_utc": "2026-12-08T20:02:04Z",
@@ -14673,6 +14748,76 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261209-e45aa0e1a2",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:26:50Z",
+      "published_at_taipei": "2026-12-09 04:26",
+      "published_at_taipei_iso": "2026-12-09T04:26:50+08:00",
+      "first_seen_at_utc": "2026-12-08T20:32:01Z",
+      "first_seen_at_taipei": "2026-12-09 04:32",
+      "month": "2026-12",
+      "title": "美國安局急喊升級加密後 Anthropic再出手！禁止用戶以Claude研發破解加密手法",
+      "url": "https://news.cnyes.com/news/id/6685317",
+      "canonical_url": "https://news.cnyes.com/news/id/6685317",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：上線",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-f057969406",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:20:00Z",
+      "published_at_taipei": "2026-12-09 04:20",
+      "published_at_taipei_iso": "2026-12-09T04:20:00+08:00",
+      "first_seen_at_utc": "2026-12-08T20:32:01Z",
+      "first_seen_at_taipei": "2026-12-09 04:32",
+      "month": "2026-12",
+      "title": "上市市值暴增5.46兆！台股一週狂漲1655點 這族群狂飆逾16％奪冠",
+      "url": "https://tw.news.yahoo.com/%E4%B8%8A%E5%B8%82%E5%B8%82%E5%80%BC%E6%9A%B4%E5%A2%9E5-46%E5%85%86-%E5%8F%B0%E8%82%A1-%E9%80%B1%E7%8B%82%E6%BC%B21655%E9%BB%9E-%E9%80%99%E6%97%8F%E7%BE%A4%E7%8B%82%E9%A3%86%E9%80%BE16-202000604.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E4%B8%8A%E5%B8%82%E5%B8%82%E5%80%BC%E6%9A%B4%E5%A2%9E5-46%E5%85%86-%E5%8F%B0%E8%82%A1-%E9%80%B1%E7%8B%82%E6%BC%B21655%E9%BB%9E-%E9%80%99%E6%97%8F%E7%BE%A4%E7%8B%82%E9%A3%86%E9%80%BE16-202000604.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261209-d62781bd8c",
       "issue": "2026-12-08-PM",
@@ -207945,236 +208090,6 @@
         "NAS100"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-eb411da5af",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:30:47Z",
-      "published_at_taipei": "2026-12-02 04:30",
-      "published_at_taipei_iso": "2026-12-02T04:30:47+08:00",
-      "first_seen_at_utc": "2026-12-01T20:45:04Z",
-      "first_seen_at_taipei": "2026-12-02 04:45",
-      "month": "2026-12",
-      "title": "Anthropic Soars 5% as Dan Ives Calls It the “First Pure Play on the Price of Intelligence”",
-      "url": "https://www.tikr.com/blog/anthropic-soars-5-as-dan-ives-calls-it-the-first-pure-play-on-the-price-of-intelligence?ref=yahoofinance&tlnk=yf-261201-369rvv53&.tsrc=rss",
-      "canonical_url": "https://tikr.com/blog/anthropic-soars-5-as-dan-ives-calls-it-the-first-pure-play-on-the-price-of-intelligence?tlnk=yf-261201-369rvv53&.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261127-f38dd86dda",
-        "issue": "2026-11-27-PM",
-        "title": "Anthropic Stock Jumps to Reveal Its True Place in the AI Trade",
-        "published_at_taipei": "2026-11-27 23:09",
-        "url": "https://finance.yahoo.com/m/eac9c281-033c-3c73-8b9a-a27703a8cdc9/anthropic-stock-jumps-to.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-601c168ef0",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:27:41Z",
-      "published_at_taipei": "2026-12-02 04:27",
-      "published_at_taipei_iso": "2026-12-02T04:27:41+08:00",
-      "first_seen_at_utc": "2026-12-01T20:29:50Z",
-      "first_seen_at_taipei": "2026-12-02 04:29",
-      "month": "2026-12",
-      "title": "華爾街最保守！為何美銀說標普500明年底7800點 僅6.2%上漲空間？",
-      "url": "https://news.cnyes.com/news/id/6677572",
-      "canonical_url": "https://news.cnyes.com/news/id/6677572",
-      "source": "鉅亨網（美股）",
-      "source_id": "cnyes_us_stock",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261130-6e7b316a5a",
-        "issue": "2026-11-30-AM",
-        "title": "美銀看標普500明年到7800點，盈利增長有多依賴晶片股？",
-        "published_at_taipei": "2026-11-30 18:00",
-        "url": "https://news.cnyes.com/news/id/6675689"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-ee068284f0",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:25:00Z",
-      "published_at_taipei": "2026-12-02 04:25",
-      "published_at_taipei_iso": "2026-12-02T04:25:00+08:00",
-      "first_seen_at_utc": "2026-12-01T20:29:50Z",
-      "first_seen_at_taipei": "2026-12-02 04:29",
-      "month": "2026-12",
-      "title": "台股大反攻誰賺最多！績效全面超車大盤 這4檔一天狂賺逾7％",
-      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%A4%A7%E5%8F%8D%E6%94%BB%E8%AA%B0%E8%B3%BA%E6%9C%80%E5%A4%9A-%E7%B8%BE%E6%95%88%E5%85%A8%E9%9D%A2%E8%B6%85%E8%BB%8A%E5%A4%A7%E7%9B%A4-%E9%80%994%E6%AA%94-%E5%A4%A9%E7%8B%82%E8%B3%BA%E9%80%BE7-202500414.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%A4%A7%E5%8F%8D%E6%94%BB%E8%AA%B0%E8%B3%BA%E6%9C%80%E5%A4%9A-%E7%B8%BE%E6%95%88%E5%85%A8%E9%9D%A2%E8%B6%85%E8%BB%8A%E5%A4%A7%E7%9B%A4-%E9%80%994%E6%AA%94-%E5%A4%A9%E7%8B%82%E8%B3%BA%E9%80%BE7-202500414.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：反彈",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-82a5bcc155",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:23:20Z",
-      "published_at_taipei": "2026-12-02 04:23",
-      "published_at_taipei_iso": "2026-12-02T04:23:20+08:00",
-      "first_seen_at_utc": "2026-12-01T20:29:50Z",
-      "first_seen_at_taipei": "2026-12-02 04:29",
-      "month": "2026-12",
-      "title": "New CFTC picks, old hurdles: Can bipartisan leadership deliver for crypto?",
-      "url": "https://cointelegraph.com/news/cftcs-new-commissioner-picks-mean-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "canonical_url": "https://cointelegraph.com/news/cftcs-new-commissioner-picks-mean-crypto-regulation",
-      "source": "Cointelegraph",
-      "source_id": "cointelegraph",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-7d5642b9d7",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:23:01Z",
-      "published_at_taipei": "2026-12-02 04:23",
-      "published_at_taipei_iso": "2026-12-02T04:23:01+08:00",
-      "first_seen_at_utc": "2026-12-01T20:45:04Z",
-      "first_seen_at_taipei": "2026-12-02 04:45",
-      "month": "2026-12",
-      "title": "What's More Likely for Bitcoin in 2027: Falling to $20,000 or Rising Back Up to $100,000?",
-      "url": "https://www.fool.com/investing/2026/12/01/what-s-more-likely-for-bitcoin-in-2027-falling-to-20-000-or-rising-back-up-to-100-000/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/01/what-s-more-likely-for-bitcoin-in-2027-falling-to-20-000-or-rising-back-up-to-100-000?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-545ea763ca",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:20:02Z",
-      "published_at_taipei": "2026-12-02 04:20",
-      "published_at_taipei_iso": "2026-12-02T04:20:02+08:00",
-      "first_seen_at_utc": "2026-12-01T20:29:50Z",
-      "first_seen_at_taipei": "2026-12-02 04:29",
-      "month": "2026-12",
-      "title": "This Overlooked ETF Is Outperforming the Market in 2026. Here's Why I'm Doubling Down.",
-      "url": "https://www.fool.com/investing/2026/12/01/overlooked-etf-outperforming-market-2026-why-im-doubling-down/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/01/overlooked-etf-outperforming-market-2026-why-im-doubling-down?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（etf）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261201-cf79f9e6dc",
-        "issue": "2026-12-01-AM",
-        "title": "The S&P 500 Correction Is No Surprise to Me. Here's Why I'm Not Worried About What Happens Next.",
-        "published_at_taipei": "2026-12-01 16:20",
-        "url": "https://www.fool.com/investing/2026/12/01/the-s-and-p-500-correction-is-no-surprise-to-me-here-s-why-i-m-not-worried-about-what-happens-next/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -208183,14 +208098,19 @@
       "month": "2026-12",
       "date": "2026-12-08",
       "half": "PM",
-      "updated_at_taipei": "2026-12-09 04:17",
-      "count": 361,
+      "updated_at_taipei": "2026-12-09 04:32",
+      "count": 363,
       "star3_count": 15,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "decrypt",
+          "name": "Decrypt",
+          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
