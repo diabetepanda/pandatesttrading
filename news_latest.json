@@ -2,17 +2,22 @@
   "version": 1,
   "latest_issue": "2026-12-08-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-08T22:32:35Z",
-  "updated_at_taipei": "2026-12-09 06:32",
-  "last_updated_utc": "2026-12-08T22:32:35Z",
-  "last_updated_taipei": "2026-12-09 06:32",
-  "next_update_hint": "約台北時間 06:47（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-08T22:47:40Z",
+  "updated_at_taipei": "2026-12-09 06:47",
+  "last_updated_utc": "2026-12-08T22:47:40Z",
+  "last_updated_taipei": "2026-12-09 06:47",
+  "next_update_hint": "約台北時間 07:02（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "theblock",
+      "name": "The Block",
+      "error": "502 Server Error: Bad Gateway for url: https://www.theblock.co/rss.xml"
     },
     {
       "id": "binance_derivatives",
@@ -31,17 +36,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 25.836,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 7,
+    "total_elapsed_sec": 23.112,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 15,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.098,
+        "elapsed_sec": 0.083,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.651,
+        "elapsed_sec": 0.455,
         "raw_count": 30,
         "items_kept": 9,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.195,
+        "elapsed_sec": 0.534,
         "raw_count": 30,
         "items_kept": 2,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.089,
+        "elapsed_sec": 0.075,
         "raw_count": 10,
         "items_kept": 5,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.313,
+        "elapsed_sec": 0.466,
         "raw_count": 20,
         "items_kept": 17,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.554,
+        "elapsed_sec": 0.518,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.147,
+        "elapsed_sec": 0.133,
         "raw_count": 30,
         "items_kept": 23,
         "error": null
@@ -103,17 +108,17 @@
       "theblock": {
         "name": "The Block",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.149,
-        "raw_count": 20,
-        "items_kept": 18,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.595,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "502 Server Error: Bad Gateway for url: https://www.theblock.co/rss.xml"
       },
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.131,
+        "elapsed_sec": 0.136,
         "raw_count": 37,
         "items_kept": 20,
         "error": null
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.551,
+        "elapsed_sec": 0.53,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.364,
+        "elapsed_sec": 0.495,
         "raw_count": 20,
         "items_kept": 17,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.325,
+        "elapsed_sec": 0.256,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.395,
+        "elapsed_sec": 0.649,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.623,
+        "elapsed_sec": 0.463,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.413,
+        "elapsed_sec": 0.162,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 3.146,
+        "elapsed_sec": 1.256,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.133,
+        "elapsed_sec": 0.077,
         "raw_count": 1400,
         "items_kept": 3,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.666,
+        "elapsed_sec": 1.265,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.52,
+        "elapsed_sec": 0.447,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.475,
+        "elapsed_sec": 1.13,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.433,
+        "elapsed_sec": 0.356,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -239,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.597,
+        "elapsed_sec": 0.557,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.321,
+        "elapsed_sec": 0.157,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.593,
+        "elapsed_sec": 0.53,
         "raw_count": 39,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.374,
+        "elapsed_sec": 0.341,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -308,7 +313,7 @@
     },
     "btc_spot_etf": {
       "date": "Dec 04, 2026",
-      "net_flow_usd_m": -1108.8,
+      "net_flow_usd_m": -1112.8,
       "alert_key": "btc_spot_etf:outflow"
     },
     "okx_derivatives": {
@@ -317,19 +322,57 @@
         "oi_usd_b": 1.46
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0051,
+        "funding_rate_pct": 0.0052,
         "oi_usd_b": 0.94
       }
     },
     "mempool": {
       "fastest_fee_sat_vb": 3,
       "half_hour_fee_sat_vb": 3,
-      "mempool_vsize_mb": 34.0,
-      "tx_count": 70462,
+      "mempool_vsize_mb": 34.9,
+      "tx_count": 70695,
       "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
+    {
+      "id": "news-20261209-8b5b57c8a6",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:20:00Z",
+      "published_at_taipei": "2026-12-09 06:20",
+      "published_at_taipei_iso": "2026-12-09T06:20:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "【盤前】美股反彈靜待Fed升息決策！台指夜盤下跌101點 台股拚重返3萬9",
+      "url": "https://tw.news.yahoo.com/%E7%9B%A4%E5%89%8D-%E7%BE%8E%E8%82%A1%E5%8F%8D%E5%BD%88%E9%9D%9C%E5%BE%85fed%E5%8D%87%E6%81%AF%E6%B1%BA%E7%AD%96-%E5%8F%B0%E6%8C%87%E5%A4%9C%E7%9B%A4%E4%B8%8B%E8%B7%8C101%E9%BB%9E-%E5%8F%B0%E8%82%A1%E6%8B%9A%E9%87%8D%E8%BF%943%E8%90%AC9-222000950.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E7%9B%A4%E5%89%8D-%E7%BE%8E%E8%82%A1%E5%8F%8D%E5%BD%88%E9%9D%9C%E5%BE%85fed%E5%8D%87%E6%81%AF%E6%B1%BA%E7%AD%96-%E5%8F%B0%E6%8C%87%E5%A4%9C%E7%9B%A4%E4%B8%8B%E8%B7%8C101%E9%BB%9E-%E5%8F%B0%E8%82%A1%E6%8B%9A%E9%87%8D%E8%BF%943%E8%90%AC9-222000950.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "聯準會",
+      "markets": [
+        "台股",
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（升息）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：反彈；命中：升息；命中：重挫",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261209-4975af2b63",
       "issue": "2026-12-08-PM",
@@ -1050,6 +1093,165 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-6f69432f87",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:40:32Z",
+      "published_at_taipei": "2026-12-09 06:40",
+      "published_at_taipei_iso": "2026-12-09T06:40:32+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "美股道瓊漲318點 台積電ADR跌近1%",
+      "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E9%81%93%E7%93%8A%E6%BC%B2318%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B7%8C%E8%BF%911-224032860.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E9%81%93%E7%93%8A%E6%BC%B2318%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B7%8C%E8%BF%911-224032860.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "NAS100",
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-565f218847",
+        "issue": "2026-12-08-AM",
+        "title": "台股收盤翻紅終場收38976點 台積電跌10元",
+        "published_at_taipei": "2026-12-08 13:44",
+        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4%E7%BF%BB%E7%B4%85%E7%B5%82%E5%A0%B4%E6%94%B638976%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C10%E5%85%83-054434266.html"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：反彈",
+      "sentiment_targets": [
+        "NAS100",
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-32f4933962",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:38:00Z",
+      "published_at_taipei": "2026-12-09 06:38",
+      "published_at_taipei_iso": "2026-12-09T06:38:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Rio Tinto announces $2.75 billion streaming agreement with Franco-Nevada",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-announces-2-75-223800839.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-announces-2-75-223800839.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "COPPER"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-0850440ded",
+        "issue": "2026-12-07-PM",
+        "title": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
+        "published_at_taipei": "2026-12-08 04:24",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/lions-bay-resources-start-gold-202400603.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "COPPER"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-dc1bd9a63f",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:35:43Z",
+      "published_at_taipei": "2026-12-09 06:35",
+      "published_at_taipei_iso": "2026-12-09T06:35:43+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "今年經濟高速成長 鴻海董座劉揚偉示警：AI競爭…空前強勁",
+      "url": "https://tw.news.yahoo.com/%E4%BB%8A%E5%B9%B4%E7%B6%93%E6%BF%9F%E9%AB%98%E9%80%9F%E6%88%90%E9%95%B7-%E9%B4%BB%E6%B5%B7%E8%91%A3%E5%BA%A7%E5%8A%89%E6%8F%9A%E5%81%89%E7%A4%BA%E8%AD%A6-ai%E7%AB%B6%E7%88%AD-%E7%A9%BA%E5%89%8D%E5%BC%B7%E5%8B%81-223543893.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E4%BB%8A%E5%B9%B4%E7%B6%93%E6%BF%9F%E9%AB%98%E9%80%9F%E6%88%90%E9%95%B7-%E9%B4%BB%E6%B5%B7%E8%91%A3%E5%BA%A7%E5%8A%89%E6%8F%9A%E5%81%89%E7%A4%BA%E8%AD%A6-ai%E7%AB%B6%E7%88%AD-%E7%A9%BA%E5%89%8D%E5%BC%B7%E5%8B%81-223543893.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2317"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2317"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-b5e3b2a130",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:35:00Z",
+      "published_at_taipei": "2026-12-09 06:35",
+      "published_at_taipei_iso": "2026-12-09T06:35:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "台股遭刻意狙擊？他不解「沒利空跌比日韓慘」 網揭2大原因：今年漲太多",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%81%AD%E5%88%BB%E6%84%8F%E7%8B%99%E6%93%8A-%E4%BB%96%E4%B8%8D%E8%A7%A3-%E6%B2%92%E5%88%A9%E7%A9%BA%E8%B7%8C%E6%AF%94%E6%97%A5%E9%9F%93%E6%85%98-%E7%B6%B2%E6%8F%AD2%E5%A4%A7%E5%8E%9F%E5%9B%A0-%E4%BB%8A%E5%B9%B4%E6%BC%B2%E5%A4%AA%E5%A4%9A-223500847.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%81%AD%E5%88%BB%E6%84%8F%E7%8B%99%E6%93%8A-%E4%BB%96%E4%B8%8D%E8%A7%A3-%E6%B2%92%E5%88%A9%E7%A9%BA%E8%B7%8C%E6%AF%94%E6%97%A5%E9%9F%93%E6%85%98-%E7%B6%B2%E6%8F%AD2%E5%A4%A7%E5%8E%9F%E5%9B%A0-%E4%BB%8A%E5%B9%B4%E6%BC%B2%E5%A4%AA%E5%A4%9A-223500847.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "反轉：否定「利空」",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-6bdcba70f0",
       "issue": "2026-12-08-PM",
       "published_at_utc": "2026-12-08T22:26:39Z",
@@ -1082,6 +1284,125 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-af5fe4811e",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:26:00Z",
+      "published_at_taipei": "2026-12-09 06:26",
+      "published_at_taipei_iso": "2026-12-09T06:26:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Rio Tinto invests $2.9 billion to extend life of Kennecott copper mine",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-invests-2-9-222600561.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-invests-2-9-222600561.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "COPPER"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "COPPER"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-ab114b2708",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:22:42Z",
+      "published_at_taipei": "2026-12-09 06:22",
+      "published_at_taipei_iso": "2026-12-09T06:22:42+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Lundin Gold Announces 2027 Production Guidance",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/lundin-gold-announces-2027-production-222242728.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/lundin-gold-announces-2027-production-222242728.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（guidance）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-e8f78c478e",
+        "issue": "2026-12-07-PM",
+        "title": "United States Antimony provides Fourth Quarter 2026 Antimony Production Guidance",
+        "published_at_taipei": "2026-12-07 21:00",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/united-states-antimony-provides-fourth-130000741.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-fa24c34989",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:18:00Z",
+      "published_at_taipei": "2026-12-09 06:18",
+      "published_at_taipei_iso": "2026-12-09T06:18:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Anthropic Limits Claude's Ability to Crack Cryptography",
+      "url": "https://www.cryptoprowl.com/releases/anthropic-limits-claudes-ability-to-crack-cryptography-8294?.tsrc=rss",
+      "canonical_url": "https://cryptoprowl.com/releases/anthropic-limits-claudes-ability-to-crack-cryptography-8294?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股",
+        "加密貨幣"
+      ],
+      "symbols": [
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261206-415e9fe807",
+        "issue": "2026-12-06-AM",
+        "title": "OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks",
+        "published_at_taipei": "2026-12-06 18:24",
+        "url": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
       ],
       "sentiment_method": "rule"
     },
@@ -1197,6 +1518,177 @@
       "sentiment_label": "利多",
       "sentiment_score": 1,
       "sentiment_reason": "命中：upgrade",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-4f7895f3fd",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:15:00Z",
+      "published_at_taipei": "2026-12-09 06:15",
+      "published_at_taipei_iso": "2026-12-09T06:15:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Crypto founder warns an AI lab could grab Satoshi's Bitcoin first",
+      "url": "https://www.thestreet.com/crypto/markets/crypto-founder-warns-an-ai-lab-could-grab-satoshis-bitcoin-first?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/crypto/markets/crypto-founder-warns-an-ai-lab-could-grab-satoshis-bitcoin-first?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-30dcc4167a",
+        "issue": "2026-12-08-AM",
+        "title": "OKX Founder Star Xu Slams Proposal to Give Satoshi’s Bitcoin to Miners",
+        "published_at_taipei": "2026-12-08 17:55",
+        "url": "https://www.ccn.com/news/crypto/okx-star-xu-satoshi-bitcoin-mining-rewards/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c5821baabd",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:11:03Z",
+      "published_at_taipei": "2026-12-09 06:11",
+      "published_at_taipei_iso": "2026-12-09T06:11:03+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Stock Market Today, Dec. 8: Nasdaq Rebounds as Microsoft Surges 4% and AI Stocks Find Their Footing",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing/?.tsrc=rss",
+      "canonical_url": "https://fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "聯準會",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-14a3b8b098",
+        "issue": "2026-12-04-PM",
+        "title": "Stock Market Today: Dow Flat, Nasdaq Tumbles Amid Jobs Report Stunner; AI Stocks Get A Jolt (Live Coverage)",
+        "published_at_taipei": "2026-12-04 23:37",
+        "url": "https://finance.yahoo.com/m/91f40ef0-23cf-382c-9745-f3879df453dd/stock-market-today%3A-dow-flat%2C.html?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：surges",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-33f9f7261d",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:11:01Z",
+      "published_at_taipei": "2026-12-09 06:11",
+      "published_at_taipei_iso": "2026-12-09T06:11:01+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Tesla-SpaceX Merger Fallout An Arithmetic Problem, Sequoia’s Maguire Says",
+      "url": "https://stocktwits.com/news-articles/markets/equity/tesla-space-x-merger-fallout-an-arithmetic-problem-sequoia-s-maguire-says/cN5KcpeR9Hy?.tsrc=rss",
+      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/tesla-space-x-merger-fallout-an-arithmetic-problem-sequoia-s-maguire-says/cN5KcpeR9Hy?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-b22eac52ee",
+        "issue": "2026-12-07-PM",
+        "title": "Tesla-SpaceX Merger Talks Could Restart in 6 Months, Former Tesla President Says",
+        "published_at_taipei": "2026-12-08 01:01",
+        "url": "https://www.benzinga.com/markets/prediction-markets/26/12/63924168/tesla-spacex-merger-talks-collapse?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA",
+        "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-71bc39aa39",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:07:01Z",
+      "published_at_taipei": "2026-12-09 06:07",
+      "published_at_taipei_iso": "2026-12-09T06:07:01+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Has Bitcoin Ever Lost Money 3 Years After a 65% Crash?",
+      "url": "https://247wallst.com/investing/cryptocurrency/2026/12/08/has-bitcoin-ever-lost-money-3-years-after-a-65-crash/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/cryptocurrency/2026/12/08/has-bitcoin-ever-lost-money-3-years-after-a-65-crash?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-b32484d3cf",
+        "issue": "2026-12-03-PM",
+        "title": "Bitcoin suffers worst sell-off in four years after AI security warning",
+        "published_at_taipei": "2026-12-03 21:07",
+        "url": "https://uk.finance.yahoo.com/news/bitcoin-suffers-worst-sell-off-130714847.html?.tsrc=rss"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -2,
+      "sentiment_reason": "命中：plunges；命中：crash",
       "sentiment_targets": [
         "BTCUSDT"
       ],
@@ -12224,6 +12716,80 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-091e10cbad",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:40:03Z",
+      "published_at_taipei": "2026-12-09 06:40",
+      "published_at_taipei_iso": "2026-12-09T06:40:03+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "智慧型手機與PC市場2027年恐續崩 手機出貨量15年首跌破10億支",
+      "url": "https://news.cnyes.com/news/id/6685350",
+      "canonical_url": "https://news.cnyes.com/news/id/6685350",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：不如預期",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-a0cf4a6217",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:40:00Z",
+      "published_at_taipei": "2026-12-09 06:40",
+      "published_at_taipei_iso": "2026-12-09T06:40:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Big bank lets customers buy gold one gram at a time",
+      "url": "https://www.thestreet.com/crypto/investing/big-bank-lets-customers-buy-gold-one-gram-at-a-time?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/crypto/investing/big-bank-lets-customers-buy-gold-one-gram-at-a-time?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-b9107f566b",
+        "issue": "2026-12-04-PM",
+        "title": "Apple's Biggest Cash Cow Faces Bold New Threat From Meta",
+        "published_at_taipei": "2026-12-05 04:16",
+        "url": "https://finance.yahoo.com/technology/articles/apples-biggest-cash-cow-faces-201619883.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-253b685246",
       "issue": "2026-12-08-PM",
       "published_at_utc": "2026-12-08T22:30:36Z",
@@ -12252,6 +12818,46 @@
       "sentiment_label": "利多",
       "sentiment_score": 1,
       "sentiment_reason": "命中：反彈",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-63ef341bf1",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:23:55Z",
+      "published_at_taipei": "2026-12-09 06:23",
+      "published_at_taipei_iso": "2026-12-09T06:23:55+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Stock Market Today, Dec. 8: UiPath Edges Higher on Sovereign-Cloud Partnership",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-uipath-edges-higher-on-sovereign-cloud-partnership/?.tsrc=rss",
+      "canonical_url": "https://fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-uipath-edges-higher-on-sovereign-cloud-partnership?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-d2aac8832c",
+        "issue": "2026-12-02-PM",
+        "title": "Stock Market Today, Dec. 2: UiPath Slides Ahead of Earnings as Analysts Cut Price Targets",
+        "published_at_taipei": "2026-12-03 07:04",
+        "url": "https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-uipath-slides-ahead-of-earnings-as-analysts-cut-price-targets/?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：partnership",
       "sentiment_targets": [
         "NAS100"
       ],
@@ -16964,6 +17570,239 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261209-6f69432f87",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:40:32Z",
+      "published_at_taipei": "2026-12-09 06:40",
+      "published_at_taipei_iso": "2026-12-09T06:40:32+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "美股道瓊漲318點 台積電ADR跌近1%",
+      "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E9%81%93%E7%93%8A%E6%BC%B2318%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B7%8C%E8%BF%911-224032860.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E9%81%93%E7%93%8A%E6%BC%B2318%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E8%B7%8C%E8%BF%911-224032860.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "NAS100",
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-565f218847",
+        "issue": "2026-12-08-AM",
+        "title": "台股收盤翻紅終場收38976點 台積電跌10元",
+        "published_at_taipei": "2026-12-08 13:44",
+        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E7%9B%A4%E7%BF%BB%E7%B4%85%E7%B5%82%E5%A0%B4%E6%94%B638976%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C10%E5%85%83-054434266.html"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：反彈",
+      "sentiment_targets": [
+        "NAS100",
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-091e10cbad",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:40:03Z",
+      "published_at_taipei": "2026-12-09 06:40",
+      "published_at_taipei_iso": "2026-12-09T06:40:03+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "智慧型手機與PC市場2027年恐續崩 手機出貨量15年首跌破10億支",
+      "url": "https://news.cnyes.com/news/id/6685350",
+      "canonical_url": "https://news.cnyes.com/news/id/6685350",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：不如預期",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-a0cf4a6217",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:40:00Z",
+      "published_at_taipei": "2026-12-09 06:40",
+      "published_at_taipei_iso": "2026-12-09T06:40:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Big bank lets customers buy gold one gram at a time",
+      "url": "https://www.thestreet.com/crypto/investing/big-bank-lets-customers-buy-gold-one-gram-at-a-time?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/crypto/investing/big-bank-lets-customers-buy-gold-one-gram-at-a-time?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-b9107f566b",
+        "issue": "2026-12-04-PM",
+        "title": "Apple's Biggest Cash Cow Faces Bold New Threat From Meta",
+        "published_at_taipei": "2026-12-05 04:16",
+        "url": "https://finance.yahoo.com/technology/articles/apples-biggest-cash-cow-faces-201619883.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-32f4933962",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:38:00Z",
+      "published_at_taipei": "2026-12-09 06:38",
+      "published_at_taipei_iso": "2026-12-09T06:38:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Rio Tinto announces $2.75 billion streaming agreement with Franco-Nevada",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-announces-2-75-223800839.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-announces-2-75-223800839.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "COPPER"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-0850440ded",
+        "issue": "2026-12-07-PM",
+        "title": "Lions Bay Resources to Start Gold Processing at Barbrook Under Agreement with Business Rescue Practitioner",
+        "published_at_taipei": "2026-12-08 04:24",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/lions-bay-resources-start-gold-202400603.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "COPPER"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-dc1bd9a63f",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:35:43Z",
+      "published_at_taipei": "2026-12-09 06:35",
+      "published_at_taipei_iso": "2026-12-09T06:35:43+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "今年經濟高速成長 鴻海董座劉揚偉示警：AI競爭…空前強勁",
+      "url": "https://tw.news.yahoo.com/%E4%BB%8A%E5%B9%B4%E7%B6%93%E6%BF%9F%E9%AB%98%E9%80%9F%E6%88%90%E9%95%B7-%E9%B4%BB%E6%B5%B7%E8%91%A3%E5%BA%A7%E5%8A%89%E6%8F%9A%E5%81%89%E7%A4%BA%E8%AD%A6-ai%E7%AB%B6%E7%88%AD-%E7%A9%BA%E5%89%8D%E5%BC%B7%E5%8B%81-223543893.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E4%BB%8A%E5%B9%B4%E7%B6%93%E6%BF%9F%E9%AB%98%E9%80%9F%E6%88%90%E9%95%B7-%E9%B4%BB%E6%B5%B7%E8%91%A3%E5%BA%A7%E5%8A%89%E6%8F%9A%E5%81%89%E7%A4%BA%E8%AD%A6-ai%E7%AB%B6%E7%88%AD-%E7%A9%BA%E5%89%8D%E5%BC%B7%E5%8B%81-223543893.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2317"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2317"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-b5e3b2a130",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:35:00Z",
+      "published_at_taipei": "2026-12-09 06:35",
+      "published_at_taipei_iso": "2026-12-09T06:35:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "台股遭刻意狙擊？他不解「沒利空跌比日韓慘」 網揭2大原因：今年漲太多",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%81%AD%E5%88%BB%E6%84%8F%E7%8B%99%E6%93%8A-%E4%BB%96%E4%B8%8D%E8%A7%A3-%E6%B2%92%E5%88%A9%E7%A9%BA%E8%B7%8C%E6%AF%94%E6%97%A5%E9%9F%93%E6%85%98-%E7%B6%B2%E6%8F%AD2%E5%A4%A7%E5%8E%9F%E5%9B%A0-%E4%BB%8A%E5%B9%B4%E6%BC%B2%E5%A4%AA%E5%A4%9A-223500847.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%81%AD%E5%88%BB%E6%84%8F%E7%8B%99%E6%93%8A-%E4%BB%96%E4%B8%8D%E8%A7%A3-%E6%B2%92%E5%88%A9%E7%A9%BA%E8%B7%8C%E6%AF%94%E6%97%A5%E9%9F%93%E6%85%98-%E7%B6%B2%E6%8F%AD2%E5%A4%A7%E5%8E%9F%E5%9B%A0-%E4%BB%8A%E5%B9%B4%E6%BC%B2%E5%A4%AA%E5%A4%9A-223500847.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "反轉：否定「利空」",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-253b685246",
       "issue": "2026-12-08-PM",
       "published_at_utc": "2026-12-08T22:30:36Z",
@@ -17030,6 +17869,203 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-af5fe4811e",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:26:00Z",
+      "published_at_taipei": "2026-12-09 06:26",
+      "published_at_taipei_iso": "2026-12-09T06:26:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Rio Tinto invests $2.9 billion to extend life of Kennecott copper mine",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-invests-2-9-222600561.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/rio-tinto-invests-2-9-222600561.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "COPPER"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "COPPER"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-63ef341bf1",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:23:55Z",
+      "published_at_taipei": "2026-12-09 06:23",
+      "published_at_taipei_iso": "2026-12-09T06:23:55+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Stock Market Today, Dec. 8: UiPath Edges Higher on Sovereign-Cloud Partnership",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-uipath-edges-higher-on-sovereign-cloud-partnership/?.tsrc=rss",
+      "canonical_url": "https://fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-uipath-edges-higher-on-sovereign-cloud-partnership?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-d2aac8832c",
+        "issue": "2026-12-02-PM",
+        "title": "Stock Market Today, Dec. 2: UiPath Slides Ahead of Earnings as Analysts Cut Price Targets",
+        "published_at_taipei": "2026-12-03 07:04",
+        "url": "https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-uipath-slides-ahead-of-earnings-as-analysts-cut-price-targets/?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：partnership",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-ab114b2708",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:22:42Z",
+      "published_at_taipei": "2026-12-09 06:22",
+      "published_at_taipei_iso": "2026-12-09T06:22:42+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Lundin Gold Announces 2027 Production Guidance",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/lundin-gold-announces-2027-production-222242728.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/lundin-gold-announces-2027-production-222242728.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（guidance）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-e8f78c478e",
+        "issue": "2026-12-07-PM",
+        "title": "United States Antimony provides Fourth Quarter 2026 Antimony Production Guidance",
+        "published_at_taipei": "2026-12-07 21:00",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/united-states-antimony-provides-fourth-130000741.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-8b5b57c8a6",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:20:00Z",
+      "published_at_taipei": "2026-12-09 06:20",
+      "published_at_taipei_iso": "2026-12-09T06:20:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "【盤前】美股反彈靜待Fed升息決策！台指夜盤下跌101點 台股拚重返3萬9",
+      "url": "https://tw.news.yahoo.com/%E7%9B%A4%E5%89%8D-%E7%BE%8E%E8%82%A1%E5%8F%8D%E5%BD%88%E9%9D%9C%E5%BE%85fed%E5%8D%87%E6%81%AF%E6%B1%BA%E7%AD%96-%E5%8F%B0%E6%8C%87%E5%A4%9C%E7%9B%A4%E4%B8%8B%E8%B7%8C101%E9%BB%9E-%E5%8F%B0%E8%82%A1%E6%8B%9A%E9%87%8D%E8%BF%943%E8%90%AC9-222000950.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E7%9B%A4%E5%89%8D-%E7%BE%8E%E8%82%A1%E5%8F%8D%E5%BD%88%E9%9D%9C%E5%BE%85fed%E5%8D%87%E6%81%AF%E6%B1%BA%E7%AD%96-%E5%8F%B0%E6%8C%87%E5%A4%9C%E7%9B%A4%E4%B8%8B%E8%B7%8C101%E9%BB%9E-%E5%8F%B0%E8%82%A1%E6%8B%9A%E9%87%8D%E8%BF%943%E8%90%AC9-222000950.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "聯準會",
+      "markets": [
+        "台股",
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（升息）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：反彈；命中：升息；命中：重挫",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-fa24c34989",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:18:00Z",
+      "published_at_taipei": "2026-12-09 06:18",
+      "published_at_taipei_iso": "2026-12-09T06:18:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Anthropic Limits Claude's Ability to Crack Cryptography",
+      "url": "https://www.cryptoprowl.com/releases/anthropic-limits-claudes-ability-to-crack-cryptography-8294?.tsrc=rss",
+      "canonical_url": "https://cryptoprowl.com/releases/anthropic-limits-claudes-ability-to-crack-cryptography-8294?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股",
+        "加密貨幣"
+      ],
+      "symbols": [
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261206-415e9fe807",
+        "issue": "2026-12-06-AM",
+        "title": "OpenAI and Anthropic say they are speeding up efforts to prevent cryptography attacks",
+        "published_at_taipei": "2026-12-06 18:24",
+        "url": "https://www.cnbc.com/2026/12/06/openai-anthropic-accelerating-efforts-to-prevent-cryptography-attacks.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
       ],
       "sentiment_method": "rule"
     },
@@ -17145,6 +18181,177 @@
       "sentiment_label": "利多",
       "sentiment_score": 1,
       "sentiment_reason": "命中：upgrade",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-4f7895f3fd",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:15:00Z",
+      "published_at_taipei": "2026-12-09 06:15",
+      "published_at_taipei_iso": "2026-12-09T06:15:00+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Crypto founder warns an AI lab could grab Satoshi's Bitcoin first",
+      "url": "https://www.thestreet.com/crypto/markets/crypto-founder-warns-an-ai-lab-could-grab-satoshis-bitcoin-first?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/crypto/markets/crypto-founder-warns-an-ai-lab-could-grab-satoshis-bitcoin-first?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-30dcc4167a",
+        "issue": "2026-12-08-AM",
+        "title": "OKX Founder Star Xu Slams Proposal to Give Satoshi’s Bitcoin to Miners",
+        "published_at_taipei": "2026-12-08 17:55",
+        "url": "https://www.ccn.com/news/crypto/okx-star-xu-satoshi-bitcoin-mining-rewards/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c5821baabd",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:11:03Z",
+      "published_at_taipei": "2026-12-09 06:11",
+      "published_at_taipei_iso": "2026-12-09T06:11:03+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Stock Market Today, Dec. 8: Nasdaq Rebounds as Microsoft Surges 4% and AI Stocks Find Their Footing",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing/?.tsrc=rss",
+      "canonical_url": "https://fool.com/coverage/stock-market-today/2026/12/08/stock-market-today-dec-8-nasdaq-rebounds-as-microsoft-surges-4-and-ai-stocks-find-their-footing?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "聯準會",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-14a3b8b098",
+        "issue": "2026-12-04-PM",
+        "title": "Stock Market Today: Dow Flat, Nasdaq Tumbles Amid Jobs Report Stunner; AI Stocks Get A Jolt (Live Coverage)",
+        "published_at_taipei": "2026-12-04 23:37",
+        "url": "https://finance.yahoo.com/m/91f40ef0-23cf-382c-9745-f3879df453dd/stock-market-today%3A-dow-flat%2C.html?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：surges",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-33f9f7261d",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:11:01Z",
+      "published_at_taipei": "2026-12-09 06:11",
+      "published_at_taipei_iso": "2026-12-09T06:11:01+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Tesla-SpaceX Merger Fallout An Arithmetic Problem, Sequoia’s Maguire Says",
+      "url": "https://stocktwits.com/news-articles/markets/equity/tesla-space-x-merger-fallout-an-arithmetic-problem-sequoia-s-maguire-says/cN5KcpeR9Hy?.tsrc=rss",
+      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/tesla-space-x-merger-fallout-an-arithmetic-problem-sequoia-s-maguire-says/cN5KcpeR9Hy?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-b22eac52ee",
+        "issue": "2026-12-07-PM",
+        "title": "Tesla-SpaceX Merger Talks Could Restart in 6 Months, Former Tesla President Says",
+        "published_at_taipei": "2026-12-08 01:01",
+        "url": "https://www.benzinga.com/markets/prediction-markets/26/12/63924168/tesla-spacex-merger-talks-collapse?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA",
+        "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-71bc39aa39",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T22:07:01Z",
+      "published_at_taipei": "2026-12-09 06:07",
+      "published_at_taipei_iso": "2026-12-09T06:07:01+08:00",
+      "first_seen_at_utc": "2026-12-08T22:47:40Z",
+      "first_seen_at_taipei": "2026-12-09 06:47",
+      "month": "2026-12",
+      "title": "Has Bitcoin Ever Lost Money 3 Years After a 65% Crash?",
+      "url": "https://247wallst.com/investing/cryptocurrency/2026/12/08/has-bitcoin-ever-lost-money-3-years-after-a-65-crash/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/cryptocurrency/2026/12/08/has-bitcoin-ever-lost-money-3-years-after-a-65-crash?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-b32484d3cf",
+        "issue": "2026-12-03-PM",
+        "title": "Bitcoin suffers worst sell-off in four years after AI security warning",
+        "published_at_taipei": "2026-12-03 21:07",
+        "url": "https://uk.finance.yahoo.com/news/bitcoin-suffers-worst-sell-off-130714847.html?.tsrc=rss"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -2,
+      "sentiment_reason": "命中：plunges；命中：crash",
       "sentiment_targets": [
         "BTCUSDT"
       ],
@@ -210319,196 +211526,6 @@
         "NAS100"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-822a74c63a",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T22:47:33Z",
-      "published_at_taipei": "2026-12-02 06:47",
-      "published_at_taipei_iso": "2026-12-02T06:47:33+08:00",
-      "first_seen_at_utc": "2026-12-01T23:15:38Z",
-      "first_seen_at_taipei": "2026-12-02 07:15",
-      "month": "2026-12",
-      "title": "Stock Market Today, Dec. 1: Snap Surges as Wells Fargo Raises Price Target on Subscription Revenue Momentum",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-snap-surges-as-wells-fargo-raises-price-target-on-subscription-revenue-momentum/?.tsrc=rss",
-      "canonical_url": "https://fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-snap-surges-as-wells-fargo-raises-price-target-on-subscription-revenue-momentum?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261125-dac0498eb0",
-        "issue": "2026-11-25-AM",
-        "title": "Stock market today: Dow, S&P 500, Nasdaq futures fall ahead of inflation data",
-        "published_at_taipei": "2026-11-25 17:14",
-        "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-november-25-dow-sp-500-nasdaq-pce-inflation-data-091428237.html?.tsrc=rss"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：surges",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-51f9911eee",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T22:47:00Z",
-      "published_at_taipei": "2026-12-02 06:47",
-      "published_at_taipei_iso": "2026-12-02T06:47:00+08:00",
-      "first_seen_at_utc": "2026-12-01T23:15:38Z",
-      "first_seen_at_taipei": "2026-12-02 07:15",
-      "month": "2026-12",
-      "title": "Rocket Companies Set to Join S&P 500",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-companies-set-join-p-224700941.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/rocket-companies-set-join-p-224700941.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261126-db200f425c",
-        "issue": "2026-11-25-PM",
-        "title": "Why Centuri (CTRI) Stock Is Up Today: Joining S&P SmallCap 600",
-        "published_at_taipei": "2026-11-26 04:00",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/why-centuri-ctri-stock-today-200016988.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-e95d5d8ea6",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T22:46:32Z",
-      "published_at_taipei": "2026-12-02 06:46",
-      "published_at_taipei_iso": "2026-12-02T06:46:32+08:00",
-      "first_seen_at_utc": "2026-12-01T23:00:34Z",
-      "first_seen_at_taipei": "2026-12-02 07:00",
-      "month": "2026-12",
-      "title": "台股10月重挫沒在怕 三大退休基金前十月仍大賺2.7兆元",
-      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A110%E6%9C%88%E9%87%8D%E6%8C%AB%E6%B2%92%E5%9C%A8%E6%80%95-%E4%B8%89%E5%A4%A7%E9%80%80%E4%BC%91%E5%9F%BA%E9%87%91%E5%89%8D%E5%8D%81%E6%9C%88%E4%BB%8D%E5%A4%A7%E8%B3%BA2-7%E5%85%86%E5%85%83-224632831.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A110%E6%9C%88%E9%87%8D%E6%8C%AB%E6%B2%92%E5%9C%A8%E6%80%95-%E4%B8%89%E5%A4%A7%E9%80%80%E4%BC%91%E5%9F%BA%E9%87%91%E5%89%8D%E5%8D%81%E6%9C%88%E4%BB%8D%E5%A4%A7%E8%B3%BA2-7%E5%85%86%E5%85%83-224632831.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -2,
-      "sentiment_reason": "命中：重挫",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-bfe273490e",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T22:44:33Z",
-      "published_at_taipei": "2026-12-02 06:44",
-      "published_at_taipei_iso": "2026-12-02T06:44:33+08:00",
-      "first_seen_at_utc": "2026-12-01T23:00:34Z",
-      "first_seen_at_taipei": "2026-12-02 07:00",
-      "month": "2026-12",
-      "title": "獨家釋單鴻海！輝達布局AI工廠 力推貨櫃式運算系統DSX POD",
-      "url": "https://tw.news.yahoo.com/%E7%8D%A8%E5%AE%B6%E9%87%8B%E5%96%AE%E9%B4%BB%E6%B5%B7-%E8%BC%9D%E9%81%94%E5%B8%83%E5%B1%80ai%E5%B7%A5%E5%BB%A0-%E5%8A%9B%E6%8E%A8%E8%B2%A8%E6%AB%83%E5%BC%8F%E9%81%8B%E7%AE%97%E7%B3%BB%E7%B5%B1dsx-pod-224433396.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E7%8D%A8%E5%AE%B6%E9%87%8B%E5%96%AE%E9%B4%BB%E6%B5%B7-%E8%BC%9D%E9%81%94%E5%B8%83%E5%B1%80ai%E5%B7%A5%E5%BB%A0-%E5%8A%9B%E6%8E%A8%E8%B2%A8%E6%AB%83%E5%BC%8F%E9%81%8B%E7%AE%97%E7%B3%BB%E7%B5%B1dsx-pod-224433396.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2317"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "2317"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-5512babac2",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T22:44:33Z",
-      "published_at_taipei": "2026-12-02 06:44",
-      "published_at_taipei_iso": "2026-12-02T06:44:33+08:00",
-      "first_seen_at_utc": "2026-12-01T23:00:34Z",
-      "first_seen_at_taipei": "2026-12-02 07:00",
-      "month": "2026-12",
-      "title": "鴻海兩大優勢 獨家奪下輝達模組化AI工廠貨櫃大單",
-      "url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7%E5%85%A9%E5%A4%A7%E5%84%AA%E5%8B%A2-%E7%8D%A8%E5%AE%B6%E5%A5%AA%E4%B8%8B%E8%BC%9D%E9%81%94%E6%A8%A1%E7%B5%84%E5%8C%96ai%E5%B7%A5%E5%BB%A0%E8%B2%A8%E6%AB%83%E5%A4%A7%E5%96%AE-224433194.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7%E5%85%A9%E5%A4%A7%E5%84%AA%E5%8B%A2-%E7%8D%A8%E5%AE%B6%E5%A5%AA%E4%B8%8B%E8%BC%9D%E9%81%94%E6%A8%A1%E7%B5%84%E5%8C%96ai%E5%B7%A5%E5%BB%A0%E8%B2%A8%E6%AB%83%E5%A4%A7%E5%96%AE-224433194.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2317"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "2317"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -210517,14 +211534,19 @@
       "month": "2026-12",
       "date": "2026-12-08",
       "half": "PM",
-      "updated_at_taipei": "2026-12-09 06:32",
-      "count": 419,
-      "star3_count": 19,
+      "updated_at_taipei": "2026-12-09 06:47",
+      "count": 434,
+      "star3_count": 20,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "theblock",
+          "name": "The Block",
+          "error": "502 Server Error: Bad Gateway for url: https://www.theblock.co/rss.xml"
         },
         {
           "id": "binance_derivatives",
