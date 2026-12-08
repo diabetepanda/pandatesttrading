@@ -2,22 +2,17 @@
   "version": 1,
   "latest_issue": "2026-12-08-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-08T20:02:15Z",
-  "updated_at_taipei": "2026-12-09 04:02",
-  "last_updated_utc": "2026-12-08T20:02:15Z",
-  "last_updated_taipei": "2026-12-09 04:02",
-  "next_update_hint": "約台北時間 04:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-08T20:17:18Z",
+  "updated_at_taipei": "2026-12-09 04:17",
+  "last_updated_utc": "2026-12-08T20:17:18Z",
+  "last_updated_taipei": "2026-12-09 04:17",
+  "next_update_hint": "約台北時間 04:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-    },
-    {
-      "id": "decrypt",
-      "name": "Decrypt",
-      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -36,17 +31,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 42.281,
-    "sources_ok": 21,
-    "sources_failed": 5,
-    "new_items_added": 4,
+    "total_elapsed_sec": 28.749,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 10,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.132,
+        "elapsed_sec": 0.064,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -55,7 +50,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.513,
+        "elapsed_sec": 0.549,
         "raw_count": 30,
         "items_kept": 9,
         "error": null
@@ -64,7 +59,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.165,
+        "elapsed_sec": 0.147,
         "raw_count": 30,
         "items_kept": 2,
         "error": null
@@ -73,7 +68,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.135,
+        "elapsed_sec": 0.07,
         "raw_count": 10,
         "items_kept": 6,
         "error": null
@@ -82,16 +77,16 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.317,
-        "raw_count": 18,
-        "items_kept": 13,
+        "elapsed_sec": 0.334,
+        "raw_count": 19,
+        "items_kept": 15,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.536,
+        "elapsed_sec": 0.342,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -100,7 +95,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.197,
+        "elapsed_sec": 0.125,
         "raw_count": 30,
         "items_kept": 23,
         "error": null
@@ -109,7 +104,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.204,
+        "elapsed_sec": 0.115,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -117,17 +112,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "failed",
-        "elapsed_sec": 16.406,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
+        "status": "ok",
+        "elapsed_sec": 0.115,
+        "raw_count": 37,
+        "items_kept": 20,
+        "error": null
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.687,
+        "elapsed_sec": 0.594,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -136,7 +131,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.538,
+        "elapsed_sec": 0.566,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -145,7 +140,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.411,
+        "elapsed_sec": 0.396,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -154,7 +149,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.662,
+        "elapsed_sec": 0.749,
         "raw_count": 15,
         "items_kept": 9,
         "error": null
@@ -163,7 +158,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.477,
+        "elapsed_sec": 0.53,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -172,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.478,
+        "elapsed_sec": 0.474,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -181,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.335,
+        "elapsed_sec": 0.222,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -190,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.863,
+        "elapsed_sec": 0.544,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -199,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.155,
+        "elapsed_sec": 0.066,
         "raw_count": 1400,
         "items_kept": 3,
         "error": null
@@ -208,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.857,
+        "elapsed_sec": 1.712,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -217,7 +212,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.533,
+        "elapsed_sec": 0.403,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -226,7 +221,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.656,
+        "elapsed_sec": 1.47,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -235,7 +230,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.495,
+        "elapsed_sec": 0.471,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -244,7 +239,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.564,
+        "elapsed_sec": 0.675,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -253,7 +248,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.343,
+        "elapsed_sec": 0.434,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -262,7 +257,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.609,
+        "elapsed_sec": 0.601,
         "raw_count": 39,
         "items_kept": 0,
         "error": null
@@ -271,7 +266,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.439,
+        "elapsed_sec": 0.433,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -281,7 +276,7 @@
   "data_metrics_snapshot": {
     "stablecoins": {
       "total_usd_b": 281.15,
-      "change_1d_usd_m": 774.4,
+      "change_1d_usd_m": 776.1,
       "change_1d_pct": 0.28,
       "alert_key": "stablecoins_supply:up"
     },
@@ -313,28 +308,68 @@
     },
     "btc_spot_etf": {
       "date": "Dec 04, 2026",
-      "net_flow_usd_m": -1111.9,
+      "net_flow_usd_m": -1112.2,
       "alert_key": "btc_spot_etf:outflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0003,
+        "funding_rate_pct": -0.0,
         "oi_usd_b": 1.47
       },
       "ETHUSDT": {
         "funding_rate_pct": 0.0064,
-        "oi_usd_b": 0.94
+        "oi_usd_b": 0.95
       }
     },
     "mempool": {
       "fastest_fee_sat_vb": 1,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 31.2,
-      "tx_count": 73045,
+      "mempool_vsize_mb": 31.7,
+      "tx_count": 74816,
       "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
+    {
+      "id": "news-20261209-1c02c4022a",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:01:00Z",
+      "published_at_taipei": "2026-12-09 04:01",
+      "published_at_taipei_iso": "2026-12-09T04:01:00+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "Ethena Is the Stablecoin War’s Swing State",
+      "url": "https://www.bankless.com/read/ethena-is-the-stablecoin-war-s-swing-state?.tsrc=rss",
+      "canonical_url": "https://bankless.com/read/ethena-is-the-stablecoin-war-s-swing-state?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（war）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-05560f0c9c",
+        "issue": "2026-12-02-PM",
+        "title": "Why Coinbase took its stablecoin rewards case to the Fed",
+        "published_at_taipei": "2026-12-03 04:18",
+        "url": "https://cointelegraph.com/news/why-coinbase-stablecoin-rewards-case-fed?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261209-c9b13a5fda",
       "issue": "2026-12-08-PM",
@@ -862,6 +897,170 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-d62781bd8c",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:12:30Z",
+      "published_at_taipei": "2026-12-09 04:12",
+      "published_at_taipei_iso": "2026-12-09T04:12:30+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "PayPal Sees Q4 Growth Near Low End as CEO Outlines Multiyear Turnaround",
+      "url": "https://www.marketbeat.com/instant-alerts/event-paypal-sees-q4-growth-near-low-end-as-ceo-outlines-multiyear-turnaround-2026-12-08/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+      "canonical_url": "https://marketbeat.com/instant-alerts/event-paypal-sees-q4-growth-near-low-end-as-ceo-outlines-multiyear-turnaround-2026-12-08?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c548e8ed45",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:08:23Z",
+      "published_at_taipei": "2026-12-09 04:08",
+      "published_at_taipei_iso": "2026-12-09T04:08:23+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "Rocket Companies Stock Climbs as JPMorgan Upgrades It",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-companies-stock-climbs-jpmorgan-200823435.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/rocket-companies-stock-climbs-jpmorgan-200823435.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（upgrade）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261202-a86532ae6c",
+        "issue": "2026-12-01-PM",
+        "title": "Rocket Companies shares climb on upcoming S&P 500 inclusion",
+        "published_at_taipei": "2026-12-02 07:06",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-companies-shares-climb-upcoming-230634404.html?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：upgrades",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-69c8e2976b",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:05:00Z",
+      "published_at_taipei": "2026-12-09 04:05",
+      "published_at_taipei_iso": "2026-12-09T04:05:00+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "台股接連下探該逃嗎？蔡明翰揭真正風險看「1指標」 點名3檔安心抱好股",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8E%A5%E9%80%A3%E4%B8%8B%E6%8E%A2%E8%A9%B2%E9%80%83%E5%97%8E-%E8%94%A1%E6%98%8E%E7%BF%B0%E6%8F%AD%E7%9C%9F%E6%AD%A3%E9%A2%A8%E9%9A%AA%E7%9C%8B-1%E6%8C%87%E6%A8%99-%E9%BB%9E%E5%90%8D3%E6%AA%94%E5%AE%89%E5%BF%83%E6%8A%B1%E5%A5%BD%E8%82%A1-200500059.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8E%A5%E9%80%A3%E4%B8%8B%E6%8E%A2%E8%A9%B2%E9%80%83%E5%97%8E-%E8%94%A1%E6%98%8E%E7%BF%B0%E6%8F%AD%E7%9C%9F%E6%AD%A3%E9%A2%A8%E9%9A%AA%E7%9C%8B-1%E6%8C%87%E6%A8%99-%E9%BB%9E%E5%90%8D3%E6%AA%94%E5%AE%89%E5%BF%83%E6%8A%B1%E5%A5%BD%E8%82%A1-200500059.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII",
+        "2330",
+        "2454",
+        "3711"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：重挫",
+      "sentiment_targets": [
+        "TWII",
+        "2330",
+        "2454",
+        "3711"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-714ba619d9",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:04:41Z",
+      "published_at_taipei": "2026-12-09 04:04",
+      "published_at_taipei_iso": "2026-12-09T04:04:41+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "Tesla Merger Talks With SpaceX Ending May Shift Investor Focus to Automaking, UBS Says",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-merger-talks-spacex-ending-200441160.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/tesla-merger-talks-spacex-ending-200441160.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-9afc23ca2f",
+        "issue": "2026-12-07-PM",
+        "title": "SpaceX and Tesla terminate merger talks",
+        "published_at_taipei": "2026-12-07 20:07",
+        "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA",
+        "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-f75e980ba2",
       "issue": "2026-12-08-PM",
       "published_at_utc": "2026-12-08T20:00:51Z",
@@ -939,6 +1138,84 @@
       "sentiment_targets": [
         "TSLA",
         "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-1072fd966a",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T19:57:01Z",
+      "published_at_taipei": "2026-12-09 03:57",
+      "published_at_taipei_iso": "2026-12-09T03:57:01+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "3 Vanguard ETFs That Could Beat the Market in 2027",
+      "url": "https://www.fool.com/investing/2026/12/08/3-vanguard-etfs-that-could-beat-the-market-in-2027/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/08/3-vanguard-etfs-that-could-beat-the-market-in-2027?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（etf）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261206-7ec9cd54aa",
+        "issue": "2026-12-06-AM",
+        "title": "I Wouldn't Sell Vanguard's Tech ETF Now. Here's What Would Change My Mind.",
+        "published_at_taipei": "2026-12-06 11:27",
+        "url": "https://www.fool.com/investing/2026/12/05/i-wouldn-t-sell-vanguard-s-tech-etf-now-here-s-what-would-change-my-mind/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-fe0c588adb",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T19:46:03Z",
+      "published_at_taipei": "2026-12-09 03:46",
+      "published_at_taipei_iso": "2026-12-09T03:46:03+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "Google Launches Nano Banana 3, Taking on OpenAI and Photoshop With More Precise Image Editing",
+      "url": "https://decrypt.co/384843/google-launches-nano-banana-3-openai-photoshop",
+      "canonical_url": "https://decrypt.co/384843/google-launches-nano-banana-3-openai-photoshop",
+      "source": "Decrypt",
+      "source_id": "decrypt",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
       ],
       "sentiment_method": "rule"
     },
@@ -1185,6 +1462,49 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-8c00755ade",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T19:16:03Z",
+      "published_at_taipei": "2026-12-09 03:16",
+      "published_at_taipei_iso": "2026-12-09T03:16:03+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "The Fed Will Decide on Interest Rates Tomorrow: Here’s What to Expect",
+      "url": "https://decrypt.co/384837/fed-decide-interest-rates-heres-what-expect",
+      "canonical_url": "https://decrypt.co/384837/fed-decide-interest-rates-heres-what-expect",
+      "source": "Decrypt",
+      "source_id": "decrypt",
+      "category": "聯準會",
+      "markets": [
+        "加密貨幣",
+        "總經"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-f539fb4c5f",
+        "issue": "2026-12-07-PM",
+        "title": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+        "published_at_taipei": "2026-12-08 00:23",
+        "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -10330,6 +10650,81 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-a41102eb4a",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:02:04Z",
+      "published_at_taipei": "2026-12-09 04:02",
+      "published_at_taipei_iso": "2026-12-09T04:02:04+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "Stock Market Today: Dow Up 300 Points, But Toll Brothers Slammed; JPMorgan Falls (Live Coverage)",
+      "url": "https://finance.yahoo.com/m/4a1379b3-e7f8-35d3-adc5-36b9612f58da/stock-market-today%3A-dow-up.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/4a1379b3-e7f8-35d3-adc5-36b9612f58da/stock-market-today%3A-dow-up.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-40f28049c8",
+        "issue": "2026-12-02-PM",
+        "title": "Stock Market Today: Dow Jumps Nearly 400 Points As Nvidia Slides; Mortgage Stock Jumps (Live Coverage)",
+        "published_at_taipei": "2026-12-03 04:54",
+        "url": "https://finance.yahoo.com/m/d067d4ee-72f9-3b9e-ae66-71dfd0b6b0c8/stock-market-today%3A-dow-jumps.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-df3f6c9f05",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:00:00Z",
+      "published_at_taipei": "2026-12-09 04:00",
+      "published_at_taipei_iso": "2026-12-09T04:00:00+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "NYSE owner wants a dollar that works when banks don't",
+      "url": "https://www.thestreet.com/crypto/markets/nyse-owner-wants-a-dollar-that-works-when-banks-dont?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/crypto/markets/nyse-owner-wants-a-dollar-that-works-when-banks-dont?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股",
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-623104c2c4",
       "issue": "2026-12-08-PM",
       "published_at_utc": "2026-12-08T19:43:00Z",
@@ -14279,6 +14674,250 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261209-d62781bd8c",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:12:30Z",
+      "published_at_taipei": "2026-12-09 04:12",
+      "published_at_taipei_iso": "2026-12-09T04:12:30+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "PayPal Sees Q4 Growth Near Low End as CEO Outlines Multiyear Turnaround",
+      "url": "https://www.marketbeat.com/instant-alerts/event-paypal-sees-q4-growth-near-low-end-as-ceo-outlines-multiyear-turnaround-2026-12-08/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+      "canonical_url": "https://marketbeat.com/instant-alerts/event-paypal-sees-q4-growth-near-low-end-as-ceo-outlines-multiyear-turnaround-2026-12-08?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c548e8ed45",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:08:23Z",
+      "published_at_taipei": "2026-12-09 04:08",
+      "published_at_taipei_iso": "2026-12-09T04:08:23+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "Rocket Companies Stock Climbs as JPMorgan Upgrades It",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-companies-stock-climbs-jpmorgan-200823435.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/rocket-companies-stock-climbs-jpmorgan-200823435.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（upgrade）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261202-a86532ae6c",
+        "issue": "2026-12-01-PM",
+        "title": "Rocket Companies shares climb on upcoming S&P 500 inclusion",
+        "published_at_taipei": "2026-12-02 07:06",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-companies-shares-climb-upcoming-230634404.html?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：upgrades",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-69c8e2976b",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:05:00Z",
+      "published_at_taipei": "2026-12-09 04:05",
+      "published_at_taipei_iso": "2026-12-09T04:05:00+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "台股接連下探該逃嗎？蔡明翰揭真正風險看「1指標」 點名3檔安心抱好股",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8E%A5%E9%80%A3%E4%B8%8B%E6%8E%A2%E8%A9%B2%E9%80%83%E5%97%8E-%E8%94%A1%E6%98%8E%E7%BF%B0%E6%8F%AD%E7%9C%9F%E6%AD%A3%E9%A2%A8%E9%9A%AA%E7%9C%8B-1%E6%8C%87%E6%A8%99-%E9%BB%9E%E5%90%8D3%E6%AA%94%E5%AE%89%E5%BF%83%E6%8A%B1%E5%A5%BD%E8%82%A1-200500059.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8E%A5%E9%80%A3%E4%B8%8B%E6%8E%A2%E8%A9%B2%E9%80%83%E5%97%8E-%E8%94%A1%E6%98%8E%E7%BF%B0%E6%8F%AD%E7%9C%9F%E6%AD%A3%E9%A2%A8%E9%9A%AA%E7%9C%8B-1%E6%8C%87%E6%A8%99-%E9%BB%9E%E5%90%8D3%E6%AA%94%E5%AE%89%E5%BF%83%E6%8A%B1%E5%A5%BD%E8%82%A1-200500059.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII",
+        "2330",
+        "2454",
+        "3711"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：重挫",
+      "sentiment_targets": [
+        "TWII",
+        "2330",
+        "2454",
+        "3711"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-714ba619d9",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:04:41Z",
+      "published_at_taipei": "2026-12-09 04:04",
+      "published_at_taipei_iso": "2026-12-09T04:04:41+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "Tesla Merger Talks With SpaceX Ending May Shift Investor Focus to Automaking, UBS Says",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-merger-talks-spacex-ending-200441160.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/tesla-merger-talks-spacex-ending-200441160.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-9afc23ca2f",
+        "issue": "2026-12-07-PM",
+        "title": "SpaceX and Tesla terminate merger talks",
+        "published_at_taipei": "2026-12-07 20:07",
+        "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA",
+        "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-a41102eb4a",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:02:04Z",
+      "published_at_taipei": "2026-12-09 04:02",
+      "published_at_taipei_iso": "2026-12-09T04:02:04+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "Stock Market Today: Dow Up 300 Points, But Toll Brothers Slammed; JPMorgan Falls (Live Coverage)",
+      "url": "https://finance.yahoo.com/m/4a1379b3-e7f8-35d3-adc5-36b9612f58da/stock-market-today%3A-dow-up.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/4a1379b3-e7f8-35d3-adc5-36b9612f58da/stock-market-today%3A-dow-up.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-40f28049c8",
+        "issue": "2026-12-02-PM",
+        "title": "Stock Market Today: Dow Jumps Nearly 400 Points As Nvidia Slides; Mortgage Stock Jumps (Live Coverage)",
+        "published_at_taipei": "2026-12-03 04:54",
+        "url": "https://finance.yahoo.com/m/d067d4ee-72f9-3b9e-ae66-71dfd0b6b0c8/stock-market-today%3A-dow-jumps.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-1c02c4022a",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:01:00Z",
+      "published_at_taipei": "2026-12-09 04:01",
+      "published_at_taipei_iso": "2026-12-09T04:01:00+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "Ethena Is the Stablecoin War’s Swing State",
+      "url": "https://www.bankless.com/read/ethena-is-the-stablecoin-war-s-swing-state?.tsrc=rss",
+      "canonical_url": "https://bankless.com/read/ethena-is-the-stablecoin-war-s-swing-state?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（war）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-05560f0c9c",
+        "issue": "2026-12-02-PM",
+        "title": "Why Coinbase took its stablecoin rewards case to the Fed",
+        "published_at_taipei": "2026-12-03 04:18",
+        "url": "https://cointelegraph.com/news/why-coinbase-stablecoin-rewards-case-fed?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-f75e980ba2",
       "issue": "2026-12-08-PM",
       "published_at_utc": "2026-12-08T20:00:51Z",
@@ -14312,6 +14951,41 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-df3f6c9f05",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T20:00:00Z",
+      "published_at_taipei": "2026-12-09 04:00",
+      "published_at_taipei_iso": "2026-12-09T04:00:00+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "NYSE owner wants a dollar that works when banks don't",
+      "url": "https://www.thestreet.com/crypto/markets/nyse-owner-wants-a-dollar-that-works-when-banks-dont?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/crypto/markets/nyse-owner-wants-a-dollar-that-works-when-banks-dont?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股",
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
       ],
       "sentiment_method": "rule"
     },
@@ -14356,6 +15030,84 @@
       "sentiment_targets": [
         "TSLA",
         "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-1072fd966a",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T19:57:01Z",
+      "published_at_taipei": "2026-12-09 03:57",
+      "published_at_taipei_iso": "2026-12-09T03:57:01+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "3 Vanguard ETFs That Could Beat the Market in 2027",
+      "url": "https://www.fool.com/investing/2026/12/08/3-vanguard-etfs-that-could-beat-the-market-in-2027/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/08/3-vanguard-etfs-that-could-beat-the-market-in-2027?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（etf）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261206-7ec9cd54aa",
+        "issue": "2026-12-06-AM",
+        "title": "I Wouldn't Sell Vanguard's Tech ETF Now. Here's What Would Change My Mind.",
+        "published_at_taipei": "2026-12-06 11:27",
+        "url": "https://www.fool.com/investing/2026/12/05/i-wouldn-t-sell-vanguard-s-tech-etf-now-here-s-what-would-change-my-mind/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-fe0c588adb",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T19:46:03Z",
+      "published_at_taipei": "2026-12-09 03:46",
+      "published_at_taipei_iso": "2026-12-09T03:46:03+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "Google Launches Nano Banana 3, Taking on OpenAI and Photoshop With More Precise Image Editing",
+      "url": "https://decrypt.co/384843/google-launches-nano-banana-3-openai-photoshop",
+      "canonical_url": "https://decrypt.co/384843/google-launches-nano-banana-3-openai-photoshop",
+      "source": "Decrypt",
+      "source_id": "decrypt",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
       ],
       "sentiment_method": "rule"
     },
@@ -14866,6 +15618,49 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-8c00755ade",
+      "issue": "2026-12-08-PM",
+      "published_at_utc": "2026-12-08T19:16:03Z",
+      "published_at_taipei": "2026-12-09 03:16",
+      "published_at_taipei_iso": "2026-12-09T03:16:03+08:00",
+      "first_seen_at_utc": "2026-12-08T20:17:18Z",
+      "first_seen_at_taipei": "2026-12-09 04:17",
+      "month": "2026-12",
+      "title": "The Fed Will Decide on Interest Rates Tomorrow: Here’s What to Expect",
+      "url": "https://decrypt.co/384837/fed-decide-interest-rates-heres-what-expect",
+      "canonical_url": "https://decrypt.co/384837/fed-decide-interest-rates-heres-what-expect",
+      "source": "Decrypt",
+      "source_id": "decrypt",
+      "category": "聯準會",
+      "markets": [
+        "加密貨幣",
+        "總經"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-f539fb4c5f",
+        "issue": "2026-12-07-PM",
+        "title": "The Fed is likely to raise interest rates on Dec. 9 — here's what that means for borrowers",
+        "published_at_taipei": "2026-12-08 00:23",
+        "url": "https://www.cnbc.com/2026/12/07/fed-december-interest-rate-hike-borrowers.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -207380,372 +208175,6 @@
         "SP500"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-dbcfa92fc7",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:16:02Z",
-      "published_at_taipei": "2026-12-02 04:16",
-      "published_at_taipei_iso": "2026-12-02T04:16:02+08:00",
-      "first_seen_at_utc": "2026-12-01T20:29:50Z",
-      "first_seen_at_taipei": "2026-12-02 04:29",
-      "month": "2026-12",
-      "title": "Anthropic Found a Way to Break Cryptography. Here’s Why Nobody’s Panicking",
-      "url": "https://decrypt.co/384360/anthropic-break-cryptography-why-nobody-panicking",
-      "canonical_url": "https://decrypt.co/384360/anthropic-break-cryptography-why-nobody-panicking",
-      "source": "Decrypt",
-      "source_id": "decrypt",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261201-b519f6e7c3",
-        "issue": "2026-11-30-PM",
-        "title": "Anthropic’s Rumored Crypto Breakthrough Is Real, But Bitcoin Is Safe, Cryptographer Says",
-        "published_at_taipei": "2026-12-01 00:36",
-        "url": "https://decrypt.co/384254/anthropic-crypto-breakthrough-real-bitcoin-safe-cryptography"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-fd87932e19",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:13:44Z",
-      "published_at_taipei": "2026-12-02 04:13",
-      "published_at_taipei_iso": "2026-12-02T04:13:44+08:00",
-      "first_seen_at_utc": "2026-12-01T20:29:50Z",
-      "first_seen_at_taipei": "2026-12-02 04:29",
-      "month": "2026-12",
-      "title": "What Bitcoin Did the Month After Each of Its 5 Worst Months",
-      "url": "https://247wallst.com/investing/cryptocurrency/2026/12/01/what-bitcoin-did-the-month-after-each-of-its-5-worst-months/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/cryptocurrency/2026/12/01/what-bitcoin-did-the-month-after-each-of-its-5-worst-months?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261126-984ac1501b",
-        "issue": "2026-11-26-PM",
-        "title": "Why Is Bitcoin Dropping So Much? 5 Reasons Behind Its Worst Month Since 2022",
-        "published_at_taipei": "2026-11-26 22:43",
-        "url": "https://247wallst.com/investing/cryptocurrency/2026/11/26/why-is-bitcoin-dropping-so-much-5-reasons-behind-its-worst-month-since-2022/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-8d61f352e7",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:12:14Z",
-      "published_at_taipei": "2026-12-02 04:12",
-      "published_at_taipei_iso": "2026-12-02T04:12:14+08:00",
-      "first_seen_at_utc": "2026-12-01T20:29:50Z",
-      "first_seen_at_taipei": "2026-12-02 04:29",
-      "month": "2026-12",
-      "title": "Microsoft’s Copilot Daily Users Surge 5-Fold as Outage Hits Cloud Metric",
-      "url": "https://www.marketbeat.com/instant-alerts/event-microsofts-copilot-daily-users-surge-5-fold-as-outage-hits-cloud-metric-2026-12-01/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
-      "canonical_url": "https://marketbeat.com/instant-alerts/event-microsofts-copilot-daily-users-surge-5-fold-as-outage-hits-cloud-metric-2026-12-01?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "NAS100"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261130-e6525ec481",
-        "issue": "2026-11-30-AM",
-        "title": "Somali bank uses gold as route to loans for women",
-        "published_at_taipei": "2026-11-30 17:47",
-        "url": "https://finance.yahoo.com/small-business/articles/somali-bank-uses-gold-route-094740620.html?.tsrc=rss"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：surge",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-66e5e90f2c",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:11:00Z",
-      "published_at_taipei": "2026-12-02 04:11",
-      "published_at_taipei_iso": "2026-12-02T04:11:00+08:00",
-      "first_seen_at_utc": "2026-12-01T20:14:53Z",
-      "first_seen_at_taipei": "2026-12-02 04:14",
-      "month": "2026-12",
-      "title": "Corporate insiders are buying the dip again — and that’s a good sign for the stock market",
-      "url": "https://www.marketwatch.com/story/corporate-insiders-are-buying-the-dip-again-and-thats-a-good-sign-for-the-stock-market-84557ecf?mod=mw_rss_topstories",
-      "canonical_url": "https://marketwatch.com/story/corporate-insiders-are-buying-the-dip-again-and-thats-a-good-sign-for-the-stock-market-84557ecf?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "source_id": "marketwatch_top",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261125-100d691b1e",
-        "issue": "2026-11-24-PM",
-        "title": "Is Jensen Huang the AI 'spirit animal' who will save the stock market?",
-        "published_at_taipei": "2026-11-25 05:53",
-        "url": "https://www.usatoday.com/story/money/personal-finance/2026/11/24/what-jensen-huangs-return-to-nvidia-means-for-your-401k/92947391007/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-c2f36361cc",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:10:03Z",
-      "published_at_taipei": "2026-12-02 04:10",
-      "published_at_taipei_iso": "2026-12-02T04:10:03+08:00",
-      "first_seen_at_utc": "2026-12-01T20:14:53Z",
-      "first_seen_at_taipei": "2026-12-02 04:14",
-      "month": "2026-12",
-      "title": "聖誕行情對決Fed升息 美股在今年最後一個月怎麼走？",
-      "url": "https://news.cnyes.com/news/id/6677507",
-      "canonical_url": "https://news.cnyes.com/news/id/6677507",
-      "source": "鉅亨網（美股）",
-      "source_id": "cnyes_us_stock",
-      "category": "聯準會",
-      "markets": [
-        "美股",
-        "總經"
-      ],
-      "symbols": [
-        "NAS100",
-        "SP500"
-      ],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "重大關鍵字（升息）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -3,
-      "sentiment_reason": "命中：升息；命中：重挫",
-      "sentiment_targets": [
-        "NAS100",
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-9606838bd7",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:10:02Z",
-      "published_at_taipei": "2026-12-02 04:10",
-      "published_at_taipei_iso": "2026-12-02T04:10:02+08:00",
-      "first_seen_at_utc": "2026-12-01T20:29:50Z",
-      "first_seen_at_taipei": "2026-12-02 04:29",
-      "month": "2026-12",
-      "title": "Is Google's Rally Getting Ahead of Reality?",
-      "url": "https://www.fool.com/investing/2026/12/01/is-google-s-rally-getting-ahead-of-reality/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/01/is-google-s-rally-getting-ahead-of-reality?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261130-38800de799",
-        "issue": "2026-11-30-PM",
-        "title": "Prediction: Google’s Next Rally Is Just Getting Started",
-        "published_at_taipei": "2026-11-30 21:47",
-        "url": "https://247wallst.com/investing/2026/11/30/prediction-googles-next-rally-is-just-getting-started/?.tsrc=rss"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 2,
-      "sentiment_reason": "命中：rally",
-      "sentiment_targets": [
-        "GOOGL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-8e879e989a",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:10:00Z",
-      "published_at_taipei": "2026-12-02 04:10",
-      "published_at_taipei_iso": "2026-12-02T04:10:00+08:00",
-      "first_seen_at_utc": "2026-12-01T21:45:20Z",
-      "first_seen_at_taipei": "2026-12-02 05:45",
-      "month": "2026-12",
-      "title": "富蘭克林華美：台股5萬點要再等1年",
-      "url": "https://tw.news.yahoo.com/%E5%AF%8C%E8%98%AD%E5%85%8B%E6%9E%97%E8%8F%AF%E7%BE%8E-%E5%8F%B0%E8%82%A15%E8%90%AC%E9%BB%9E%E8%A6%81%E5%86%8D%E7%AD%891%E5%B9%B4-201000538.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E5%AF%8C%E8%98%AD%E5%85%8B%E6%9E%97%E8%8F%AF%E7%BE%8E-%E5%8F%B0%E8%82%A15%E8%90%AC%E9%BB%9E%E8%A6%81%E5%86%8D%E7%AD%891%E5%B9%B4-201000538.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-bc0bee370f",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:06:00Z",
-      "published_at_taipei": "2026-12-02 04:06",
-      "published_at_taipei_iso": "2026-12-02T04:06:00+08:00",
-      "first_seen_at_utc": "2026-12-01T20:29:50Z",
-      "first_seen_at_taipei": "2026-12-02 04:29",
-      "month": "2026-12",
-      "title": "Goldenwise Group: Nine Questions to Phunware's Board, Still No Direct Answers",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/goldenwise-group-nine-questions-phunwares-200600343.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/goldenwise-group-nine-questions-phunwares-200600343.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "NAS100"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261126-9db41095e5",
-        "issue": "2026-11-26-PM",
-        "title": "Crypto for Advisors: Four questions to ask before trusting a crypto exchange",
-        "published_at_taipei": "2026-11-26 23:42",
-        "url": "https://www.coindesk.com/coindesk-indices/2026/11/26/crypto-for-advisors-four-questions-to-ask-before-trusting-a-crypto-exchange"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-23a71acc12",
-      "issue": "2026-12-01-PM",
-      "published_at_utc": "2026-12-01T20:02:17Z",
-      "published_at_taipei": "2026-12-02 04:02",
-      "published_at_taipei_iso": "2026-12-02T04:02:17+08:00",
-      "first_seen_at_utc": "2026-12-01T20:14:53Z",
-      "first_seen_at_taipei": "2026-12-02 04:14",
-      "month": "2026-12",
-      "title": "Morgan Stanley’s Mike Wilson Says the Stock Market Correction Is Over",
-      "url": "https://247wallst.com/investing/2026/12/01/morgan-stanleys-mike-wilson-says-the-stock-market-correction-is-over/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/01/morgan-stanleys-mike-wilson-says-the-stock-market-correction-is-over?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "聯準會",
-      "markets": [
-        "美股",
-        "總經"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261201-dbedf561f0",
-        "issue": "2026-12-01-AM",
-        "title": "Bill Ackman makes bold stock market prediction for December",
-        "published_at_taipei": "2026-12-01 05:10",
-        "url": "https://www.thestreet.com/investing/stocks/bill-ackman-makes-bold-stock-market-prediction-for-december?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -207754,19 +208183,14 @@
       "month": "2026-12",
       "date": "2026-12-08",
       "half": "PM",
-      "updated_at_taipei": "2026-12-09 04:02",
-      "count": 351,
-      "star3_count": 14,
+      "updated_at_taipei": "2026-12-09 04:17",
+      "count": 361,
+      "star3_count": 15,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-        },
-        {
-          "id": "decrypt",
-          "name": "Decrypt",
-          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
