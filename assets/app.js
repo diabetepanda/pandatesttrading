@@ -4405,6 +4405,126 @@
     `;
   }
 
+  function getResearchBadgeClass(badgeText) {
+    const txt = String(badgeText || "");
+    if (txt.includes("未通過") || txt.includes("警示") || txt.includes("淘汰")) return "badge-danger";
+    if (txt.includes("待確認") || txt.includes("對照") || txt.includes("隔天") || txt.includes("注意")) return "badge-warn";
+    return "badge-ok";
+  }
+
+  function renderTradingSummaryArticleHtml(art, articleNum) {
+    if (!art || !art.id) return "";
+    const artId = String(art.id);
+    const badgeCls = getResearchBadgeClass(art.badge);
+    const cards = Array.isArray(art.highlight_cards) ? art.highlight_cards : [];
+    const sections = art.sections && typeof art.sections === "object" ? art.sections : {};
+    const tables = art.tables && typeof art.tables === "object" ? art.tables : {};
+    const disc = art.disclaimer || {};
+    const discText = disc.text || "回測過關不等於實際獲利。以下皆為歷史回測，未來可能完全不同，不構成投資建議。";
+    const ghLinks = Array.isArray(disc.github_links) && disc.github_links.length > 0
+      ? disc.github_links
+      : (art.github_report ? [{ title: "完整研究報告 (report.md)", url: art.github_report }] : []);
+
+    const cardsHtml = cards.length > 0
+      ? `<div class="lev-highlight-grid">${cards.map((c) => `
+          <div class="lev-highlight-card">
+            <div class="lev-card-label">${escapeHtml(c.label || "")}</div>
+            <div class="lev-card-value">${escapeHtml(c.value || "")}</div>
+            <div class="lev-card-desc">${escapeHtml(c.desc || "")}</div>
+          </div>
+        `).join("")}</div>`
+      : "";
+
+    const renderGenericTable = (tbl) => {
+      if (!tbl || !Array.isArray(tbl.columns) || !Array.isArray(tbl.rows)) return "";
+      const cols = tbl.columns;
+      return `
+        ${tbl.title ? `<h3>${escapeHtml(tbl.title)}</h3>` : ""}
+        ${tbl.note ? `<p class="muted text-xs" style="margin: 4px 0 8px;">${escapeHtml(tbl.note)}</p>` : ""}
+        <div class="table-wrap table-responsive">
+          <table class="data-table mobile-cards lev-table">
+            <thead>
+              <tr>${cols.map((col) => `<th>${escapeHtml(col)}</th>`).join("")}</tr>
+            </thead>
+            <tbody>
+              ${tbl.rows.map((row) => `
+                <tr>
+                  ${cols.map((col, idx) => {
+                    const cell = Array.isArray(row) ? row[idx] : row?.[col];
+                    const inner = idx === 0 ? `<strong>${escapeHtml(cell ?? "—")}</strong>` : escapeHtml(cell ?? "—");
+                    return `<td data-label="${escapeHtml(col)}">${inner}</td>`;
+                  }).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    };
+
+    const renderedTableKeys = new Set();
+    const sectionsHtml = Object.entries(sections).map(([secKey, sec]) => {
+      if (!sec || typeof sec !== "object") return "";
+      const paras = Array.isArray(sec.content) ? sec.content : [];
+      const items = Array.isArray(sec.items) ? sec.items : [];
+      const tKey = sec.table_key || (tables[secKey] ? secKey : null);
+      let tblHtml = "";
+      if (tKey && tables[tKey]) {
+        renderedTableKeys.add(tKey);
+        tblHtml = renderGenericTable(tables[tKey]);
+      }
+      return `
+        <div class="research-section">
+          ${sec.title ? `<h2>${escapeHtml(sec.title)}</h2>` : ""}
+          ${paras.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+          ${items.length > 0 ? `<ul class="research-strat-list">${items.map((it) => `<li>${escapeHtml(it)}</li>`).join("")}</ul>` : ""}
+          ${tblHtml}
+        </div>
+      `;
+    }).join("");
+
+    const remainingTablesHtml = Object.entries(tables)
+      .filter(([k]) => !renderedTableKeys.has(k))
+      .map(([, tbl]) => `<div class="research-section">${renderGenericTable(tbl)}</div>`)
+      .join("");
+
+    return `
+      <section class="card research-article" id="article-${escapeHtml(artId)}">
+        <div class="section-header article-header" onclick="toggleResearchArticle('${escapeHtml(artId)}')">
+          <div>
+            <h2>第 ${articleNum} 篇：${escapeHtml(art.title || "")}</h2>
+            <p class="subtitle">${escapeHtml(art.subtitle || "")}</p>
+          </div>
+          <div class="article-header-actions" onclick="event.stopPropagation()">
+            <span class="badge ${badgeCls}">${escapeHtml(art.badge || "研究完成")}</span>
+            <button type="button" class="btn btn-sm article-toggle-btn" id="toggle-btn-${escapeHtml(artId)}" onclick="toggleResearchArticle('${escapeHtml(artId)}')">展開閱讀</button>
+          </div>
+        </div>
+
+        <div class="article-body collapsed" id="body-${escapeHtml(artId)}">
+          <div class="prr-leverage-warn">
+            ⚠️ <strong>重要提醒：</strong>${escapeHtml(discText)}
+          </div>
+
+          <div class="callout callout-takeaway">
+            <p>💡 <strong>一句話總結論：</strong>${escapeHtml(art.takeaway || "")}</p>
+          </div>
+
+          ${cardsHtml}
+          ${sectionsHtml}
+          ${remainingTablesHtml}
+
+          <div class="research-section disclaimer-box">
+            <p>⚠️ <strong>免責聲明</strong>：${escapeHtml(discText)}</p>
+            <div class="github-links">
+              ${ghLinks.map((g) => `<a href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer" class="ext-link">🔗 ${escapeHtml(g.title)}</a>`).join("")}
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
   function renderResearchHtml(data) {
     if (!data) return '<p class="muted">深度研究資料為空。</p>';
     if (!data.articles && data.strategies_intro) {
@@ -4419,6 +4539,17 @@
     const levArt = articles.find((a) => a.id === "leverage_study") || articles[5];
     const dcaGridArt = articles.find((a) => a.id === "dca_allocation_grid") || articles[6];
     const peakRobArt = articles.find((a) => a.id === "peak_recovery_robustness") || articles[7];
+    const legacyIds = new Set([
+      "short_term",
+      "combo",
+      "exam_sensitivity",
+      "flow_signals",
+      "dca_compare",
+      "leverage_study",
+      "dca_allocation_grid",
+      "peak_recovery_robustness",
+    ]);
+    const extraArticles = articles.filter((a) => a && a.id && !legacyIds.has(a.id));
 
     return `
       <section class="card">
@@ -4519,6 +4650,18 @@
             <div class="toc-action">點擊展開閱讀 ➔</div>
           </div>
           ` : ""}
+
+          ${extraArticles.map((art, idx) => `
+          <div class="research-toc-card" onclick="scrollToResearchArticle('${escapeHtml(art.id)}')">
+            <div class="toc-card-header">
+              <span class="badge ${getResearchBadgeClass(art.badge)}">${escapeHtml(art.badge || "研究完成")}</span>
+              <span class="toc-num">第 ${9 + idx} 篇</span>
+            </div>
+            <h3 class="toc-title">${escapeHtml(art.title || "")}</h3>
+            <p class="toc-takeaway">${escapeHtml(art.takeaway || "")}</p>
+            <div class="toc-action">點擊展開閱讀 ➔</div>
+          </div>
+          `).join("")}
         </div>
       </section>
 
@@ -4545,6 +4688,7 @@
       ${renderLeverageStudyArticleHtml(levArt)}
       ${renderDcaAllocationGridArticleHtml(dcaGridArt)}
       ${renderPeakRecoveryRobustnessArticleHtml(peakRobArt)}
+      ${extraArticles.map((art, idx) => renderTradingSummaryArticleHtml(art, 9 + idx)).join("")}
     `;
   }
 
@@ -5398,6 +5542,7 @@
       if (targetArt === "leverage-study" || targetArt === "leverage_study") targetArt = "leverage_study";
       if (targetArt === "dca-allocation-grid" || targetArt === "dca_allocation_grid") targetArt = "dca_allocation_grid";
       if (targetArt === "peak-recovery-robustness" || targetArt === "peak_recovery_robustness") targetArt = "peak_recovery_robustness";
+      if (targetArt && targetArt.startsWith("ts-")) targetArt = targetArt.replace(/-/g, "_");
       pendingResearchArticleId = targetArt;
       document.getElementById("view-research")?.classList.remove("hidden");
       document.querySelector('.nav-link[data-route="research"]')?.classList.add("active");

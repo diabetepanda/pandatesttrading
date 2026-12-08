@@ -2188,6 +2188,49 @@ def build_research_dict() -> dict:
         },
     }
 
+    trading_summary_ids = [
+        "ts_short_term_summary",
+        "ts_passing_list",
+        "ts_v2x_validation",
+        "ts_strategy_vs_dca",
+        "ts_leverage_smallcap",
+    ]
+    trading_summary_articles = []
+    ts_base_dir = repo_root / "research" / "trading_summary_2026_12"
+    for ts_id in trading_summary_ids:
+        ts_path = ts_base_dir / ts_id / "data.json"
+        ts_raw = json.loads(ts_path.read_text(encoding="utf-8"))
+        ts_cards = [
+            {
+                "label": c["label"],
+                "value": c["value"],
+                "desc": c["desc"],
+            }
+            for c in ts_raw.get("highlight_cards", [])
+        ]
+        trading_summary_articles.append({
+            "id": ts_raw["id"],
+            "slug": ts_raw["slug"],
+            "title": ts_raw["title"],
+            "subtitle": ts_raw["subtitle"],
+            "takeaway": ts_raw["takeaway"],
+            "badge": ts_raw["badge"],
+            "updated_at": ts_raw.get("updated_at", "2026-12"),
+            "github_report": ts_raw["github_report"],
+            "highlight_cards": ts_cards,
+            "sections": ts_raw.get("sections", {}),
+            "tables": ts_raw.get("tables", {}),
+            "disclaimer": ts_raw.get("disclaimer", {
+                "text": "回測過關不等於實際獲利。以下皆為歷史回測，未來可能完全不同，不構成投資建議。",
+                "github_links": [
+                    {
+                        "title": f"完整研究報告 ({ts_id}/report.md)",
+                        "url": ts_raw["github_report"],
+                    }
+                ],
+            }),
+        })
+
     full_payload = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "title": "深度研究 (In-Depth Research)",
@@ -2202,6 +2245,7 @@ def build_research_dict() -> dict:
             article_leverage,
             article_dca_grid,
             article_peak_recovery_robustness,
+            *trading_summary_articles,
         ],
     }
     return full_payload

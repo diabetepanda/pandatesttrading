@@ -714,8 +714,8 @@ def test_in_depth_research_json_and_rendering() -> None:
     root = Path(__file__).resolve().parent.parent
     data = build_research_dict()
 
-    # 1. Articles structure validation (Chronological order: short_term -> combo -> exam_sensitivity -> flow_signals -> dca_compare -> leverage_study -> dca_allocation_grid -> peak_recovery_robustness)
-    assert len(data["articles"]) == 8
+    # 1. Articles structure validation (8 existing articles + 5 trading_summary_2026_12 articles = 13)
+    assert len(data["articles"]) == 13
     art1, art2, art3, art4, art5, art6, art7, art8 = (
         data["articles"][0],
         data["articles"][1],
@@ -898,11 +898,26 @@ def test_in_depth_research_json_and_rendering() -> None:
     assert len(art8["loopholes_section"]["cards"]) == 8
     assert len(art8["final_recommendation_card"]["items"]) == 6
 
+    # Articles 9-13: trading_summary_2026_12
+    ts_expected_ids = [
+        "ts_short_term_summary",
+        "ts_passing_list",
+        "ts_v2x_validation",
+        "ts_strategy_vs_dca",
+        "ts_leverage_smallcap",
+    ]
+    assert [a["id"] for a in data["articles"][8:]] == ts_expected_ids
+    for ts_art in data["articles"][8:]:
+        assert ts_art["updated_at"] == "2026-12"
+        assert "回測過關不等於實際獲利" in ts_art["disclaimer"]["text"]
+        ts_str = json.dumps(ts_art, ensure_ascii=False)
+        assert "海妖" not in ts_str
+
     # Files existence (single canonical data/research.json; legacy copies removed)
     data_json_path = root / "data" / "research.json"
     assert data_json_path.exists()
     persisted_json = json.loads(data_json_path.read_text(encoding="utf-8"))
-    assert len(persisted_json["articles"]) == 8
+    assert len(persisted_json["articles"]) == 13
     assert not (root / "assets" / "research.json").exists()
     assert not (root / "data" / "contest_research.json").exists()
     assert not (root / "assets" / "contest_research.json").exists()
@@ -1162,6 +1177,25 @@ def test_in_depth_research_json_and_rendering() -> None:
         u.applyRoute();
         window.location.hash = '#/research/peak_recovery_robustness';
         u.applyRoute();
+
+        // Verify Articles 9-13 rendered in TOC and body (collapsed by default)
+        for (const tsId of ['ts_short_term_summary', 'ts_passing_list', 'ts_v2x_validation', 'ts_strategy_vs_dca', 'ts_leverage_smallcap']) {{
+          if (!html.includes("scrollToResearchArticle('" + tsId + "')")) {{
+            throw new Error('renderResearchHtml missing TOC card for ' + tsId);
+          }}
+          if (!html.includes('id="article-' + tsId + '"')) {{
+            throw new Error('renderResearchHtml missing section for ' + tsId);
+          }}
+          if (!html.includes('id="body-' + tsId + '"')) {{
+            throw new Error('renderResearchHtml missing body for ' + tsId);
+          }}
+        }}
+        if (!html.includes('第 9 篇') || !html.includes('第 13 篇')) {{
+          throw new Error('renderResearchHtml missing 第 9 篇 .. 第 13 篇 markers');
+        }}
+        if (!html.includes('我們沒找到穩定賺錢的短線策略')) {{
+          throw new Error('renderResearchHtml missing Article 9 conclusion');
+        }}
     """
     with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
         tf.write(script)

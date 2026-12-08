@@ -1,0 +1,259 @@
+{
+  "id": "ts_short_term_summary",
+  "slug": "ts-short-term-summary",
+  "title": "短線技術策略回測總結：我們沒找到穩定賺錢的短線策略",
+  "subtitle": "統整 Keltner 4H、Dual Thrust SOL 1H、bt52、bt66（65 格）、bt67（38 格）與 ag_bt74（105 格）的淘汰原因與未測清單",
+  "takeaway": "我們沒找到穩定賺錢的短線策略。扣掉真實手續費、滑價與資金費率，再做「拿掉最賺 5 筆（ex5）」與「換 K 線切法」檢查後，短線與多數技術策略全數未過關。",
+  "badge": "全部未通過",
+  "badge_variant": "danger",
+  "updated_at": "2026-12",
+  "github_report": "https://github.com/diabetepanda/pandatesttrading/blob/main/research/trading_summary_2026_12/ts_short_term_summary/report.md",
+  "disclaimer_text": "回測過關不等於實際獲利。以下皆為歷史回測，未來可能完全不同，不構成投資建議。",
+  "highlight_cards": [
+    {
+      "label": "Keltner 4H / DT SOL 1H",
+      "value": "0 過關（ex5 < 1）",
+      "desc": "ETH 4H ex5 0.861/0.725、BTC 4H ex5 0.734/0.359、SOL 1H ex5 0.923/0.765，拿掉最賺 5 筆全變虧錢",
+      "source": "~/bt_work/teammate_bt69/report.txt"
+    },
+    {
+      "label": "bt66 加密另類與季節性",
+      "value": "0 / 65 留存",
+      "desc": "65 格中留 0、觀察 23、淘汰 42；資金費被軋空、OI 背離與季節性筆數不足",
+      "source": "~/bt_work/teammate_bt66/report.txt"
+    },
+    {
+      "label": "bt67 傳統主動波段",
+      "value": "0 / 38 留存",
+      "desc": "正式進場 14 格全未過（留 0、觀察 2、淘汰 12）；海龜、回檔、擠壓、跳空皆不達標",
+      "source": "~/bt_work/teammate_bt67/report.txt"
+    },
+    {
+      "label": "ag_bt74 六大方向",
+      "value": "0 / 105 過關",
+      "desc": "A–E 共 105 實測格全滅；F 信用利差僅 3 年免費資料，標為「資料不足、沒測」",
+      "source": "~/bt_work/ag_bt74/report.txt"
+    }
+  ],
+  "metrics": {
+    "keltner_eth_4h": {
+      "pf_is": { "value": 1.564, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "pf_oos": { "value": 2.027, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "n_is": { "value": 104, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "n_oos": { "value": 43, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "ex5_is": { "value": 0.861, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "ex5_oos": { "value": 0.725, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "s10_is": { "value": 1.401, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "s10_oos": { "value": 1.86, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "ann_1x_pct": { "value": 8.16, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "mdd_1x_pct": { "value": 6.58, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "offsets_passed": { "value": "0/4", "source": "~/bt_work/teammate_bt69/report.txt" }
+    },
+    "keltner_btc_4h": {
+      "pf_is": { "value": 1.681, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "pf_oos": { "value": 1.675, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "n_is": { "value": 99, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "n_oos": { "value": 43, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "ex5_is": { "value": 0.734, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "ex5_oos": { "value": 0.359, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "s10_is": { "value": 1.528, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "s10_oos": { "value": 1.505, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "ann_1x_pct": { "value": 9.58, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "mdd_1x_pct": { "value": 14.58, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "o2_oos_10bp_pf": { "value": 0.904, "source": "~/bt_work/teammate_bt69/tables69.txt" },
+      "offsets_passed": { "value": "0/4", "source": "~/bt_work/teammate_bt69/report.txt" }
+    },
+    "dt_sol_1h": {
+      "pf_is": { "value": 1.786, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "pf_oos": { "value": 1.765, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "n_is": { "value": 247, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "n_oos": { "value": 117, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "ex5_is": { "value": 0.923, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "ex5_oos": { "value": 0.765, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "s10_is": { "value": 1.579, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "s10_oos": { "value": 1.448, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "ann_1x_pct": { "value": 31.06, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "mdd_1x_pct": { "value": 21.83, "source": "~/bt_work/teammate_bt69/report.txt" },
+      "offsets_passed": { "value": "0/6", "source": "~/bt_work/teammate_bt69/report.txt" }
+    },
+    "bt52_s2": {
+      "pf_is": { "value": 1.11, "source": "~/bt_work/teammate_bt52/report.txt" },
+      "pf_oos": { "value": 0.997, "source": "~/bt_work/teammate_bt52/report.txt" },
+      "n_is": { "value": 2794, "source": "~/bt_work/teammate_bt52/report.txt" },
+      "n_oos": { "value": 1224, "source": "~/bt_work/teammate_bt52/report.txt" },
+      "oos_ann_pct": { "value": -0.75, "source": "~/bt_work/teammate_bt52/report.txt" },
+      "oos_mdd_pct": { "value": 69.36, "source": "~/bt_work/teammate_bt52/report.txt" },
+      "ex5_oos": { "value": 0.913, "source": "~/bt_work/teammate_bt52/report.txt" }
+    },
+    "bt66_summary": {
+      "total_cells": { "value": 65, "source": "~/bt_work/teammate_bt66/report.txt" },
+      "kept": { "value": 0, "source": "~/bt_work/teammate_bt66/report.txt" },
+      "watch": { "value": 23, "source": "~/bt_work/teammate_bt66/report.txt" },
+      "eliminated": { "value": 42, "source": "~/bt_work/teammate_bt66/report.txt" },
+      "delisted_perps": { "value": 167, "source": "~/bt_work/teammate_bt66/report.txt" },
+      "total_perps": { "value": 455, "source": "~/bt_work/teammate_bt66/report.txt" }
+    },
+    "bt67_summary": {
+      "daily_cells_total": { "value": 38, "source": "~/bt_work/teammate_bt67/report.txt" },
+      "official_entry_cells": { "value": 14, "source": "~/bt_work/teammate_bt67/report.txt" },
+      "kept": { "value": 0, "source": "~/bt_work/teammate_bt67/report.txt" },
+      "watch": { "value": 9, "source": "~/bt_work/teammate_bt67/report.txt" },
+      "eliminated": { "value": 29, "source": "~/bt_work/teammate_bt67/report.txt" },
+      "intraday_watch_only": { "value": 17, "source": "~/bt_work/teammate_bt67/report.txt" }
+    },
+    "bt68_migration": {
+      "coins_tested": { "value": 20, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "backtests_total": { "value": 400, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "keltner_passed": { "value": 0, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "dt_passed": { "value": 0, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "keltner_oos_ex5_median": { "value": 0.25, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "dt_oos_ex5_median": { "value": 0.35, "source": "~/bt_work/teammate_bt68/report.txt" }
+    },
+    "ag_bt74_summary": {
+      "tested_cells": { "value": 105, "source": "~/bt_work/ag_bt74/report.txt" },
+      "passed_cells": { "value": 0, "source": "~/bt_work/ag_bt74/report.txt" },
+      "fred_oas_rows": { "value": 784, "source": "~/bt_work/ag_bt74/report.txt" }
+    }
+  },
+  "sections": {
+    "standards": {
+      "title": "一、我們怎麼考短線策略？（白話過關門檻）",
+      "content": [
+        "回測最容易掉進「拿過去的答案湊出好看數字」的陷阱。為了防止自欺欺人，各批次都設了嚴格關卡：不只看總報酬，還要拆成「樣本內（IS，舊資料）」與「樣本外（OOS，假裝沒看過的新資料）」兩段一起驗。",
+        "舊嚴格標準（bt52 / bt66 / bt67）要求兩段獲利因子（PF，賺的總額 ÷ 賠的總額）都要大於 1.3、各自至少 40 筆交易、把滑價加重到每邊 10bp（0.10%）後兩段 PF 仍大於 1.3，並檢查「拿掉最賺 5 筆（ex5）」後是否還會賺錢，以及換不同 K 線起點（偏移）會不會立刻失效。",
+        "2026-12-01 新標準（bt68 / bt69 / ag_bt74）將兩段 PF 門檻定為 > 1.15（ag_bt74 要求各段 ≥ 30 筆），並把「10bp 滑價壓力」與「拿掉最賺 5 筆（ex5）PF > 1」正式列為硬條件，同時要求偏移或相鄰參數嚴格過半。"
+      ]
+    },
+    "results_overview": {
+      "title": "二、五大類短線與技術策略回測結果",
+      "content": [
+        "下表整理所有已實測之短線與主動技術策略批次。每一批都清楚列出採用的標準、通過數量與實際淘汰原因："
+      ],
+      "table_key": "short_term_summary"
+    },
+    "why_eliminated": {
+      "title": "三、為什麼這麼多短線策略都被淘汰？（四大共同死因）",
+      "items": [
+        "拿掉最賺 5 筆就虧錢（ex5 < 1）：Keltner BTC/ETH 4H、Dual Thrust SOL 1H 表面上 PF 都有 1.56～2.03，但只要刪掉最賺的 5 筆大單，IS 與 OOS 的 PF 全掉到 1 以下（最低僅 0.359），說明平常其實在虧錢、全靠少數幾次極端行情撐場。",
+        "對切 K 線時間太敏感（切法敏感）：例如 Keltner BTC 4H，4 種 4H 偏移的年化在 5.86%～9.58% 之間劇烈變動（HANDOFF.md 另記 OOS 年化在 0.8%～10.3% 飄移），把起點移 2 小時後樣本外 10bp PF 直接掉到 0.904。",
+        "樣本外筆數太少：bt66 的 OI 背離多頭（OOS 25～26 筆）、黃金季節性（OOS 12 筆），以及 ag_bt74 的美國殖利率曲線（24 格 OOS 全部遠低於 30 筆，多在 1～18 筆）與高門檻 VIX，交易次數太少根本無法證明不是運氣。",
+        "高頻成本與產品耗損吃光利潤：bt52 的 S2 4H 突破共跑 4,018 筆，光手續費（18,601.36）與資金費率（-8,029.42）就把獲利磨平；ag_bt74 的 VIXY 則長期承受期貨正價差耗損，樣本外 PF 多數不到 0.6。"
+      ]
+    },
+    "not_tested_data": {
+      "title": "四、資料不足、沒測的點子（不是「測了不過」）",
+      "content": [
+        "有些方向因為免費公開資料不完整，我們選擇直接標記「資料不足、沒測」，不編造資料，也不把它們算成「測了不過」："
+      ],
+      "table_key": "not_tested_list"
+    },
+    "conclusion": {
+      "title": "五、總結論",
+      "content": [
+        "綜合上述數百組嚴格回測與換幣遷移檢驗，結論非常明確：我們沒找到穩定賺錢的短線策略。",
+        "如果連歷史回測扣完真實成本、拿掉最賺 5 筆都站不住腳，實盤只會面臨更嚴重的滑價與心理壓力。因此我們選擇誠實公開所有失敗紀錄，不把未過關的短線策略硬推上線。"
+      ]
+    }
+  },
+  "tables": {
+    "short_term_summary": {
+      "title": "短線與技術策略回測總表",
+      "note": "來源：~/bt_work/teammate_bt52、bt66、bt67、bt68、bt69、ag_bt74 之 report.txt 與 HANDOFF.md",
+      "columns": ["類別／批次", "測了什麼", "檢驗標準", "通過數", "淘汰關鍵原因"],
+      "rows": [
+        [
+          "Keltner 4H（BTC / ETH）",
+          "BTC、ETH 永續 4H 通道突破（2022-03 起）",
+          "2026-12-01 新標準（PF>1.15、10bp>1、ex5>1、偏移過半）",
+          "0 / 2（偏移皆 0/4）",
+          "ETH ex5 0.861/0.725、BTC ex5 0.734/0.359（全 <1）；BTC 切法敏感，o2 偏移 OOS 10bp PF 掉至 0.904"
+        ],
+        [
+          "Dual Thrust SOL 1H",
+          "SOL 永續 1H 突破（2022-03 起）＋ bt68 20 幣遷移（400 次回測）",
+          "2026-12-01 新標準（6 種日界偏移、ex5>1）",
+          "0 / 1（偏移 0/6；20 幣遷移 0/20）",
+          "SOL 表面年化 31.06%，但 ex5 僅 0.923/0.765（<1）；搬到前 20 幣 OOS ex5 中位數僅 0.35（Keltner 0.25）"
+        ],
+        [
+          "Signal Desk 舊短線（bt52）",
+          "S2（4H 突破）與 S3（日線 RSI3<10）加密版重測",
+          "舊嚴格標準（PF>1.3、n≥40、10bp>1.3）",
+          "0 / 2",
+          "S2 樣本外年化 -0.75%、MDD 69.36%、PF 0.997，手續費與資金費吃光利潤；S3 樣本內 PF 0.616 直接虧損"
+        ],
+        [
+          "bt66（65 個點子）",
+          "資金費橫截面、新幣做空、短期反轉、低波動、OI 背離、BTC/山寨、季節性（FA–FG）",
+          "舊嚴格標準（PF>1.3、n≥40、10bp>1.3）",
+          "0 / 65（觀察 23、淘汰 42）",
+          "資金費被軋空、OI 背離做空全虧（做多 OOS 僅 25–26 筆）、季節性筆數不足；新幣做空 IS 1.25 未過 1.3 且 167/455 永續已下架"
+        ],
+        [
+          "bt67（傳統主動波段）",
+          "海龜、肯特納、V2X 日線、均線回檔、布林擠壓、跳空反向（38 日線格＋17 小時格）",
+          "舊嚴格標準（不挑偏移、ex5>1.3、只做多須贏持有）",
+          "0 / 38（正式進場 0/14）",
+          "海龜／回檔／擠壓／跳空扣成本皆不過；延後進場屬挑偏移且 OOS Sharpe 0.76 輸買進持有 1.02；1H/4H 無樣本內"
+        ],
+        [
+          "ag_bt74（六大方向）",
+          "VIX 曲線（27）、COT 商品（27）、G10 匯率動能（9）、VIX 匯率開關（18）、殖利率曲線（24）",
+          "新標準（PF>1.15、n≥30、10bp 或 ex5>1、相鄰過半）",
+          "0 / 105（F 組未測）",
+          "VIXY 正價差耗損、COT 反向接刀大虧、匯率動能 OOS 失效、殖利率曲線 24 格筆數全遠低於 30 筆"
+        ]
+      ]
+    },
+    "not_tested_list": {
+      "title": "資料不足、未實際測試的點子清單",
+      "note": "以下項目皆因免費公開歷史資料缺漏而停止測試，狀態為「資料不足、沒測」，非「測了不過」。",
+      "columns": ["點子方向", "缺什麼資料", "狀態", "來源檔案"],
+      "rows": [
+        [
+          "期貨時間序列動能、商品曲線 carry、商品期貨 COT（排除金銀）",
+          "免費公開來源（Yahoo）沒有已到期的歷史個別期貨合約，無法做無前視偏誤的真實換月",
+          "資料不足、沒測",
+          "~/bt_work/HANDOFF.md"
+        ],
+        [
+          "美國高收益信用利差風險開關（ag_bt74 方向 F）",
+          "FRED 公開免金鑰 BAMLH0A0HYM2 受授權限制僅回傳近 3 年（2023-12～2026-11，784 筆），無樣本內資料",
+          "資料不足、沒測",
+          "~/bt_work/ag_bt74/report.txt"
+        ],
+        [
+          "NQ/GC 期貨 30 分鐘開盤區間、BTC 15 分鐘趨勢回檔",
+          "Yahoo 免費 15m/30m 歷史僅約 60 天，本機資料庫亦無 15m/30m K 線",
+          "資料不足、沒測",
+          "~/bt_work/teammate_bt69/report.txt"
+        ],
+        [
+          "OKX 黃金永續（XAU）短線策略",
+          "合約資料自 2025-04-09 才開始，切不出完整的樣本內（IS）與樣本外（OOS）",
+          "資料不足、沒測",
+          "~/bt_work/teammate_bt69/report.txt"
+        ],
+        [
+          "總經事件發布交易（美債標售、EIA、非農、CPI、除息等 7 方向）",
+          "缺乏官方歷史盤後發布時間戳與事前預期值，無法排除偷看未來",
+          "資料不足、沒測（0/7）",
+          "~/bt_work/HANDOFF.md"
+        ]
+      ]
+    }
+  },
+  "disclaimer": {
+    "text": "回測過關不等於實際獲利。以下皆為歷史回測，未來可能完全不同，不構成投資建議。",
+    "github_links": [
+      {
+        "title": "完整研究報告（ts_short_term_summary/report.md）",
+        "url": "https://github.com/diabetepanda/pandatesttrading/blob/main/research/trading_summary_2026_12/ts_short_term_summary/report.md"
+      },
+      {
+        "title": "數字核對與待確認清單（CHECKLIST.md）",
+        "url": "https://github.com/diabetepanda/pandatesttrading/blob/main/research/trading_summary_2026_12/CHECKLIST.md"
+      }
+    ]
+  }
+}

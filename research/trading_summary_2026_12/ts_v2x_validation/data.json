@@ -1,0 +1,179 @@
+{
+  "id": "ts_v2x_validation",
+  "slug": "ts-v2x-validation",
+  "title": "V2X + 黃金白銀的嚴格驗證過程",
+  "subtitle": "完整拆解 V2X+GC/SI 交易規則、過關與未過關項目、ag_bt80 作廢原因、獨立審查限制與 ag_bt83 換幣結果",
+  "takeaway": "V2X+GC/SI 在獨立重現、防偷看未來手算、4 組偏移、去最賺年、換月修正與 ag_bt83 Binance 24 檔換幣皆過關；但它曾在 2022–2023 連虧兩年、OKX 冷門幣 7/20 未過半、GC/SI 單袖子 ex5 不過，且存在存活者偏差與重複看樣本外，回測數字可能偏高。",
+  "badge": "多輪驗證完成",
+  "badge_variant": "ok",
+  "updated_at": "2026-12",
+  "github_report": "https://github.com/diabetepanda/pandatesttrading/blob/main/research/trading_summary_2026_12/ts_v2x_validation/report.md",
+  "disclaimer_text": "回測過關不等於實際獲利。以下皆為歷史回測，未來可能完全不同，不構成投資建議。",
+  "highlight_cards": [
+    {
+      "label": "官方窗 1x / 3x 年化",
+      "value": "13.57% / 35.36%",
+      "desc": "MDD 12.30% / 34.51%；官方窗 1,107 筆（全期 2,124 筆），PF IS 1.861 / OOS 2.834",
+      "source": "~/bt_work/teammate_bt68/report.txt"
+    },
+    {
+      "label": "獨立重現與防偷看手算",
+      "value": "2,124 筆誤差 0.0",
+      "desc": "ag_bt81 從頭重跑 PnL 誤差 0.0，抽 3 筆原始資料手算誤差 0.00%",
+      "source": "~/bt_work/ag_bt81/REPORT.md"
+    },
+    {
+      "label": "換幣驗證（OKX vs Binance）",
+      "value": "7/20 不過｜12/24 過",
+      "desc": "OKX 冷門幣 ag_bt82 僅 7/20 未過半；Binance 流動性老幣 ag_bt83 單檔 12/24 壓線、幣池全過",
+      "source": "~/bt_work/ag_bt83/REPORT.md"
+    },
+    {
+      "label": "連虧與資料偏差提醒",
+      "value": "2022–2023 連虧",
+      "desc": "官方窗 2022 -1.52%、2023 -1.88%；另有存活者偏差與重複看 OOS 問題，數字可能偏高",
+      "source": "~/bt_work/ag_bt81/REPORT.md"
+    }
+  ],
+  "metrics": {
+    "bt68_official": {
+      "total_trades_all": { "value": 2124, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "v2x_trades_all": { "value": 1923, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "gcsi_trades_all": { "value": 201, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "official_n_is": { "value": 669, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "official_n_oos": { "value": 438, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "pf_is": { "value": 1.861, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "pf_oos": { "value": 2.834, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "s10_is": { "value": 1.749, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "s10_oos": { "value": 2.658, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "ex5_is": { "value": 1.268, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "ex5_oos": { "value": 2.249, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "gcsi_alone_ex5_is": { "value": 0.895, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "gcsi_alone_n_oos": { "value": 10, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "v2x_alone_ex5_is": { "value": 1.172, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "v2x_alone_ex5_oos": { "value": 2.317, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "ann_1x_pct": { "value": 13.57, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "mdd_1x_pct": { "value": 12.3, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "ann_2x_pct": { "value": 25.57, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "mdd_2x_pct": { "value": 23.71, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "ann_3x_pct": { "value": 35.36, "source": "~/bt_work/teammate_bt68/report.txt" },
+      "mdd_3x_pct": { "value": 34.51, "source": "~/bt_work/teammate_bt68/report.txt" }
+    },
+    "ag_bt81_yearly": {
+      "y2022_ret_pct": { "value": -1.52, "source": "~/bt_work/ag_bt81/REPORT.md" },
+      "y2023_ret_pct": { "value": -1.88, "source": "~/bt_work/ag_bt81/REPORT.md" },
+      "y2024_ret_pct": { "value": 34.29, "source": "~/bt_work/ag_bt81/REPORT.md" },
+      "y2025_ret_pct": { "value": 19.83, "source": "~/bt_work/ag_bt81/REPORT.md" },
+      "y2026_ret_pct": { "value": 17.73, "source": "~/bt_work/ag_bt81/REPORT.md" },
+      "ex_best_year_pf": { "value": 1.8451, "source": "~/bt_work/ag_bt81/REPORT.md" }
+    },
+    "ag_bt82_validation": {
+      "swap_single_pass": { "value": "7/20", "source": "~/bt_work/ag_bt82/REPORT.md" },
+      "swap_pool_is_ex5": { "value": 0.8691, "source": "~/bt_work/ag_bt82/REPORT.md" },
+      "rollover_pf_is_after": { "value": 1.8469, "source": "~/bt_work/ag_bt82/REPORT.md" },
+      "rollover_pf_oos_after": { "value": 2.8226, "source": "~/bt_work/ag_bt82/REPORT.md" }
+    },
+    "ag_bt83_binance": {
+      "single_pass": { "value": "12/24", "source": "~/bt_work/ag_bt83/REPORT.md" },
+      "pool_pf_is": { "value": 1.9609, "source": "~/bt_work/ag_bt83/REPORT.md" },
+      "pool_pf_oos": { "value": 3.1588, "source": "~/bt_work/ag_bt83/REPORT.md" },
+      "pool_10bp_engine_is": { "value": 1.8778, "source": "~/bt_work/ag_bt83/REPORT.md" },
+      "pool_10bp_engine_oos": { "value": 3.0115, "source": "~/bt_work/ag_bt83/REPORT.md" },
+      "pool_ex5_is": { "value": 1.3143, "source": "~/bt_work/ag_bt83/REPORT.md" },
+      "pool_ex5_oos": { "value": 2.6125, "source": "~/bt_work/ag_bt83/REPORT.md" },
+      "pool_ann_pct": { "value": 10.0, "source": "~/bt_work/ag_bt83/REPORT.md" },
+      "pool_mdd_pct": { "value": 10.26, "source": "~/bt_work/ag_bt83/REPORT.md" }
+    }
+  },
+  "sections": {
+    "rules": {
+      "title": "一、V2X + 黃金白銀怎麼運作？（白話規則）",
+      "content": [
+        "這是一個把「加密貨幣趨勢突破」與「黃金白銀期貨突破」放在一起的組合。兩個子部位各自獨立模擬、不共用保證金，最後把兩邊每日報酬率直接相加（來源：teammate_bt68/v2x68.py、teammate_bt43/lib42.py）。"
+      ],
+      "items": [
+        "加密貨幣 V2X（12H 只做多）：把 12H K 線分成 UTC 00/12、04/16、08/20 三組切法同時跑（合奏），避免運氣押在單一切法。",
+        "進場訊號：中軸 EMA15，上軌 = 中軸 + 2.0 × ATR20；收盤突破上軌時，在下一根 12H 開盤買進。",
+        "三道濾網：已收盤 BTC 日線在 EMA150 之上、最近一筆資金費率 ≤ 0.05%；山寨幣（非 BTC/ETH）另要求 ETH/BTC 日線在 EMA50 之上。",
+        "停損與出場：初始停損 2.5 × ATR14（設為 1R）；盤中碰過 +1R 後停損立刻移到進場價 × 1.0014（保本）；收盤跌破中軸 EMA15，或滿 10 根 12H 收盤未達 +1R 即時間停損出場。",
+        "倉位與幣池：每子倉風險 0.5% ÷ 3、總槓桿上限 1.5x；40 幣池取過去 30 天成交額前 30 名；成本 taker 0.05%/邊 + 1bp + 真實資金費率。",
+        "黃金／白銀子部位：使用 GC=F、SI=F 日線，每筆風險 0.5%、槓桿上限 1.5x、成本 0.025%/邊 + 1bp。"
+      ]
+    },
+    "bt68_baseline": {
+      "title": "二、最新定案績效（teammate_bt68 官方窗 2022-03 起）",
+      "content": [
+        "全期（2020-05 起）共 2,124 筆交易（V2X 1,923 筆、GC/SI 201 筆）；扣除 2022-02-28 以前缺資金費率區間後，官方窗（2022-03-01 ～ 2026-11-30）共 1,107 筆（IS 669 / OOS 438），IS/OOS PF 為 1.861 / 2.834，10bp 壓測 1.749 / 2.658，ex5 1.268 / 2.249，4 組偏移全過。"
+      ],
+      "table_key": "v2x_leverage_table"
+    },
+    "validation_gates": {
+      "title": "三、過了哪些關？哪些關沒過或作廢？",
+      "content": [
+        "我們對 V2X + GC/SI 做了多輪獨立拆解，把過關、未過關與作廢項目全部照實列出："
+      ],
+      "table_key": "validation_summary_table"
+    },
+    "independent_audit": {
+      "title": "四、獨立審查發現的問題與限制（為何數字可能偏高）",
+      "content": [
+        "在程式計算面上，ag_bt81 已從頭重現 2,124 筆交易（PnL 誤差 0.0，IS/OOS PF 誤差 < 0.03%）並完成 3 筆原始資料手算（誤差 0.00%）。至於先前審查筆記中提及的「S2 BTC 4H 265 筆全部吻合」與「V2x 最終權益差 0.0015%」，本次唯讀原始檔案中查無出處，故標示為「待確認」並記錄於 CHECKLIST.md。",
+        "即使計算沒錯，以下四個結構性偏差仍可能讓歷史回測數字看起來比真實未來更樂觀："
+      ],
+      "items": [
+        "2022-02-28 以前沒有真實資金費率：資料庫從 2022-02-28 才開始記錄 OKX 資金費率，所以 2020-05 參考長窗沒扣掉前兩年的資金費率。",
+        "早期日線驗證引擎只扣 1/3 資金費率：strategy-verifier 早期日線引擎每日只結算 1 次，少算了加密永續每日 3 次（每 8 小時結算）中其餘 2/3 的成本。",
+        "樣本外期間被重複用來挑策略：2025-06-27 後的 OOS 期間在多輪研究中被反覆檢查，存在資料窺探效應。",
+        "倖存者偏差：固定 40 幣池（以及 ag_bt83 的 Binance 24 檔）都是用今天的眼光挑出還活著的合約，歷史上歸零或下架的幣（如 LUNA、FTT）沒有包含在內。"
+      ]
+    },
+    "ag_bt83_result": {
+      "title": "五、最新換幣驗證：ag_bt83（Binance 24 檔）完整結果",
+      "content": [
+        "由於 ag_bt82 在 OKX 換幣被迫用到排名第 204～362 名的冷門小幣而未過關（7/20），ag_bt83 改從 Binance 篩出 24 檔「不在 C40、早於 2022-03-01 上市、流動性較高」的 USDT 永續（官方窗 4H K 棒與資金費率全數 0 缺漏），規則參數一字不改重跑：",
+        "結果：單檔雙段 PF > 1 共 12 / 24 檔（50.0%），剛好壓過一半門檻（但餘裕薄，例如 QTUMUSDT IS PF 僅 1.0280）；24 檔幣池整體則全面過關——IS 444 筆 PF 1.9609（10bp 引擎重跑 1.8778、ex5 1.3143），OOS 319 筆 PF 3.1588（10bp 重跑 3.0115、ex5 2.6125），1bp 全期年化 +10.00%、MDD 10.26%。這證明 V2X 需要一定流動性的多幣分散才能發揮，單壓冷門小幣行不通。"
+      ]
+    }
+  },
+  "tables": {
+    "v2x_leverage_table": {
+      "title": "V2X + GC/SI 官方窗（2022-03 起）不同槓桿定案數字",
+      "note": "來源：~/bt_work/teammate_bt68/report.txt、~/bt_work/ag_bt81/results/task_leverage.json。最差單日未槓桿為 -7.22%（2025-07-23）。",
+      "columns": ["槓桿", "年化報酬", "最大回撤 (MDD)", "最低淨值", "Calmar 比率", "最差單日 × 槓桿", "備註"],
+      "rows": [
+        ["1x", "13.57%", "12.30%", "0.9423", "1.1032", "-7.22%", "ag_bt81 按 Calmar 最高選出"],
+        ["2x", "25.57%", "23.71%", "0.8827", "1.0782", "-14.44%", "安全過關，Calmar 略降"],
+        ["3x", "35.36%", "34.51%", "0.8219", "1.0244", "-21.66%", "bt68 按年化最高建議"]
+      ]
+    },
+    "validation_summary_table": {
+      "title": "V2X + GC/SI 嚴格驗證關卡總表",
+      "note": "來源：~/bt_work/teammate_bt68/report.txt、ag_bt80/replay_v2x_gcsi.py、ag_bt81/REPORT.md、ag_bt82/REPORT.md、ag_bt83/REPORT.md",
+      "columns": ["關卡項目", "判定", "實測數字與說明"],
+      "rows": [
+        ["從頭重現（ag_bt81 A）", "過關", "2,124 筆全吻合，PnL 最大誤差 0.0；官方窗 PF IS 1.8614 / OOS 2.8337（差 < 0.03%）"],
+        ["防偷看未來手算（ag_bt81 B）", "過關", "抽查 BTC、NEAR、SI=F 三筆原始資料手算，誤差 0.00%（無偷看未來）"],
+        ["去最賺年檢查（ag_bt81 D）", "過關", "官方窗拿掉最賺 2024 年（+34.29%）後，剩 802 筆逐筆 PF 仍為 1.8451（> 1）"],
+        ["金銀換月修正（ag_bt81 E / bt82 E2）", "過關", "lib51 未做換月調整；修正 14 筆跨換月交易後，合併 PF 僅從 1.8614/2.8337 微調至 1.8469/2.8226"],
+        ["2022 與 2023 年度表現（ag_bt81 D）", "警示（連虧）", "官方窗 2022 年 -1.52%（PF 0.5291）、2023 年 -1.88%（PF 0.8377）；雖守住回撤但連續兩年小虧"],
+        ["GC/SI 單獨跑 ex5（bt68）", "單袖子不過", "GC/SI 單獨 IS ex5 僅 0.895、OOS 僅 10 筆（ex5=0.0）；穩健度主要由 V2X（ex5 1.172/2.317）支撐"],
+        ["OKX 換幣 7/20（ag_bt81 C / bt82 C2）", "未通過", "受限於 OKX 老幣稀缺只能取排名 #204～#362 冷門幣，單幣僅 7/20（35%）雙段 >1，未達一半；幣池 IS ex5 僅 0.8691"],
+        ["ag_bt80 10bp 壓力測試", "已作廢", "程式誤把 10bp 當小數直接扣在權益報酬（把約 1.5% 倉位滑價放大 67.4 倍），已作廢不引用"],
+        ["Binance 24 檔換幣（ag_bt83）", "過關", "單檔 12/24（50.0%）剛好壓線；24 檔幣池 IS/OOS PF 1.9609/3.1588、10bp 重跑 1.8778/3.0115、ex5 1.3143/2.6125 全過"]
+      ]
+    }
+  },
+  "disclaimer": {
+    "text": "回測過關不等於實際獲利。以下皆為歷史回測，未來可能完全不同，不構成投資建議。",
+    "github_links": [
+      {
+        "title": "完整研究報告（ts_v2x_validation/report.md）",
+        "url": "https://github.com/diabetepanda/pandatesttrading/blob/main/research/trading_summary_2026_12/ts_v2x_validation/report.md"
+      },
+      {
+        "title": "數字核對與待確認清單（CHECKLIST.md）",
+        "url": "https://github.com/diabetepanda/pandatesttrading/blob/main/research/trading_summary_2026_12/CHECKLIST.md"
+      }
+    ]
+  }
+}
