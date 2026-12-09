@@ -2,27 +2,17 @@
   "version": 1,
   "latest_issue": "2026-12-09-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-09T07:35:06Z",
-  "updated_at_taipei": "2026-12-09 15:35",
-  "last_updated_utc": "2026-12-09T07:35:06Z",
-  "last_updated_taipei": "2026-12-09 15:35",
-  "next_update_hint": "約台北時間 15:47（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-09T07:50:26Z",
+  "updated_at_taipei": "2026-12-09 15:50",
+  "last_updated_utc": "2026-12-09T07:50:26Z",
+  "last_updated_taipei": "2026-12-09 15:50",
+  "next_update_hint": "約台北時間 16:02（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-    },
-    {
-      "id": "cnyes_us_stock",
-      "name": "鉅亨網（美股）",
-      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
-    },
-    {
-      "id": "cnyes_crypto",
-      "name": "鉅亨網（加密）",
-      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -41,17 +31,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 75.596,
-    "sources_ok": 20,
-    "sources_failed": 6,
-    "new_items_added": 20,
+    "total_elapsed_sec": 30.012,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 18,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.095,
+        "elapsed_sec": 0.061,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -60,7 +50,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.156,
+        "elapsed_sec": 0.228,
         "raw_count": 30,
         "items_kept": 8,
         "error": null
@@ -69,7 +59,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.086,
+        "elapsed_sec": 0.129,
         "raw_count": 30,
         "items_kept": 3,
         "error": null
@@ -78,7 +68,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.134,
+        "elapsed_sec": 0.1,
         "raw_count": 10,
         "items_kept": 6,
         "error": null
@@ -87,7 +77,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.39,
+        "elapsed_sec": 0.422,
         "raw_count": 18,
         "items_kept": 17,
         "error": null
@@ -96,7 +86,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.603,
+        "elapsed_sec": 0.4,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -105,7 +95,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.147,
+        "elapsed_sec": 0.119,
         "raw_count": 30,
         "items_kept": 22,
         "error": null
@@ -114,7 +104,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.133,
+        "elapsed_sec": 0.105,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -123,7 +113,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.141,
+        "elapsed_sec": 0.097,
         "raw_count": 37,
         "items_kept": 20,
         "error": null
@@ -132,7 +122,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 15.584,
+        "elapsed_sec": 0.525,
         "raw_count": 20,
         "items_kept": 20,
         "error": null
@@ -140,17 +130,17 @@
       "cnyes_us_stock": {
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
-        "status": "failed",
-        "elapsed_sec": 16.463,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        "status": "ok",
+        "elapsed_sec": 0.607,
+        "raw_count": 20,
+        "items_kept": 17,
+        "error": null
       },
       "cnyes_macro": {
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 1.396,
+        "elapsed_sec": 0.363,
         "raw_count": 20,
         "items_kept": 4,
         "error": null
@@ -158,17 +148,17 @@
       "cnyes_crypto": {
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
-        "status": "failed",
-        "elapsed_sec": 16.346,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        "status": "ok",
+        "elapsed_sec": 0.509,
+        "raw_count": 15,
+        "items_kept": 11,
+        "error": null
       },
       "udn_money_stock": {
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.407,
+        "elapsed_sec": 0.461,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -177,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.606,
+        "elapsed_sec": 0.67,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -186,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.248,
+        "elapsed_sec": 0.082,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -195,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 2.445,
+        "elapsed_sec": 1.82,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -204,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.084,
+        "elapsed_sec": 0.039,
         "raw_count": 1401,
         "items_kept": 1,
         "error": null
@@ -213,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.257,
+        "elapsed_sec": 1.496,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -222,7 +212,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.501,
+        "elapsed_sec": 0.63,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -231,7 +221,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.427,
+        "elapsed_sec": 1.31,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -240,7 +230,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.546,
+        "elapsed_sec": 0.471,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -249,7 +239,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.563,
+        "elapsed_sec": 0.778,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -258,7 +248,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.345,
+        "elapsed_sec": 0.258,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -267,7 +257,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.591,
+        "elapsed_sec": 0.666,
         "raw_count": 39,
         "items_kept": 0,
         "error": null
@@ -276,7 +266,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.386,
+        "elapsed_sec": 0.288,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -318,28 +308,101 @@
     },
     "btc_spot_etf": {
       "date": "Dec 04, 2026",
-      "net_flow_usd_m": -1128.7,
+      "net_flow_usd_m": -1130.8,
       "alert_key": "btc_spot_etf:outflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0006,
-        "oi_usd_b": 1.51
+        "funding_rate_pct": 0.0007,
+        "oi_usd_b": 1.52
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.004,
-        "oi_usd_b": 0.96
+        "funding_rate_pct": -0.0037,
+        "oi_usd_b": 0.97
       }
     },
     "mempool": {
       "fastest_fee_sat_vb": 1,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 33.2,
-      "tx_count": 82733,
+      "mempool_vsize_mb": 32.8,
+      "tx_count": 82546,
       "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
+    {
+      "id": "news-20261209-9e883b0d0a",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:23Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:23+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "HTX Research：聯準會或在緊縮中釋放流動性，比特幣能否受益？",
+      "url": "https://news.cnyes.com/news/id/6686067",
+      "canonical_url": "https://news.cnyes.com/news/id/6686067",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "聯準會",
+      "markets": [
+        "加密貨幣",
+        "總經"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（聯準會）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：緊縮",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-dd40c017e8",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:17Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:17+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "英偉達領跌、AI基礎設施全線承壓，比特幣深V反彈：升息周市場在等誰先見底？",
+      "url": "https://news.cnyes.com/news/id/6686047",
+      "canonical_url": "https://news.cnyes.com/news/id/6686047",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（升息）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（命中：反彈；命中：升息）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261209-0dcfbb9913",
       "issue": "2026-12-09-AM",
@@ -379,6 +442,40 @@
       "sentiment_reason": "安全事件一律偏空（駭客／漏洞風險）",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-85fd4988fb",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T06:40:06Z",
+      "published_at_taipei": "2026-12-09 14:40",
+      "published_at_taipei_iso": "2026-12-09T14:40:06+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "Fed決策前夕爆白宮幕僚私下電郵施壓 川普隔空喊話：若降息美國GDP可達25%",
+      "url": "https://news.cnyes.com/news/id/6685602",
+      "canonical_url": "https://news.cnyes.com/news/id/6685602",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "聯準會",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（gdp）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：降息；命中：升息",
+      "sentiment_targets": [
+        "NAS100"
       ],
       "sentiment_method": "rule"
     },
@@ -1445,6 +1542,369 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-5c1a0f23d6",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:40:03Z",
+      "published_at_taipei": "2026-12-09 15:40",
+      "published_at_taipei_iso": "2026-12-09T15:40:03+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "方舟「木頭姐」大幅調倉 減碼輝達480萬美元 加碼特斯拉與火箭實驗室",
+      "url": "https://news.cnyes.com/news/id/6685874",
+      "canonical_url": "https://news.cnyes.com/news/id/6685874",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：重挫",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-b30a42daf8",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:22Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:22+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "進入密碼學「戰備狀態」：以太坊如何平穩完成後量子轉型？",
+      "url": "https://news.cnyes.com/news/id/6686065",
+      "canonical_url": "https://news.cnyes.com/news/id/6686065",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "ETHUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "ETHUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-5125cdec2a",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:21Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:21+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "幣股風向標丨Strategy增持500枚BTC，90%增發款庫藏股STRC；Metaplanet放開賣幣限制，出售規模定為15%持倉（12月8日）",
+      "url": "https://news.cnyes.com/news/id/6686062",
+      "canonical_url": "https://news.cnyes.com/news/id/6686062",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：庫藏股",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-aa55d1ac64",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:20Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:20+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "標普CTA買盤只剩12億美元！高盛交易台：「聖誕反彈」或推遲至明年",
+      "url": "https://news.cnyes.com/news/id/6686058",
+      "canonical_url": "https://news.cnyes.com/news/id/6686058",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：反彈",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-0d659fcef7",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:19Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:19+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "中本聰「遺產」之爭：110萬枚BTC，擱置、凍結還是沒收？",
+      "url": "https://news.cnyes.com/news/id/6686054",
+      "canonical_url": "https://news.cnyes.com/news/id/6686054",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c5b095c448",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:11Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:11+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "比特幣反彈未確認底部：美股加密股迎來分化？",
+      "url": "https://news.cnyes.com/news/id/6686039",
+      "canonical_url": "https://news.cnyes.com/news/id/6686039",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "美股",
+      "markets": [
+        "美股",
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：反彈",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-62186c9802",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:09Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:09+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "Gate研究院：黃金避險屬性面臨重估，Gate TradFi助力構建多資產風險管理體系",
+      "url": "https://news.cnyes.com/news/id/6686034",
+      "canonical_url": "https://news.cnyes.com/news/id/6686034",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [
+        "XAUUSD"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "XAUUSD"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c2c26ba20d",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:04Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:04+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "24H熱門幣種與要聞｜Cloudflare CEO 否認做空比特幣；以太坊基金會宣布進入「戰爭模式」把後量子安全提至最高優先級（12月9日）",
+      "url": "https://news.cnyes.com/news/id/6686030",
+      "canonical_url": "https://news.cnyes.com/news/id/6686030",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-dfb63d6e00",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:35:56Z",
+      "published_at_taipei": "2026-12-09 15:35",
+      "published_at_taipei_iso": "2026-12-09T15:35:56+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "Glassnode周報：九大底部信號亮起五盞燈，為何比特幣仍難現V型反轉？",
+      "url": "https://news.cnyes.com/news/id/6686024",
+      "canonical_url": "https://news.cnyes.com/news/id/6686024",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-7ec043a953",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:34:00Z",
+      "published_at_taipei": "2026-12-09 15:34",
+      "published_at_taipei_iso": "2026-12-09T15:34:00+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "施柏宇想穿越回台積電150元！喊「貸款都要去買」 自曝曾告白好友失敗留陰影",
+      "url": "https://tw.news.yahoo.com/%E6%96%BD%E6%9F%8F%E5%AE%87%E6%83%B3%E7%A9%BF%E8%B6%8A%E5%9B%9E%E5%8F%B0%E7%A9%8D%E9%9B%BB150%E5%85%83-%E5%96%8A-%E8%B2%B8%E6%AC%BE%E9%83%BD%E8%A6%81%E5%8E%BB%E8%B2%B7-%E8%87%AA%E6%9B%9D%E6%9B%BE%E5%91%8A%E7%99%BD%E5%A5%BD%E5%8F%8B%E5%A4%B1%E6%95%97%E7%95%99%E9%99%B0%E5%BD%B1-073400923.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E6%96%BD%E6%9F%8F%E5%AE%87%E6%83%B3%E7%A9%BF%E8%B6%8A%E5%9B%9E%E5%8F%B0%E7%A9%8D%E9%9B%BB150%E5%85%83-%E5%96%8A-%E8%B2%B8%E6%AC%BE%E9%83%BD%E8%A6%81%E5%8E%BB%E8%B2%B7-%E8%87%AA%E6%9B%9D%E6%9B%BE%E5%91%8A%E7%99%BD%E5%A5%BD%E5%8F%8B%E5%A4%B1%E6%95%97%E7%95%99%E9%99%B0%E5%BD%B1-073400923.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-e635219c38",
       "issue": "2026-12-09-AM",
       "published_at_utc": "2026-12-09T07:31:38Z",
@@ -1521,6 +1981,42 @@
       "sentiment_targets": [
         "TWII",
         "2308"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c1be76a7b1",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:26:49Z",
+      "published_at_taipei": "2026-12-09 15:26",
+      "published_at_taipei_iso": "2026-12-09T15:26:49+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "NVDA Stock Could Follow Apple’s Playbook, Gene Munster Says — Even 85% Sales Growth May Not Ease 2028 Fears",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nvda-stock-apple-playbook-gene-munster-2028-fears/cN5jF7vR9vY?.tsrc=rss",
+      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/nvda-stock-apple-playbook-gene-munster-2028-fears/cN5jF7vR9vY?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "AAPL"
       ],
       "sentiment_method": "rule"
     },
@@ -1885,6 +2381,40 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-9623830b69",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:20:12Z",
+      "published_at_taipei": "2026-12-09 15:20",
+      "published_at_taipei_iso": "2026-12-09T15:20:12+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "「遲早迎來清算！」 美國會預算辦公室主任警告：美債續膨脹 恐重演「特拉斯時刻」",
+      "url": "https://news.cnyes.com/news/id/6685915",
+      "canonical_url": "https://news.cnyes.com/news/id/6685915",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "衍生品",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（清算）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：清算",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-0256d510d7",
       "issue": "2026-12-09-AM",
       "published_at_utc": "2026-12-09T07:19:00Z",
@@ -1917,6 +2447,43 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c07fdfb26d",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:16:29Z",
+      "published_at_taipei": "2026-12-09 15:16",
+      "published_at_taipei_iso": "2026-12-09T15:16:29+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "台股收跌343點！外資「連4砍」、今再提款357億 台幣再貶破33元",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E8%B7%8C343%E9%BB%9E-%E5%A4%96%E8%B3%87-%E9%80%A34%E7%A0%8D-%E4%BB%8A%E5%86%8D%E6%8F%90%E6%AC%BE357%E5%84%84-%E5%8F%B0%E5%B9%A3%E5%86%8D%E8%B2%B6%E7%A0%B433%E5%85%83-071629584.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E8%B7%8C343%E9%BB%9E-%E5%A4%96%E8%B3%87-%E9%80%A34%E7%A0%8D-%E4%BB%8A%E5%86%8D%E6%8F%90%E6%AC%BE357%E5%84%84-%E5%8F%B0%E5%B9%A3%E5%86%8D%E8%B2%B6%E7%A0%B433%E5%85%83-071629584.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "聯準會",
+      "markets": [
+        "台股",
+        "總經"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（外資）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：升息",
+      "sentiment_targets": [
+        "TWII"
       ],
       "sentiment_method": "rule"
     },
@@ -9245,6 +9812,74 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-bf018af518",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:01Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:01+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "Gate 研究院：全球證券融資市場擴張，Gate TradFi 拓展信用交易",
+      "url": "https://news.cnyes.com/news/id/6686027",
+      "canonical_url": "https://news.cnyes.com/news/id/6686027",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-cc48e4ad90",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:30:16Z",
+      "published_at_taipei": "2026-12-09 15:30",
+      "published_at_taipei_iso": "2026-12-09T15:30:16+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "Lululemon為何失寵？新執行長認了招牌商品不再新鮮 要花兩年重振",
+      "url": "https://news.cnyes.com/news/id/6685601",
+      "canonical_url": "https://news.cnyes.com/news/id/6685601",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-28d0d67572",
       "issue": "2026-12-09-AM",
       "published_at_utc": "2026-12-09T06:24:01Z",
@@ -10333,6 +10968,476 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261209-5c1a0f23d6",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:40:03Z",
+      "published_at_taipei": "2026-12-09 15:40",
+      "published_at_taipei_iso": "2026-12-09T15:40:03+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "方舟「木頭姐」大幅調倉 減碼輝達480萬美元 加碼特斯拉與火箭實驗室",
+      "url": "https://news.cnyes.com/news/id/6685874",
+      "canonical_url": "https://news.cnyes.com/news/id/6685874",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：重挫",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-9e883b0d0a",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:23Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:23+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "HTX Research：聯準會或在緊縮中釋放流動性，比特幣能否受益？",
+      "url": "https://news.cnyes.com/news/id/6686067",
+      "canonical_url": "https://news.cnyes.com/news/id/6686067",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "聯準會",
+      "markets": [
+        "加密貨幣",
+        "總經"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（聯準會）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：緊縮",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-b30a42daf8",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:22Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:22+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "進入密碼學「戰備狀態」：以太坊如何平穩完成後量子轉型？",
+      "url": "https://news.cnyes.com/news/id/6686065",
+      "canonical_url": "https://news.cnyes.com/news/id/6686065",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "ETHUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "ETHUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-5125cdec2a",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:21Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:21+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "幣股風向標丨Strategy增持500枚BTC，90%增發款庫藏股STRC；Metaplanet放開賣幣限制，出售規模定為15%持倉（12月8日）",
+      "url": "https://news.cnyes.com/news/id/6686062",
+      "canonical_url": "https://news.cnyes.com/news/id/6686062",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：庫藏股",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-aa55d1ac64",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:20Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:20+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "標普CTA買盤只剩12億美元！高盛交易台：「聖誕反彈」或推遲至明年",
+      "url": "https://news.cnyes.com/news/id/6686058",
+      "canonical_url": "https://news.cnyes.com/news/id/6686058",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：反彈",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-0d659fcef7",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:19Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:19+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "中本聰「遺產」之爭：110萬枚BTC，擱置、凍結還是沒收？",
+      "url": "https://news.cnyes.com/news/id/6686054",
+      "canonical_url": "https://news.cnyes.com/news/id/6686054",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-dd40c017e8",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:17Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:17+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "英偉達領跌、AI基礎設施全線承壓，比特幣深V反彈：升息周市場在等誰先見底？",
+      "url": "https://news.cnyes.com/news/id/6686047",
+      "canonical_url": "https://news.cnyes.com/news/id/6686047",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（升息）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（命中：反彈；命中：升息）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c5b095c448",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:11Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:11+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "比特幣反彈未確認底部：美股加密股迎來分化？",
+      "url": "https://news.cnyes.com/news/id/6686039",
+      "canonical_url": "https://news.cnyes.com/news/id/6686039",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "美股",
+      "markets": [
+        "美股",
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：反彈",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-62186c9802",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:09Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:09+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "Gate研究院：黃金避險屬性面臨重估，Gate TradFi助力構建多資產風險管理體系",
+      "url": "https://news.cnyes.com/news/id/6686034",
+      "canonical_url": "https://news.cnyes.com/news/id/6686034",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [
+        "XAUUSD"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "XAUUSD"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c2c26ba20d",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:04Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:04+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "24H熱門幣種與要聞｜Cloudflare CEO 否認做空比特幣；以太坊基金會宣布進入「戰爭模式」把後量子安全提至最高優先級（12月9日）",
+      "url": "https://news.cnyes.com/news/id/6686030",
+      "canonical_url": "https://news.cnyes.com/news/id/6686030",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-bf018af518",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:36:01Z",
+      "published_at_taipei": "2026-12-09 15:36",
+      "published_at_taipei_iso": "2026-12-09T15:36:01+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "Gate 研究院：全球證券融資市場擴張，Gate TradFi 拓展信用交易",
+      "url": "https://news.cnyes.com/news/id/6686027",
+      "canonical_url": "https://news.cnyes.com/news/id/6686027",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-dfb63d6e00",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:35:56Z",
+      "published_at_taipei": "2026-12-09 15:35",
+      "published_at_taipei_iso": "2026-12-09T15:35:56+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "Glassnode周報：九大底部信號亮起五盞燈，為何比特幣仍難現V型反轉？",
+      "url": "https://news.cnyes.com/news/id/6686024",
+      "canonical_url": "https://news.cnyes.com/news/id/6686024",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-7ec043a953",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:34:00Z",
+      "published_at_taipei": "2026-12-09 15:34",
+      "published_at_taipei_iso": "2026-12-09T15:34:00+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "施柏宇想穿越回台積電150元！喊「貸款都要去買」 自曝曾告白好友失敗留陰影",
+      "url": "https://tw.news.yahoo.com/%E6%96%BD%E6%9F%8F%E5%AE%87%E6%83%B3%E7%A9%BF%E8%B6%8A%E5%9B%9E%E5%8F%B0%E7%A9%8D%E9%9B%BB150%E5%85%83-%E5%96%8A-%E8%B2%B8%E6%AC%BE%E9%83%BD%E8%A6%81%E5%8E%BB%E8%B2%B7-%E8%87%AA%E6%9B%9D%E6%9B%BE%E5%91%8A%E7%99%BD%E5%A5%BD%E5%8F%8B%E5%A4%B1%E6%95%97%E7%95%99%E9%99%B0%E5%BD%B1-073400923.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E6%96%BD%E6%9F%8F%E5%AE%87%E6%83%B3%E7%A9%BF%E8%B6%8A%E5%9B%9E%E5%8F%B0%E7%A9%8D%E9%9B%BB150%E5%85%83-%E5%96%8A-%E8%B2%B8%E6%AC%BE%E9%83%BD%E8%A6%81%E5%8E%BB%E8%B2%B7-%E8%87%AA%E6%9B%9D%E6%9B%BE%E5%91%8A%E7%99%BD%E5%A5%BD%E5%8F%8B%E5%A4%B1%E6%95%97%E7%95%99%E9%99%B0%E5%BD%B1-073400923.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-e635219c38",
       "issue": "2026-12-09-AM",
       "published_at_utc": "2026-12-09T07:31:38Z",
@@ -10365,6 +11470,40 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "1301"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-cc48e4ad90",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:30:16Z",
+      "published_at_taipei": "2026-12-09 15:30",
+      "published_at_taipei_iso": "2026-12-09T15:30:16+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "Lululemon為何失寵？新執行長認了招牌商品不再新鮮 要花兩年重振",
+      "url": "https://news.cnyes.com/news/id/6685601",
+      "canonical_url": "https://news.cnyes.com/news/id/6685601",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
       ],
       "sentiment_method": "rule"
     },
@@ -10409,6 +11548,42 @@
       "sentiment_targets": [
         "TWII",
         "2308"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c1be76a7b1",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:26:49Z",
+      "published_at_taipei": "2026-12-09 15:26",
+      "published_at_taipei_iso": "2026-12-09T15:26:49+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "NVDA Stock Could Follow Apple’s Playbook, Gene Munster Says — Even 85% Sales Growth May Not Ease 2028 Fears",
+      "url": "https://stocktwits.com/news-articles/markets/equity/nvda-stock-apple-playbook-gene-munster-2028-fears/cN5jF7vR9vY?.tsrc=rss",
+      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/nvda-stock-apple-playbook-gene-munster-2028-fears/cN5jF7vR9vY?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "AAPL"
       ],
       "sentiment_method": "rule"
     },
@@ -10815,6 +11990,40 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-9623830b69",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:20:12Z",
+      "published_at_taipei": "2026-12-09 15:20",
+      "published_at_taipei_iso": "2026-12-09T15:20:12+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "「遲早迎來清算！」 美國會預算辦公室主任警告：美債續膨脹 恐重演「特拉斯時刻」",
+      "url": "https://news.cnyes.com/news/id/6685915",
+      "canonical_url": "https://news.cnyes.com/news/id/6685915",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "衍生品",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（清算）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：清算",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-0256d510d7",
       "issue": "2026-12-09-AM",
       "published_at_utc": "2026-12-09T07:19:00Z",
@@ -10847,6 +12056,43 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c07fdfb26d",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T07:16:29Z",
+      "published_at_taipei": "2026-12-09 15:16",
+      "published_at_taipei_iso": "2026-12-09T15:16:29+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "台股收跌343點！外資「連4砍」、今再提款357億 台幣再貶破33元",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E8%B7%8C343%E9%BB%9E-%E5%A4%96%E8%B3%87-%E9%80%A34%E7%A0%8D-%E4%BB%8A%E5%86%8D%E6%8F%90%E6%AC%BE357%E5%84%84-%E5%8F%B0%E5%B9%A3%E5%86%8D%E8%B2%B6%E7%A0%B433%E5%85%83-071629584.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%94%B6%E8%B7%8C343%E9%BB%9E-%E5%A4%96%E8%B3%87-%E9%80%A34%E7%A0%8D-%E4%BB%8A%E5%86%8D%E6%8F%90%E6%AC%BE357%E5%84%84-%E5%8F%B0%E5%B9%A3%E5%86%8D%E8%B2%B6%E7%A0%B433%E5%85%83-071629584.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "聯準會",
+      "markets": [
+        "台股",
+        "總經"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（外資）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：升息",
+      "sentiment_targets": [
+        "TWII"
       ],
       "sentiment_method": "rule"
     },
@@ -11389,6 +12635,40 @@
       "sentiment_targets": [
         "BTCUSDT",
         "ETHUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-85fd4988fb",
+      "issue": "2026-12-09-AM",
+      "published_at_utc": "2026-12-09T06:40:06Z",
+      "published_at_taipei": "2026-12-09 14:40",
+      "published_at_taipei_iso": "2026-12-09T14:40:06+08:00",
+      "first_seen_at_utc": "2026-12-09T07:50:26Z",
+      "first_seen_at_taipei": "2026-12-09 15:50",
+      "month": "2026-12",
+      "title": "Fed決策前夕爆白宮幕僚私下電郵施壓 川普隔空喊話：若降息美國GDP可達25%",
+      "url": "https://news.cnyes.com/news/id/6685602",
+      "canonical_url": "https://news.cnyes.com/news/id/6685602",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "聯準會",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（gdp）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：降息；命中：升息",
+      "sentiment_targets": [
+        "NAS100"
       ],
       "sentiment_method": "rule"
     },
@@ -205521,298 +206801,6 @@
         "NAS100"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-171f150034",
-      "issue": "2026-12-02-AM",
-      "published_at_utc": "2026-12-02T07:48:00Z",
-      "published_at_taipei": "2026-12-02 15:48",
-      "published_at_taipei_iso": "2026-12-02T15:48:00+08:00",
-      "first_seen_at_utc": "2026-12-02T09:18:27Z",
-      "first_seen_at_taipei": "2026-12-02 17:18",
-      "month": "2026-12",
-      "title": "《台股盤後》台積獨木難撐、收跌288點，日K翻黑",
-      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E5%8F%B0%E7%A9%8D%E7%8D%A8%E6%9C%A8%E9%9B%A3%E6%92%90-%E6%94%B6%E8%B7%8C288%E9%BB%9E-%E6%97%A5k%E7%BF%BB%E9%BB%91-074800022.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E5%8F%B0%E7%A9%8D%E7%8D%A8%E6%9C%A8%E9%9B%A3%E6%92%90-%E6%94%B6%E8%B7%8C288%E9%BB%9E-%E6%97%A5k%E7%BF%BB%E9%BB%91-074800022.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股",
-        "美股"
-      ],
-      "symbols": [
-        "NAS100",
-        "TWII",
-        "2330"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100",
-        "TWII",
-        "2330"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-81fd64b455",
-      "issue": "2026-12-02-AM",
-      "published_at_utc": "2026-12-02T07:47:25Z",
-      "published_at_taipei": "2026-12-02 15:47",
-      "published_at_taipei_iso": "2026-12-02T15:47:25+08:00",
-      "first_seen_at_utc": "2026-12-02T07:59:55Z",
-      "first_seen_at_taipei": "2026-12-02 15:59",
-      "month": "2026-12",
-      "title": "永豐期貨：台股盤中大漲後翻黑！聯發科重挫5.6%，大盤終場下跌288點",
-      "url": "https://tw.stock.yahoo.com/news/%E6%B0%B8%E8%B1%90%E6%9C%9F%E8%B2%A8-%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD%E5%A4%A7%E6%BC%B2%E5%BE%8C%E7%BF%BB%E9%BB%91-%E8%81%AF%E7%99%BC%E7%A7%91%E9%87%8D%E6%8C%AB5-6-%E5%A4%A7%E7%9B%A4%E7%B5%82%E5%A0%B4%E4%B8%8B%E8%B7%8C288%E9%BB%9E-074725771.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E6%B0%B8%E8%B1%90%E6%9C%9F%E8%B2%A8-%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD%E5%A4%A7%E6%BC%B2%E5%BE%8C%E7%BF%BB%E9%BB%91-%E8%81%AF%E7%99%BC%E7%A7%91%E9%87%8D%E6%8C%AB5-6-%E5%A4%A7%E7%9B%A4%E7%B5%82%E5%A0%B4%E4%B8%8B%E8%B7%8C288%E9%BB%9E-074725771.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII",
-        "2454"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：大漲；命中：賣超；命中：重挫",
-      "sentiment_targets": [
-        "TWII",
-        "2454"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-ccb0486640",
-      "issue": "2026-12-02-AM",
-      "published_at_utc": "2026-12-02T07:44:40Z",
-      "published_at_taipei": "2026-12-02 15:44",
-      "published_at_taipei_iso": "2026-12-02T15:44:40+08:00",
-      "first_seen_at_utc": "2026-12-02T07:48:16Z",
-      "first_seen_at_taipei": "2026-12-02 15:48",
-      "month": "2026-12",
-      "title": "Gold Fields raises cash component in sweetened Northern Star takeover proposal",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/gold-fields-raises-cash-component-074440755.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/gold-fields-raises-cash-component-074440755.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-81f1883dba",
-      "issue": "2026-12-02-AM",
-      "published_at_utc": "2026-12-02T07:44:07Z",
-      "published_at_taipei": "2026-12-02 15:44",
-      "published_at_taipei_iso": "2026-12-02T15:44:07+08:00",
-      "first_seen_at_utc": "2026-12-02T07:48:16Z",
-      "first_seen_at_taipei": "2026-12-02 15:48",
-      "month": "2026-12",
-      "title": "台積電免去澳洲設廠？詹方冠：台灣不能只有半導體 曝台澳紐擴大關鍵礦物與無人機合作",
-      "url": "https://news.cnyes.com/news/id/6678149",
-      "canonical_url": "https://news.cnyes.com/news/id/6678149",
-      "source": "鉅亨網（台股）",
-      "source_id": "cnyes_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2330"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "多空訊號抵銷（反轉：否定「合作」；命中：合作）",
-      "sentiment_targets": [
-        "2330"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-3921f0e8cc",
-      "issue": "2026-12-02-AM",
-      "published_at_utc": "2026-12-02T07:43:33Z",
-      "published_at_taipei": "2026-12-02 15:43",
-      "published_at_taipei_iso": "2026-12-02T15:43:33+08:00",
-      "first_seen_at_utc": "2026-12-02T07:48:16Z",
-      "first_seen_at_taipei": "2026-12-02 15:48",
-      "month": "2026-12",
-      "title": "精湛光學外銷出貨量增加 11月營收8436萬元年增34.5%",
-      "url": "https://news.cnyes.com/news/id/6678156",
-      "canonical_url": "https://news.cnyes.com/news/id/6678156",
-      "source": "鉅亨網（台股）",
-      "source_id": "cnyes_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（營收）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-87399050fd",
-      "issue": "2026-12-02-AM",
-      "published_at_utc": "2026-12-02T07:43:23Z",
-      "published_at_taipei": "2026-12-02 15:43",
-      "published_at_taipei_iso": "2026-12-02T15:43:23+08:00",
-      "first_seen_at_utc": "2026-12-02T08:18:10Z",
-      "first_seen_at_taipei": "2026-12-02 16:18",
-      "month": "2026-12",
-      "title": "巴逆逆入手這1檔台股秒翻黑！網嚇傻：根本能掌控台灣",
-      "url": "https://tw.stock.yahoo.com/news/%E5%B7%B4%E9%80%86%E9%80%86%E5%85%A5%E6%89%8B%E9%80%991%E6%AA%94%E5%8F%B0%E8%82%A1%E7%A7%92%E7%BF%BB%E9%BB%91-%E7%B6%B2%E5%9A%87%E5%82%BB-%E6%A0%B9%E6%9C%AC%E8%83%BD%E6%8E%8C%E6%8E%A7%E5%8F%B0%E7%81%A3-074323566.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%B7%B4%E9%80%86%E9%80%86%E5%85%A5%E6%89%8B%E9%80%991%E6%AA%94%E5%8F%B0%E8%82%A1%E7%A7%92%E7%BF%BB%E9%BB%91-%E7%B6%B2%E5%9A%87%E5%82%BB-%E6%A0%B9%E6%9C%AC%E8%83%BD%E6%8E%8C%E6%8E%A7%E5%8F%B0%E7%81%A3-074323566.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-02ff1b23f0",
-      "issue": "2026-12-02-AM",
-      "published_at_utc": "2026-12-02T07:41:00Z",
-      "published_at_taipei": "2026-12-02 15:41",
-      "published_at_taipei_iso": "2026-12-02T15:41:00+08:00",
-      "first_seen_at_utc": "2026-12-02T07:59:55Z",
-      "first_seen_at_taipei": "2026-12-02 15:59",
-      "month": "2026-12",
-      "title": "曾砸1350億投資台積電！巴菲特「罕見翻車」 結局曝光",
-      "url": "https://tw.news.yahoo.com/%E6%9B%BE%E7%A0%B81350%E5%84%84%E6%8A%95%E8%B3%87%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E5%B7%B4%E8%8F%B2%E7%89%B9-%E7%BD%95%E8%A6%8B%E7%BF%BB%E8%BB%8A-%E7%B5%90%E5%B1%80%E6%9B%9D%E5%85%89-074100979.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E6%9B%BE%E7%A0%B81350%E5%84%84%E6%8A%95%E8%B3%87%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E5%B7%B4%E8%8F%B2%E7%89%B9-%E7%BD%95%E8%A6%8B%E7%BF%BB%E8%BB%8A-%E7%B5%90%E5%B1%80%E6%9B%9D%E5%85%89-074100979.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股",
-        "美股"
-      ],
-      "symbols": [
-        "SP500",
-        "2330"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500",
-        "2330"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-03cad49452",
-      "issue": "2026-12-02-AM",
-      "published_at_utc": "2026-12-02T07:40:06Z",
-      "published_at_taipei": "2026-12-02 15:40",
-      "published_at_taipei_iso": "2026-12-02T15:40:06+08:00",
-      "first_seen_at_utc": "2026-12-02T07:59:55Z",
-      "first_seen_at_taipei": "2026-12-02 15:59",
-      "month": "2026-12",
-      "title": "汎銓營收／11月2.76億元創新高 深化埃米世代製程分析技術",
-      "url": "https://money.udn.com/money/story/5710/9915857",
-      "canonical_url": "https://money.udn.com/money/story/5710/9915857",
-      "source": "經濟日報",
-      "source_id": "udn_money_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（營收）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 2,
-      "sentiment_reason": "命中：歷史新高；命中：創新高",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -205821,24 +206809,14 @@
       "month": "2026-12",
       "date": "2026-12-09",
       "half": "AM",
-      "updated_at_taipei": "2026-12-09 15:35",
-      "count": 257,
-      "star3_count": 28,
+      "updated_at_taipei": "2026-12-09 15:50",
+      "count": 275,
+      "star3_count": 31,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-        },
-        {
-          "id": "cnyes_us_stock",
-          "name": "鉅亨網（美股）",
-          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
-        },
-        {
-          "id": "cnyes_crypto",
-          "name": "鉅亨網（加密）",
-          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
