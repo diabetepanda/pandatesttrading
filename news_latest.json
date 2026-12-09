@@ -2,17 +2,32 @@
   "version": 1,
   "latest_issue": "2026-12-09-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-09T15:52:53Z",
-  "updated_at_taipei": "2026-12-09 23:52",
-  "last_updated_utc": "2026-12-09T15:52:53Z",
-  "last_updated_taipei": "2026-12-09 23:52",
-  "next_update_hint": "約台北時間 00:02（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-09T16:07:47Z",
+  "updated_at_taipei": "2026-12-10 00:07",
+  "last_updated_utc": "2026-12-09T16:07:47Z",
+  "last_updated_taipei": "2026-12-10 00:07",
+  "next_update_hint": "約台北時間 00:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "cnyes_us_stock",
+      "name": "鉅亨網（美股）",
+      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "id": "cnyes_macro",
+      "name": "鉅亨網（總經）",
+      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+    },
+    {
+      "id": "cnyes_crypto",
+      "name": "鉅亨網（加密）",
+      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -31,9 +46,9 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 26.41,
-    "sources_ok": 22,
-    "sources_failed": 4,
+    "total_elapsed_sec": 80.246,
+    "sources_ok": 19,
+    "sources_failed": 7,
     "new_items_added": 13,
     "reactions_computed": 40,
     "sources": {
@@ -41,7 +56,7 @@
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.06,
+        "elapsed_sec": 0.079,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -50,7 +65,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.171,
+        "elapsed_sec": 0.161,
         "raw_count": 30,
         "items_kept": 10,
         "error": null
@@ -59,7 +74,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.094,
+        "elapsed_sec": 0.113,
         "raw_count": 30,
         "items_kept": 4,
         "error": null
@@ -68,7 +83,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.117,
+        "elapsed_sec": 0.132,
         "raw_count": 10,
         "items_kept": 3,
         "error": null
@@ -77,16 +92,16 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.233,
-        "raw_count": 19,
-        "items_kept": 18,
+        "elapsed_sec": 0.405,
+        "raw_count": 18,
+        "items_kept": 16,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.399,
+        "elapsed_sec": 0.442,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +110,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.128,
+        "elapsed_sec": 0.165,
         "raw_count": 30,
         "items_kept": 20,
         "error": null
@@ -104,7 +119,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.093,
+        "elapsed_sec": 0.128,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -113,8 +128,8 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.116,
-        "raw_count": 38,
+        "elapsed_sec": 0.131,
+        "raw_count": 37,
         "items_kept": 21,
         "error": null
       },
@@ -122,7 +137,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.374,
+        "elapsed_sec": 0.541,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -130,35 +145,35 @@
       "cnyes_us_stock": {
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
-        "status": "ok",
-        "elapsed_sec": 0.518,
-        "raw_count": 20,
-        "items_kept": 13,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.496,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_macro": {
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
-        "status": "ok",
-        "elapsed_sec": 0.642,
-        "raw_count": 20,
-        "items_kept": 6,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.444,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_crypto": {
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
-        "status": "ok",
-        "elapsed_sec": 0.717,
-        "raw_count": 15,
-        "items_kept": 12,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.604,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
       },
       "udn_money_stock": {
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.354,
+        "elapsed_sec": 0.579,
         "raw_count": 20,
         "items_kept": 20,
         "error": null
@@ -167,7 +182,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.145,
+        "elapsed_sec": 0.512,
         "raw_count": 50,
         "items_kept": 22,
         "error": null
@@ -176,7 +191,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.251,
+        "elapsed_sec": 0.749,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -185,7 +200,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.988,
+        "elapsed_sec": 4.043,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -194,7 +209,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.744,
+        "elapsed_sec": 0.965,
         "raw_count": 1401,
         "items_kept": 1,
         "error": null
@@ -203,7 +218,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.799,
+        "elapsed_sec": 1.314,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -212,7 +227,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.492,
+        "elapsed_sec": 0.574,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +236,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.049,
+        "elapsed_sec": 1.571,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -230,7 +245,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.439,
+        "elapsed_sec": 0.459,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -239,7 +254,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.409,
+        "elapsed_sec": 0.72,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +263,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.32,
+        "elapsed_sec": 0.211,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -257,7 +272,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.433,
+        "elapsed_sec": 0.581,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -266,7 +281,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.391,
+        "elapsed_sec": 0.407,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -275,57 +290,57 @@
   },
   "data_metrics_snapshot": {
     "stablecoins": {
-      "total_usd_b": 281.92,
-      "change_1d_usd_m": 773.8,
-      "change_1d_pct": 0.28,
+      "total_usd_b": 281.95,
+      "change_1d_usd_m": 807.6,
+      "change_1d_pct": 0.29,
       "alert_key": "stablecoins_supply:up"
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 32.9,
-        "change_1d_pct": 1.92
+        "tvl_b": 32.92,
+        "change_1d_pct": 1.98
       },
       "Solana": {
-        "tvl_b": 4.34,
-        "change_1d_pct": 5.58
+        "tvl_b": 4.36,
+        "change_1d_pct": 6.08
       },
       "Tron": {
-        "tvl_b": 3.82,
-        "change_1d_pct": 0.88
+        "tvl_b": 3.83,
+        "change_1d_pct": 1.38
       },
       "Base": {
         "tvl_b": 3.76,
-        "change_1d_pct": 2.16
+        "change_1d_pct": 2.35
       },
       "BSC": {
-        "tvl_b": 3.76,
-        "change_1d_pct": 3.61
+        "tvl_b": 3.78,
+        "change_1d_pct": 4.21
       },
       "Hyperliquid L1": {
         "tvl_b": 2.22,
-        "change_1d_pct": 3.77
+        "change_1d_pct": 3.79
       }
     },
     "btc_spot_etf": {
       "date": "Dec 04, 2026",
-      "net_flow_usd_m": -1183.8,
+      "net_flow_usd_m": -1183.0,
       "alert_key": "btc_spot_etf:outflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0034,
+        "funding_rate_pct": -0.0043,
         "oi_usd_b": 1.64
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0023,
-        "oi_usd_b": 1.0
+        "funding_rate_pct": 0.0025,
+        "oi_usd_b": 1.01
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 7,
-      "half_hour_fee_sat_vb": 6,
-      "mempool_vsize_mb": 39.5,
-      "tx_count": 92382,
+      "fastest_fee_sat_vb": 5,
+      "half_hour_fee_sat_vb": 4,
+      "mempool_vsize_mb": 38.9,
+      "tx_count": 89526,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -710,6 +725,238 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261210-76aefee830",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T16:02:00Z",
+      "published_at_taipei": "2026-12-10 00:02",
+      "published_at_taipei_iso": "2026-12-10T00:02:00+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Generative AI in Education Curriculum Design and Adaptive Learning Systems Market 2026-2031 Featuring Profiles of Microsoft, Google, Pearson, Anthropic, Coursera & 14 Other Key Players",
+      "url": "https://finance.yahoo.com/technology/ai/articles/generative-ai-education-curriculum-design-160200976.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/generative-ai-education-curriculum-design-160200976.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-cf156c55ff",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:56:20Z",
+      "published_at_taipei": "2026-12-09 23:56",
+      "published_at_taipei_iso": "2026-12-09T23:56:20+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Strong Construction Equipment Growth Protects Deere & Company’s (DE) Earnings Amid Agricultural Softness",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/strong-construction-equipment-growth-protects-155620114.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/strong-construction-equipment-growth-protects-155620114.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-486316b2ab",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:54:00Z",
+      "published_at_taipei": "2026-12-09 23:54",
+      "published_at_taipei_iso": "2026-12-09T23:54:00+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Bitcoin Has Bottomed, Says Morgan Creek CEO Mark Yusko",
+      "url": "https://www.coinage.media/2026/bitcoin-has-bottomed-says-morgan-creek-ceo-mark-yusko?.tsrc=rss",
+      "canonical_url": "https://coinage.media/2026/bitcoin-has-bottomed-says-morgan-creek-ceo-mark-yusko?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-6440df4f34",
+        "issue": "2026-12-07-PM",
+        "title": "Bitcoin treasury firms split on strategy amid market downturn",
+        "published_at_taipei": "2026-12-08 06:18",
+        "url": "https://cointelegraph.com/news/bitcoin-treasury-firms-split-strategy-market-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-a100e6df36",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:48:10Z",
+      "published_at_taipei": "2026-12-09 23:48",
+      "published_at_taipei_iso": "2026-12-09T23:48:10+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Strategy Soars 9% as Bitcoin Races Toward $50,000: Saylor Calls Selloff a “Quantum Panic”",
+      "url": "https://www.tikr.com/blog/strategy-soars-9-as-bitcoin-races-toward-50000-saylor-calls-selloff-a-quantum-panic?ref=yahoofinance&tlnk=yf-261209-ffwjvw2q&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/strategy-soars-9-as-bitcoin-races-toward-50000-saylor-calls-selloff-a-quantum-panic?tlnk=yf-261209-ffwjvw2q&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-70fdb4d2f5",
+        "issue": "2026-12-03-AM",
+        "title": "Live updates: Bitcoin nosedives below $53,000 as U.S. issues quantum warning",
+        "published_at_taipei": "2026-12-03 18:00",
+        "url": "https://www.coindesk.com/markets/2026/12/03/live-updates-bitcoin-nosedives-below-usd53-000-as-quantum-fears-grip-crypto"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：selloff",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-99b9e398a0",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:42:04Z",
+      "published_at_taipei": "2026-12-09 23:42",
+      "published_at_taipei_iso": "2026-12-09T23:42:04+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "The Company Behind the S&P 500 Is Quietly Indexing a Form of Gambling Retirees Never Expected",
+      "url": "https://247wallst.com/investing/etf/2026/12/09/the-company-behind-the-sp-500-is-quietly-indexing-a-form-of-gambling-retirees-never-expected/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/etf/2026/12/09/the-company-behind-the-sp-500-is-quietly-indexing-a-form-of-gambling-retirees-never-expected?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-49938bb413",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:40:39Z",
+      "published_at_taipei": "2026-12-09 23:40",
+      "published_at_taipei_iso": "2026-12-09T23:40:39+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "DoorDash Went Public 6 Years Ago Today. $10,000 in the Stock Is Now Worth $9,184, While the S&P 500 Turned It Into About $21,500",
+      "url": "https://247wallst.com/investing/2026/12/09/doordash-went-public-6-years-ago-today-10000-in-the-stock-is-now-worth-9184-while-the-sp-500-turned-it-into-about-21500/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/2026/12/09/doordash-went-public-6-years-ago-today-10000-in-the-stock-is-now-worth-9184-while-the-sp-500-turned-it-into-about-21500?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-9e78c6813c",
+        "issue": "2026-12-02-PM",
+        "title": "1 Stock That Turned $10,000 Into $129,000 in 10 Years",
+        "published_at_taipei": "2026-12-03 02:26",
+        "url": "https://www.fool.com/investing/2026/12/02/1-stock-that-turned-10000-into-129000-in-10-years/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-8c0c42ac4e",
       "issue": "2026-12-09-PM",
       "published_at_utc": "2026-12-09T15:40:38Z",
@@ -782,6 +1029,155 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-dbe33751c1",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:40:05Z",
+      "published_at_taipei": "2026-12-09 23:40",
+      "published_at_taipei_iso": "2026-12-09T23:40:05+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Broadcom earnings, Micron's stock buyback, the Fed, & Nvidia: Key stories to watch",
+      "url": "https://finance.yahoo.com/video/broadcom-earnings-microns-stock-buyback-the-fed--nvidia-key-stories-to-watch-154005341.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/video/broadcom-earnings-microns-stock-buyback-the-fed--nvidia-key-stories-to-watch-154005341.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "聯準會",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-9b5cae6cea",
+        "issue": "2026-12-07-PM",
+        "title": "Fed Decision, Broadcom Earnings, Bitcoin's Losing Streak: 3 Charts To Watch This Week",
+        "published_at_taipei": "2026-12-07 19:51",
+        "url": "https://stocktwits.com/news-articles/markets/equity/fed-decision-broadcom-earnings-bitcoin-s-losing-streak-3-charts-to-watch-this-week/cN5WL6kR9M7?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：buyback",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c1d8659fb8",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:39:19Z",
+      "published_at_taipei": "2026-12-09 23:39",
+      "published_at_taipei_iso": "2026-12-09T23:39:19+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Rivian takes aim at Tesla FSD with new 'Point-to-Point' self-driving",
+      "url": "https://finance.yahoo.com/markets/stocks/article/rivian-takes-aim-at-tesla-fsd-with-new-point-to-point-self-driving-153919339.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/article/rivian-takes-aim-at-tesla-fsd-with-new-point-to-point-self-driving-153919339.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-ff4fc1c296",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:37:00Z",
+      "published_at_taipei": "2026-12-09 23:37",
+      "published_at_taipei_iso": "2026-12-09T23:37:00+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Google Cloud and Salesforce Launch Geminiforce so Sellers Can Prep, Pitch, and Follow Up Without Switching Apps",
+      "url": "https://finance.yahoo.com/technology/ai/articles/google-cloud-salesforce-launch-geminiforce-153700644.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/google-cloud-salesforce-launch-geminiforce-153700644.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：partnership",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-5ddf7dafc7",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:30:50Z",
+      "published_at_taipei": "2026-12-09 23:30",
+      "published_at_taipei_iso": "2026-12-09T23:30:50+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Burry Says “Charlie Munger Was Right. In The End, Bitcoin Is Rat Poison,” After Crypto Stocks Crashed On AI And Quantum Fears. If You Think The Answer Is Betting On Cybersecurity Stocks Instead, Burry Has A Different Idea",
+      "url": "https://247wallst.com/investing/2026/12/09/burry-says-charlie-munger-was-right-in-the-end-bitcoin-is-rat-poison-after-crypto-stocks-crashed-on-ai-and-quantum-fears-if-you-think-the-answer-is-betting-on-cybersecurity-stocks-instead-bur/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/2026/12/09/burry-says-charlie-munger-was-right-in-the-end-bitcoin-is-rat-poison-after-crypto-stocks-crashed-on-ai-and-quantum-fears-if-you-think-the-answer-is-betting-on-cybersecurity-stocks-instead-bur?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-5427a5073b",
       "issue": "2026-12-09-PM",
       "published_at_utc": "2026-12-09T15:30:35Z",
@@ -812,6 +1208,84 @@
       "sentiment_reason": "命中：創新高",
       "sentiment_targets": [
         "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c6cce68d15",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:26:46Z",
+      "published_at_taipei": "2026-12-09 23:26",
+      "published_at_taipei_iso": "2026-12-09T23:26:46+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Opinion: “Tesla FSD Is Now Superhuman,” and People Don’t Appreciate It Yet, per a Sequoia Partner",
+      "url": "https://www.tikr.com/blog/opinion-tesla-fsd-is-now-superhuman-and-people-dont-appreciate-it-yet-per-a-sequoia-partner?ref=yahoofinance&tlnk=yf-261209-vc5fm5m7&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/opinion-tesla-fsd-is-now-superhuman-and-people-dont-appreciate-it-yet-per-a-sequoia-partner?tlnk=yf-261209-vc5fm5m7&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-f4efc119b2",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:24:00Z",
+      "published_at_taipei": "2026-12-09 23:24",
+      "published_at_taipei_iso": "2026-12-09T23:24:00+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "GameStop’s Bitcoin Loss Could’ve Been Even Worse",
+      "url": "https://finance.yahoo.com/m/0a72276c-f92c-3a13-a712-9df3a3c0b7bb/gamestop%E2%80%99s-bitcoin-loss.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/0a72276c-f92c-3a13-a712-9df3a3c0b7bb/gamestop%E2%80%99s-bitcoin-loss.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-e568bd9b1a",
+        "issue": "2026-12-09-AM",
+        "title": "GameStop exits Bitcoin position with $328.7 mln sale in Q3",
+        "published_at_taipei": "2026-12-09 08:04",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/gamestop-exits-bitcoin-position-328-000452251.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -6128,6 +6602,40 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-f790f21950",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:56:52Z",
+      "published_at_taipei": "2026-12-09 23:56",
+      "published_at_taipei_iso": "2026-12-09T23:56:52+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "French Lawmakers Propose Five-Year Jail Terms for Using Privacy Coins and Crypto Mixers",
+      "url": "https://decrypt.co/384887/french-lawmakers-propose-five-year-jail-terms-for-using-privacy-coins-and-crypto-mixers",
+      "canonical_url": "https://decrypt.co/384887/french-lawmakers-propose-five-year-jail-terms-for-using-privacy-coins-and-crypto-mixers",
+      "source": "Decrypt",
+      "source_id": "decrypt",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-33ff2b02e6",
       "issue": "2026-12-09-PM",
       "published_at_utc": "2026-12-09T15:49:44Z",
@@ -7671,6 +8179,152 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261210-76aefee830",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T16:02:00Z",
+      "published_at_taipei": "2026-12-10 00:02",
+      "published_at_taipei_iso": "2026-12-10T00:02:00+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Generative AI in Education Curriculum Design and Adaptive Learning Systems Market 2026-2031 Featuring Profiles of Microsoft, Google, Pearson, Anthropic, Coursera & 14 Other Key Players",
+      "url": "https://finance.yahoo.com/technology/ai/articles/generative-ai-education-curriculum-design-160200976.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/generative-ai-education-curriculum-design-160200976.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-f790f21950",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:56:52Z",
+      "published_at_taipei": "2026-12-09 23:56",
+      "published_at_taipei_iso": "2026-12-09T23:56:52+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "French Lawmakers Propose Five-Year Jail Terms for Using Privacy Coins and Crypto Mixers",
+      "url": "https://decrypt.co/384887/french-lawmakers-propose-five-year-jail-terms-for-using-privacy-coins-and-crypto-mixers",
+      "canonical_url": "https://decrypt.co/384887/french-lawmakers-propose-five-year-jail-terms-for-using-privacy-coins-and-crypto-mixers",
+      "source": "Decrypt",
+      "source_id": "decrypt",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-cf156c55ff",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:56:20Z",
+      "published_at_taipei": "2026-12-09 23:56",
+      "published_at_taipei_iso": "2026-12-09T23:56:20+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Strong Construction Equipment Growth Protects Deere & Company’s (DE) Earnings Amid Agricultural Softness",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/strong-construction-equipment-growth-protects-155620114.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/strong-construction-equipment-growth-protects-155620114.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-486316b2ab",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:54:00Z",
+      "published_at_taipei": "2026-12-09 23:54",
+      "published_at_taipei_iso": "2026-12-09T23:54:00+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Bitcoin Has Bottomed, Says Morgan Creek CEO Mark Yusko",
+      "url": "https://www.coinage.media/2026/bitcoin-has-bottomed-says-morgan-creek-ceo-mark-yusko?.tsrc=rss",
+      "canonical_url": "https://coinage.media/2026/bitcoin-has-bottomed-says-morgan-creek-ceo-mark-yusko?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-6440df4f34",
+        "issue": "2026-12-07-PM",
+        "title": "Bitcoin treasury firms split on strategy amid market downturn",
+        "published_at_taipei": "2026-12-08 06:18",
+        "url": "https://cointelegraph.com/news/bitcoin-treasury-firms-split-strategy-market-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-33ff2b02e6",
       "issue": "2026-12-09-PM",
       "published_at_utc": "2026-12-09T15:49:44Z",
@@ -7702,6 +8356,126 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-a100e6df36",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:48:10Z",
+      "published_at_taipei": "2026-12-09 23:48",
+      "published_at_taipei_iso": "2026-12-09T23:48:10+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Strategy Soars 9% as Bitcoin Races Toward $50,000: Saylor Calls Selloff a “Quantum Panic”",
+      "url": "https://www.tikr.com/blog/strategy-soars-9-as-bitcoin-races-toward-50000-saylor-calls-selloff-a-quantum-panic?ref=yahoofinance&tlnk=yf-261209-ffwjvw2q&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/strategy-soars-9-as-bitcoin-races-toward-50000-saylor-calls-selloff-a-quantum-panic?tlnk=yf-261209-ffwjvw2q&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-70fdb4d2f5",
+        "issue": "2026-12-03-AM",
+        "title": "Live updates: Bitcoin nosedives below $53,000 as U.S. issues quantum warning",
+        "published_at_taipei": "2026-12-03 18:00",
+        "url": "https://www.coindesk.com/markets/2026/12/03/live-updates-bitcoin-nosedives-below-usd53-000-as-quantum-fears-grip-crypto"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：selloff",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-99b9e398a0",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:42:04Z",
+      "published_at_taipei": "2026-12-09 23:42",
+      "published_at_taipei_iso": "2026-12-09T23:42:04+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "The Company Behind the S&P 500 Is Quietly Indexing a Form of Gambling Retirees Never Expected",
+      "url": "https://247wallst.com/investing/etf/2026/12/09/the-company-behind-the-sp-500-is-quietly-indexing-a-form-of-gambling-retirees-never-expected/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/etf/2026/12/09/the-company-behind-the-sp-500-is-quietly-indexing-a-form-of-gambling-retirees-never-expected?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-49938bb413",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:40:39Z",
+      "published_at_taipei": "2026-12-09 23:40",
+      "published_at_taipei_iso": "2026-12-09T23:40:39+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "DoorDash Went Public 6 Years Ago Today. $10,000 in the Stock Is Now Worth $9,184, While the S&P 500 Turned It Into About $21,500",
+      "url": "https://247wallst.com/investing/2026/12/09/doordash-went-public-6-years-ago-today-10000-in-the-stock-is-now-worth-9184-while-the-sp-500-turned-it-into-about-21500/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/2026/12/09/doordash-went-public-6-years-ago-today-10000-in-the-stock-is-now-worth-9184-while-the-sp-500-turned-it-into-about-21500?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261203-9e78c6813c",
+        "issue": "2026-12-02-PM",
+        "title": "1 Stock That Turned $10,000 Into $129,000 in 10 Years",
+        "published_at_taipei": "2026-12-03 02:26",
+        "url": "https://www.fool.com/investing/2026/12/02/1-stock-that-turned-10000-into-129000-in-10-years/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
       ],
       "sentiment_method": "rule"
     },
@@ -7778,6 +8552,155 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261209-dbe33751c1",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:40:05Z",
+      "published_at_taipei": "2026-12-09 23:40",
+      "published_at_taipei_iso": "2026-12-09T23:40:05+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Broadcom earnings, Micron's stock buyback, the Fed, & Nvidia: Key stories to watch",
+      "url": "https://finance.yahoo.com/video/broadcom-earnings-microns-stock-buyback-the-fed--nvidia-key-stories-to-watch-154005341.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/video/broadcom-earnings-microns-stock-buyback-the-fed--nvidia-key-stories-to-watch-154005341.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "聯準會",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-9b5cae6cea",
+        "issue": "2026-12-07-PM",
+        "title": "Fed Decision, Broadcom Earnings, Bitcoin's Losing Streak: 3 Charts To Watch This Week",
+        "published_at_taipei": "2026-12-07 19:51",
+        "url": "https://stocktwits.com/news-articles/markets/equity/fed-decision-broadcom-earnings-bitcoin-s-losing-streak-3-charts-to-watch-this-week/cN5WL6kR9M7?.tsrc=rss"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：buyback",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c1d8659fb8",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:39:19Z",
+      "published_at_taipei": "2026-12-09 23:39",
+      "published_at_taipei_iso": "2026-12-09T23:39:19+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Rivian takes aim at Tesla FSD with new 'Point-to-Point' self-driving",
+      "url": "https://finance.yahoo.com/markets/stocks/article/rivian-takes-aim-at-tesla-fsd-with-new-point-to-point-self-driving-153919339.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/article/rivian-takes-aim-at-tesla-fsd-with-new-point-to-point-self-driving-153919339.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-ff4fc1c296",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:37:00Z",
+      "published_at_taipei": "2026-12-09 23:37",
+      "published_at_taipei_iso": "2026-12-09T23:37:00+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Google Cloud and Salesforce Launch Geminiforce so Sellers Can Prep, Pitch, and Follow Up Without Switching Apps",
+      "url": "https://finance.yahoo.com/technology/ai/articles/google-cloud-salesforce-launch-geminiforce-153700644.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/google-cloud-salesforce-launch-geminiforce-153700644.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：partnership",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-5ddf7dafc7",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:30:50Z",
+      "published_at_taipei": "2026-12-09 23:30",
+      "published_at_taipei_iso": "2026-12-09T23:30:50+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Burry Says “Charlie Munger Was Right. In The End, Bitcoin Is Rat Poison,” After Crypto Stocks Crashed On AI And Quantum Fears. If You Think The Answer Is Betting On Cybersecurity Stocks Instead, Burry Has A Different Idea",
+      "url": "https://247wallst.com/investing/2026/12/09/burry-says-charlie-munger-was-right-in-the-end-bitcoin-is-rat-poison-after-crypto-stocks-crashed-on-ai-and-quantum-fears-if-you-think-the-answer-is-betting-on-cybersecurity-stocks-instead-bur/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/2026/12/09/burry-says-charlie-munger-was-right-in-the-end-bitcoin-is-rat-poison-after-crypto-stocks-crashed-on-ai-and-quantum-fears-if-you-think-the-answer-is-betting-on-cybersecurity-stocks-instead-bur?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261209-5427a5073b",
       "issue": "2026-12-09-PM",
       "published_at_utc": "2026-12-09T15:30:35Z",
@@ -7842,6 +8765,84 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-c6cce68d15",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:26:46Z",
+      "published_at_taipei": "2026-12-09 23:26",
+      "published_at_taipei_iso": "2026-12-09T23:26:46+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "Opinion: “Tesla FSD Is Now Superhuman,” and People Don’t Appreciate It Yet, per a Sequoia Partner",
+      "url": "https://www.tikr.com/blog/opinion-tesla-fsd-is-now-superhuman-and-people-dont-appreciate-it-yet-per-a-sequoia-partner?ref=yahoofinance&tlnk=yf-261209-vc5fm5m7&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/opinion-tesla-fsd-is-now-superhuman-and-people-dont-appreciate-it-yet-per-a-sequoia-partner?tlnk=yf-261209-vc5fm5m7&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261209-f4efc119b2",
+      "issue": "2026-12-09-PM",
+      "published_at_utc": "2026-12-09T15:24:00Z",
+      "published_at_taipei": "2026-12-09 23:24",
+      "published_at_taipei_iso": "2026-12-09T23:24:00+08:00",
+      "first_seen_at_utc": "2026-12-09T16:07:47Z",
+      "first_seen_at_taipei": "2026-12-10 00:07",
+      "month": "2026-12",
+      "title": "GameStop’s Bitcoin Loss Could’ve Been Even Worse",
+      "url": "https://finance.yahoo.com/m/0a72276c-f92c-3a13-a712-9df3a3c0b7bb/gamestop%E2%80%99s-bitcoin-loss.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/0a72276c-f92c-3a13-a712-9df3a3c0b7bb/gamestop%E2%80%99s-bitcoin-loss.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-e568bd9b1a",
+        "issue": "2026-12-09-AM",
+        "title": "GameStop exits Bitcoin position with $328.7 mln sale in Q3",
+        "published_at_taipei": "2026-12-09 08:04",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/gamestop-exits-bitcoin-position-328-000452251.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -206870,493 +207871,6 @@
         "NAS100"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-430b4ccd7f",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T16:05:47Z",
-      "published_at_taipei": "2026-12-03 00:05",
-      "published_at_taipei_iso": "2026-12-03T00:05:47+08:00",
-      "first_seen_at_utc": "2026-12-02T16:36:03Z",
-      "first_seen_at_taipei": "2026-12-03 00:36",
-      "month": "2026-12",
-      "title": "Warren Buffett Trusted His Wife’s Financial Future to Just 2 Investments. Retirees Should Pay Attention.",
-      "url": "https://247wallst.com/investing/2026/12/02/warren-buffett-trusted-his-wifes-financial-future-to-just-2-investments-retirees-should-pay-attention/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/02/warren-buffett-trusted-his-wifes-financial-future-to-just-2-investments-retirees-should-pay-attention?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261201-3756faf7fe",
-        "issue": "2026-12-01-AM",
-        "title": "Warren Buffett's Berkshire Hathaway Holds These 2 Tech Stocks. Should You Buy Them?",
-        "published_at_taipei": "2026-12-01 17:35",
-        "url": "https://www.fool.com/investing/2026/12/01/warren-buffett-berkshire-hathaway-hold-tech-stocks-should-you-buy-apple-alphabet/?.tsrc=rss"
-      },
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：crash",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-519da79fcf",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T16:05:01Z",
-      "published_at_taipei": "2026-12-03 00:05",
-      "published_at_taipei_iso": "2026-12-03T00:05:01+08:00",
-      "first_seen_at_utc": "2026-12-02T16:36:03Z",
-      "first_seen_at_taipei": "2026-12-03 00:36",
-      "month": "2026-12",
-      "title": "Where Will Ethereum Be in 3 Years?",
-      "url": "https://www.fool.com/investing/2026/12/02/where-will-ethereum-be-in-3-years/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/02/where-will-ethereum-be-in-3-years?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "ETHUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261126-49e7c53f35",
-        "issue": "2026-11-26-AM",
-        "title": "Why Is an Ethereum ICO Whale Selling Now, After a Decade?",
-        "published_at_taipei": "2026-11-26 16:38",
-        "url": "https://beincrypto.com/ethereum-whale-2014-ico-sells-eth/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "ETHUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-a46136798d",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T16:02:00Z",
-      "published_at_taipei": "2026-12-03 00:02",
-      "published_at_taipei_iso": "2026-12-03T00:02:00+08:00",
-      "first_seen_at_utc": "2026-12-02T17:20:59Z",
-      "first_seen_at_taipei": "2026-12-03 01:20",
-      "month": "2026-12",
-      "title": "台股挑戰連五紅失利！高低相差1771點 00878、00961換股操作",
-      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8C%91%E6%88%B0%E9%80%A3%E4%BA%94%E7%B4%85%E5%A4%B1%E5%88%A9-%E9%AB%98%E4%BD%8E%E7%9B%B8%E5%B7%AE1771%E9%BB%9E-00878-00961%E6%8F%9B%E8%82%A1%E6%93%8D%E4%BD%9C-160200913.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%8C%91%E6%88%B0%E9%80%A3%E4%BA%94%E7%B4%85%E5%A4%B1%E5%88%A9-%E9%AB%98%E4%BD%8E%E7%9B%B8%E5%B7%AE1771%E9%BB%9E-00878-00961%E6%8F%9B%E8%82%A1%E6%93%8D%E4%BD%9C-160200913.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-4aeab0f88b",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T16:01:43Z",
-      "published_at_taipei": "2026-12-03 00:01",
-      "published_at_taipei_iso": "2026-12-03T00:01:43+08:00",
-      "first_seen_at_utc": "2026-12-02T16:20:45Z",
-      "first_seen_at_taipei": "2026-12-03 00:20",
-      "month": "2026-12",
-      "title": "鴻準攻 CPO 毛利率俏 搶食 AI 光通訊傳輸商機",
-      "url": "https://money.udn.com/money/story/5710/9916322",
-      "canonical_url": "https://money.udn.com/money/story/5710/9916322",
-      "source": "經濟日報",
-      "source_id": "udn_money_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：合作",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-ea6cdff900",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T16:01:09Z",
-      "published_at_taipei": "2026-12-03 00:01",
-      "published_at_taipei_iso": "2026-12-03T00:01:09+08:00",
-      "first_seen_at_utc": "2026-12-02T16:36:03Z",
-      "first_seen_at_taipei": "2026-12-03 00:36",
-      "month": "2026-12",
-      "title": "Apple Wins Crucial Round in Long-Running Legal Battle",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/apple-wins-crucial-round-long-160109042.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/apple-wins-crucial-round-long-160109042.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "AAPL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "AAPL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-27ff8d4205",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T16:00:03Z",
-      "published_at_taipei": "2026-12-03 00:00",
-      "published_at_taipei_iso": "2026-12-03T00:00:03+08:00",
-      "first_seen_at_utc": "2026-12-02T16:05:38Z",
-      "first_seen_at_taipei": "2026-12-03 00:05",
-      "month": "2026-12",
-      "title": "法興估明年3月Fed升息收尾 美股有望大反彈 AI選股先看誰能賺錢",
-      "url": "https://news.cnyes.com/news/id/6678118",
-      "canonical_url": "https://news.cnyes.com/news/id/6678118",
-      "source": "鉅亨網（美股）",
-      "source_id": "cnyes_us_stock",
-      "category": "聯準會",
-      "markets": [
-        "美股",
-        "總經"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "重大關鍵字（升息）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -2,
-      "sentiment_reason": "命中：反彈；命中：升息；命中：鷹派",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-aa73fa381b",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T16:00:01Z",
-      "published_at_taipei": "2026-12-03 00:00",
-      "published_at_taipei_iso": "2026-12-03T00:00:01+08:00",
-      "first_seen_at_utc": "2026-12-02T16:05:38Z",
-      "first_seen_at_taipei": "2026-12-03 00:05",
-      "month": "2026-12",
-      "title": "Warren Buffett Said Games Are Won on the Playing Field, Not the Scoreboard. The S&P 500 Came Back From All 28 of Its Earlier 10% Drops Since 1974.",
-      "url": "https://www.fool.com/investing/2026/12/02/warren-buffett-said-games-are-won-on-the-playing-field-not-the-scoreboard-the-s-and-p-500-came-back-from-all-28-of-its-earlier-10-drops-since-1974/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/02/warren-buffett-said-games-are-won-on-the-playing-field-not-the-scoreboard-the-s-and-p-500-came-back-from-all-28-of-its-earlier-10-drops-since-1974?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-ac6315871b",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T16:00:00Z",
-      "published_at_taipei": "2026-12-03 00:00",
-      "published_at_taipei_iso": "2026-12-03T00:00:00+08:00",
-      "first_seen_at_utc": "2026-12-02T16:05:38Z",
-      "first_seen_at_taipei": "2026-12-03 00:05",
-      "month": "2026-12",
-      "title": "Crypto Long & Short: Stablecoin supply is flat, but payments are up 45%",
-      "url": "https://www.coindesk.com/coindesk-indices/2026/12/02/crypto-long-and-short-stablecoin-supply-is-flat-but-payments-are-up-45",
-      "canonical_url": "https://coindesk.com/coindesk-indices/2026/12/02/crypto-long-and-short-stablecoin-supply-is-flat-but-payments-are-up-45",
-      "source": "CoinDesk",
-      "source_id": "coindesk",
-      "category": "鏈上資金",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-cdc44d6601",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T15:58:48Z",
-      "published_at_taipei": "2026-12-02 23:58",
-      "published_at_taipei_iso": "2026-12-02T23:58:48+08:00",
-      "first_seen_at_utc": "2026-12-02T16:36:03Z",
-      "first_seen_at_taipei": "2026-12-03 00:36",
-      "month": "2026-12",
-      "title": "TD hires new chief AI officer from Google",
-      "url": "https://financialpost.com/finance/banking/td-hires-new-chief-ai-officer-from-google/?.tsrc=rss",
-      "canonical_url": "https://financialpost.com/finance/banking/td-hires-new-chief-ai-officer-from-google?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "GOOGL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-48e316b878",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T15:57:12Z",
-      "published_at_taipei": "2026-12-02 23:57",
-      "published_at_taipei_iso": "2026-12-02T23:57:12+08:00",
-      "first_seen_at_utc": "2026-12-02T16:05:38Z",
-      "first_seen_at_taipei": "2026-12-03 00:05",
-      "month": "2026-12",
-      "title": "Nio Slides 5% as Citi Cuts Price Target to $4.40 From $7.10 After Q3 Margin Miss; XPeng Drops 6%, Tesla Holds Steady",
-      "url": "https://247wallst.com/investing/2026/12/02/nio-slides-5-as-citi-cuts-price-target-to-4-40-from-7-10-after-q3-margin-miss-xpeng-drops-6-tesla-holds-steady/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/02/nio-slides-5-as-citi-cuts-price-target-to-4-40-from-7-10-after-q3-margin-miss-xpeng-drops-6-tesla-holds-steady?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-f71712c2df",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T15:53:38Z",
-      "published_at_taipei": "2026-12-02 23:53",
-      "published_at_taipei_iso": "2026-12-02T23:53:38+08:00",
-      "first_seen_at_utc": "2026-12-02T16:05:38Z",
-      "first_seen_at_taipei": "2026-12-03 00:05",
-      "month": "2026-12",
-      "title": "Tesla discusses having Intel make its AI chips if SpaceX venture falls behind, report says",
-      "url": "https://finance.yahoo.com/technology/article/tesla-discusses-having-intel-make-its-ai-chips-if-spacex-venture-falls-behind-report-says-155338615.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/technology/article/tesla-discusses-having-intel-make-its-ai-chips-if-spacex-venture-falls-behind-report-says-155338615.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261201-36e304d884",
-        "issue": "2026-12-01-PM",
-        "title": "Tesla Shareholders Don't Deserve a Takeover Premium From SpaceX, Merger Expert Says",
-        "published_at_taipei": "2026-12-01 20:51",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-shareholders-dont-deserve-takeover-125120936.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-8af6154d60",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T15:52:58Z",
-      "published_at_taipei": "2026-12-02 23:52",
-      "published_at_taipei_iso": "2026-12-02T23:52:58+08:00",
-      "first_seen_at_utc": "2026-12-02T16:05:38Z",
-      "first_seen_at_taipei": "2026-12-03 00:05",
-      "month": "2026-12",
-      "title": "Rocket Companies stock jumps on mortgage giant's looming addition to the S&P 500",
-      "url": "https://finance.yahoo.com/markets/stocks/article/rocket-companies-stock-jumps-on-mortgage-giants-looming-addition-to-the-sp-500-155258911.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/article/rocket-companies-stock-jumps-on-mortgage-giants-looming-addition-to-the-sp-500-155258911.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261202-51f9911eee",
-        "issue": "2026-12-01-PM",
-        "title": "Rocket Companies Set to Join S&P 500",
-        "published_at_taipei": "2026-12-02 06:47",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-companies-set-join-p-224700941.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261202-e7e7488f61",
-      "issue": "2026-12-02-PM",
-      "published_at_utc": "2026-12-02T15:52:58Z",
-      "published_at_taipei": "2026-12-02 23:52",
-      "published_at_taipei_iso": "2026-12-02T23:52:58+08:00",
-      "first_seen_at_utc": "2026-12-02T16:05:38Z",
-      "first_seen_at_taipei": "2026-12-03 00:05",
-      "month": "2026-12",
-      "title": "Dollar stablecoins lead in EU as 2/3 of MiCA-licensed stablecoins are inactive: EBA",
-      "url": "https://www.coindesk.com/policy/2026/12/02/dollar-stablecoins-lead-in-eu-as-2-3-of-mica-licensed-stablecoins-are-inactive-eba",
-      "canonical_url": "https://coindesk.com/policy/2026/12/02/dollar-stablecoins-lead-in-eu-as-2-3-of-mica-licensed-stablecoins-are-inactive-eba",
-      "source": "CoinDesk",
-      "source_id": "coindesk",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -207365,14 +207879,29 @@
       "month": "2026-12",
       "date": "2026-12-09",
       "half": "PM",
-      "updated_at_taipei": "2026-12-09 23:52",
-      "count": 186,
+      "updated_at_taipei": "2026-12-10 00:07",
+      "count": 199,
       "star3_count": 10,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "cnyes_us_stock",
+          "name": "鉅亨網（美股）",
+          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        },
+        {
+          "id": "cnyes_macro",
+          "name": "鉅亨網（總經）",
+          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        },
+        {
+          "id": "cnyes_crypto",
+          "name": "鉅亨網（加密）",
+          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
