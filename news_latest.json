@@ -2,22 +2,17 @@
   "version": 1,
   "latest_issue": "2026-12-10-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-10T06:26:56Z",
-  "updated_at_taipei": "2026-12-10 14:26",
-  "last_updated_utc": "2026-12-10T06:26:56Z",
-  "last_updated_taipei": "2026-12-10 14:26",
-  "next_update_hint": "約台北時間 14:32（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-10T06:41:56Z",
+  "updated_at_taipei": "2026-12-10 14:41",
+  "last_updated_utc": "2026-12-10T06:41:56Z",
+  "last_updated_taipei": "2026-12-10 14:41",
+  "next_update_hint": "約台北時間 14:47（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-    },
-    {
-      "id": "decrypt",
-      "name": "Decrypt",
-      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -36,17 +31,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 32.885,
-    "sources_ok": 21,
-    "sources_failed": 5,
-    "new_items_added": 10,
+    "total_elapsed_sec": 21.444,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 12,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.079,
+        "elapsed_sec": 0.046,
         "raw_count": 20,
         "items_kept": 2,
         "error": null
@@ -55,16 +50,16 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.119,
+        "elapsed_sec": 0.084,
         "raw_count": 30,
-        "items_kept": 16,
+        "items_kept": 15,
         "error": null
       },
       "cnbc_economy": {
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.156,
+        "elapsed_sec": 0.148,
         "raw_count": 30,
         "items_kept": 7,
         "error": null
@@ -73,7 +68,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.042,
+        "elapsed_sec": 0.035,
         "raw_count": 10,
         "items_kept": 6,
         "error": null
@@ -82,8 +77,8 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.253,
-        "raw_count": 19,
+        "elapsed_sec": 0.237,
+        "raw_count": 18,
         "items_kept": 18,
         "error": null
       },
@@ -91,7 +86,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.442,
+        "elapsed_sec": 0.289,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -100,7 +95,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.084,
+        "elapsed_sec": 0.093,
         "raw_count": 30,
         "items_kept": 19,
         "error": null
@@ -109,7 +104,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.067,
+        "elapsed_sec": 0.058,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -117,17 +112,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "failed",
-        "elapsed_sec": 16.315,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
+        "status": "ok",
+        "elapsed_sec": 0.068,
+        "raw_count": 37,
+        "items_kept": 22,
+        "error": null
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.592,
+        "elapsed_sec": 0.564,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -136,7 +131,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.319,
+        "elapsed_sec": 0.534,
         "raw_count": 20,
         "items_kept": 15,
         "error": null
@@ -145,16 +140,16 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.378,
+        "elapsed_sec": 0.363,
         "raw_count": 20,
-        "items_kept": 9,
+        "items_kept": 10,
         "error": null
       },
       "cnyes_crypto": {
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.737,
+        "elapsed_sec": 0.83,
         "raw_count": 15,
         "items_kept": 7,
         "error": null
@@ -163,7 +158,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.406,
+        "elapsed_sec": 0.354,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -172,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.312,
+        "elapsed_sec": 0.374,
         "raw_count": 50,
         "items_kept": 23,
         "error": null
@@ -181,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.068,
+        "elapsed_sec": 0.057,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -190,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.258,
+        "elapsed_sec": 0.233,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -199,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.052,
+        "elapsed_sec": 0.034,
         "raw_count": 1401,
         "items_kept": 0,
         "error": null
@@ -208,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.25,
+        "elapsed_sec": 1.559,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -217,7 +212,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.333,
+        "elapsed_sec": 0.284,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -226,7 +221,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.029,
+        "elapsed_sec": 1.304,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -235,7 +230,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.33,
+        "elapsed_sec": 0.279,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -244,7 +239,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 1.164,
+        "elapsed_sec": 1.364,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -253,16 +248,16 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.091,
+        "elapsed_sec": 0.032,
         "raw_count": 20,
-        "items_kept": 7,
+        "items_kept": 8,
         "error": null
       },
       "okx_announcements": {
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.708,
+        "elapsed_sec": 0.58,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -271,7 +266,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.305,
+        "elapsed_sec": 0.272,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -313,28 +308,70 @@
     },
     "btc_spot_etf": {
       "date": "Dec 08, 2026",
-      "net_flow_usd_m": 142.1,
+      "net_flow_usd_m": 141.7,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0008,
-        "oi_usd_b": 1.52
+        "funding_rate_pct": -0.0006,
+        "oi_usd_b": 1.51
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.0004,
+        "funding_rate_pct": -0.0006,
         "oi_usd_b": 0.98
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 1,
+      "fastest_fee_sat_vb": 3,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 33.7,
-      "tx_count": 86627,
+      "mempool_vsize_mb": 34.2,
+      "tx_count": 88555,
       "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
+    {
+      "id": "news-20261210-0d2cb9510d",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:10:17Z",
+      "published_at_taipei": "2026-12-10 14:10",
+      "published_at_taipei_iso": "2026-12-10T14:10:17+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "台積電11月營收5,619億元、年增63.5% 前11月突破5兆元 雙創歷史新高",
+      "url": "https://money.udn.com/money/story/5710/9932101",
+      "canonical_url": "https://money.udn.com/money/story/5710/9932101",
+      "source": "經濟日報",
+      "source_id": "udn_money_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（歷史新高）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-3e13a85a9a",
+        "issue": "2026-12-09-AM",
+        "title": "保瑞營收／11月20.7億元、年增38.05% 前11月突破200億元全年有望創高",
+        "published_at_taipei": "2026-12-09 16:37",
+        "url": "https://money.udn.com/money/story/5710/9930008"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：歷史新高",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261210-f5f79577f8",
       "issue": "2026-12-10-AM",
@@ -1345,6 +1382,158 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261210-907f59d471",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:40:23Z",
+      "published_at_taipei": "2026-12-10 14:40",
+      "published_at_taipei_iso": "2026-12-10T14:40:23+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "台積電營收月減恐「2100元保不住」？一票人喊比手速撿便宜 專家：短線摸著石頭過河",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%87%9F%E6%94%B6%E6%9C%88%E6%B8%9B%E6%81%90%E3%80%8C2100%E5%85%83%E4%BF%9D%E4%B8%8D%E4%BD%8F%E3%80%8D%EF%BC%9F%E4%B8%80%E7%A5%A8%E4%BA%BA%E5%96%8A%E6%AF%94%E6%89%8B%E9%80%9F%E6%92%BF%E4%BE%BF%E5%AE%9C-%E5%B0%88%E5%AE%B6%EF%BC%9A%E7%9F%AD%E7%B7%9A%E6%91%B8%E8%91%97%E7%9F%B3%E9%A0%AD%E9%81%8E%E6%B2%B3-064023040.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%87%9F%E6%94%B6%E6%9C%88%E6%B8%9B%E6%81%90%E3%80%8C2100%E5%85%83%E4%BF%9D%E4%B8%8D%E4%BD%8F%E3%80%8D%EF%BC%9F%E4%B8%80%E7%A5%A8%E4%BA%BA%E5%96%8A%E6%AF%94%E6%89%8B%E9%80%9F%E6%92%BF%E4%BE%BF%E5%AE%9C-%E5%B0%88%E5%AE%B6%EF%BC%9A%E7%9F%AD%E7%B7%9A%E6%91%B8%E8%91%97%E7%9F%B3%E9%A0%AD%E9%81%8E%E6%B2%B3-064023040.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-af90291cb4",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:32:34Z",
+      "published_at_taipei": "2026-12-10 14:32",
+      "published_at_taipei_iso": "2026-12-10T14:32:34+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "台股開高走低漲幅收斂，聯發科逆勢大漲逾5%，PCB與封測撐盤",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E8%B5%B0%E4%BD%8E%E6%BC%B2%E5%B9%85%E6%94%B6%E6%96%82-%E8%81%AF%E7%99%BC%E7%A7%91%E9%80%86%E5%8B%A2%E5%A4%A7%E6%BC%B2%E9%80%BE5-pcb%E8%88%87%E5%B0%81%E6%B8%AC%E6%92%90%E7%9B%A4-063234706.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E8%B5%B0%E4%BD%8E%E6%BC%B2%E5%B9%85%E6%94%B6%E6%96%82-%E8%81%AF%E7%99%BC%E7%A7%91%E9%80%86%E5%8B%A2%E5%A4%A7%E6%BC%B2%E9%80%BE5-pcb%E8%88%87%E5%B0%81%E6%B8%AC%E6%92%90%E7%9B%A4-063234706.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "聯準會",
+      "markets": [
+        "台股",
+        "總經"
+      ],
+      "symbols": [
+        "TWII",
+        "2454"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（命中：大漲；命中：升息）",
+      "sentiment_targets": [
+        "TWII",
+        "2454"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-47b2b98237",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:30:28Z",
+      "published_at_taipei": "2026-12-10 14:30",
+      "published_at_taipei_iso": "2026-12-10T14:30:28+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "Google簽長約日本16座水力電廠將翻修",
+      "url": "https://news.cnyes.com/news/id/6688155",
+      "canonical_url": "https://news.cnyes.com/news/id/6688155",
+      "source": "鉅亨網（總經）",
+      "source_id": "cnyes_macro",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-a2a4f66139",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:30:04Z",
+      "published_at_taipei": "2026-12-10 14:30",
+      "published_at_taipei_iso": "2026-12-10T14:30:04+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "[上幣] Binance Will Resume Listing of Predict (PREDICT)",
+      "url": "https://www.binance.com/en/support/announcement/4fb175c80b8240c2aa9155c2d0ee3db2",
+      "canonical_url": "https://binance.com/en/support/announcement/4fb175c80b8240c2aa9155c2d0ee3db2",
+      "source": "Binance 公告",
+      "source_id": "binance_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（listing）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-6fa9baf9d8",
+        "issue": "2026-12-04-PM",
+        "title": "CFTC sets out public-interest test for prediction markets",
+        "published_at_taipei": "2026-12-05 01:48",
+        "url": "https://cointelegraph.com/news/cftc-public-interest-test-prediction-markets-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261210-21a1dc57ac",
       "issue": "2026-12-10-AM",
       "published_at_utc": "2026-12-10T06:23:50Z",
@@ -1412,6 +1601,88 @@
       "sentiment_label": "利空",
       "sentiment_score": -1,
       "sentiment_reason": "命中：升息",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-5cbd099287",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:17:24Z",
+      "published_at_taipei": "2026-12-10 14:17",
+      "published_at_taipei_iso": "2026-12-10T14:17:24+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "台積電前11月營收首破5兆元！11月大增63.5%、達5,619億元，創歷年同期新高",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%89%8D11%E6%9C%88%E7%87%9F%E6%94%B6%E9%A6%96%E7%A0%B45%E5%85%86%E5%85%83-11%E6%9C%88%E5%A4%A7%E5%A2%9E63-5-%E9%81%945-619%E5%84%84%E5%85%83-061724428.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%89%8D11%E6%9C%88%E7%87%9F%E6%94%B6%E9%A6%96%E7%A0%B45%E5%85%86%E5%85%83-11%E6%9C%88%E5%A4%A7%E5%A2%9E63-5-%E9%81%945-619%E5%84%84%E5%85%83-061724428.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-93e4e02561",
+        "issue": "2026-12-07-AM",
+        "title": "矽格11月營收21.6億元 續創歷史新高",
+        "published_at_taipei": "2026-12-07 17:01",
+        "url": "https://money.udn.com/money/story/5710/9925356"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-64cfd38fb7",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:16:51Z",
+      "published_at_taipei": "2026-12-10 14:16",
+      "published_at_taipei_iso": "2026-12-10T14:16:51+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "群創營收／11月175.41億元、年增2.4%",
+      "url": "https://money.udn.com/money/story/5710/9932129",
+      "canonical_url": "https://money.udn.com/money/story/5710/9932129",
+      "source": "經濟日報",
+      "source_id": "udn_money_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-80ba14d269",
+        "issue": "2026-12-08-PM",
+        "title": "燿華營收／11月19.64億元、年增88.5%",
+        "published_at_taipei": "2026-12-08 21:41",
+        "url": "https://money.udn.com/money/story/5710/9928155"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "TWII"
       ],
@@ -1492,6 +1763,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261210-4853c23c19",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:13:29Z",
+      "published_at_taipei": "2026-12-10 14:13",
+      "published_at_taipei_iso": "2026-12-10T14:13:29+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "3 Australian Growth Stocks With At Least 21% Earnings Growth",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-australian-growth-stocks-least-061329534.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/3-australian-growth-stocks-least-061329534.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "聯準會",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-ba9aa9bba2",
+        "issue": "2026-12-04-AM",
+        "title": "3 Australian Lithium Stocks With Revenue Growth Up To 74%",
+        "published_at_taipei": "2026-12-04 11:13",
+        "url": "https://finance.yahoo.com/energy/articles/3-australian-lithium-stocks-revenue-031357070.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261210-8d4eccab40",
       "issue": "2026-12-10-AM",
       "published_at_utc": "2026-12-10T06:13:08Z",
@@ -1524,6 +1835,125 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-028af2bb70",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:12:31Z",
+      "published_at_taipei": "2026-12-10 14:12",
+      "published_at_taipei_iso": "2026-12-10T14:12:31+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "創控科技11月營收9043萬元 連續四個月創同期新高",
+      "url": "https://money.udn.com/money/story/5710/9932111",
+      "canonical_url": "https://money.udn.com/money/story/5710/9932111",
+      "source": "經濟日報",
+      "source_id": "udn_money_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-905adb6f25",
+        "issue": "2026-12-09-AM",
+        "title": "華碩11月營收960億元 創同期新高",
+        "published_at_taipei": "2026-12-09 17:21",
+        "url": "https://money.udn.com/money/story/5710/9930124"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-1f70a23fe1",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:10:26Z",
+      "published_at_taipei": "2026-12-10 14:10",
+      "published_at_taipei_iso": "2026-12-10T14:10:26+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "張忠謀談供電引關注！ 經濟部：未聽聞台積電反映水電土地不足",
+      "url": "https://tw.news.yahoo.com/%E5%BC%B5%E5%BF%A0%E8%AC%80%E8%AB%87%E4%BE%9B%E9%9B%BB%E5%BC%95%E9%97%9C%E6%B3%A8-%E7%B6%93%E6%BF%9F%E9%83%A8-%E6%9C%AA%E8%81%BD%E8%81%9E%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%8F%8D%E6%98%A0%E6%B0%B4%E9%9B%BB%E5%9C%9F%E5%9C%B0%E4%B8%8D%E8%B6%B3-061026044.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%BC%B5%E5%BF%A0%E8%AC%80%E8%AB%87%E4%BE%9B%E9%9B%BB%E5%BC%95%E9%97%9C%E6%B3%A8-%E7%B6%93%E6%BF%9F%E9%83%A8-%E6%9C%AA%E8%81%BD%E8%81%9E%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%8F%8D%E6%98%A0%E6%B0%B4%E9%9B%BB%E5%9C%9F%E5%9C%B0%E4%B8%8D%E8%B6%B3-061026044.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-43f5ca33ff",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:05:53Z",
+      "published_at_taipei": "2026-12-10 14:05",
+      "published_at_taipei_iso": "2026-12-10T14:05:53+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "【台股盤後】持續量縮反彈受限 39000點關卡得而復失",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E6%8C%81%E7%BA%8C%E9%87%8F%E7%B8%AE%E5%8F%8D%E5%BD%88%E5%8F%97%E9%99%90-39000%E9%BB%9E%E9%97%9C%E5%8D%A1%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-060553388.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E6%8C%81%E7%BA%8C%E9%87%8F%E7%B8%AE%E5%8F%8D%E5%BD%88%E5%8F%97%E9%99%90-39000%E9%BB%9E%E9%97%9C%E5%8D%A1%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-060553388.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "聯準會",
+      "markets": [
+        "台股",
+        "總經"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-de689c0aa2",
+        "issue": "2026-12-08-AM",
+        "title": "《台股盤後》量縮收漲90點、日K翻紅，39K得而復失",
+        "published_at_taipei": "2026-12-08 16:05",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E9%87%8F%E7%B8%AE%E6%94%B6%E6%BC%B290%E9%BB%9E-%E6%97%A5k%E7%BF%BB%E7%B4%85-39k%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-080500992.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（命中：反彈；命中：升息）",
+      "sentiment_targets": [
+        "TWII"
       ],
       "sentiment_method": "rule"
     },
@@ -3105,6 +3535,42 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-ce151f7376",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T05:25:00Z",
+      "published_at_taipei": "2026-12-10 13:25",
+      "published_at_taipei_iso": "2026-12-10T13:25:00+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "Zacks Earnings Trends Highlights: Nvidia Micron and Alphabet",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-earnings-trends-highlights-nvidia-052500450.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/zacks-earnings-trends-highlights-nvidia-052500450.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
       ],
       "sentiment_method": "rule"
     },
@@ -9256,6 +9722,158 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261210-907f59d471",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:40:23Z",
+      "published_at_taipei": "2026-12-10 14:40",
+      "published_at_taipei_iso": "2026-12-10T14:40:23+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "台積電營收月減恐「2100元保不住」？一票人喊比手速撿便宜 專家：短線摸著石頭過河",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%87%9F%E6%94%B6%E6%9C%88%E6%B8%9B%E6%81%90%E3%80%8C2100%E5%85%83%E4%BF%9D%E4%B8%8D%E4%BD%8F%E3%80%8D%EF%BC%9F%E4%B8%80%E7%A5%A8%E4%BA%BA%E5%96%8A%E6%AF%94%E6%89%8B%E9%80%9F%E6%92%BF%E4%BE%BF%E5%AE%9C-%E5%B0%88%E5%AE%B6%EF%BC%9A%E7%9F%AD%E7%B7%9A%E6%91%B8%E8%91%97%E7%9F%B3%E9%A0%AD%E9%81%8E%E6%B2%B3-064023040.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%87%9F%E6%94%B6%E6%9C%88%E6%B8%9B%E6%81%90%E3%80%8C2100%E5%85%83%E4%BF%9D%E4%B8%8D%E4%BD%8F%E3%80%8D%EF%BC%9F%E4%B8%80%E7%A5%A8%E4%BA%BA%E5%96%8A%E6%AF%94%E6%89%8B%E9%80%9F%E6%92%BF%E4%BE%BF%E5%AE%9C-%E5%B0%88%E5%AE%B6%EF%BC%9A%E7%9F%AD%E7%B7%9A%E6%91%B8%E8%91%97%E7%9F%B3%E9%A0%AD%E9%81%8E%E6%B2%B3-064023040.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-af90291cb4",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:32:34Z",
+      "published_at_taipei": "2026-12-10 14:32",
+      "published_at_taipei_iso": "2026-12-10T14:32:34+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "台股開高走低漲幅收斂，聯發科逆勢大漲逾5%，PCB與封測撐盤",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E8%B5%B0%E4%BD%8E%E6%BC%B2%E5%B9%85%E6%94%B6%E6%96%82-%E8%81%AF%E7%99%BC%E7%A7%91%E9%80%86%E5%8B%A2%E5%A4%A7%E6%BC%B2%E9%80%BE5-pcb%E8%88%87%E5%B0%81%E6%B8%AC%E6%92%90%E7%9B%A4-063234706.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E8%B5%B0%E4%BD%8E%E6%BC%B2%E5%B9%85%E6%94%B6%E6%96%82-%E8%81%AF%E7%99%BC%E7%A7%91%E9%80%86%E5%8B%A2%E5%A4%A7%E6%BC%B2%E9%80%BE5-pcb%E8%88%87%E5%B0%81%E6%B8%AC%E6%92%90%E7%9B%A4-063234706.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "聯準會",
+      "markets": [
+        "台股",
+        "總經"
+      ],
+      "symbols": [
+        "TWII",
+        "2454"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（命中：大漲；命中：升息）",
+      "sentiment_targets": [
+        "TWII",
+        "2454"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-47b2b98237",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:30:28Z",
+      "published_at_taipei": "2026-12-10 14:30",
+      "published_at_taipei_iso": "2026-12-10T14:30:28+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "Google簽長約日本16座水力電廠將翻修",
+      "url": "https://news.cnyes.com/news/id/6688155",
+      "canonical_url": "https://news.cnyes.com/news/id/6688155",
+      "source": "鉅亨網（總經）",
+      "source_id": "cnyes_macro",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-a2a4f66139",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:30:04Z",
+      "published_at_taipei": "2026-12-10 14:30",
+      "published_at_taipei_iso": "2026-12-10T14:30:04+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "[上幣] Binance Will Resume Listing of Predict (PREDICT)",
+      "url": "https://www.binance.com/en/support/announcement/4fb175c80b8240c2aa9155c2d0ee3db2",
+      "canonical_url": "https://binance.com/en/support/announcement/4fb175c80b8240c2aa9155c2d0ee3db2",
+      "source": "Binance 公告",
+      "source_id": "binance_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（listing）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-6fa9baf9d8",
+        "issue": "2026-12-04-PM",
+        "title": "CFTC sets out public-interest test for prediction markets",
+        "published_at_taipei": "2026-12-05 01:48",
+        "url": "https://cointelegraph.com/news/cftc-public-interest-test-prediction-markets-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261210-21a1dc57ac",
       "issue": "2026-12-10-AM",
       "published_at_utc": "2026-12-10T06:23:50Z",
@@ -9323,6 +9941,88 @@
       "sentiment_label": "利空",
       "sentiment_score": -1,
       "sentiment_reason": "命中：升息",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-5cbd099287",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:17:24Z",
+      "published_at_taipei": "2026-12-10 14:17",
+      "published_at_taipei_iso": "2026-12-10T14:17:24+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "台積電前11月營收首破5兆元！11月大增63.5%、達5,619億元，創歷年同期新高",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%89%8D11%E6%9C%88%E7%87%9F%E6%94%B6%E9%A6%96%E7%A0%B45%E5%85%86%E5%85%83-11%E6%9C%88%E5%A4%A7%E5%A2%9E63-5-%E9%81%945-619%E5%84%84%E5%85%83-061724428.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%89%8D11%E6%9C%88%E7%87%9F%E6%94%B6%E9%A6%96%E7%A0%B45%E5%85%86%E5%85%83-11%E6%9C%88%E5%A4%A7%E5%A2%9E63-5-%E9%81%945-619%E5%84%84%E5%85%83-061724428.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-93e4e02561",
+        "issue": "2026-12-07-AM",
+        "title": "矽格11月營收21.6億元 續創歷史新高",
+        "published_at_taipei": "2026-12-07 17:01",
+        "url": "https://money.udn.com/money/story/5710/9925356"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-64cfd38fb7",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:16:51Z",
+      "published_at_taipei": "2026-12-10 14:16",
+      "published_at_taipei_iso": "2026-12-10T14:16:51+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "群創營收／11月175.41億元、年增2.4%",
+      "url": "https://money.udn.com/money/story/5710/9932129",
+      "canonical_url": "https://money.udn.com/money/story/5710/9932129",
+      "source": "經濟日報",
+      "source_id": "udn_money_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-80ba14d269",
+        "issue": "2026-12-08-PM",
+        "title": "燿華營收／11月19.64億元、年增88.5%",
+        "published_at_taipei": "2026-12-08 21:41",
+        "url": "https://money.udn.com/money/story/5710/9928155"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "TWII"
       ],
@@ -9403,6 +10103,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261210-4853c23c19",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:13:29Z",
+      "published_at_taipei": "2026-12-10 14:13",
+      "published_at_taipei_iso": "2026-12-10T14:13:29+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "3 Australian Growth Stocks With At Least 21% Earnings Growth",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/3-australian-growth-stocks-least-061329534.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/3-australian-growth-stocks-least-061329534.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "聯準會",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-ba9aa9bba2",
+        "issue": "2026-12-04-AM",
+        "title": "3 Australian Lithium Stocks With Revenue Growth Up To 74%",
+        "published_at_taipei": "2026-12-04 11:13",
+        "url": "https://finance.yahoo.com/energy/articles/3-australian-lithium-stocks-revenue-031357070.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261210-8d4eccab40",
       "issue": "2026-12-10-AM",
       "published_at_utc": "2026-12-10T06:13:08Z",
@@ -9435,6 +10175,167 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-028af2bb70",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:12:31Z",
+      "published_at_taipei": "2026-12-10 14:12",
+      "published_at_taipei_iso": "2026-12-10T14:12:31+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "創控科技11月營收9043萬元 連續四個月創同期新高",
+      "url": "https://money.udn.com/money/story/5710/9932111",
+      "canonical_url": "https://money.udn.com/money/story/5710/9932111",
+      "source": "經濟日報",
+      "source_id": "udn_money_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-905adb6f25",
+        "issue": "2026-12-09-AM",
+        "title": "華碩11月營收960億元 創同期新高",
+        "published_at_taipei": "2026-12-09 17:21",
+        "url": "https://money.udn.com/money/story/5710/9930124"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-1f70a23fe1",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:10:26Z",
+      "published_at_taipei": "2026-12-10 14:10",
+      "published_at_taipei_iso": "2026-12-10T14:10:26+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "張忠謀談供電引關注！ 經濟部：未聽聞台積電反映水電土地不足",
+      "url": "https://tw.news.yahoo.com/%E5%BC%B5%E5%BF%A0%E8%AC%80%E8%AB%87%E4%BE%9B%E9%9B%BB%E5%BC%95%E9%97%9C%E6%B3%A8-%E7%B6%93%E6%BF%9F%E9%83%A8-%E6%9C%AA%E8%81%BD%E8%81%9E%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%8F%8D%E6%98%A0%E6%B0%B4%E9%9B%BB%E5%9C%9F%E5%9C%B0%E4%B8%8D%E8%B6%B3-061026044.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%BC%B5%E5%BF%A0%E8%AC%80%E8%AB%87%E4%BE%9B%E9%9B%BB%E5%BC%95%E9%97%9C%E6%B3%A8-%E7%B6%93%E6%BF%9F%E9%83%A8-%E6%9C%AA%E8%81%BD%E8%81%9E%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%8F%8D%E6%98%A0%E6%B0%B4%E9%9B%BB%E5%9C%9F%E5%9C%B0%E4%B8%8D%E8%B6%B3-061026044.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-0d2cb9510d",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:10:17Z",
+      "published_at_taipei": "2026-12-10 14:10",
+      "published_at_taipei_iso": "2026-12-10T14:10:17+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "台積電11月營收5,619億元、年增63.5% 前11月突破5兆元 雙創歷史新高",
+      "url": "https://money.udn.com/money/story/5710/9932101",
+      "canonical_url": "https://money.udn.com/money/story/5710/9932101",
+      "source": "經濟日報",
+      "source_id": "udn_money_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（歷史新高）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-3e13a85a9a",
+        "issue": "2026-12-09-AM",
+        "title": "保瑞營收／11月20.7億元、年增38.05% 前11月突破200億元全年有望創高",
+        "published_at_taipei": "2026-12-09 16:37",
+        "url": "https://money.udn.com/money/story/5710/9930008"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：歷史新高",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-43f5ca33ff",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T06:05:53Z",
+      "published_at_taipei": "2026-12-10 14:05",
+      "published_at_taipei_iso": "2026-12-10T14:05:53+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "【台股盤後】持續量縮反彈受限 39000點關卡得而復失",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E6%8C%81%E7%BA%8C%E9%87%8F%E7%B8%AE%E5%8F%8D%E5%BD%88%E5%8F%97%E9%99%90-39000%E9%BB%9E%E9%97%9C%E5%8D%A1%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-060553388.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E6%8C%81%E7%BA%8C%E9%87%8F%E7%B8%AE%E5%8F%8D%E5%BD%88%E5%8F%97%E9%99%90-39000%E9%BB%9E%E9%97%9C%E5%8D%A1%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-060553388.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "聯準會",
+      "markets": [
+        "台股",
+        "總經"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-de689c0aa2",
+        "issue": "2026-12-08-AM",
+        "title": "《台股盤後》量縮收漲90點、日K翻紅，39K得而復失",
+        "published_at_taipei": "2026-12-08 16:05",
+        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E9%87%8F%E7%B8%AE%E6%94%B6%E6%BC%B290%E9%BB%9E-%E6%97%A5k%E7%BF%BB%E7%B4%85-39k%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-080500992.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（命中：反彈；命中：升息）",
+      "sentiment_targets": [
+        "TWII"
       ],
       "sentiment_method": "rule"
     },
@@ -11303,6 +12204,42 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-ce151f7376",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T05:25:00Z",
+      "published_at_taipei": "2026-12-10 13:25",
+      "published_at_taipei_iso": "2026-12-10T13:25:00+08:00",
+      "first_seen_at_utc": "2026-12-10T06:41:56Z",
+      "first_seen_at_taipei": "2026-12-10 14:41",
+      "month": "2026-12",
+      "title": "Zacks Earnings Trends Highlights: Nvidia Micron and Alphabet",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/zacks-earnings-trends-highlights-nvidia-052500450.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/zacks-earnings-trends-highlights-nvidia-052500450.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
       ],
       "sentiment_method": "rule"
     },
@@ -212424,192 +213361,6 @@
         "2330"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-a73ba9dd18",
-      "issue": "2026-12-03-AM",
-      "published_at_utc": "2026-12-03T06:39:36Z",
-      "published_at_taipei": "2026-12-03 14:39",
-      "published_at_taipei_iso": "2026-12-03T14:39:36+08:00",
-      "first_seen_at_utc": "2026-12-03T07:25:32Z",
-      "first_seen_at_taipei": "2026-12-03 15:25",
-      "month": "2026-12",
-      "title": "大華銀投信2027展望：「AI系統整合時代」來了！台股獲利仍有三成",
-      "url": "https://tw.news.yahoo.com/%E5%A4%A7%E8%8F%AF%E9%8A%80%E6%8A%95%E4%BF%A12027%E5%B1%95%E6%9C%9B-ai%E7%B3%BB%E7%B5%B1%E6%95%B4%E5%90%88%E6%99%82%E4%BB%A3-%E4%BE%86%E4%BA%86-%E5%8F%B0%E8%82%A1%E7%8D%B2%E5%88%A9%E4%BB%8D%E6%9C%89%E4%B8%89%E6%88%90-063936213.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E5%A4%A7%E8%8F%AF%E9%8A%80%E6%8A%95%E4%BF%A12027%E5%B1%95%E6%9C%9B-ai%E7%B3%BB%E7%B5%B1%E6%95%B4%E5%90%88%E6%99%82%E4%BB%A3-%E4%BE%86%E4%BA%86-%E5%8F%B0%E8%82%A1%E7%8D%B2%E5%88%A9%E4%BB%8D%E6%9C%89%E4%B8%89%E6%88%90-063936213.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-daeb8a3db0",
-      "issue": "2026-12-03-AM",
-      "published_at_utc": "2026-12-03T06:35:00Z",
-      "published_at_taipei": "2026-12-03 14:35",
-      "published_at_taipei_iso": "2026-12-03T14:35:00+08:00",
-      "first_seen_at_utc": "2026-12-03T06:55:34Z",
-      "first_seen_at_taipei": "2026-12-03 14:55",
-      "month": "2026-12",
-      "title": "100元抽台積電股票！萊爾富羊年福袋開賣 「神秘獎」還能抽iPhone18",
-      "url": "https://tw.news.yahoo.com/100%E5%85%83%E6%8A%BD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%82%A1%E7%A5%A8-%E8%90%8A%E7%88%BE%E5%AF%8C%E7%BE%8A%E5%B9%B4%E7%A6%8F%E8%A2%8B%E9%96%8B%E8%B3%A3-%E7%A5%9E%E7%A7%98%E7%8D%8E-%E9%82%84%E8%83%BD%E6%8A%BDiphone18-063500697.html",
-      "canonical_url": "https://tw.news.yahoo.com/100%E5%85%83%E6%8A%BD%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%82%A1%E7%A5%A8-%E8%90%8A%E7%88%BE%E5%AF%8C%E7%BE%8A%E5%B9%B4%E7%A6%8F%E8%A2%8B%E9%96%8B%E8%B3%A3-%E7%A5%9E%E7%A7%98%E7%8D%8E-%E9%82%84%E8%83%BD%E6%8A%BDiphone18-063500697.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2330"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "2330"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-d1f4ef527b",
-      "issue": "2026-12-03-AM",
-      "published_at_utc": "2026-12-03T06:31:29Z",
-      "published_at_taipei": "2026-12-03 14:31",
-      "published_at_taipei_iso": "2026-12-03T14:31:29+08:00",
-      "first_seen_at_utc": "2026-12-03T06:40:33Z",
-      "first_seen_at_taipei": "2026-12-03 14:40",
-      "month": "2026-12",
-      "title": "美收緊AI算力管制！騰訊、阿里、字節跳動改寫2027採購單 陸國產晶片迎真金白銀訂單",
-      "url": "https://news.cnyes.com/news/id/6678950",
-      "canonical_url": "https://news.cnyes.com/news/id/6678950",
-      "source": "鉅亨網（總經）",
-      "source_id": "cnyes_macro",
-      "category": "總經",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [
-        "XAGUSD"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "XAGUSD"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-1e52a8ed25",
-      "issue": "2026-12-03-PM",
-      "published_at_utc": "2026-12-03T06:30:12Z",
-      "published_at_taipei": "2026-12-03 14:30",
-      "published_at_taipei_iso": "2026-12-03T14:30:12+08:00",
-      "first_seen_at_utc": "2026-12-03T21:30:13Z",
-      "first_seen_at_taipei": "2026-12-04 05:30",
-      "month": "2026-12",
-      "title": "[上幣] OKX to list USDC trading pairs for Tokenized Stocks xTSM, xLLY and xJNJ",
-      "url": "https://www.okx.com/help/okx-to-list-usdc-trading-pairs-for-tokenized-stocks-xtsm-xlly-and-xjnj",
-      "canonical_url": "https://okx.com/help/okx-to-list-usdc-trading-pairs-for-tokenized-stocks-xtsm-xlly-and-xjnj",
-      "source": "OKX 公告",
-      "source_id": "okx_announcements",
-      "category": "交易所公告",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（上幣）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261127-ac4b8a0b2a",
-        "issue": "2026-11-27-AM",
-        "title": "Injective asks SEC to allow order books for tokenized stock trading",
-        "published_at_taipei": "2026-11-27 19:07",
-        "url": "https://www.coindesk.com/markets/2026/11/27/injective-asks-sec-to-allow-order-books-for-tokenized-stock-trading"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 2,
-      "sentiment_reason": "命中：交易所上幣公告",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-2ed8bec122",
-      "issue": "2026-12-03-AM",
-      "published_at_utc": "2026-12-03T06:29:39Z",
-      "published_at_taipei": "2026-12-03 14:29",
-      "published_at_taipei_iso": "2026-12-03T14:29:39+08:00",
-      "first_seen_at_utc": "2026-12-03T06:55:34Z",
-      "first_seen_at_taipei": "2026-12-03 14:55",
-      "month": "2026-12",
-      "title": "Agentic AI引爆新商機！法人看好台積電、鴻海、買進名單一次看",
-      "url": "https://tw.news.yahoo.com/agentic-ai%E5%BC%95%E7%88%86%E6%96%B0%E5%95%86%E6%A9%9F-%E6%B3%95%E4%BA%BA%E7%9C%8B%E5%A5%BD%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E9%B4%BB%E6%B5%B7-%E8%B2%B7%E9%80%B2%E5%90%8D%E5%96%AE-062939737.html",
-      "canonical_url": "https://tw.news.yahoo.com/agentic-ai%E5%BC%95%E7%88%86%E6%96%B0%E5%95%86%E6%A9%9F-%E6%B3%95%E4%BA%BA%E7%9C%8B%E5%A5%BD%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E9%B4%BB%E6%B5%B7-%E8%B2%B7%E9%80%B2%E5%90%8D%E5%96%AE-062939737.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2330",
-        "2317"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "2330",
-        "2317"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -212618,19 +213369,14 @@
       "month": "2026-12",
       "date": "2026-12-10",
       "half": "AM",
-      "updated_at_taipei": "2026-12-10 14:26",
-      "count": 230,
-      "star3_count": 27,
+      "updated_at_taipei": "2026-12-10 14:41",
+      "count": 242,
+      "star3_count": 28,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-        },
-        {
-          "id": "decrypt",
-          "name": "Decrypt",
-          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
