@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-10-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-10T11:43:24Z",
-  "updated_at_taipei": "2026-12-10 19:43",
-  "last_updated_utc": "2026-12-10T11:43:24Z",
-  "last_updated_taipei": "2026-12-10 19:43",
-  "next_update_hint": "約台北時間 19:47（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-10T11:58:24Z",
+  "updated_at_taipei": "2026-12-10 19:58",
+  "last_updated_utc": "2026-12-10T11:58:24Z",
+  "last_updated_taipei": "2026-12-10 19:58",
+  "next_update_hint": "約台北時間 20:02（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,23 +25,28 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
+      "id": "mempool_space",
+      "name": "mempool.space",
+      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+    },
+    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 26.163,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 9,
+    "total_elapsed_sec": 154.956,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 22,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.073,
+        "elapsed_sec": 0.046,
         "raw_count": 20,
         "items_kept": 2,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.321,
+        "elapsed_sec": 0.332,
         "raw_count": 30,
         "items_kept": 12,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.09,
+        "elapsed_sec": 0.25,
         "raw_count": 30,
         "items_kept": 7,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.124,
+        "elapsed_sec": 0.034,
         "raw_count": 10,
         "items_kept": 5,
         "error": null
@@ -77,16 +82,16 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.186,
+        "elapsed_sec": 0.248,
         "raw_count": 19,
-        "items_kept": 17,
+        "items_kept": 14,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.474,
+        "elapsed_sec": 0.307,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.129,
+        "elapsed_sec": 0.067,
         "raw_count": 30,
         "items_kept": 18,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.11,
+        "elapsed_sec": 0.058,
         "raw_count": 20,
         "items_kept": 15,
         "error": null
@@ -113,7 +118,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.122,
+        "elapsed_sec": 0.071,
         "raw_count": 37,
         "items_kept": 22,
         "error": null
@@ -122,25 +127,25 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.516,
+        "elapsed_sec": 0.43,
         "raw_count": 20,
-        "items_kept": 17,
+        "items_kept": 16,
         "error": null
       },
       "cnyes_us_stock": {
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.758,
+        "elapsed_sec": 1.195,
         "raw_count": 20,
-        "items_kept": 18,
+        "items_kept": 17,
         "error": null
       },
       "cnyes_macro": {
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.355,
+        "elapsed_sec": 0.312,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.601,
+        "elapsed_sec": 0.89,
         "raw_count": 15,
         "items_kept": 6,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.502,
+        "elapsed_sec": 0.397,
         "raw_count": 20,
         "items_kept": 19,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.494,
+        "elapsed_sec": 0.385,
         "raw_count": 50,
         "items_kept": 23,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.087,
+        "elapsed_sec": 0.06,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 3.366,
+        "elapsed_sec": 0.852,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.796,
+        "elapsed_sec": 0.038,
         "raw_count": 1403,
         "items_kept": 0,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.32,
+        "elapsed_sec": 1.295,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.476,
+        "elapsed_sec": 0.283,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 0.968,
+        "elapsed_sec": 1.419,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.48,
+        "elapsed_sec": 0.273,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -238,17 +243,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "ok",
-        "elapsed_sec": 0.53,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 128.379,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.233,
+        "elapsed_sec": 0.036,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.426,
+        "elapsed_sec": 0.522,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.374,
+        "elapsed_sec": 0.279,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -282,33 +287,33 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 32.3,
-        "change_1d_pct": 0.69
+        "tvl_b": 32.4,
+        "change_1d_pct": 1.0
       },
       "Solana": {
-        "tvl_b": 4.18,
-        "change_1d_pct": 0.89
+        "tvl_b": 4.19,
+        "change_1d_pct": 1.06
       },
       "Tron": {
-        "tvl_b": 3.81,
-        "change_1d_pct": 0.23
+        "tvl_b": 3.82,
+        "change_1d_pct": 0.42
       },
       "Base": {
-        "tvl_b": 3.74,
-        "change_1d_pct": 2.25
+        "tvl_b": 3.75,
+        "change_1d_pct": 2.51
       },
       "BSC": {
-        "tvl_b": 3.58,
-        "change_1d_pct": -0.15
+        "tvl_b": 3.59,
+        "change_1d_pct": -0.03
       },
       "Hyperliquid L1": {
         "tvl_b": 2.19,
-        "change_1d_pct": 1.38
+        "change_1d_pct": 1.18
       }
     },
     "btc_spot_etf": {
       "date": "Dec 08, 2026",
-      "net_flow_usd_m": 140.5,
+      "net_flow_usd_m": 140.4,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
@@ -317,16 +322,9 @@
         "oi_usd_b": 1.48
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.0018,
+        "funding_rate_pct": -0.0017,
         "oi_usd_b": 1.01
       }
-    },
-    "mempool": {
-      "fastest_fee_sat_vb": 1,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 33.4,
-      "tx_count": 85235,
-      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -2222,6 +2220,366 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261210-9e85289389",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:53:11Z",
+      "published_at_taipei": "2026-12-10 19:53",
+      "published_at_taipei_iso": "2026-12-10T19:53:11+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "系統電11月營收暴衝年增9成 首破5億元創新高",
+      "url": "https://news.cnyes.com/news/id/6689286",
+      "canonical_url": "https://news.cnyes.com/news/id/6689286",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-905adb6f25",
+        "issue": "2026-12-09-AM",
+        "title": "華碩11月營收960億元 創同期新高",
+        "published_at_taipei": "2026-12-09 17:21",
+        "url": "https://money.udn.com/money/story/5710/9930124"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：創新高",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-7da5d89aa2",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:39Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:39+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 安普新(6743)11月營收8.33億元年增率高達97.01％",
+      "url": "https://news.cnyes.com/news/id/6689325",
+      "canonical_url": "https://news.cnyes.com/news/id/6689325",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-0aa16eee3c",
+        "issue": "2026-12-09-AM",
+        "title": "營收速報 - 華電(1603)11月營收6.92億元年增率高達47.01％",
+        "published_at_taipei": "2026-12-09 15:23",
+        "url": "https://news.cnyes.com/news/id/6685951"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-1a7d8fa37e",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:33Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:33+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 新鼎(5209)11月營收10.66億元年增率高達119.04％",
+      "url": "https://news.cnyes.com/news/id/6689321",
+      "canonical_url": "https://news.cnyes.com/news/id/6689321",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-dfe8fb4d2e",
+        "issue": "2026-12-07-AM",
+        "title": "營收速報 - 研揚(6579)11月營收10.34億元年增率高達49.64％",
+        "published_at_taipei": "2026-12-07 12:50",
+        "url": "https://news.cnyes.com/news/id/6682644"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-a1800fb324",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:31Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:31+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 樂威科-KY(4154)11月營收452萬元年增率高達172.21％",
+      "url": "https://news.cnyes.com/news/id/6689319",
+      "canonical_url": "https://news.cnyes.com/news/id/6689319",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-2d749a6648",
+        "issue": "2026-12-09-AM",
+        "title": "營收速報 - 勝悅-KY(1340)11月營收760萬元年增率高達123.5％",
+        "published_at_taipei": "2026-12-09 11:21",
+        "url": "https://news.cnyes.com/news/id/6685591"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-a1b8eacaad",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:29Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:29+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 健和興(3003)11月營收6.00億元年增率高達72.06％",
+      "url": "https://news.cnyes.com/news/id/6689318",
+      "canonical_url": "https://news.cnyes.com/news/id/6689318",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-38f4d68547",
+        "issue": "2026-12-09-AM",
+        "title": "營收速報 - 威健(3033)11月營收126.36億元年增率高達29.72％",
+        "published_at_taipei": "2026-12-09 15:24",
+        "url": "https://news.cnyes.com/news/id/6685956"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-1660c126e4",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:26Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:26+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 漢唐(2404)11月營收90.96億元年增率高達30.04％",
+      "url": "https://news.cnyes.com/news/id/6689317",
+      "canonical_url": "https://news.cnyes.com/news/id/6689317",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-35c9a5c65c",
+        "issue": "2026-12-09-AM",
+        "title": "營收速報 - 愛山林(2540)11月營收23.96億元年增率高達313.2％",
+        "published_at_taipei": "2026-12-09 08:22",
+        "url": "https://news.cnyes.com/news/id/6685444"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-9c5466bbd2",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:23Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:23+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 恩德(1528)11月營收3.14億元年增率高達56.48％",
+      "url": "https://news.cnyes.com/news/id/6689316",
+      "canonical_url": "https://news.cnyes.com/news/id/6689316",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-07165aa79f",
+        "issue": "2026-12-07-AM",
+        "title": "營收速報 - 有益(9962)11月營收3.13億元年增率高達125.89％",
+        "published_at_taipei": "2026-12-07 19:50",
+        "url": "https://news.cnyes.com/news/id/6683410"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-2f1b8f2a0b",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:22Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:22+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 華城(1519)11月營收26.35億元年增率高達33.36％",
+      "url": "https://news.cnyes.com/news/id/6689315",
+      "canonical_url": "https://news.cnyes.com/news/id/6689315",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-1bd970d11f",
+        "issue": "2026-12-08-AM",
+        "title": "營收速報 - 宜鼎(5289)11月營收66.00億元年增率高達313.53％",
+        "published_at_taipei": "2026-12-08 08:24",
+        "url": "https://news.cnyes.com/news/id/6683875"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-e926d4e174",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:51:11Z",
+      "published_at_taipei": "2026-12-10 19:51",
+      "published_at_taipei_iso": "2026-12-10T19:51:11+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "信立11月營收連5個月改寫同期新高 受惠良好出貨動能年增達96.48%",
+      "url": "https://news.cnyes.com/news/id/6689312",
+      "canonical_url": "https://news.cnyes.com/news/id/6689312",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-7628091d8f",
+        "issue": "2026-12-08-AM",
+        "title": "德微11月營收連6個月改寫新高 亞昕單月年增近4成擴大車用布局",
+        "published_at_taipei": "2026-12-08 11:07",
+        "url": "https://news.cnyes.com/news/id/6684054"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261210-5ce8eee027",
       "issue": "2026-12-10-AM",
       "published_at_utc": "2026-12-10T11:35:57Z",
@@ -2305,6 +2663,168 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261210-48bc34cde7",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:32:21Z",
+      "published_at_taipei": "2026-12-10 19:32",
+      "published_at_taipei_iso": "2026-12-10T19:32:21+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "What Should Snowflake Stock Holders Take From This Quarter?",
+      "url": "https://www.trefis.com/stock/snow/articles/633493/what-should-snowflake-stock-holders-take-from-this-quarter/2026-12-10?.tsrc=rss",
+      "canonical_url": "https://trefis.com/stock/snow/articles/633493/what-should-snowflake-stock-holders-take-from-this-quarter/2026-12-10?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-a888df62ad",
+        "issue": "2026-12-07-PM",
+        "title": "What Have Quanta Stock Holders Had To Sit Through?",
+        "published_at_taipei": "2026-12-07 20:13",
+        "url": "https://www.trefis.com/stock/pwr/articles/631824/what-have-quanta-stock-holders-had-to-sit-through/2026-12-07?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-49f8ad390f",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:31:41Z",
+      "published_at_taipei": "2026-12-10 19:31",
+      "published_at_taipei_iso": "2026-12-10T19:31:41+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Commerzbank Says Treasuries Rebound, US Equity Futures Lower, Oil Prices Stable",
+      "url": "https://finance.yahoo.com/economy/policy/articles/commerzbank-says-treasuries-rebound-us-113141099.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/economy/policy/articles/commerzbank-says-treasuries-rebound-us-113141099.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "WTI"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-32f0fc4614",
+        "issue": "2026-12-09-AM",
+        "title": "Commerzbank Says Treasuries Pare Losses, US Equity Futures Lower, Oil Recovers Ahead of Fed Decision",
+        "published_at_taipei": "2026-12-09 19:23",
+        "url": "https://finance.yahoo.com/economy/policy/articles/commerzbank-says-treasuries-pare-losses-112350457.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "WTI"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-5d1b36a865",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:31:04Z",
+      "published_at_taipei": "2026-12-10 19:31",
+      "published_at_taipei_iso": "2026-12-10T19:31:04+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "聯發科11月營收創新高 AI ASIC成最大動能",
+      "url": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6%E5%89%B5%E6%96%B0%E9%AB%98-ai-asic%E6%88%90%E6%9C%80%E5%A4%A7%E5%8B%95%E8%83%BD-113104526.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6%E5%89%B5%E6%96%B0%E9%AB%98-ai-asic%E6%88%90%E6%9C%80%E5%A4%A7%E5%8B%95%E8%83%BD-113104526.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2454"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：歷史新高；命中：創新高",
+      "sentiment_targets": [
+        "2454"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-56a4329734",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:30:16Z",
+      "published_at_taipei": "2026-12-10 19:30",
+      "published_at_taipei_iso": "2026-12-10T19:30:16+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Has The Story Behind Airbnb Stock Run Out?",
+      "url": "https://www.trefis.com/stock/abnb/articles/633501/has-the-story-behind-airbnb-stock-run-out/2026-12-10?.tsrc=rss",
+      "canonical_url": "https://trefis.com/stock/abnb/articles/633501/has-the-story-behind-airbnb-stock-run-out/2026-12-10?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-e43c18b910",
+        "issue": "2026-12-09-PM",
+        "title": "Was There Any Sign Accenture Stock Would Run?",
+        "published_at_taipei": "2026-12-09 22:21",
+        "url": "https://www.trefis.com/stock/acn/articles/632559/was-there-any-sign-accenture-stock-would-run/2026-12-09?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261210-4eb00cc269",
       "issue": "2026-12-10-AM",
       "published_at_utc": "2026-12-10T11:30:04Z",
@@ -2335,6 +2855,124 @@
       "sentiment_reason": "命中：回購",
       "sentiment_targets": [
         "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-a5999c0e5e",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:30:00Z",
+      "published_at_taipei": "2026-12-10 19:30",
+      "published_at_taipei_iso": "2026-12-10T19:30:00+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "WisdomTree Launches Three Actively Managed Autocallable ETFs, Expanding Defined Outcome Investment Offering",
+      "url": "https://finance.yahoo.com/markets/options/articles/wisdomtree-launches-three-actively-managed-113000508.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/options/articles/wisdomtree-launches-three-actively-managed-113000508.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（etf）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-05499b7326",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:26:42Z",
+      "published_at_taipei": "2026-12-10 19:26",
+      "published_at_taipei_iso": "2026-12-10T19:26:42+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "聯發科11月營收衝破715億元創新高 AI晶片放量年增逾52％",
+      "url": "https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6%E8%A1%9D%E7%A0%B4715%E5%84%84%E5%85%83%E5%89%B5%E6%96%B0%E9%AB%98-ai%E6%99%B6%E7%89%87%E6%94%BE%E9%87%8F%E5%B9%B4%E5%A2%9E%E9%80%BE52-112642980.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6%E8%A1%9D%E7%A0%B4715%E5%84%84%E5%85%83%E5%89%B5%E6%96%B0%E9%AB%98-ai%E6%99%B6%E7%89%87%E6%94%BE%E9%87%8F%E5%B9%B4%E5%A2%9E%E9%80%BE52-112642980.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2454"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-fa52a3eb3b",
+        "issue": "2026-12-04-AM",
+        "title": "京鼎營收／11月25億元創新高 年增44.5%",
+        "published_at_taipei": "2026-12-04 17:31",
+        "url": "https://money.udn.com/money/story/5710/9920777"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：歷史新高；命中：創新高",
+      "sentiment_targets": [
+        "2454"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-0d0d58dd76",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:21:59Z",
+      "published_at_taipei": "2026-12-10 19:21",
+      "published_at_taipei_iso": "2026-12-10T19:21:59+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Should You Buy Booking Stock For Its Cash?",
+      "url": "https://www.trefis.com/stock/bkng/articles/632963/should-you-buy-booking-stock-for-its-cash/2026-12-10?.tsrc=rss",
+      "canonical_url": "https://trefis.com/stock/bkng/articles/632963/should-you-buy-booking-stock-for-its-cash/2026-12-10?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-8d292b61cb",
+        "issue": "2026-12-04-PM",
+        "title": "Should You Buy GM Stock While It Looks Cheap?",
+        "published_at_taipei": "2026-12-04 23:48",
+        "url": "https://www.trefis.com/stock/gm/articles/631325/should-you-buy-gm-stock-while-it-looks-cheap/2026-12-04?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
       ],
       "sentiment_method": "rule"
     },
@@ -2371,6 +3009,48 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "1301"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-e41e565655",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:17:48Z",
+      "published_at_taipei": "2026-12-10 19:17",
+      "published_at_taipei_iso": "2026-12-10T19:17:48+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "How Risky Is Stanley Black & Decker Stock Now?",
+      "url": "https://www.trefis.com/stock/swk/articles/632946/how-risky-is-stanley-black-decker-stock-now/2026-12-10?.tsrc=rss",
+      "canonical_url": "https://trefis.com/stock/swk/articles/632946/how-risky-is-stanley-black-decker-stock-now/2026-12-10?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-9f40733149",
+        "issue": "2026-12-04-PM",
+        "title": "How Risky Is AST SpaceMobile Stock Right Now?",
+        "published_at_taipei": "2026-12-04 23:23",
+        "url": "https://www.trefis.com/stock/asts/articles/631300/how-risky-is-ast-spacemobile-stock-right-now/2026-12-04?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
       ],
       "sentiment_method": "rule"
     },
@@ -16041,6 +16721,194 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261210-16eae3014f",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:48:45Z",
+      "published_at_taipei": "2026-12-10 19:48",
+      "published_at_taipei_iso": "2026-12-10T19:48:45+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
+      "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
+      "canonical_url": "https://cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
+      "source": "CNBC",
+      "source_id": "cnbc_top",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-e2c3bbef4f",
+        "issue": "2026-12-08-AM",
+        "title": "The world’s hottest stock market has lost nearly half its value. Now JPMorgan is finally cutting its target",
+        "published_at_taipei": "2026-12-08 18:18",
+        "url": "https://www.marketwatch.com/story/the-worlds-hottest-stock-market-has-lost-nearly-half-its-value-now-jpmorgan-is-finally-cutting-its-target-9550d209?mod=mw_rss_topstories"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-6c2497ea47",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:45:00Z",
+      "published_at_taipei": "2026-12-10 19:45",
+      "published_at_taipei_iso": "2026-12-10T19:45:00+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "RPX Gold Appoints Sean Harvey as Director and Incoming Board Chair",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/rpx-gold-appoints-sean-harvey-114500218.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/rpx-gold-appoints-sean-harvey-114500218.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-f7f65d64e9",
+        "issue": "2026-12-08-PM",
+        "title": "Labcorp Holdings (LH) Rose on Revenue Beat and Guidance Hike",
+        "published_at_taipei": "2026-12-08 23:03",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/labcorp-holdings-lh-rose-revenue-150350382.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-360f2d2d87",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:34:25Z",
+      "published_at_taipei": "2026-12-10 19:34",
+      "published_at_taipei_iso": "2026-12-10T19:34:25+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Can Hecla Mining Stock Double From Here?",
+      "url": "https://www.trefis.com/stock/hl/articles/633492/can-hecla-mining-stock-double-from-here/2026-12-10?.tsrc=rss",
+      "canonical_url": "https://trefis.com/stock/hl/articles/633492/can-hecla-mining-stock-double-from-here/2026-12-10?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-dbfe50965a",
+        "issue": "2026-12-04-PM",
+        "title": "Can Cheap AutoZone Stock Rise 30% From Here?",
+        "published_at_taipei": "2026-12-04 20:14",
+        "url": "https://www.trefis.com/stock/azo/articles/631350/can-cheap-autozone-stock-rise-30-from-here/2026-12-04?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-e09660f991",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:30:00Z",
+      "published_at_taipei": "2026-12-10 19:30",
+      "published_at_taipei_iso": "2026-12-10T19:30:00+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Orezone Intersects High-Grade Gold Mineralization at Casa Berardi, Highlighting Underground Resource Growth Potential",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/orezone-intersects-high-grade-gold-113000907.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/orezone-intersects-high-grade-gold-113000907.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-5c54756856",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:30:00Z",
+      "published_at_taipei": "2026-12-10 19:30",
+      "published_at_taipei_iso": "2026-12-10T19:30:00+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Zacatecas Silver Receives Drill Permit and Finalizes Maiden Drill Program at Cumaro, Sonora",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/zacatecas-silver-receives-drill-permit-113000086.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/zacatecas-silver-receives-drill-permit-113000086.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261210-f71034414a",
       "issue": "2026-12-10-AM",
       "published_at_utc": "2026-12-10T11:15:28Z",
@@ -17790,6 +18658,446 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261210-9e85289389",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:53:11Z",
+      "published_at_taipei": "2026-12-10 19:53",
+      "published_at_taipei_iso": "2026-12-10T19:53:11+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "系統電11月營收暴衝年增9成 首破5億元創新高",
+      "url": "https://news.cnyes.com/news/id/6689286",
+      "canonical_url": "https://news.cnyes.com/news/id/6689286",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-905adb6f25",
+        "issue": "2026-12-09-AM",
+        "title": "華碩11月營收960億元 創同期新高",
+        "published_at_taipei": "2026-12-09 17:21",
+        "url": "https://money.udn.com/money/story/5710/9930124"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：創新高",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-7da5d89aa2",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:39Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:39+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 安普新(6743)11月營收8.33億元年增率高達97.01％",
+      "url": "https://news.cnyes.com/news/id/6689325",
+      "canonical_url": "https://news.cnyes.com/news/id/6689325",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-0aa16eee3c",
+        "issue": "2026-12-09-AM",
+        "title": "營收速報 - 華電(1603)11月營收6.92億元年增率高達47.01％",
+        "published_at_taipei": "2026-12-09 15:23",
+        "url": "https://news.cnyes.com/news/id/6685951"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-1a7d8fa37e",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:33Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:33+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 新鼎(5209)11月營收10.66億元年增率高達119.04％",
+      "url": "https://news.cnyes.com/news/id/6689321",
+      "canonical_url": "https://news.cnyes.com/news/id/6689321",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-dfe8fb4d2e",
+        "issue": "2026-12-07-AM",
+        "title": "營收速報 - 研揚(6579)11月營收10.34億元年增率高達49.64％",
+        "published_at_taipei": "2026-12-07 12:50",
+        "url": "https://news.cnyes.com/news/id/6682644"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-a1800fb324",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:31Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:31+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 樂威科-KY(4154)11月營收452萬元年增率高達172.21％",
+      "url": "https://news.cnyes.com/news/id/6689319",
+      "canonical_url": "https://news.cnyes.com/news/id/6689319",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-2d749a6648",
+        "issue": "2026-12-09-AM",
+        "title": "營收速報 - 勝悅-KY(1340)11月營收760萬元年增率高達123.5％",
+        "published_at_taipei": "2026-12-09 11:21",
+        "url": "https://news.cnyes.com/news/id/6685591"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-a1b8eacaad",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:29Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:29+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 健和興(3003)11月營收6.00億元年增率高達72.06％",
+      "url": "https://news.cnyes.com/news/id/6689318",
+      "canonical_url": "https://news.cnyes.com/news/id/6689318",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-38f4d68547",
+        "issue": "2026-12-09-AM",
+        "title": "營收速報 - 威健(3033)11月營收126.36億元年增率高達29.72％",
+        "published_at_taipei": "2026-12-09 15:24",
+        "url": "https://news.cnyes.com/news/id/6685956"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-1660c126e4",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:26Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:26+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 漢唐(2404)11月營收90.96億元年增率高達30.04％",
+      "url": "https://news.cnyes.com/news/id/6689317",
+      "canonical_url": "https://news.cnyes.com/news/id/6689317",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-35c9a5c65c",
+        "issue": "2026-12-09-AM",
+        "title": "營收速報 - 愛山林(2540)11月營收23.96億元年增率高達313.2％",
+        "published_at_taipei": "2026-12-09 08:22",
+        "url": "https://news.cnyes.com/news/id/6685444"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-9c5466bbd2",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:23Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:23+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 恩德(1528)11月營收3.14億元年增率高達56.48％",
+      "url": "https://news.cnyes.com/news/id/6689316",
+      "canonical_url": "https://news.cnyes.com/news/id/6689316",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-07165aa79f",
+        "issue": "2026-12-07-AM",
+        "title": "營收速報 - 有益(9962)11月營收3.13億元年增率高達125.89％",
+        "published_at_taipei": "2026-12-07 19:50",
+        "url": "https://news.cnyes.com/news/id/6683410"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-2f1b8f2a0b",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:52:22Z",
+      "published_at_taipei": "2026-12-10 19:52",
+      "published_at_taipei_iso": "2026-12-10T19:52:22+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "營收速報 - 華城(1519)11月營收26.35億元年增率高達33.36％",
+      "url": "https://news.cnyes.com/news/id/6689315",
+      "canonical_url": "https://news.cnyes.com/news/id/6689315",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-1bd970d11f",
+        "issue": "2026-12-08-AM",
+        "title": "營收速報 - 宜鼎(5289)11月營收66.00億元年增率高達313.53％",
+        "published_at_taipei": "2026-12-08 08:24",
+        "url": "https://news.cnyes.com/news/id/6683875"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-e926d4e174",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:51:11Z",
+      "published_at_taipei": "2026-12-10 19:51",
+      "published_at_taipei_iso": "2026-12-10T19:51:11+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "信立11月營收連5個月改寫同期新高 受惠良好出貨動能年增達96.48%",
+      "url": "https://news.cnyes.com/news/id/6689312",
+      "canonical_url": "https://news.cnyes.com/news/id/6689312",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-7628091d8f",
+        "issue": "2026-12-08-AM",
+        "title": "德微11月營收連6個月改寫新高 亞昕單月年增近4成擴大車用布局",
+        "published_at_taipei": "2026-12-08 11:07",
+        "url": "https://news.cnyes.com/news/id/6684054"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-16eae3014f",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:48:45Z",
+      "published_at_taipei": "2026-12-10 19:48",
+      "published_at_taipei_iso": "2026-12-10T19:48:45+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Trump wants the world’s lowest interest rates. Here’s how Switzerland is staying at zero",
+      "url": "https://www.cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
+      "canonical_url": "https://cnbc.com/2026/12/10/switzerland-snb-interest-rates-zero-fed-trump.html",
+      "source": "CNBC",
+      "source_id": "cnbc_top",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-e2c3bbef4f",
+        "issue": "2026-12-08-AM",
+        "title": "The world’s hottest stock market has lost nearly half its value. Now JPMorgan is finally cutting its target",
+        "published_at_taipei": "2026-12-08 18:18",
+        "url": "https://www.marketwatch.com/story/the-worlds-hottest-stock-market-has-lost-nearly-half-its-value-now-jpmorgan-is-finally-cutting-its-target-9550d209?mod=mw_rss_topstories"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-6c2497ea47",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:45:00Z",
+      "published_at_taipei": "2026-12-10 19:45",
+      "published_at_taipei_iso": "2026-12-10T19:45:00+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "RPX Gold Appoints Sean Harvey as Director and Incoming Board Chair",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/rpx-gold-appoints-sean-harvey-114500218.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/rpx-gold-appoints-sean-harvey-114500218.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261208-f7f65d64e9",
+        "issue": "2026-12-08-PM",
+        "title": "Labcorp Holdings (LH) Rose on Revenue Beat and Guidance Hike",
+        "published_at_taipei": "2026-12-08 23:03",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/labcorp-holdings-lh-rose-revenue-150350382.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261210-5ce8eee027",
       "issue": "2026-12-10-AM",
       "published_at_utc": "2026-12-10T11:35:57Z",
@@ -17826,6 +19134,46 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-360f2d2d87",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:34:25Z",
+      "published_at_taipei": "2026-12-10 19:34",
+      "published_at_taipei_iso": "2026-12-10T19:34:25+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Can Hecla Mining Stock Double From Here?",
+      "url": "https://www.trefis.com/stock/hl/articles/633492/can-hecla-mining-stock-double-from-here/2026-12-10?.tsrc=rss",
+      "canonical_url": "https://trefis.com/stock/hl/articles/633492/can-hecla-mining-stock-double-from-here/2026-12-10?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-dbfe50965a",
+        "issue": "2026-12-04-PM",
+        "title": "Can Cheap AutoZone Stock Rise 30% From Here?",
+        "published_at_taipei": "2026-12-04 20:14",
+        "url": "https://www.trefis.com/stock/azo/articles/631350/can-cheap-autozone-stock-rise-30-from-here/2026-12-04?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
       ],
       "sentiment_method": "rule"
     },
@@ -17873,6 +19221,168 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261210-48bc34cde7",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:32:21Z",
+      "published_at_taipei": "2026-12-10 19:32",
+      "published_at_taipei_iso": "2026-12-10T19:32:21+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "What Should Snowflake Stock Holders Take From This Quarter?",
+      "url": "https://www.trefis.com/stock/snow/articles/633493/what-should-snowflake-stock-holders-take-from-this-quarter/2026-12-10?.tsrc=rss",
+      "canonical_url": "https://trefis.com/stock/snow/articles/633493/what-should-snowflake-stock-holders-take-from-this-quarter/2026-12-10?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261207-a888df62ad",
+        "issue": "2026-12-07-PM",
+        "title": "What Have Quanta Stock Holders Had To Sit Through?",
+        "published_at_taipei": "2026-12-07 20:13",
+        "url": "https://www.trefis.com/stock/pwr/articles/631824/what-have-quanta-stock-holders-had-to-sit-through/2026-12-07?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-49f8ad390f",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:31:41Z",
+      "published_at_taipei": "2026-12-10 19:31",
+      "published_at_taipei_iso": "2026-12-10T19:31:41+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Commerzbank Says Treasuries Rebound, US Equity Futures Lower, Oil Prices Stable",
+      "url": "https://finance.yahoo.com/economy/policy/articles/commerzbank-says-treasuries-rebound-us-113141099.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/economy/policy/articles/commerzbank-says-treasuries-rebound-us-113141099.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "WTI"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-32f0fc4614",
+        "issue": "2026-12-09-AM",
+        "title": "Commerzbank Says Treasuries Pare Losses, US Equity Futures Lower, Oil Recovers Ahead of Fed Decision",
+        "published_at_taipei": "2026-12-09 19:23",
+        "url": "https://finance.yahoo.com/economy/policy/articles/commerzbank-says-treasuries-pare-losses-112350457.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "WTI"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-5d1b36a865",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:31:04Z",
+      "published_at_taipei": "2026-12-10 19:31",
+      "published_at_taipei_iso": "2026-12-10T19:31:04+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "聯發科11月營收創新高 AI ASIC成最大動能",
+      "url": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6%E5%89%B5%E6%96%B0%E9%AB%98-ai-asic%E6%88%90%E6%9C%80%E5%A4%A7%E5%8B%95%E8%83%BD-113104526.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6%E5%89%B5%E6%96%B0%E9%AB%98-ai-asic%E6%88%90%E6%9C%80%E5%A4%A7%E5%8B%95%E8%83%BD-113104526.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2454"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：歷史新高；命中：創新高",
+      "sentiment_targets": [
+        "2454"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-56a4329734",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:30:16Z",
+      "published_at_taipei": "2026-12-10 19:30",
+      "published_at_taipei_iso": "2026-12-10T19:30:16+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Has The Story Behind Airbnb Stock Run Out?",
+      "url": "https://www.trefis.com/stock/abnb/articles/633501/has-the-story-behind-airbnb-stock-run-out/2026-12-10?.tsrc=rss",
+      "canonical_url": "https://trefis.com/stock/abnb/articles/633501/has-the-story-behind-airbnb-stock-run-out/2026-12-10?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-e43c18b910",
+        "issue": "2026-12-09-PM",
+        "title": "Was There Any Sign Accenture Stock Would Run?",
+        "published_at_taipei": "2026-12-09 22:21",
+        "url": "https://www.trefis.com/stock/acn/articles/632559/was-there-any-sign-accenture-stock-would-run/2026-12-09?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261210-4eb00cc269",
       "issue": "2026-12-10-AM",
       "published_at_utc": "2026-12-10T11:30:04Z",
@@ -17903,6 +19413,192 @@
       "sentiment_reason": "命中：回購",
       "sentiment_targets": [
         "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-a5999c0e5e",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:30:00Z",
+      "published_at_taipei": "2026-12-10 19:30",
+      "published_at_taipei_iso": "2026-12-10T19:30:00+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "WisdomTree Launches Three Actively Managed Autocallable ETFs, Expanding Defined Outcome Investment Offering",
+      "url": "https://finance.yahoo.com/markets/options/articles/wisdomtree-launches-three-actively-managed-113000508.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/options/articles/wisdomtree-launches-three-actively-managed-113000508.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（etf）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-e09660f991",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:30:00Z",
+      "published_at_taipei": "2026-12-10 19:30",
+      "published_at_taipei_iso": "2026-12-10T19:30:00+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Orezone Intersects High-Grade Gold Mineralization at Casa Berardi, Highlighting Underground Resource Growth Potential",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/orezone-intersects-high-grade-gold-113000907.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/orezone-intersects-high-grade-gold-113000907.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-5c54756856",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:30:00Z",
+      "published_at_taipei": "2026-12-10 19:30",
+      "published_at_taipei_iso": "2026-12-10T19:30:00+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Zacatecas Silver Receives Drill Permit and Finalizes Maiden Drill Program at Cumaro, Sonora",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/zacatecas-silver-receives-drill-permit-113000086.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/zacatecas-silver-receives-drill-permit-113000086.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-05499b7326",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:26:42Z",
+      "published_at_taipei": "2026-12-10 19:26",
+      "published_at_taipei_iso": "2026-12-10T19:26:42+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "聯發科11月營收衝破715億元創新高 AI晶片放量年增逾52％",
+      "url": "https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6%E8%A1%9D%E7%A0%B4715%E5%84%84%E5%85%83%E5%89%B5%E6%96%B0%E9%AB%98-ai%E6%99%B6%E7%89%87%E6%94%BE%E9%87%8F%E5%B9%B4%E5%A2%9E%E9%80%BE52-112642980.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%9111%E6%9C%88%E7%87%9F%E6%94%B6%E8%A1%9D%E7%A0%B4715%E5%84%84%E5%85%83%E5%89%B5%E6%96%B0%E9%AB%98-ai%E6%99%B6%E7%89%87%E6%94%BE%E9%87%8F%E5%B9%B4%E5%A2%9E%E9%80%BE52-112642980.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2454"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（營收）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-fa52a3eb3b",
+        "issue": "2026-12-04-AM",
+        "title": "京鼎營收／11月25億元創新高 年增44.5%",
+        "published_at_taipei": "2026-12-04 17:31",
+        "url": "https://money.udn.com/money/story/5710/9920777"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：歷史新高；命中：創新高",
+      "sentiment_targets": [
+        "2454"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-0d0d58dd76",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:21:59Z",
+      "published_at_taipei": "2026-12-10 19:21",
+      "published_at_taipei_iso": "2026-12-10T19:21:59+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "Should You Buy Booking Stock For Its Cash?",
+      "url": "https://www.trefis.com/stock/bkng/articles/632963/should-you-buy-booking-stock-for-its-cash/2026-12-10?.tsrc=rss",
+      "canonical_url": "https://trefis.com/stock/bkng/articles/632963/should-you-buy-booking-stock-for-its-cash/2026-12-10?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-8d292b61cb",
+        "issue": "2026-12-04-PM",
+        "title": "Should You Buy GM Stock While It Looks Cheap?",
+        "published_at_taipei": "2026-12-04 23:48",
+        "url": "https://www.trefis.com/stock/gm/articles/631325/should-you-buy-gm-stock-while-it-looks-cheap/2026-12-04?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
       ],
       "sentiment_method": "rule"
     },
@@ -17973,6 +19669,48 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "1301"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261210-e41e565655",
+      "issue": "2026-12-10-AM",
+      "published_at_utc": "2026-12-10T11:17:48Z",
+      "published_at_taipei": "2026-12-10 19:17",
+      "published_at_taipei_iso": "2026-12-10T19:17:48+08:00",
+      "first_seen_at_utc": "2026-12-10T11:58:24Z",
+      "first_seen_at_taipei": "2026-12-10 19:58",
+      "month": "2026-12",
+      "title": "How Risky Is Stanley Black & Decker Stock Now?",
+      "url": "https://www.trefis.com/stock/swk/articles/632946/how-risky-is-stanley-black-decker-stock-now/2026-12-10?.tsrc=rss",
+      "canonical_url": "https://trefis.com/stock/swk/articles/632946/how-risky-is-stanley-black-decker-stock-now/2026-12-10?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-9f40733149",
+        "issue": "2026-12-04-PM",
+        "title": "How Risky Is AST SpaceMobile Stock Right Now?",
+        "published_at_taipei": "2026-12-04 23:23",
+        "url": "https://www.trefis.com/stock/asts/articles/631300/how-risky-is-ast-spacemobile-stock-right-now/2026-12-04?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
       ],
       "sentiment_method": "rule"
     },
@@ -221155,365 +222893,6 @@
         "GOOGL"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-4a1c8ec917",
-      "issue": "2026-12-03-PM",
-      "published_at_utc": "2026-12-03T11:58:19Z",
-      "published_at_taipei": "2026-12-03 19:58",
-      "published_at_taipei_iso": "2026-12-03T19:58:19+08:00",
-      "first_seen_at_utc": "2026-12-03T14:12:58Z",
-      "first_seen_at_taipei": "2026-12-03 22:12",
-      "month": "2026-12",
-      "title": "外資狂掃00406A逾26萬張！台股強彈791點收復4萬2 主動式ETF、友達、長榮…「國家隊趁勢倒貨」名單曝",
-      "url": "https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E7%8B%82%E6%8E%8300406a%E9%80%BE26%E8%90%AC%E5%BC%B5-%E5%8F%B0%E8%82%A1%E5%BC%B7%E5%BD%88791%E9%BB%9E%E6%94%B6%E5%BE%A94%E8%90%AC2-%E4%B8%BB%E5%8B%95%E5%BC%8Fetf-%E5%8F%8B%E9%81%94-%E9%95%B7%E6%A6%AE-115819603.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E7%8B%82%E6%8E%8300406a%E9%80%BE26%E8%90%AC%E5%BC%B5-%E5%8F%B0%E8%82%A1%E5%BC%B7%E5%BD%88791%E9%BB%9E%E6%94%B6%E5%BE%A94%E8%90%AC2-%E4%B8%BB%E5%8B%95%E5%BC%8Fetf-%E5%8F%8B%E9%81%94-%E9%95%B7%E6%A6%AE-115819603.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股",
-        "美股"
-      ],
-      "symbols": [
-        "TWII",
-        "2603"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（etf）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：買超",
-      "sentiment_targets": [
-        "TWII",
-        "2603"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-388e713303",
-      "issue": "2026-12-03-PM",
-      "published_at_utc": "2026-12-03T11:55:30Z",
-      "published_at_taipei": "2026-12-03 19:55",
-      "published_at_taipei_iso": "2026-12-03T19:55:30+08:00",
-      "first_seen_at_utc": "2026-12-03T12:12:15Z",
-      "first_seen_at_taipei": "2026-12-03 20:12",
-      "month": "2026-12",
-      "title": "Endeavour Mining discovers gold resource at Kawsara Main in Senegal",
-      "url": "https://www.mining-technology.com/news/endeavour-gold-resource-kawsara-main-senegal/?.tsrc=rss",
-      "canonical_url": "https://mining-technology.com/news/endeavour-gold-resource-kawsara-main-senegal?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261202-f144f2c813",
-        "issue": "2026-12-02-AM",
-        "title": "Endeavour finds 2 million ounces of gold near its Senegal mine",
-        "published_at_taipei": "2026-12-02 15:15",
-        "url": "https://www.proactiveinvestors.com/companies/news/1102790/endeavour-finds-2-million-ounces-of-gold-near-its-senegal-mine-1102790.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-018d6475c6",
-      "issue": "2026-12-03-PM",
-      "published_at_utc": "2026-12-03T11:55:04Z",
-      "published_at_taipei": "2026-12-03 19:55",
-      "published_at_taipei_iso": "2026-12-03T19:55:04+08:00",
-      "first_seen_at_utc": "2026-12-03T12:12:15Z",
-      "first_seen_at_taipei": "2026-12-03 20:12",
-      "month": "2026-12",
-      "title": "Why Is Circle Internet Stock Sliding Today?",
-      "url": "https://investorshub.advfn.com/market-news/article/41179/why-is-circle-internet-stock-sliding-today?.tsrc=rss",
-      "canonical_url": "https://investorshub.advfn.com/market-news/article/41179/why-is-circle-internet-stock-sliding-today?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261203-a4369ea0d9",
-        "issue": "2026-12-02-PM",
-        "title": "Why Is Intel Stock Dropping Today?",
-        "published_at_taipei": "2026-12-03 03:03",
-        "url": "https://www.fool.com/investing/2026/12/02/why-is-intel-stock-dropping-today/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-890191a6d8",
-      "issue": "2026-12-03-PM",
-      "published_at_utc": "2026-12-03T11:51:21Z",
-      "published_at_taipei": "2026-12-03 19:51",
-      "published_at_taipei_iso": "2026-12-03T19:51:21+08:00",
-      "first_seen_at_utc": "2026-12-03T12:12:15Z",
-      "first_seen_at_taipei": "2026-12-03 20:12",
-      "month": "2026-12",
-      "title": "Wall Street's Fear Gauge Just Made History. It Could be a Bullish Signal for Stocks",
-      "url": "https://www.ibtimes.com/vix-rare-six-session-volatility-reversal-3810447?.tsrc=rss",
-      "canonical_url": "https://ibtimes.com/vix-rare-six-session-volatility-reversal-3810447?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261203-aff75d9c83",
-        "issue": "2026-12-03-AM",
-        "title": "Wall Street's fear gauge is plummeting, signaling a calmer stock market ahead",
-        "published_at_taipei": "2026-12-03 19:00",
-        "url": "https://finance.yahoo.com/markets/article/wall-streets-fear-gauge-is-plummeting-signaling-a-calmer-stock-market-ahead-110000291.html?.tsrc=rss"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：bullish",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-9d7e7d8b86",
-      "issue": "2026-12-03-AM",
-      "published_at_utc": "2026-12-03T11:48:26Z",
-      "published_at_taipei": "2026-12-03 19:48",
-      "published_at_taipei_iso": "2026-12-03T19:48:26+08:00",
-      "first_seen_at_utc": "2026-12-03T11:57:07Z",
-      "first_seen_at_taipei": "2026-12-03 19:57",
-      "month": "2026-12",
-      "title": "Bitcoin sinks to lowest since 2024 as NSA and Cloudflare warnings stoke cryptography fears",
-      "url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears",
-      "canonical_url": "https://coindesk.com/markets/2026/12/03/bitcoin-sinks-to-lowest-since-2024-as-nsa-and-cloudflare-warnings-stoke-cryptography-fears",
-      "source": "CoinDesk",
-      "source_id": "coindesk",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261201-5221861628",
-        "issue": "2026-11-30-PM",
-        "title": "Bitcoin closes its worst month since 2022 as Trump's token sinks",
-        "published_at_taipei": "2026-12-01 01:00",
-        "url": "https://finance.yahoo.com/video/bitcoin-closes-worst-month-since-170000861.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-fae9e1c673",
-      "issue": "2026-12-03-PM",
-      "published_at_utc": "2026-12-03T11:48:06Z",
-      "published_at_taipei": "2026-12-03 19:48",
-      "published_at_taipei_iso": "2026-12-03T19:48:06+08:00",
-      "first_seen_at_utc": "2026-12-03T12:12:15Z",
-      "first_seen_at_taipei": "2026-12-03 20:12",
-      "month": "2026-12",
-      "title": "Why Is Coinbase Stock Tumbling Today?",
-      "url": "https://investorshub.advfn.com/market-news/article/41171/why-is-coinbase-stock-tumbling-today?.tsrc=rss",
-      "canonical_url": "https://investorshub.advfn.com/market-news/article/41171/why-is-coinbase-stock-tumbling-today?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股",
-        "加密貨幣"
-      ],
-      "symbols": [
-        "NAS100"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261203-a4369ea0d9",
-        "issue": "2026-12-02-PM",
-        "title": "Why Is Intel Stock Dropping Today?",
-        "published_at_taipei": "2026-12-03 03:03",
-        "url": "https://www.fool.com/investing/2026/12/02/why-is-intel-stock-dropping-today/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-c928815e9b",
-      "issue": "2026-12-03-PM",
-      "published_at_utc": "2026-12-03T11:47:35Z",
-      "published_at_taipei": "2026-12-03 19:47",
-      "published_at_taipei_iso": "2026-12-03T19:47:35+08:00",
-      "first_seen_at_utc": "2026-12-03T12:12:15Z",
-      "first_seen_at_taipei": "2026-12-03 20:12",
-      "month": "2026-12",
-      "title": "HSBC India launches Apple Pay for credit card customers",
-      "url": "https://www.electronicpaymentsinternational.com/news/hsbc-india-launches-apple-pay-for-credit-card-customers/?.tsrc=rss",
-      "canonical_url": "https://electronicpaymentsinternational.com/news/hsbc-india-launches-apple-pay-for-credit-card-customers?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "AAPL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "AAPL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-1c0121d640",
-      "issue": "2026-12-03-AM",
-      "published_at_utc": "2026-12-03T11:46:43Z",
-      "published_at_taipei": "2026-12-03 19:46",
-      "published_at_taipei_iso": "2026-12-03T19:46:43+08:00",
-      "first_seen_at_utc": "2026-12-03T11:57:07Z",
-      "first_seen_at_taipei": "2026-12-03 19:57",
-      "month": "2026-12",
-      "title": "〈凱基金法說〉凱壽前3季台股投報率逾36% 估美12月升息1碼、明年利率趨穩",
-      "url": "https://news.cnyes.com/news/id/6679549",
-      "canonical_url": "https://news.cnyes.com/news/id/6679549",
-      "source": "鉅亨網（台股）",
-      "source_id": "cnyes_tw_stock",
-      "category": "聯準會",
-      "markets": [
-        "台股",
-        "總經"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "重大關鍵字（升息）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：升息",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261203-993fbd4877",
-      "issue": "2026-12-03-AM",
-      "published_at_utc": "2026-12-03T11:45:00Z",
-      "published_at_taipei": "2026-12-03 19:45",
-      "published_at_taipei_iso": "2026-12-03T19:45:00+08:00",
-      "first_seen_at_utc": "2026-12-03T11:57:07Z",
-      "first_seen_at_taipei": "2026-12-03 19:57",
-      "month": "2026-12",
-      "title": "台股12月16檔ETF輪番除息！00919配息1.25元再創高、年化配息率逾17%",
-      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A112%E6%9C%8816%E6%AA%94etf%E8%BC%AA%E7%95%AA%E9%99%A4%E6%81%AF-00919%E9%85%8D%E6%81%AF1-25%E5%85%83%E5%86%8D%E5%89%B5%E9%AB%98-%E5%B9%B4%E5%8C%96%E9%85%8D%E6%81%AF%E7%8E%87%E9%80%BE17-114500703.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A112%E6%9C%8816%E6%AA%94etf%E8%BC%AA%E7%95%AA%E9%99%A4%E6%81%AF-00919%E9%85%8D%E6%81%AF1-25%E5%85%83%E5%86%8D%E5%89%B5%E9%AB%98-%E5%B9%B4%E5%8C%96%E9%85%8D%E6%81%AF%E7%8E%87%E9%80%BE17-114500703.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（etf）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261201-8e6ff454e6",
-        "issue": "2026-12-01-AM",
-        "title": "155萬投資人嗨翻！00919配息1.25元創高 連續15季殖利率突破10%",
-        "published_at_taipei": "2026-12-01 10:12",
-        "url": "https://news.cnyes.com/news/id/6676681"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -221522,8 +222901,8 @@
       "month": "2026-12",
       "date": "2026-12-10",
       "half": "AM",
-      "updated_at_taipei": "2026-12-10 19:43",
-      "count": 452,
+      "updated_at_taipei": "2026-12-10 19:58",
+      "count": 474,
       "star3_count": 50,
       "failed_sources": [
         {
@@ -221540,6 +222919,11 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "mempool_space",
+          "name": "mempool.space",
+          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
