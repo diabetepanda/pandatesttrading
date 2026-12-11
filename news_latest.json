@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-11-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-11T10:05:05Z",
-  "updated_at_taipei": "2026-12-11 18:05",
-  "last_updated_utc": "2026-12-11T10:05:05Z",
-  "last_updated_taipei": "2026-12-11 18:05",
-  "next_update_hint": "約台北時間 18:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-11T10:19:37Z",
+  "updated_at_taipei": "2026-12-11 18:19",
+  "last_updated_utc": "2026-12-11T10:19:37Z",
+  "last_updated_taipei": "2026-12-11 18:19",
+  "next_update_hint": "約台北時間 18:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -15,14 +15,9 @@
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
     },
     {
-      "id": "cnyes_macro",
-      "name": "鉅亨網（總經）",
-      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
-    },
-    {
-      "id": "cnyes_crypto",
-      "name": "鉅亨網（加密）",
-      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+      "id": "decrypt",
+      "name": "Decrypt",
+      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -41,9 +36,9 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 69.901,
-    "sources_ok": 20,
-    "sources_failed": 6,
+    "total_elapsed_sec": 40.602,
+    "sources_ok": 21,
+    "sources_failed": 5,
     "new_items_added": 7,
     "reactions_computed": 40,
     "sources": {
@@ -51,7 +46,7 @@
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.073,
+        "elapsed_sec": 0.115,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -60,16 +55,16 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.086,
+        "elapsed_sec": 0.206,
         "raw_count": 30,
-        "items_kept": 10,
+        "items_kept": 12,
         "error": null
       },
       "cnbc_economy": {
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.057,
+        "elapsed_sec": 0.122,
         "raw_count": 30,
         "items_kept": 9,
         "error": null
@@ -78,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.071,
+        "elapsed_sec": 0.16,
         "raw_count": 10,
         "items_kept": 6,
         "error": null
@@ -87,16 +82,16 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.31,
-        "raw_count": 20,
-        "items_kept": 19,
+        "elapsed_sec": 0.402,
+        "raw_count": 19,
+        "items_kept": 18,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.355,
+        "elapsed_sec": 0.557,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -105,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.1,
+        "elapsed_sec": 0.153,
         "raw_count": 30,
         "items_kept": 17,
         "error": null
@@ -114,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.092,
+        "elapsed_sec": 0.138,
         "raw_count": 20,
         "items_kept": 17,
         "error": null
@@ -122,17 +117,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.089,
-        "raw_count": 37,
-        "items_kept": 20,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.398,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 8.687,
+        "elapsed_sec": 0.639,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -141,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 6.707,
+        "elapsed_sec": 0.503,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -149,26 +144,26 @@
       "cnyes_macro": {
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
-        "status": "failed",
-        "elapsed_sec": 16.384,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        "status": "ok",
+        "elapsed_sec": 0.409,
+        "raw_count": 20,
+        "items_kept": 5,
+        "error": null
       },
       "cnyes_crypto": {
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
-        "status": "failed",
-        "elapsed_sec": 16.379,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        "status": "ok",
+        "elapsed_sec": 1.086,
+        "raw_count": 15,
+        "items_kept": 8,
+        "error": null
       },
       "udn_money_stock": {
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.401,
+        "elapsed_sec": 0.41,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -177,16 +172,16 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.161,
+        "elapsed_sec": 0.33,
         "raw_count": 50,
-        "items_kept": 25,
+        "items_kept": 24,
         "error": null
       },
       "defillama_stablecoins": {
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.114,
+        "elapsed_sec": 0.152,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -195,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.832,
+        "elapsed_sec": 3.682,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -204,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.04,
+        "elapsed_sec": 0.094,
         "raw_count": 1403,
         "items_kept": 0,
         "error": null
@@ -213,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.294,
+        "elapsed_sec": 1.639,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -222,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.366,
+        "elapsed_sec": 0.483,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -231,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.027,
+        "elapsed_sec": 1.396,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -240,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.323,
+        "elapsed_sec": 0.502,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -249,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.568,
+        "elapsed_sec": 0.701,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -258,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.209,
+        "elapsed_sec": 0.419,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -267,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.455,
+        "elapsed_sec": 0.546,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -276,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.279,
+        "elapsed_sec": 0.424,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -318,28 +313,64 @@
     },
     "btc_spot_etf": {
       "date": "Dec 08, 2026",
-      "net_flow_usd_m": 136.5,
+      "net_flow_usd_m": 136.9,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0057,
-        "oi_usd_b": 1.43
+        "funding_rate_pct": -0.0055,
+        "oi_usd_b": 1.44
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0009,
-        "oi_usd_b": 0.96
+        "funding_rate_pct": 0.001,
+        "oi_usd_b": 0.97
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 1,
+      "fastest_fee_sat_vb": 2,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 32.2,
-      "tx_count": 75987,
+      "mempool_vsize_mb": 32.8,
+      "tx_count": 78353,
       "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
+    {
+      "id": "news-20261211-9fd86b9dc9",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T09:56:33Z",
+      "published_at_taipei": "2026-12-11 17:56",
+      "published_at_taipei_iso": "2026-12-11T17:56:33+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "台股暴跌2065點卻未爆量！AI融資疑慮未解 法人示警別急著搶反彈",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C2065%E9%BB%9E%E5%8D%BB%E6%9C%AA%E7%88%86%E9%87%8F-ai%E8%9E%8D%E8%B3%87%E7%96%91%E6%85%AE%E6%9C%AA%E8%A7%A3-%E6%B3%95%E4%BA%BA%E7%A4%BA%E8%AD%A6%E5%88%A5%E6%80%A5%E8%91%97%E6%90%B6%E5%8F%8D%E5%BD%88-095633750.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C2065%E9%BB%9E%E5%8D%BB%E6%9C%AA%E7%88%86%E9%87%8F-ai%E8%9E%8D%E8%B3%87%E7%96%91%E6%85%AE%E6%9C%AA%E8%A7%A3-%E6%B3%95%E4%BA%BA%E7%A4%BA%E8%AD%A6%E5%88%A5%E6%80%A5%E8%91%97%E6%90%B6%E5%8F%8D%E5%BD%88-095633750.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（暴跌）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "反轉：通膨／就業升溫（升溫）；命中：反彈；命中：暴跌",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261211-ea2b504cbf",
       "issue": "2026-12-11-AM",
@@ -1882,6 +1913,126 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261211-4c06648928",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T10:06:01Z",
+      "published_at_taipei": "2026-12-11 18:06",
+      "published_at_taipei_iso": "2026-12-11T18:06:01+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "Bitcoin Fell Below $50,000 for the First Time Since 2024. Here's What History Says Happens Next.",
+      "url": "https://www.fool.com/investing/2026/12/11/bitcoin-fell-below-usd50-000-for-the-first-time-since-2024-here-s-what-history-says-happens-next/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/11/bitcoin-fell-below-usd50-000-for-the-first-time-since-2024-here-s-what-history-says-happens-next?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-5f2519fceb",
+        "issue": "2026-12-04-PM",
+        "title": "The Stock Market Just Did Something for the First Time Since 2008. Here's What History Says Comes Next.",
+        "published_at_taipei": "2026-12-04 21:19",
+        "url": "https://www.fool.com/investing/2026/12/04/the-stock-market-just-did-something-for-the-first-time-since-2008-here-s-what-history-says-comes-next/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-c3b2729048",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T10:04:01Z",
+      "published_at_taipei": "2026-12-11 18:04",
+      "published_at_taipei_iso": "2026-12-11T18:04:01+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "Prediction: This S&P 500 ETF Will Outperform the S&P 500 Over the Next Decade. Here's Why.",
+      "url": "https://www.fool.com/investing/2026/12/11/prediction-etf-will-outperform-the-sp-500-over-the-next-decade-heres-why/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/11/prediction-etf-will-outperform-the-sp-500-over-the-next-decade-heres-why?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（etf）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-d98639d1a8",
+        "issue": "2026-12-04-PM",
+        "title": "Prediction: Walmart Will Beat the S&P 500 for the Fourth Consecutive Year in 2027",
+        "published_at_taipei": "2026-12-05 03:30",
+        "url": "https://www.fool.com/investing/2026/12/04/prediction-walmart-will-beat-the-s-and-p-500-for-the-fourth-consecutive-year-in-2027/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-2b0a969ada",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T10:00:39Z",
+      "published_at_taipei": "2026-12-11 18:00",
+      "published_at_taipei_iso": "2026-12-11T18:00:39+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "CryptoQuant比特幣抗量子升級調查出爐：社區仍存三大分歧",
+      "url": "https://news.cnyes.com/news/id/6690929",
+      "canonical_url": "https://news.cnyes.com/news/id/6690929",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261211-4c1c8e4411",
       "issue": "2026-12-11-AM",
       "published_at_utc": "2026-12-11T10:00:07Z",
@@ -1920,6 +2071,51 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-2b6e1b4a04",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T09:58:53Z",
+      "published_at_taipei": "2026-12-11 17:58",
+      "published_at_taipei_iso": "2026-12-11T17:58:53+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "US Stock Futures Fall as AI Financing Concerns Deepen, Treasury Yields Decline and Oil Prices Slide: Dow Jones, S&P, Nasdaq, Wall Street",
+      "url": "https://investorshub.advfn.com/market-news/article/41656/us-stock-futures-fall-as-ai-financing-concerns-deepen-treasury-yields-decline-and-oil-prices-slide-dow-jones-sp-nasdaq-wall-street?.tsrc=rss",
+      "canonical_url": "https://investorshub.advfn.com/market-news/article/41656/us-stock-futures-fall-as-ai-financing-concerns-deepen-treasury-yields-decline-and-oil-prices-slide-dow-jones-sp-nasdaq-wall-street?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "聯準會",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "WTI",
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（treasury）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-cf832a214c",
+        "issue": "2026-12-10-AM",
+        "title": "US Stock Futures Fall as Nvidia Warns of Potential Fines and Investors Await Inflation Data Following Fed Rate Hike: Dow Jones, S&P, Nasdaq, Wall Street",
+        "published_at_taipei": "2026-12-10 17:57",
+        "url": "https://investorshub.advfn.com/market-news/article/41600/us-stock-futures-fall-as-nvidia-warns-of-potential-fines-and-investors-await-inflation-data-following-fed-rate-hike-dow-jones-sp-nasdaq-wall-street?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "WTI",
+        "NAS100"
       ],
       "sentiment_method": "rule"
     },
@@ -2117,6 +2313,48 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-5c9c94d1f4",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T09:32:44Z",
+      "published_at_taipei": "2026-12-11 17:32",
+      "published_at_taipei_iso": "2026-12-11T17:32:44+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "IEA dims hopes for a 2027 oil supply rebound as tanker attacks threaten recovery",
+      "url": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html",
+      "canonical_url": "https://cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html",
+      "source": "CNBC",
+      "source_id": "cnbc_top",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [
+        "WTI"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-04dadcf9eb",
+        "issue": "2026-12-09-AM",
+        "title": "Goldman Sachs Sees Gulf Oil Exports Recovering Despite Tanker Attacks",
+        "published_at_taipei": "2026-12-09 15:00",
+        "url": "https://finance.yahoo.com/energy/articles/goldman-sachs-sees-gulf-oil-070000706.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "WTI"
       ],
       "sentiment_method": "rule"
     },
@@ -10895,6 +11133,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261211-987d8ca698",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T10:02:35Z",
+      "published_at_taipei": "2026-12-11 18:02",
+      "published_at_taipei_iso": "2026-12-11T18:02:35+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
+      "url": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "canonical_url": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration",
+      "source": "Cointelegraph",
+      "source_id": "cointelegraph",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-62989a3176",
+        "issue": "2026-12-05-PM",
+        "title": "FinCEN delays U.S. transfer ban on crypto exchange MEXC over money laundering concerns",
+        "published_at_taipei": "2026-12-05 22:28",
+        "url": "https://www.coindesk.com/business/2026/12/05/fincen-delays-u-s-transfer-ban-on-crypto-exchange-mexc-over-money-laundering-concerns"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261211-4815c14712",
       "issue": "2026-12-11-AM",
       "published_at_utc": "2026-12-11T09:39:59Z",
@@ -12449,6 +12727,166 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261211-4c06648928",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T10:06:01Z",
+      "published_at_taipei": "2026-12-11 18:06",
+      "published_at_taipei_iso": "2026-12-11T18:06:01+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "Bitcoin Fell Below $50,000 for the First Time Since 2024. Here's What History Says Happens Next.",
+      "url": "https://www.fool.com/investing/2026/12/11/bitcoin-fell-below-usd50-000-for-the-first-time-since-2024-here-s-what-history-says-happens-next/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/11/bitcoin-fell-below-usd50-000-for-the-first-time-since-2024-here-s-what-history-says-happens-next?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261204-5f2519fceb",
+        "issue": "2026-12-04-PM",
+        "title": "The Stock Market Just Did Something for the First Time Since 2008. Here's What History Says Comes Next.",
+        "published_at_taipei": "2026-12-04 21:19",
+        "url": "https://www.fool.com/investing/2026/12/04/the-stock-market-just-did-something-for-the-first-time-since-2008-here-s-what-history-says-comes-next/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-c3b2729048",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T10:04:01Z",
+      "published_at_taipei": "2026-12-11 18:04",
+      "published_at_taipei_iso": "2026-12-11T18:04:01+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "Prediction: This S&P 500 ETF Will Outperform the S&P 500 Over the Next Decade. Here's Why.",
+      "url": "https://www.fool.com/investing/2026/12/11/prediction-etf-will-outperform-the-sp-500-over-the-next-decade-heres-why/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/11/prediction-etf-will-outperform-the-sp-500-over-the-next-decade-heres-why?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（etf）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-d98639d1a8",
+        "issue": "2026-12-04-PM",
+        "title": "Prediction: Walmart Will Beat the S&P 500 for the Fourth Consecutive Year in 2027",
+        "published_at_taipei": "2026-12-05 03:30",
+        "url": "https://www.fool.com/investing/2026/12/04/prediction-walmart-will-beat-the-s-and-p-500-for-the-fourth-consecutive-year-in-2027/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-987d8ca698",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T10:02:35Z",
+      "published_at_taipei": "2026-12-11 18:02",
+      "published_at_taipei_iso": "2026-12-11T18:02:35+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
+      "url": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "canonical_url": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration",
+      "source": "Cointelegraph",
+      "source_id": "cointelegraph",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261205-62989a3176",
+        "issue": "2026-12-05-PM",
+        "title": "FinCEN delays U.S. transfer ban on crypto exchange MEXC over money laundering concerns",
+        "published_at_taipei": "2026-12-05 22:28",
+        "url": "https://www.coindesk.com/business/2026/12/05/fincen-delays-u-s-transfer-ban-on-crypto-exchange-mexc-over-money-laundering-concerns"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-2b0a969ada",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T10:00:39Z",
+      "published_at_taipei": "2026-12-11 18:00",
+      "published_at_taipei_iso": "2026-12-11T18:00:39+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "CryptoQuant比特幣抗量子升級調查出爐：社區仍存三大分歧",
+      "url": "https://news.cnyes.com/news/id/6690929",
+      "canonical_url": "https://news.cnyes.com/news/id/6690929",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261211-4c1c8e4411",
       "issue": "2026-12-11-AM",
       "published_at_utc": "2026-12-11T10:00:07Z",
@@ -12487,6 +12925,87 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-2b6e1b4a04",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T09:58:53Z",
+      "published_at_taipei": "2026-12-11 17:58",
+      "published_at_taipei_iso": "2026-12-11T17:58:53+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "US Stock Futures Fall as AI Financing Concerns Deepen, Treasury Yields Decline and Oil Prices Slide: Dow Jones, S&P, Nasdaq, Wall Street",
+      "url": "https://investorshub.advfn.com/market-news/article/41656/us-stock-futures-fall-as-ai-financing-concerns-deepen-treasury-yields-decline-and-oil-prices-slide-dow-jones-sp-nasdaq-wall-street?.tsrc=rss",
+      "canonical_url": "https://investorshub.advfn.com/market-news/article/41656/us-stock-futures-fall-as-ai-financing-concerns-deepen-treasury-yields-decline-and-oil-prices-slide-dow-jones-sp-nasdaq-wall-street?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "聯準會",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "WTI",
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（treasury）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-cf832a214c",
+        "issue": "2026-12-10-AM",
+        "title": "US Stock Futures Fall as Nvidia Warns of Potential Fines and Investors Await Inflation Data Following Fed Rate Hike: Dow Jones, S&P, Nasdaq, Wall Street",
+        "published_at_taipei": "2026-12-10 17:57",
+        "url": "https://investorshub.advfn.com/market-news/article/41600/us-stock-futures-fall-as-nvidia-warns-of-potential-fines-and-investors-await-inflation-data-following-fed-rate-hike-dow-jones-sp-nasdaq-wall-street?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "WTI",
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-9fd86b9dc9",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T09:56:33Z",
+      "published_at_taipei": "2026-12-11 17:56",
+      "published_at_taipei_iso": "2026-12-11T17:56:33+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "台股暴跌2065點卻未爆量！AI融資疑慮未解 法人示警別急著搶反彈",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C2065%E9%BB%9E%E5%8D%BB%E6%9C%AA%E7%88%86%E9%87%8F-ai%E8%9E%8D%E8%B3%87%E7%96%91%E6%85%AE%E6%9C%AA%E8%A7%A3-%E6%B3%95%E4%BA%BA%E7%A4%BA%E8%AD%A6%E5%88%A5%E6%80%A5%E8%91%97%E6%90%B6%E5%8F%8D%E5%BD%88-095633750.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C2065%E9%BB%9E%E5%8D%BB%E6%9C%AA%E7%88%86%E9%87%8F-ai%E8%9E%8D%E8%B3%87%E7%96%91%E6%85%AE%E6%9C%AA%E8%A7%A3-%E6%B3%95%E4%BA%BA%E7%A4%BA%E8%AD%A6%E5%88%A5%E6%80%A5%E8%91%97%E6%90%B6%E5%8F%8D%E5%BD%88-095633750.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（暴跌）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "反轉：通膨／就業升溫（升溫）；命中：反彈；命中：暴跌",
+      "sentiment_targets": [
+        "TWII"
       ],
       "sentiment_method": "rule"
     },
@@ -12724,6 +13243,48 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-5c9c94d1f4",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T09:32:44Z",
+      "published_at_taipei": "2026-12-11 17:32",
+      "published_at_taipei_iso": "2026-12-11T17:32:44+08:00",
+      "first_seen_at_utc": "2026-12-11T10:19:37Z",
+      "first_seen_at_taipei": "2026-12-11 18:19",
+      "month": "2026-12",
+      "title": "IEA dims hopes for a 2027 oil supply rebound as tanker attacks threaten recovery",
+      "url": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html",
+      "canonical_url": "https://cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html",
+      "source": "CNBC",
+      "source_id": "cnbc_top",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [
+        "WTI"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-04dadcf9eb",
+        "issue": "2026-12-09-AM",
+        "title": "Goldman Sachs Sees Gulf Oil Exports Recovering Despite Tanker Attacks",
+        "published_at_taipei": "2026-12-09 15:00",
+        "url": "https://finance.yahoo.com/energy/articles/goldman-sachs-sees-gulf-oil-070000706.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "WTI"
       ],
       "sentiment_method": "rule"
     },
@@ -214125,248 +214686,6 @@
         "BTCUSDT"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-9661a92994",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T10:19:29Z",
-      "published_at_taipei": "2026-12-04 18:19",
-      "published_at_taipei_iso": "2026-12-04T18:19:29+08:00",
-      "first_seen_at_utc": "2026-12-04T10:33:36Z",
-      "first_seen_at_taipei": "2026-12-04 18:33",
-      "month": "2026-12",
-      "title": "0050換股增台塑、刪京元電 0056大舉增持AI股 12/18盤後生效",
-      "url": "https://news.cnyes.com/news/id/6680598",
-      "canonical_url": "https://news.cnyes.com/news/id/6680598",
-      "source": "鉅亨網（台股）",
-      "source_id": "cnyes_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "1301"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "1301"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-452780ec2f",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T10:15:12Z",
-      "published_at_taipei": "2026-12-04 18:15",
-      "published_at_taipei_iso": "2026-12-04T18:15:12+08:00",
-      "first_seen_at_utc": "2026-12-04T11:49:01Z",
-      "first_seen_at_taipei": "2026-12-04 19:49",
-      "month": "2026-12",
-      "title": "台股失守41K大關！台積電、聯發科摔黑 資安股逆勢強漲",
-      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%A4%B1%E5%AE%8841k%E5%A4%A7%E9%97%9C-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E8%81%AF%E7%99%BC%E7%A7%91%E6%91%94%E9%BB%91-%E8%B3%87%E5%AE%89%E8%82%A1%E9%80%86%E5%8B%A2%E5%BC%B7%E6%BC%B2-101512936.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E5%A4%B1%E5%AE%8841k%E5%A4%A7%E9%97%9C-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E8%81%AF%E7%99%BC%E7%A7%91%E6%91%94%E9%BB%91-%E8%B3%87%E5%AE%89%E8%82%A1%E9%80%86%E5%8B%A2%E5%BC%B7%E6%BC%B2-101512936.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII",
-        "2330",
-        "2454"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261203-4a2de806c4",
-        "issue": "2026-12-03-AM",
-        "title": "台股陷41K保衛戰！台積電失守2300元、聯發科同走弱 台達電獨強飆近4%",
-        "published_at_taipei": "2026-12-03 09:10",
-        "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%99%B741k%E4%BF%9D%E8%A1%9B%E6%88%B0-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%A4%B1%E5%AE%882300%E5%85%83-%E8%81%AF%E7%99%BC%E7%A7%91%E5%90%8C%E8%B5%B0%E5%BC%B1-%E5%8F%B0%E9%81%94%E9%9B%BB%E7%8D%A8%E5%BC%B7%E9%A3%86%E8%BF%914-011000593.html"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII",
-        "2330",
-        "2454"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-cd5f6b233b",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T10:14:00Z",
-      "published_at_taipei": "2026-12-04 18:14",
-      "published_at_taipei_iso": "2026-12-04T18:14:00+08:00",
-      "first_seen_at_utc": "2026-12-04T10:33:36Z",
-      "first_seen_at_taipei": "2026-12-04 18:33",
-      "month": "2026-12",
-      "title": "台積電跌出甜甜價？ 外媒看好AI需求：明年有望翻倍",
-      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C%E5%87%BA%E7%94%9C%E7%94%9C%E5%83%B9-%E5%A4%96%E5%AA%92%E7%9C%8B%E5%A5%BDai%E9%9C%80%E6%B1%82-%E6%98%8E%E5%B9%B4%E6%9C%89%E6%9C%9B%E7%BF%BB%E5%80%8D-101400680.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%B7%8C%E5%87%BA%E7%94%9C%E7%94%9C%E5%83%B9-%E5%A4%96%E5%AA%92%E7%9C%8B%E5%A5%BDai%E9%9C%80%E6%B1%82-%E6%98%8E%E5%B9%B4%E6%9C%89%E6%9C%9B%E7%BF%BB%E5%80%8D-101400680.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2330"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "2330"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-e58e61b655",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T10:13:05Z",
-      "published_at_taipei": "2026-12-04 18:13",
-      "published_at_taipei_iso": "2026-12-04T18:13:05+08:00",
-      "first_seen_at_utc": "2026-12-04T10:48:46Z",
-      "first_seen_at_taipei": "2026-12-04 18:48",
-      "month": "2026-12",
-      "title": "3 Canadian AI Stocks To Own In December 2026",
-      "url": "https://finance.yahoo.com/technology/ai/articles/3-canadian-ai-stocks-own-101305911.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/3-canadian-ai-stocks-own-101305911.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261202-023d43b1fc",
-        "issue": "2026-12-01-PM",
-        "title": "3 Dividend Stocks to Buy Before 2027",
-        "published_at_taipei": "2026-12-02 00:47",
-        "url": "https://www.fool.com/investing/2026/12/01/3-dividend-stocks-to-buy-before-2027/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "GOOGL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-de3f51dfb7",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T10:08:24Z",
-      "published_at_taipei": "2026-12-04 18:08",
-      "published_at_taipei_iso": "2026-12-04T18:08:24+08:00",
-      "first_seen_at_utc": "2026-12-04T10:18:31Z",
-      "first_seen_at_taipei": "2026-12-04 18:18",
-      "month": "2026-12",
-      "title": "'Code red': Coinbase CEO sounds the alarm as bitcoin's collapse deepens",
-      "url": "https://finance.yahoo.com/markets/crypto/article/code-red-coinbase-ceo-sounds-the-alarm-as-bitcoins-collapse-deepens-100824267.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/crypto/article/code-red-coinbase-ceo-sounds-the-alarm-as-bitcoins-collapse-deepens-100824267.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-3cfe52a88a",
-        "issue": "2026-12-03-PM",
-        "title": "Coinbase CEO Sounds 'Code Red' Alarm To Fast-Track Post-Quantum Security",
-        "published_at_taipei": "2026-12-04 03:46",
-        "url": "https://stocktwits.com/news-articles/markets/equity/coinbase-ceo-sounds-code-red-alarm-to-fast-track-post-quantum-security/cN556PaR9AV?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-5cb58fa220",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T10:08:09Z",
-      "published_at_taipei": "2026-12-04 18:08",
-      "published_at_taipei_iso": "2026-12-04T18:08:09+08:00",
-      "first_seen_at_utc": "2026-12-04T10:18:31Z",
-      "first_seen_at_taipei": "2026-12-04 18:18",
-      "month": "2026-12",
-      "title": "Sterling today: Pound at 19-month low as risk-off lifts dollar, U.S. payrolls loom",
-      "url": "https://finance.yahoo.com/markets/currencies/articles/sterling-today-pound-19-month-100809265.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/currencies/articles/sterling-today-pound-19-month-100809265.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "總經",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261127-48f05d11db",
-        "issue": "2026-11-27-AM",
-        "title": "Sterling today: Pound edges higher as risk rebound offsets Fed repricing",
-        "published_at_taipei": "2026-11-27 19:04",
-        "url": "https://finance.yahoo.com/markets/currencies/articles/sterling-today-pound-edges-higher-110410757.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -214375,9 +214694,9 @@
       "month": "2026-12",
       "date": "2026-12-11",
       "half": "AM",
-      "updated_at_taipei": "2026-12-11 18:05",
-      "count": 310,
-      "star3_count": 41,
+      "updated_at_taipei": "2026-12-11 18:19",
+      "count": 317,
+      "star3_count": 42,
       "failed_sources": [
         {
           "id": "coindesk",
@@ -214385,14 +214704,9 @@
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
         },
         {
-          "id": "cnyes_macro",
-          "name": "鉅亨網（總經）",
-          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
-        },
-        {
-          "id": "cnyes_crypto",
-          "name": "鉅亨網（加密）",
-          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+          "id": "decrypt",
+          "name": "Decrypt",
+          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
