@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-11-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-11T06:33:52Z",
-  "updated_at_taipei": "2026-12-11 14:33",
-  "last_updated_utc": "2026-12-11T06:33:52Z",
-  "last_updated_taipei": "2026-12-11 14:33",
-  "next_update_hint": "約台北時間 14:47（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-11T06:49:19Z",
+  "updated_at_taipei": "2026-12-11 14:49",
+  "last_updated_utc": "2026-12-11T06:49:19Z",
+  "last_updated_taipei": "2026-12-11 14:49",
+  "next_update_hint": "約台北時間 15:02（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -20,6 +20,11 @@
       "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
     },
     {
+      "id": "cnyes_tw_stock",
+      "name": "鉅亨網（台股）",
+      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+    },
+    {
       "id": "cnyes_us_stock",
       "name": "鉅亨網（美股）",
       "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
@@ -27,7 +32,7 @@
     {
       "id": "cnyes_macro",
       "name": "鉅亨網（總經）",
-      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+      "error": "500 Server Error: Internal Server Error for url: https://api.cnyes.com/media/api/v1/newslist/category/wd_macro?limit=20"
     },
     {
       "id": "cnyes_crypto",
@@ -51,17 +56,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 82.79,
-    "sources_ok": 18,
-    "sources_failed": 8,
-    "new_items_added": 6,
+    "total_elapsed_sec": 84.043,
+    "sources_ok": 17,
+    "sources_failed": 9,
+    "new_items_added": 2,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.077,
+        "elapsed_sec": 0.091,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -70,7 +75,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.105,
+        "elapsed_sec": 0.12,
         "raw_count": 30,
         "items_kept": 10,
         "error": null
@@ -79,7 +84,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.128,
+        "elapsed_sec": 0.081,
         "raw_count": 30,
         "items_kept": 9,
         "error": null
@@ -88,7 +93,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.109,
+        "elapsed_sec": 0.059,
         "raw_count": 10,
         "items_kept": 6,
         "error": null
@@ -97,16 +102,16 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.309,
+        "elapsed_sec": 0.434,
         "raw_count": 19,
-        "items_kept": 17,
+        "items_kept": 18,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.361,
+        "elapsed_sec": 0.425,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -115,7 +120,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.122,
+        "elapsed_sec": 0.189,
         "raw_count": 30,
         "items_kept": 18,
         "error": null
@@ -124,7 +129,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.091,
+        "elapsed_sec": 0.123,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -133,7 +138,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 16.329,
+        "elapsed_sec": 16.369,
         "raw_count": 0,
         "items_kept": 0,
         "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
@@ -141,17 +146,17 @@
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
-        "status": "ok",
-        "elapsed_sec": 0.432,
-        "raw_count": 20,
-        "items_kept": 16,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.459,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_us_stock": {
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "failed",
-        "elapsed_sec": 16.424,
+        "elapsed_sec": 16.42,
         "raw_count": 0,
         "items_kept": 0,
         "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
@@ -160,16 +165,16 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "failed",
-        "elapsed_sec": 16.411,
+        "elapsed_sec": 8.52,
         "raw_count": 0,
         "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        "error": "500 Server Error: Internal Server Error for url: https://api.cnyes.com/media/api/v1/newslist/category/wd_macro?limit=20"
       },
       "cnyes_crypto": {
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "failed",
-        "elapsed_sec": 16.418,
+        "elapsed_sec": 8.472,
         "raw_count": 0,
         "items_kept": 0,
         "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
@@ -178,7 +183,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.487,
+        "elapsed_sec": 0.528,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -187,7 +192,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.422,
+        "elapsed_sec": 0.523,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -196,7 +201,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.11,
+        "elapsed_sec": 0.111,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -205,7 +210,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.83,
+        "elapsed_sec": 2.227,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -214,7 +219,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.063,
+        "elapsed_sec": 0.75,
         "raw_count": 1403,
         "items_kept": 0,
         "error": null
@@ -223,7 +228,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 2.092,
+        "elapsed_sec": 1.332,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -232,7 +237,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.523,
+        "elapsed_sec": 0.349,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -241,7 +246,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.409,
+        "elapsed_sec": 1.132,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -250,7 +255,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.442,
+        "elapsed_sec": 0.331,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -259,7 +264,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.81,
+        "elapsed_sec": 0.533,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -268,7 +273,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.227,
+        "elapsed_sec": 0.163,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -277,7 +282,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.56,
+        "elapsed_sec": 0.496,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -286,7 +291,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.39,
+        "elapsed_sec": 0.308,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -328,24 +333,24 @@
     },
     "btc_spot_etf": {
       "date": "Dec 08, 2026",
-      "net_flow_usd_m": 136.0,
+      "net_flow_usd_m": 136.6,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0017,
+        "funding_rate_pct": 0.0014,
         "oi_usd_b": 1.44
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.0009,
+        "funding_rate_pct": -0.0008,
         "oi_usd_b": 0.96
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 2,
+      "fastest_fee_sat_vb": 1,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 32.9,
-      "tx_count": 80153,
+      "mempool_vsize_mb": 32.7,
+      "tx_count": 79816,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -1536,6 +1541,90 @@
       "sentiment_reason": "命中：升息；命中：暴跌；命中：重挫",
       "sentiment_targets": [
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-073e87c132",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T06:23:43Z",
+      "published_at_taipei": "2026-12-11 14:23",
+      "published_at_taipei_iso": "2026-12-11T14:23:43+08:00",
+      "first_seen_at_utc": "2026-12-11T06:49:19Z",
+      "first_seen_at_taipei": "2026-12-11 14:49",
+      "month": "2026-12",
+      "title": "Is Google Workspace Backup Altering The Investment Case For N-able (NABL)?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/google-workspace-backup-altering-investment-062343291.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/google-workspace-backup-altering-investment-062343291.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-d4b968dbbf",
+        "issue": "2026-12-09-PM",
+        "title": "Google Confirms Strategy To Reinvent Search Ad Experience For AI Era",
+        "published_at_taipei": "2026-12-10 03:30",
+        "url": "https://www.mediapost.com/publications/article/419984/google-sets-out-to-reinvent-search-ad-experience.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-58a6f78615",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T06:19:36Z",
+      "published_at_taipei": "2026-12-11 14:19",
+      "published_at_taipei_iso": "2026-12-11T14:19:36+08:00",
+      "first_seen_at_utc": "2026-12-11T06:49:19Z",
+      "first_seen_at_taipei": "2026-12-11 14:49",
+      "month": "2026-12",
+      "title": "台股重挫2065.73點",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2065-73%E9%BB%9E-061936875.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2065-73%E9%BB%9E-061936875.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-d6c5f4cc39",
+        "issue": "2026-12-10-AM",
+        "title": "台股漲246.83點",
+        "published_at_taipei": "2026-12-10 13:48",
+        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%BC%B2246-83%E9%BB%9E-054816039.html"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：重挫",
+      "sentiment_targets": [
+        "TWII"
       ],
       "sentiment_method": "rule"
     },
@@ -8961,6 +9050,90 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261211-073e87c132",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T06:23:43Z",
+      "published_at_taipei": "2026-12-11 14:23",
+      "published_at_taipei_iso": "2026-12-11T14:23:43+08:00",
+      "first_seen_at_utc": "2026-12-11T06:49:19Z",
+      "first_seen_at_taipei": "2026-12-11 14:49",
+      "month": "2026-12",
+      "title": "Is Google Workspace Backup Altering The Investment Case For N-able (NABL)?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/google-workspace-backup-altering-investment-062343291.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/google-workspace-backup-altering-investment-062343291.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-d4b968dbbf",
+        "issue": "2026-12-09-PM",
+        "title": "Google Confirms Strategy To Reinvent Search Ad Experience For AI Era",
+        "published_at_taipei": "2026-12-10 03:30",
+        "url": "https://www.mediapost.com/publications/article/419984/google-sets-out-to-reinvent-search-ad-experience.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261211-58a6f78615",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T06:19:36Z",
+      "published_at_taipei": "2026-12-11 14:19",
+      "published_at_taipei_iso": "2026-12-11T14:19:36+08:00",
+      "first_seen_at_utc": "2026-12-11T06:49:19Z",
+      "first_seen_at_taipei": "2026-12-11 14:49",
+      "month": "2026-12",
+      "title": "台股重挫2065.73點",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2065-73%E9%BB%9E-061936875.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB2065-73%E9%BB%9E-061936875.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-d6c5f4cc39",
+        "issue": "2026-12-10-AM",
+        "title": "台股漲246.83點",
+        "published_at_taipei": "2026-12-10 13:48",
+        "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%BC%B2246-83%E9%BB%9E-054816039.html"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：重挫",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261211-89edb98a54",
       "issue": "2026-12-11-AM",
@@ -212592,130 +212765,6 @@
         "TWII"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-3f1f25278e",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T06:48:07Z",
-      "published_at_taipei": "2026-12-04 14:48",
-      "published_at_taipei_iso": "2026-12-04T14:48:07+08:00",
-      "first_seen_at_utc": "2026-12-04T07:02:49Z",
-      "first_seen_at_taipei": "2026-12-04 15:02",
-      "month": "2026-12",
-      "title": "Quantum scare makes bitcoin nearly 3 times more risky than gold",
-      "url": "https://www.coindesk.com/markets/2026/12/04/quantum-scare-makes-bitcoin-nearly-3-times-more-risky-than-gold",
-      "canonical_url": "https://coindesk.com/markets/2026/12/04/quantum-scare-makes-bitcoin-nearly-3-times-more-risky-than-gold",
-      "source": "CoinDesk",
-      "source_id": "coindesk",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261203-b4099bb807",
-        "issue": "2026-12-03-AM",
-        "title": "Quantum fears flare as 650 BTC moves after nearly 17 years of dormancy",
-        "published_at_taipei": "2026-12-03 19:23",
-        "url": "https://cointelegraph.com/news/bitcoin-miner-moves-300-btc-17-years-of-dormancy-cryptographic-concerns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-73becfa570",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T06:42:46Z",
-      "published_at_taipei": "2026-12-04 14:42",
-      "published_at_taipei_iso": "2026-12-04T14:42:46+08:00",
-      "first_seen_at_utc": "2026-12-04T07:02:49Z",
-      "first_seen_at_taipei": "2026-12-04 15:02",
-      "month": "2026-12",
-      "title": "Metaplanet May Sell 6,600 Bitcoin: Is It Following Strategy's Playbook or Panicking?",
-      "url": "https://beincrypto.com/metaplanet-may-sell-bitcoin-strategy/?.tsrc=rss",
-      "canonical_url": "https://beincrypto.com/metaplanet-may-sell-bitcoin-strategy?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-9c805656ee",
-        "issue": "2026-12-03-PM",
-        "title": "Elon Musk Says Bitcoin Is 'Safe for Now': What Does That Mean Exactly?",
-        "published_at_taipei": "2026-12-04 03:38",
-        "url": "https://decrypt.co/384526/elon-musk-bitcoin-safe-for-now-what-does-that-mean-exactly"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-ddee000734",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T06:40:54Z",
-      "published_at_taipei": "2026-12-04 14:40",
-      "published_at_taipei_iso": "2026-12-04T14:40:54+08:00",
-      "first_seen_at_utc": "2026-12-04T06:47:36Z",
-      "first_seen_at_taipei": "2026-12-04 14:47",
-      "month": "2026-12",
-      "title": "〈台股盤後〉台股盤中紅翻黑豬羊變色 重挫1079點失守4萬1千點",
-      "url": "https://news.cnyes.com/news/id/6680347",
-      "canonical_url": "https://news.cnyes.com/news/id/6680347",
-      "source": "鉅亨網（台股）",
-      "source_id": "cnyes_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII",
-        "2330",
-        "2454"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -2,
-      "sentiment_reason": "命中：重挫",
-      "sentiment_targets": [
-        "TWII",
-        "2330",
-        "2454"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -212724,8 +212773,8 @@
       "month": "2026-12",
       "date": "2026-12-11",
       "half": "AM",
-      "updated_at_taipei": "2026-12-11 14:33",
-      "count": 218,
+      "updated_at_taipei": "2026-12-11 14:49",
+      "count": 220,
       "star3_count": 31,
       "failed_sources": [
         {
@@ -212739,6 +212788,11 @@
           "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
         },
         {
+          "id": "cnyes_tw_stock",
+          "name": "鉅亨網（台股）",
+          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        },
+        {
           "id": "cnyes_us_stock",
           "name": "鉅亨網（美股）",
           "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
@@ -212746,7 +212800,7 @@
         {
           "id": "cnyes_macro",
           "name": "鉅亨網（總經）",
-          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+          "error": "500 Server Error: Internal Server Error for url: https://api.cnyes.com/media/api/v1/newslist/category/wd_macro?limit=20"
         },
         {
           "id": "cnyes_crypto",
