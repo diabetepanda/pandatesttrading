@@ -2,27 +2,17 @@
   "version": 1,
   "latest_issue": "2026-12-11-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-11T05:18:48Z",
-  "updated_at_taipei": "2026-12-11 13:18",
-  "last_updated_utc": "2026-12-11T05:18:48Z",
-  "last_updated_taipei": "2026-12-11 13:18",
-  "next_update_hint": "約台北時間 13:32（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-11T05:33:51Z",
+  "updated_at_taipei": "2026-12-11 13:33",
+  "last_updated_utc": "2026-12-11T05:33:51Z",
+  "last_updated_taipei": "2026-12-11 13:33",
+  "next_update_hint": "約台北時間 13:47（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-    },
-    {
-      "id": "decrypt",
-      "name": "Decrypt",
-      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
-    },
-    {
-      "id": "cnyes_tw_stock",
-      "name": "鉅亨網（台股）",
-      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "cnyes_us_stock",
@@ -32,12 +22,12 @@
     {
       "id": "cnyes_macro",
       "name": "鉅亨網（總經）",
-      "error": "500 Server Error: Internal Server Error for url: https://api.cnyes.com/media/api/v1/newslist/category/wd_macro?limit=20"
+      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "cnyes_crypto",
       "name": "鉅亨網（加密）",
-      "error": "500 Server Error: Internal Server Error for url: https://api.cnyes.com/media/api/v1/newslist/category/bc?limit=15"
+      "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -56,17 +46,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 67.658,
-    "sources_ok": 17,
-    "sources_failed": 9,
-    "new_items_added": 2,
+    "total_elapsed_sec": 69.006,
+    "sources_ok": 19,
+    "sources_failed": 7,
+    "new_items_added": 1,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.093,
+        "elapsed_sec": 0.07,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -75,7 +65,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.101,
+        "elapsed_sec": 0.116,
         "raw_count": 30,
         "items_kept": 11,
         "error": null
@@ -84,7 +74,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.09,
+        "elapsed_sec": 0.147,
         "raw_count": 30,
         "items_kept": 9,
         "error": null
@@ -93,7 +83,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.086,
+        "elapsed_sec": 0.131,
         "raw_count": 10,
         "items_kept": 6,
         "error": null
@@ -102,7 +92,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.295,
+        "elapsed_sec": 0.22,
         "raw_count": 19,
         "items_kept": 17,
         "error": null
@@ -111,7 +101,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.366,
+        "elapsed_sec": 0.344,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -120,7 +110,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.102,
+        "elapsed_sec": 0.103,
         "raw_count": 30,
         "items_kept": 18,
         "error": null
@@ -129,7 +119,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.112,
+        "elapsed_sec": 0.085,
         "raw_count": 20,
         "items_kept": 17,
         "error": null
@@ -137,26 +127,26 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "failed",
-        "elapsed_sec": 16.327,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
+        "status": "ok",
+        "elapsed_sec": 0.091,
+        "raw_count": 37,
+        "items_kept": 20,
+        "error": null
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
-        "status": "failed",
-        "elapsed_sec": 16.388,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
+        "status": "ok",
+        "elapsed_sec": 0.49,
+        "raw_count": 20,
+        "items_kept": 17,
+        "error": null
       },
       "cnyes_us_stock": {
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "failed",
-        "elapsed_sec": 16.45,
+        "elapsed_sec": 16.415,
         "raw_count": 0,
         "items_kept": 0,
         "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
@@ -165,25 +155,25 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "failed",
-        "elapsed_sec": 0.798,
+        "elapsed_sec": 16.426,
         "raw_count": 0,
         "items_kept": 0,
-        "error": "500 Server Error: Internal Server Error for url: https://api.cnyes.com/media/api/v1/newslist/category/wd_macro?limit=20"
+        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_crypto": {
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "failed",
-        "elapsed_sec": 0.836,
+        "elapsed_sec": 16.303,
         "raw_count": 0,
         "items_kept": 0,
-        "error": "500 Server Error: Internal Server Error for url: https://api.cnyes.com/media/api/v1/newslist/category/bc?limit=15"
+        "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
       },
       "udn_money_stock": {
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.162,
+        "elapsed_sec": 0.393,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -192,7 +182,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.419,
+        "elapsed_sec": 0.424,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -201,7 +191,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.104,
+        "elapsed_sec": 0.089,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -210,7 +200,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 3.148,
+        "elapsed_sec": 0.241,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -219,7 +209,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.053,
+        "elapsed_sec": 0.045,
         "raw_count": 1403,
         "items_kept": 0,
         "error": null
@@ -228,7 +218,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.333,
+        "elapsed_sec": 1.46,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -237,7 +227,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.374,
+        "elapsed_sec": 0.484,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -246,7 +236,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.296,
+        "elapsed_sec": 1.433,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -255,7 +245,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.434,
+        "elapsed_sec": 0.37,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -264,7 +254,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.764,
+        "elapsed_sec": 1.024,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -273,7 +263,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.11,
+        "elapsed_sec": 0.143,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -282,7 +272,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.537,
+        "elapsed_sec": 0.517,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -291,7 +281,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.31,
+        "elapsed_sec": 0.361,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -307,54 +297,90 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 32.0,
-        "change_1d_pct": -2.89
+        "tvl_b": 31.98,
+        "change_1d_pct": -2.95
       },
       "Solana": {
-        "tvl_b": 4.02,
-        "change_1d_pct": -5.49
+        "tvl_b": 4.03,
+        "change_1d_pct": -5.43
       },
       "Tron": {
         "tvl_b": 3.83,
-        "change_1d_pct": -0.5
+        "change_1d_pct": -0.49
       },
       "Base": {
         "tvl_b": 3.71,
-        "change_1d_pct": -3.16
+        "change_1d_pct": -3.15
       },
       "BSC": {
-        "tvl_b": 3.6,
-        "change_1d_pct": -1.81
+        "tvl_b": 3.59,
+        "change_1d_pct": -1.94
       },
       "Hyperliquid L1": {
         "tvl_b": 2.14,
-        "change_1d_pct": -2.75
+        "change_1d_pct": -2.64
       }
     },
     "btc_spot_etf": {
       "date": "Dec 08, 2026",
-      "net_flow_usd_m": 136.2,
+      "net_flow_usd_m": 136.0,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0051,
+        "funding_rate_pct": 0.0044,
         "oi_usd_b": 1.44
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0001,
+        "funding_rate_pct": 0.0,
         "oi_usd_b": 0.96
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 3,
+      "fastest_fee_sat_vb": 2,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 34.0,
-      "tx_count": 81730,
+      "mempool_vsize_mb": 33.5,
+      "tx_count": 81022,
       "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
+    {
+      "id": "news-20261211-2e282ac469",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T05:15:00Z",
+      "published_at_taipei": "2026-12-11 13:15",
+      "published_at_taipei_iso": "2026-12-11T13:15:00+08:00",
+      "first_seen_at_utc": "2026-12-11T05:33:51Z",
+      "first_seen_at_taipei": "2026-12-11 13:33",
+      "month": "2026-12",
+      "title": "台股無量暴跌還能玩？ 股民哀喊「錢還我」 施昇輝曝大跌進場心法",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%84%A1%E9%87%8F%E6%9A%B4%E8%B7%8C%E9%82%84%E8%83%BD%E7%8E%A9-%E8%82%A1%E6%B0%91%E5%93%80%E5%96%8A-%E9%8C%A2%E9%82%84%E6%88%91-%E6%96%BD%E6%98%87%E8%BC%9D%E6%9B%9D%E5%A4%A7%E8%B7%8C%E9%80%B2%E5%A0%B4%E5%BF%83%E6%B3%95-051500338.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%84%A1%E9%87%8F%E6%9A%B4%E8%B7%8C%E9%82%84%E8%83%BD%E7%8E%A9-%E8%82%A1%E6%B0%91%E5%93%80%E5%96%8A-%E9%8C%A2%E9%82%84%E6%88%91-%E6%96%BD%E6%98%87%E8%BC%9D%E6%9B%9D%E5%A4%A7%E8%B7%8C%E9%80%B2%E5%A0%B4%E5%BF%83%E6%B3%95-051500338.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（暴跌）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（反轉：否定「暴跌」；命中：重挫）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261211-6669ba2579",
       "issue": "2026-12-11-AM",
@@ -7681,6 +7707,42 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261211-2e282ac469",
+      "issue": "2026-12-11-AM",
+      "published_at_utc": "2026-12-11T05:15:00Z",
+      "published_at_taipei": "2026-12-11 13:15",
+      "published_at_taipei_iso": "2026-12-11T13:15:00+08:00",
+      "first_seen_at_utc": "2026-12-11T05:33:51Z",
+      "first_seen_at_taipei": "2026-12-11 13:33",
+      "month": "2026-12",
+      "title": "台股無量暴跌還能玩？ 股民哀喊「錢還我」 施昇輝曝大跌進場心法",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%84%A1%E9%87%8F%E6%9A%B4%E8%B7%8C%E9%82%84%E8%83%BD%E7%8E%A9-%E8%82%A1%E6%B0%91%E5%93%80%E5%96%8A-%E9%8C%A2%E9%82%84%E6%88%91-%E6%96%BD%E6%98%87%E8%BC%9D%E6%9B%9D%E5%A4%A7%E8%B7%8C%E9%80%B2%E5%A0%B4%E5%BF%83%E6%B3%95-051500338.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%84%A1%E9%87%8F%E6%9A%B4%E8%B7%8C%E9%82%84%E8%83%BD%E7%8E%A9-%E8%82%A1%E6%B0%91%E5%93%80%E5%96%8A-%E9%8C%A2%E9%82%84%E6%88%91-%E6%96%BD%E6%98%87%E8%BC%9D%E6%9B%9D%E5%A4%A7%E8%B7%8C%E9%80%B2%E5%A0%B4%E5%BF%83%E6%B3%95-051500338.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "重大關鍵字（暴跌）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（反轉：否定「暴跌」；命中：重挫）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261211-11bd9695e2",
       "issue": "2026-12-11-AM",
@@ -211393,322 +211455,6 @@
         "BTCUSDT"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-0de6befff3",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T05:30:17Z",
-      "published_at_taipei": "2026-12-04 13:30",
-      "published_at_taipei_iso": "2026-12-04T13:30:17+08:00",
-      "first_seen_at_utc": "2026-12-04T05:32:20Z",
-      "first_seen_at_taipei": "2026-12-04 13:32",
-      "month": "2026-12",
-      "title": "伯恩斯坦警示量子威脅：比特幣簽名機制未來恐遭破解 約600萬枚因公鑰上鏈風險最大",
-      "url": "https://news.cnyes.com/news/id/6680289",
-      "canonical_url": "https://news.cnyes.com/news/id/6680289",
-      "source": "鉅亨網（加密）",
-      "source_id": "cnyes_crypto",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-4556daa54f",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T05:30:02Z",
-      "published_at_taipei": "2026-12-04 13:30",
-      "published_at_taipei_iso": "2026-12-04T13:30:02+08:00",
-      "first_seen_at_utc": "2026-12-04T05:32:20Z",
-      "first_seen_at_taipei": "2026-12-04 13:32",
-      "month": "2026-12",
-      "title": "應對通膨加劇 印度央行大幅升息2碼至6% 超出預期",
-      "url": "https://news.cnyes.com/news/id/6680276",
-      "canonical_url": "https://news.cnyes.com/news/id/6680276",
-      "source": "鉅亨網（總經）",
-      "source_id": "cnyes_macro",
-      "category": "總經",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "重大關鍵字（升息）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -3,
-      "sentiment_reason": "命中：升息；命中：緊縮",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-4b346741b9",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T05:26:00Z",
-      "published_at_taipei": "2026-12-04 13:26",
-      "published_at_taipei_iso": "2026-12-04T13:26:00+08:00",
-      "first_seen_at_utc": "2026-12-04T06:02:20Z",
-      "first_seen_at_taipei": "2026-12-04 14:02",
-      "month": "2026-12",
-      "title": "JPMorgan Sees Near-Term Bitcoin and Gold Recovery as Momentum Traders Cover Shorts",
-      "url": "https://www.cryptoprowl.com/releases/jpmorgan-sees-near-term-bitcoin-and-gold-recovery-as-momentum-traders-cover-shorts-8216?.tsrc=rss",
-      "canonical_url": "https://cryptoprowl.com/releases/jpmorgan-sees-near-term-bitcoin-and-gold-recovery-as-momentum-traders-cover-shorts-8216?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261130-c902fbd150",
-        "issue": "2026-11-29-PM",
-        "title": "Ethereum vs Bitcoin: Which Could Recover Faster in 2027?",
-        "published_at_taipei": "2026-11-30 03:13",
-        "url": "https://247wallst.com/investing/cryptocurrency/2026/11/29/ethereum-vs-bitcoin-which-could-recover-faster-in-2027/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-659e0c79c0",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T05:23:20Z",
-      "published_at_taipei": "2026-12-04 13:23",
-      "published_at_taipei_iso": "2026-12-04T13:23:20+08:00",
-      "first_seen_at_utc": "2026-12-04T06:02:20Z",
-      "first_seen_at_taipei": "2026-12-04 14:02",
-      "month": "2026-12",
-      "title": "SpaceX’s Week Brings An Nvidia Orbital Computer And Tesla Merger Talks — But RKLB, FLY And ASTS Leave It In The Dust",
-      "url": "https://stocktwits.com/news-articles/markets/equity/spacex-week-nvidia-orbital-computer-tesla-merger-talks-rklb-fly-asts-leave-it-in-dust/cN54ZeMR9re?.tsrc=rss",
-      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/spacex-week-nvidia-orbital-computer-tesla-merger-talks-rklb-fly-asts-leave-it-in-dust/cN54ZeMR9re?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-32ebf12c7e",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T05:20:31Z",
-      "published_at_taipei": "2026-12-04 13:20",
-      "published_at_taipei_iso": "2026-12-04T13:20:31+08:00",
-      "first_seen_at_utc": "2026-12-04T05:32:20Z",
-      "first_seen_at_taipei": "2026-12-04 13:32",
-      "month": "2026-12",
-      "title": "台積電平台助攻 聯發科攜手 Ayar Labs 完成光學晶片設計",
-      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B9%B3%E5%8F%B0%E5%8A%A9%E6%94%BB-%E8%81%AF%E7%99%BC%E7%A7%91%E6%94%9C%E6%89%8B-ayar-labs-%E5%AE%8C%E6%88%90%E5%85%89%E5%AD%B8%E6%99%B6%E7%89%87%E8%A8%AD%E8%A8%88-052031947.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B9%B3%E5%8F%B0%E5%8A%A9%E6%94%BB-%E8%81%AF%E7%99%BC%E7%A7%91%E6%94%9C%E6%89%8B-ayar-labs-%E5%AE%8C%E6%88%90%E5%85%89%E5%AD%B8%E6%99%B6%E7%89%87%E8%A8%AD%E8%A8%88-052031947.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2330",
-        "2454"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261203-64d410425c",
-        "issue": "2026-12-03-AM",
-        "title": "聯發科攜Ayar Labs 完成台積電平台光學引擎設計",
-        "published_at_taipei": "2026-12-03 09:44",
-        "url": "https://tw.stock.yahoo.com/news/%E8%81%AF%E7%99%BC%E7%A7%91%E6%94%9Cayar-labs-%E5%AE%8C%E6%88%90%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B9%B3%E5%8F%B0%E5%85%89%E5%AD%B8%E5%BC%95%E6%93%8E%E8%A8%AD%E8%A8%88-014452862.html"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "2330",
-        "2454"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-768268aed7",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T05:20:02Z",
-      "published_at_taipei": "2026-12-04 13:20",
-      "published_at_taipei_iso": "2026-12-04T13:20:02+08:00",
-      "first_seen_at_utc": "2026-12-04T05:47:14Z",
-      "first_seen_at_taipei": "2026-12-04 13:47",
-      "month": "2026-12",
-      "title": "This 1 Projection Could Be Why Micron Is the Best-Performing S&P 500 Stock of 2027",
-      "url": "https://www.fool.com/investing/2026/12/04/this-1-projection-could-be-why-micron-is-the-best-performing-s-and-p-500-stock-of-2027/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/04/this-1-projection-could-be-why-micron-is-the-best-performing-s-and-p-500-stock-of-2027?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261128-d2845da0ed",
-        "issue": "2026-11-27-PM",
-        "title": "This Semiconductor Stock Could Have Its Biggest Year Yet in 2027",
-        "published_at_taipei": "2026-11-28 00:04",
-        "url": "https://247wallst.com/investing/2026/11/27/this-semiconductor-stock-could-have-its-biggest-year-yet-in-2027/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-882a9df153",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T05:20:00Z",
-      "published_at_taipei": "2026-12-04 13:20",
-      "published_at_taipei_iso": "2026-12-04T13:20:00+08:00",
-      "first_seen_at_utc": "2026-12-04T05:32:20Z",
-      "first_seen_at_taipei": "2026-12-04 13:32",
-      "month": "2026-12",
-      "title": "台股上沖下洗1103點又翻黑！台積電失守2300元 哲哲曝「8檔打折股」仍喊年底5萬點",
-      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%B2%96%E4%B8%8B%E6%B4%971103%E9%BB%9E%E5%8F%88%E7%BF%BB%E9%BB%91-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%A4%B1%E5%AE%882300%E5%85%83-%E5%93%B2%E5%93%B2%E6%9B%9D-8%E6%AA%94%E6%89%93%E6%8A%98%E8%82%A1-%E4%BB%8D%E5%96%8A%E5%B9%B4%E5%BA%955%E8%90%AC%E9%BB%9E-052000321.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%B2%96%E4%B8%8B%E6%B4%971103%E9%BB%9E%E5%8F%88%E7%BF%BB%E9%BB%91-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%A4%B1%E5%AE%882300%E5%85%83-%E5%93%B2%E5%93%B2%E6%9B%9D-8%E6%AA%94%E6%89%93%E6%8A%98%E8%82%A1-%E4%BB%8D%E5%96%8A%E5%B9%B4%E5%BA%955%E8%90%AC%E9%BB%9E-052000321.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII",
-        "2330"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII",
-        "2330"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261204-d6f5a76872",
-      "issue": "2026-12-04-AM",
-      "published_at_utc": "2026-12-04T05:19:00Z",
-      "published_at_taipei": "2026-12-04 13:19",
-      "published_at_taipei_iso": "2026-12-04T13:19:00+08:00",
-      "first_seen_at_utc": "2026-12-04T05:47:14Z",
-      "first_seen_at_taipei": "2026-12-04 13:47",
-      "month": "2026-12",
-      "title": "Metaplanet Opens Door to $400 Million Bitcoin Sale, Drops 100,000 BTC Target",
-      "url": "https://www.cryptoprowl.com/releases/metaplanet-opens-door-to-400-million-bitcoin-sale-drops-100000-btc-target-8215?.tsrc=rss",
-      "canonical_url": "https://cryptoprowl.com/releases/metaplanet-opens-door-to-400-million-bitcoin-sale-drops-100000-btc-target-8215?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261203-d2f8519840",
-        "issue": "2026-12-02-PM",
-        "title": "Metaplanet expands into US as Bitcoin treasury firms face growing pressure",
-        "published_at_taipei": "2026-12-03 03:54",
-        "url": "https://cointelegraph.com/news/metaplanet-expands-us-bitcoin-treasury-market-superplanet?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -211717,24 +211463,14 @@
       "month": "2026-12",
       "date": "2026-12-11",
       "half": "AM",
-      "updated_at_taipei": "2026-12-11 13:18",
-      "count": 186,
-      "star3_count": 27,
+      "updated_at_taipei": "2026-12-11 13:33",
+      "count": 187,
+      "star3_count": 28,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-        },
-        {
-          "id": "decrypt",
-          "name": "Decrypt",
-          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
-        },
-        {
-          "id": "cnyes_tw_stock",
-          "name": "鉅亨網（台股）",
-          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "cnyes_us_stock",
@@ -211744,12 +211480,12 @@
         {
           "id": "cnyes_macro",
           "name": "鉅亨網（總經）",
-          "error": "500 Server Error: Internal Server Error for url: https://api.cnyes.com/media/api/v1/newslist/category/wd_macro?limit=20"
+          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "cnyes_crypto",
           "name": "鉅亨網（加密）",
-          "error": "500 Server Error: Internal Server Error for url: https://api.cnyes.com/media/api/v1/newslist/category/bc?limit=15"
+          "error": "HTTPSConnectionPool(host='api.cnyes.com', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
