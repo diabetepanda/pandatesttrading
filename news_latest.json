@@ -2,17 +2,22 @@
   "version": 1,
   "latest_issue": "2026-12-12-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-12T17:58:02Z",
-  "updated_at_taipei": "2026-12-13 01:58",
-  "last_updated_utc": "2026-12-12T17:58:02Z",
-  "last_updated_taipei": "2026-12-13 01:58",
-  "next_update_hint": "約台北時間 02:02（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-12T18:12:51Z",
+  "updated_at_taipei": "2026-12-13 02:12",
+  "last_updated_utc": "2026-12-12T18:12:51Z",
+  "last_updated_taipei": "2026-12-13 02:12",
+  "next_update_hint": "約台北時間 02:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "decrypt",
+      "name": "Decrypt",
+      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -31,9 +36,9 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 19.337,
-    "sources_ok": 22,
-    "sources_failed": 4,
+    "total_elapsed_sec": 32.482,
+    "sources_ok": 21,
+    "sources_failed": 5,
     "new_items_added": 0,
     "reactions_computed": 40,
     "sources": {
@@ -41,7 +46,7 @@
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.067,
+        "elapsed_sec": 0.077,
         "raw_count": 20,
         "items_kept": 4,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.201,
+        "elapsed_sec": 0.114,
         "raw_count": 30,
         "items_kept": 4,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.047,
+        "elapsed_sec": 0.062,
         "raw_count": 30,
         "items_kept": 6,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.189,
+        "elapsed_sec": 0.115,
         "raw_count": 10,
         "items_kept": 1,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.282,
+        "elapsed_sec": 0.231,
         "raw_count": 19,
         "items_kept": 14,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.339,
+        "elapsed_sec": 0.384,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.13,
+        "elapsed_sec": 0.099,
         "raw_count": 30,
         "items_kept": 19,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.1,
+        "elapsed_sec": 0.096,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -112,17 +117,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.098,
-        "raw_count": 37,
-        "items_kept": 18,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.32,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.651,
+        "elapsed_sec": 0.65,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.517,
+        "elapsed_sec": 0.659,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.506,
+        "elapsed_sec": 0.465,
         "raw_count": 20,
         "items_kept": 8,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.572,
+        "elapsed_sec": 0.766,
         "raw_count": 15,
         "items_kept": 8,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.448,
+        "elapsed_sec": 0.259,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.415,
+        "elapsed_sec": 0.136,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.06,
+        "elapsed_sec": 0.182,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.251,
+        "elapsed_sec": 0.961,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.054,
+        "elapsed_sec": 0.058,
         "raw_count": 1403,
         "items_kept": 0,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 2.044,
+        "elapsed_sec": 2.11,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.478,
+        "elapsed_sec": 0.508,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.422,
+        "elapsed_sec": 1.475,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.53,
+        "elapsed_sec": 0.412,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -239,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.767,
+        "elapsed_sec": 0.811,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.281,
+        "elapsed_sec": 0.179,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.493,
+        "elapsed_sec": 0.586,
         "raw_count": 40,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.429,
+        "elapsed_sec": 0.375,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -276,7 +281,7 @@
   "data_metrics_snapshot": {
     "stablecoins": {
       "total_usd_b": 282.64,
-      "change_1d_usd_m": 301.7,
+      "change_1d_usd_m": 299.0,
       "change_1d_pct": 0.11,
       "alert_key": "stablecoins_supply:up"
     },
@@ -313,7 +318,7 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0007,
+        "funding_rate_pct": -0.0011,
         "oi_usd_b": 1.58
       },
       "ETHUSDT": {
@@ -322,10 +327,10 @@
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 2,
+      "fastest_fee_sat_vb": 3,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 31.7,
-      "tx_count": 78273,
+      "mempool_vsize_mb": 32.3,
+      "tx_count": 80848,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -196858,126 +196863,6 @@
         "BTCUSDT"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261206-62193bcc67",
-      "issue": "2026-12-05-PM",
-      "published_at_utc": "2026-12-05T18:05:02Z",
-      "published_at_taipei": "2026-12-06 02:05",
-      "published_at_taipei_iso": "2026-12-06T02:05:02+08:00",
-      "first_seen_at_utc": "2026-12-05T18:27:00Z",
-      "first_seen_at_taipei": "2026-12-06 02:27",
-      "month": "2026-12",
-      "title": "The Humanoid Robot Stock Nobody Is Talking About Could Be 2027's Biggest Winner",
-      "url": "https://www.fool.com/investing/2026/12/05/the-humanoid-robot-stock-nobody-is-talking-about-could-be-2027s-biggest-winner/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/05/the-humanoid-robot-stock-nobody-is-talking-about-could-be-2027s-biggest-winner?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261201-98283212d7",
-        "issue": "2026-12-01-PM",
-        "title": "Prediction: Alphabet Stock Could Be One of 2027’s Biggest AI Winners",
-        "published_at_taipei": "2026-12-01 22:33",
-        "url": "https://247wallst.com/investing/2026/12/01/prediction-alphabet-stock-could-be-one-of-2027s-biggest-ai-winners/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261206-c27fd8e68e",
-      "issue": "2026-12-05-PM",
-      "published_at_utc": "2026-12-05T18:02:30Z",
-      "published_at_taipei": "2026-12-06 02:02",
-      "published_at_taipei_iso": "2026-12-06T02:02:30+08:00",
-      "first_seen_at_utc": "2026-12-05T18:27:00Z",
-      "first_seen_at_taipei": "2026-12-06 02:27",
-      "month": "2026-12",
-      "title": "Whirlpool Stock Is Getting Kicked Out of the S&P MidCap 400",
-      "url": "https://247wallst.com/investing/2026/12/05/whirlpool-stock-is-getting-kicked-out-of-the-sp-midcap-400/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/05/whirlpool-stock-is-getting-kicked-out-of-the-sp-midcap-400?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-20a8b4fbf1",
-        "issue": "2026-12-03-PM",
-        "title": "Tesla's Truck Rivals Are Surging, Breaking Out While Semi Ramps Up",
-        "published_at_taipei": "2026-12-04 05:08",
-        "url": "https://finance.yahoo.com/m/111aefee-7bc6-35b4-a42b-64ceb57b5a3b/tesla%27s-truck-rivals-are.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261206-897c4b82bc",
-      "issue": "2026-12-05-PM",
-      "published_at_utc": "2026-12-05T18:00:06Z",
-      "published_at_taipei": "2026-12-06 02:00",
-      "published_at_taipei_iso": "2026-12-06T02:00:06+08:00",
-      "first_seen_at_utc": "2026-12-05T19:27:12Z",
-      "first_seen_at_taipei": "2026-12-06 03:27",
-      "month": "2026-12",
-      "title": "Should You Sell Before a 2027 Correction? 'Big Short' Investor Steve Eisman Says Keep Buying",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/sell-2027-correction-big-short-180006321.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/sell-2027-correction-big-short-180006321.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261201-7898d7746e",
-        "issue": "2026-11-30-PM",
-        "title": "NVDA Could Soar 50% Before 2027 Market Crash, Ex-UBS Strategist Says",
-        "published_at_taipei": "2026-12-01 00:25",
-        "url": "https://www.benzinga.com/markets/prediction-markets/26/11/63710286/felix-zulauf-nvidia-ai-crash?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss"
-      },
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：recession",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -196986,7 +196871,7 @@
       "month": "2026-12",
       "date": "2026-12-12",
       "half": "PM",
-      "updated_at_taipei": "2026-12-13 01:58",
+      "updated_at_taipei": "2026-12-13 02:12",
       "count": 66,
       "star3_count": 2,
       "failed_sources": [
@@ -196994,6 +196879,11 @@
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "decrypt",
+          "name": "Decrypt",
+          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
