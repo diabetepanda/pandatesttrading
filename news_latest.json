@@ -2,13 +2,18 @@
   "version": 1,
   "latest_issue": "2026-12-12-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-12T20:13:14Z",
-  "updated_at_taipei": "2026-12-13 04:13",
-  "last_updated_utc": "2026-12-12T20:13:14Z",
-  "last_updated_taipei": "2026-12-13 04:13",
-  "next_update_hint": "約台北時間 04:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-12T20:28:36Z",
+  "updated_at_taipei": "2026-12-13 04:28",
+  "last_updated_utc": "2026-12-12T20:28:36Z",
+  "last_updated_taipei": "2026-12-13 04:28",
+  "next_update_hint": "約台北時間 04:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
+    {
+      "id": "fed_press",
+      "name": "Federal Reserve",
+      "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+    },
     {
       "id": "coindesk",
       "name": "CoinDesk",
@@ -31,26 +36,26 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 19.906,
-    "sources_ok": 22,
-    "sources_failed": 4,
+    "total_elapsed_sec": 23.801,
+    "sources_ok": 21,
+    "sources_failed": 5,
     "new_items_added": 2,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.097,
-        "raw_count": 20,
-        "items_kept": 2,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.374,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
       },
       "cnbc_top": {
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.182,
+        "elapsed_sec": 0.263,
         "raw_count": 30,
         "items_kept": 4,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.137,
+        "elapsed_sec": 0.318,
         "raw_count": 30,
         "items_kept": 5,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.092,
+        "elapsed_sec": 0.089,
         "raw_count": 10,
         "items_kept": 2,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.337,
+        "elapsed_sec": 0.303,
         "raw_count": 19,
         "items_kept": 16,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.47,
+        "elapsed_sec": 0.373,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.128,
+        "elapsed_sec": 0.135,
         "raw_count": 30,
         "items_kept": 19,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.113,
+        "elapsed_sec": 0.103,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.556,
+        "elapsed_sec": 0.692,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.749,
+        "elapsed_sec": 0.518,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.54,
+        "elapsed_sec": 0.472,
         "raw_count": 20,
         "items_kept": 8,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.871,
+        "elapsed_sec": 0.498,
         "raw_count": 15,
         "items_kept": 8,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.496,
+        "elapsed_sec": 0.45,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.419,
+        "elapsed_sec": 0.424,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.12,
+        "elapsed_sec": 0.211,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.376,
+        "elapsed_sec": 0.378,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.161,
+        "elapsed_sec": 0.065,
         "raw_count": 1403,
         "items_kept": 0,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.914,
+        "elapsed_sec": 2.949,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.453,
+        "elapsed_sec": 0.566,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.422,
+        "elapsed_sec": 1.564,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.498,
+        "elapsed_sec": 0.456,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -239,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.641,
+        "elapsed_sec": 0.862,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.207,
+        "elapsed_sec": 0.287,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.523,
+        "elapsed_sec": 0.564,
         "raw_count": 40,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.403,
+        "elapsed_sec": 0.458,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -283,7 +288,7 @@
     "chains_tvl": {
       "Ethereum": {
         "tvl_b": 32.15,
-        "change_1d_pct": 0.16
+        "change_1d_pct": 0.14
       },
       "Solana": {
         "tvl_b": 4.02,
@@ -294,38 +299,38 @@
         "change_1d_pct": 1.8
       },
       "Base": {
-        "tvl_b": 3.85,
-        "change_1d_pct": 3.27
+        "tvl_b": 3.86,
+        "change_1d_pct": 3.35
       },
       "BSC": {
         "tvl_b": 3.65,
-        "change_1d_pct": 1.25
+        "change_1d_pct": 1.2
       },
       "Hyperliquid L1": {
         "tvl_b": 2.16,
-        "change_1d_pct": 0.79
+        "change_1d_pct": 0.74
       }
     },
     "btc_spot_etf": {
       "date": "Dec 08, 2026",
-      "net_flow_usd_m": 139.3,
+      "net_flow_usd_m": 139.4,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0027,
+        "funding_rate_pct": -0.0029,
         "oi_usd_b": 1.58
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.0029,
+        "funding_rate_pct": -0.003,
         "oi_usd_b": 1.0
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 3,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 34.0,
-      "tx_count": 88088,
+      "fastest_fee_sat_vb": 4,
+      "half_hour_fee_sat_vb": 3,
+      "mempool_vsize_mb": 34.3,
+      "tx_count": 90267,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -437,6 +442,86 @@
       "sentiment_reason": "命中：tariff；命中：crash",
       "sentiment_targets": [
         "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261213-00b71b6359",
+      "issue": "2026-12-12-PM",
+      "published_at_utc": "2026-12-12T20:20:02Z",
+      "published_at_taipei": "2026-12-13 04:20",
+      "published_at_taipei_iso": "2026-12-13T04:20:02+08:00",
+      "first_seen_at_utc": "2026-12-12T20:28:36Z",
+      "first_seen_at_taipei": "2026-12-13 04:28",
+      "month": "2026-12",
+      "title": "Dan Ives Pegged the Odds of a SpaceX-Tesla Merger at 80% to 90%. Here's Why His Prediction Might Still Come True.",
+      "url": "https://www.fool.com/investing/2026/12/12/dan-ives-odds-spacex-tesla-merger-90-percent-why-prediction-come-true/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/12/dan-ives-odds-spacex-tesla-merger-90-percent-why-prediction-come-true?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-cb159cb7fc",
+        "issue": "2026-12-08-PM",
+        "title": "The SpaceX-Tesla Merger Is Off for Now, but Here's Why I Still Think It'll Happen",
+        "published_at_taipei": "2026-12-09 03:25",
+        "url": "https://www.fool.com/investing/2026/12/08/the-spacex-tesla-merger-is-off-for-now-but-here-s-why-i-still-think-it-ll-happen/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA",
+        "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261213-3ae0b1c86b",
+      "issue": "2026-12-12-PM",
+      "published_at_utc": "2026-12-12T19:50:45Z",
+      "published_at_taipei": "2026-12-13 03:50",
+      "published_at_taipei_iso": "2026-12-13T03:50:45+08:00",
+      "first_seen_at_utc": "2026-12-12T20:28:36Z",
+      "first_seen_at_taipei": "2026-12-13 04:28",
+      "month": "2026-12",
+      "title": "Tesla Was “Going to Make $8” in 2025, per George Noble, and Made $1.66. Why Trust Today’s Estimates?",
+      "url": "https://www.tikr.com/blog/tesla-was-going-to-make-8-in-2025-per-george-noble-and-made-1-66-why-trust-todays-estimates?ref=yahoofinance&tlnk=yf-261212-f96cpv7j&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/tesla-was-going-to-make-8-in-2025-per-george-noble-and-made-1-66-why-trust-todays-estimates?tlnk=yf-261212-f96cpv7j&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
       ],
       "sentiment_method": "rule"
     },
@@ -3476,6 +3561,86 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261213-00b71b6359",
+      "issue": "2026-12-12-PM",
+      "published_at_utc": "2026-12-12T20:20:02Z",
+      "published_at_taipei": "2026-12-13 04:20",
+      "published_at_taipei_iso": "2026-12-13T04:20:02+08:00",
+      "first_seen_at_utc": "2026-12-12T20:28:36Z",
+      "first_seen_at_taipei": "2026-12-13 04:28",
+      "month": "2026-12",
+      "title": "Dan Ives Pegged the Odds of a SpaceX-Tesla Merger at 80% to 90%. Here's Why His Prediction Might Still Come True.",
+      "url": "https://www.fool.com/investing/2026/12/12/dan-ives-odds-spacex-tesla-merger-90-percent-why-prediction-come-true/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/12/dan-ives-odds-spacex-tesla-merger-90-percent-why-prediction-come-true?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA",
+        "SPCX"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261209-cb159cb7fc",
+        "issue": "2026-12-08-PM",
+        "title": "The SpaceX-Tesla Merger Is Off for Now, but Here's Why I Still Think It'll Happen",
+        "published_at_taipei": "2026-12-09 03:25",
+        "url": "https://www.fool.com/investing/2026/12/08/the-spacex-tesla-merger-is-off-for-now-but-here-s-why-i-still-think-it-ll-happen/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA",
+        "SPCX"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261213-3ae0b1c86b",
+      "issue": "2026-12-12-PM",
+      "published_at_utc": "2026-12-12T19:50:45Z",
+      "published_at_taipei": "2026-12-13 03:50",
+      "published_at_taipei_iso": "2026-12-13T03:50:45+08:00",
+      "first_seen_at_utc": "2026-12-12T20:28:36Z",
+      "first_seen_at_taipei": "2026-12-13 04:28",
+      "month": "2026-12",
+      "title": "Tesla Was “Going to Make $8” in 2025, per George Noble, and Made $1.66. Why Trust Today’s Estimates?",
+      "url": "https://www.tikr.com/blog/tesla-was-going-to-make-8-in-2025-per-george-noble-and-made-1-66-why-trust-todays-estimates?ref=yahoofinance&tlnk=yf-261212-f96cpv7j&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/tesla-was-going-to-make-8-in-2025-per-george-noble-and-made-1-66-why-trust-todays-estimates?tlnk=yf-261212-f96cpv7j&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261213-e694a70f46",
       "issue": "2026-12-12-PM",
@@ -197410,86 +197575,6 @@
         "BTCUSDT"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261206-9d4c98ef5e",
-      "issue": "2026-12-05-PM",
-      "published_at_utc": "2026-12-05T20:28:29Z",
-      "published_at_taipei": "2026-12-06 04:28",
-      "published_at_taipei_iso": "2026-12-06T04:28:29+08:00",
-      "first_seen_at_utc": "2026-12-05T20:42:30Z",
-      "first_seen_at_taipei": "2026-12-06 04:42",
-      "month": "2026-12",
-      "title": "Want to give gold as a gift? Here's what to know before you buy",
-      "url": "https://www.usatoday.com/story/money/money-management/investing/2026/12/05/giving-gold-gift-christmas/93090659007/?.tsrc=rss",
-      "canonical_url": "https://usatoday.com/story/money/money-management/investing/2026/12/05/giving-gold-gift-christmas/93090659007?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261130-7d54f1f432",
-        "issue": "2026-11-29-PM",
-        "title": "Are Crypto Transactions Taxable? Here's What To Know",
-        "published_at_taipei": "2026-11-30 01:00",
-        "url": "https://moneylion.com/trending/money/crypto-transactions-taxable?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261206-2abc1c891a",
-      "issue": "2026-12-05-PM",
-      "published_at_utc": "2026-12-05T20:22:04Z",
-      "published_at_taipei": "2026-12-06 04:22",
-      "published_at_taipei_iso": "2026-12-06T04:22:04+08:00",
-      "first_seen_at_utc": "2026-12-05T20:42:30Z",
-      "first_seen_at_taipei": "2026-12-06 04:42",
-      "month": "2026-12",
-      "title": "Intel Is Up 45% in a Year. Doubling Its Server Chip Capacity Is “Still Not Enough.” Time to Buy?",
-      "url": "https://www.tikr.com/blog/intel-is-up-45-in-a-year-doubling-its-server-chip-capacity-is-still-not-enough-time-to-buy?ref=yahoofinance&tlnk=yf-261205-m9fv249f&.tsrc=rss",
-      "canonical_url": "https://tikr.com/blog/intel-is-up-45-in-a-year-doubling-its-server-chip-capacity-is-still-not-enough-time-to-buy?tlnk=yf-261205-m9fv249f&.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261201-84952614ef",
-        "issue": "2026-11-30-PM",
-        "title": "SpaceX Stock Is Falling and a Merger With Tesla Is on the Horizon. Is Now the Time to Buy?",
-        "published_at_taipei": "2026-12-01 02:18",
-        "url": "https://www.fool.com/investing/2026/11/30/spacex-stock-is-falling-and-a-merger-with-tesla-is-on-the-horizon-is-now-the-time-to-buy/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -197498,10 +197583,15 @@
       "month": "2026-12",
       "date": "2026-12-12",
       "half": "PM",
-      "updated_at_taipei": "2026-12-13 04:13",
-      "count": 80,
+      "updated_at_taipei": "2026-12-13 04:28",
+      "count": 82,
       "star3_count": 3,
       "failed_sources": [
+        {
+          "id": "fed_press",
+          "name": "Federal Reserve",
+          "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+        },
         {
           "id": "coindesk",
           "name": "CoinDesk",
