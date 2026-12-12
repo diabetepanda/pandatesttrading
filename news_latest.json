@@ -2,17 +2,22 @@
   "version": 1,
   "latest_issue": "2026-12-12-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-12T14:27:23Z",
-  "updated_at_taipei": "2026-12-12 22:27",
-  "last_updated_utc": "2026-12-12T14:27:23Z",
-  "last_updated_taipei": "2026-12-12 22:27",
-  "next_update_hint": "約台北時間 22:32（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-12T14:42:16Z",
+  "updated_at_taipei": "2026-12-12 22:42",
+  "last_updated_utc": "2026-12-12T14:42:16Z",
+  "last_updated_taipei": "2026-12-12 22:42",
+  "next_update_hint": "約台北時間 22:47（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "decrypt",
+      "name": "Decrypt",
+      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -31,9 +36,9 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 22.788,
-    "sources_ok": 22,
-    "sources_failed": 4,
+    "total_elapsed_sec": 34.751,
+    "sources_ok": 21,
+    "sources_failed": 5,
     "new_items_added": 2,
     "reactions_computed": 40,
     "sources": {
@@ -41,7 +46,7 @@
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.098,
+        "elapsed_sec": 0.077,
         "raw_count": 20,
         "items_kept": 4,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.286,
+        "elapsed_sec": 0.266,
         "raw_count": 30,
         "items_kept": 4,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.101,
+        "elapsed_sec": 0.171,
         "raw_count": 30,
         "items_kept": 7,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.062,
+        "elapsed_sec": 0.132,
         "raw_count": 10,
         "items_kept": 2,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.391,
+        "elapsed_sec": 0.148,
         "raw_count": 19,
         "items_kept": 16,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.469,
+        "elapsed_sec": 0.442,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.116,
+        "elapsed_sec": 0.098,
         "raw_count": 30,
         "items_kept": 19,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.121,
+        "elapsed_sec": 0.115,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -112,17 +117,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.138,
-        "raw_count": 37,
-        "items_kept": 18,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.334,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.407,
+        "elapsed_sec": 0.483,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.589,
+        "elapsed_sec": 0.531,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.406,
+        "elapsed_sec": 0.367,
         "raw_count": 20,
         "items_kept": 8,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.672,
+        "elapsed_sec": 0.683,
         "raw_count": 15,
         "items_kept": 8,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.529,
+        "elapsed_sec": 0.369,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.291,
+        "elapsed_sec": 0.356,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.172,
+        "elapsed_sec": 0.87,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.316,
+        "elapsed_sec": 1.97,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.076,
+        "elapsed_sec": 0.065,
         "raw_count": 1403,
         "items_kept": 0,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.909,
+        "elapsed_sec": 1.924,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.4,
+        "elapsed_sec": 0.536,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,16 +226,16 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.103,
+        "elapsed_sec": 1.051,
         "raw_count": 6,
-        "items_kept": 0,
+        "items_kept": 1,
         "error": null
       },
       "bybit_derivatives": {
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.391,
+        "elapsed_sec": 0.44,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -239,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.533,
+        "elapsed_sec": 0.46,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.183,
+        "elapsed_sec": 0.26,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.437,
+        "elapsed_sec": 0.45,
         "raw_count": 40,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.321,
+        "elapsed_sec": 0.388,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -282,8 +287,8 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 32.18,
-        "change_1d_pct": 0.24
+        "tvl_b": 32.19,
+        "change_1d_pct": 0.27
       },
       "Solana": {
         "tvl_b": 4.02,
@@ -299,7 +304,7 @@
       },
       "BSC": {
         "tvl_b": 3.65,
-        "change_1d_pct": 1.31
+        "change_1d_pct": 1.35
       },
       "Hyperliquid L1": {
         "tvl_b": 2.17,
@@ -313,23 +318,65 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0019,
-        "oi_usd_b": 1.55
+        "funding_rate_pct": 0.0016,
+        "oi_usd_b": 1.56
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0014,
+        "funding_rate_pct": 0.001,
         "oi_usd_b": 0.99
       }
     },
     "mempool": {
       "fastest_fee_sat_vb": 1,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 31.8,
-      "tx_count": 79664,
+      "mempool_vsize_mb": 32.6,
+      "tx_count": 85227,
       "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
+    {
+      "id": "news-20261212-535c6cc25a",
+      "issue": "2026-12-12-PM",
+      "published_at_utc": "2026-12-12T14:42:16Z",
+      "published_at_taipei": "2026-12-12 22:42",
+      "published_at_taipei_iso": "2026-12-12T22:42:16+08:00",
+      "first_seen_at_utc": "2026-12-12T14:42:16Z",
+      "first_seen_at_taipei": "2026-12-12 22:42",
+      "month": "2026-12",
+      "title": "BTCUSDT 24h 未平倉量暴增 +11.51%（現為 $1.56B）｜OKX",
+      "url": "https://www.okx.com/trade-swap/funding-rate",
+      "canonical_url": "https://okx.com/trade-swap/funding-rate",
+      "source": "OKX",
+      "source_id": "okx_derivatives",
+      "category": "衍生品",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": true,
+      "metrics": {
+        "symbol": "BTCUSDT",
+        "exchange": "OKX",
+        "oi_24h_pct": 11.51,
+        "oi_usd": 1564922633.0,
+        "alert_key": "open_interest:BTCUSDT:up"
+      },
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "數據：未平倉量劇烈變動（方向中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261212-000baf9f93",
       "issue": "2026-12-12-PM",
@@ -361,6 +408,43 @@
       "sentiment_label": "利空",
       "sentiment_score": -2,
       "sentiment_reason": "命中：重挫",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261212-3c299d8cf7",
+      "issue": "2026-12-12-PM",
+      "published_at_utc": "2026-12-12T14:22:00Z",
+      "published_at_taipei": "2026-12-12 22:22",
+      "published_at_taipei_iso": "2026-12-12T22:22:00+08:00",
+      "first_seen_at_utc": "2026-12-12T14:42:16Z",
+      "first_seen_at_taipei": "2026-12-12 22:42",
+      "month": "2026-12",
+      "title": "美股強彈台股週一必反彈？江國中揭「4大止跌訊號」：38200點是關鍵",
+      "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E5%BC%B7%E5%BD%88%E5%8F%B0%E8%82%A1%E9%80%B1-%E5%BF%85%E5%8F%8D%E5%BD%88-%E6%B1%9F%E5%9C%8B%E4%B8%AD%E6%8F%AD-4%E5%A4%A7%E6%AD%A2%E8%B7%8C%E8%A8%8A%E8%99%9F-38200%E9%BB%9E%E6%98%AF%E9%97%9C%E9%8D%B5-142200753.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E5%BC%B7%E5%BD%88%E5%8F%B0%E8%82%A1%E9%80%B1-%E5%BF%85%E5%8F%8D%E5%BD%88-%E6%B1%9F%E5%9C%8B%E4%B8%AD%E6%8F%AD-4%E5%A4%A7%E6%AD%A2%E8%B7%8C%E8%A8%8A%E8%99%9F-38200%E9%BB%9E%E6%98%AF%E9%97%9C%E9%8D%B5-142200753.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：大漲；命中：反彈；命中：暴跌",
       "sentiment_targets": [
         "TWII"
       ],
@@ -1693,6 +1777,48 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261212-535c6cc25a",
+      "issue": "2026-12-12-PM",
+      "published_at_utc": "2026-12-12T14:42:16Z",
+      "published_at_taipei": "2026-12-12 22:42",
+      "published_at_taipei_iso": "2026-12-12T22:42:16+08:00",
+      "first_seen_at_utc": "2026-12-12T14:42:16Z",
+      "first_seen_at_taipei": "2026-12-12 22:42",
+      "month": "2026-12",
+      "title": "BTCUSDT 24h 未平倉量暴增 +11.51%（現為 $1.56B）｜OKX",
+      "url": "https://www.okx.com/trade-swap/funding-rate",
+      "canonical_url": "https://okx.com/trade-swap/funding-rate",
+      "source": "OKX",
+      "source_id": "okx_derivatives",
+      "category": "衍生品",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": true,
+      "metrics": {
+        "symbol": "BTCUSDT",
+        "exchange": "OKX",
+        "oi_24h_pct": 11.51,
+        "oi_usd": 1564922633.0,
+        "alert_key": "open_interest:BTCUSDT:up"
+      },
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "數據：未平倉量劇烈變動（方向中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261212-000baf9f93",
       "issue": "2026-12-12-PM",
       "published_at_utc": "2026-12-12T14:24:00Z",
@@ -1723,6 +1849,43 @@
       "sentiment_label": "利空",
       "sentiment_score": -2,
       "sentiment_reason": "命中：重挫",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261212-3c299d8cf7",
+      "issue": "2026-12-12-PM",
+      "published_at_utc": "2026-12-12T14:22:00Z",
+      "published_at_taipei": "2026-12-12 22:22",
+      "published_at_taipei_iso": "2026-12-12T22:22:00+08:00",
+      "first_seen_at_utc": "2026-12-12T14:42:16Z",
+      "first_seen_at_taipei": "2026-12-12 22:42",
+      "month": "2026-12",
+      "title": "美股強彈台股週一必反彈？江國中揭「4大止跌訊號」：38200點是關鍵",
+      "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E5%BC%B7%E5%BD%88%E5%8F%B0%E8%82%A1%E9%80%B1-%E5%BF%85%E5%8F%8D%E5%BD%88-%E6%B1%9F%E5%9C%8B%E4%B8%AD%E6%8F%AD-4%E5%A4%A7%E6%AD%A2%E8%B7%8C%E8%A8%8A%E8%99%9F-38200%E9%BB%9E%E6%98%AF%E9%97%9C%E9%8D%B5-142200753.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E5%BC%B7%E5%BD%88%E5%8F%B0%E8%82%A1%E9%80%B1-%E5%BF%85%E5%8F%8D%E5%BD%88-%E6%B1%9F%E5%9C%8B%E4%B8%AD%E6%8F%AD-4%E5%A4%A7%E6%AD%A2%E8%B7%8C%E8%A8%8A%E8%99%9F-38200%E9%BB%9E%E6%98%AF%E9%97%9C%E9%8D%B5-142200753.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：大漲；命中：反彈；命中：暴跌",
       "sentiment_targets": [
         "TWII"
       ],
@@ -195800,218 +195963,6 @@
         "NAS100"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261205-72611c6926",
-      "issue": "2026-12-05-PM",
-      "published_at_utc": "2026-12-05T14:35:52Z",
-      "published_at_taipei": "2026-12-05 22:35",
-      "published_at_taipei_iso": "2026-12-05T22:35:52+08:00",
-      "first_seen_at_utc": "2026-12-05T15:26:05Z",
-      "first_seen_at_taipei": "2026-12-05 23:26",
-      "month": "2026-12",
-      "title": "Coinbase Sinks 15% in a Week to a 52-Week Low, but Its CEO Says “No Immediate Threat”. Time to Buy?",
-      "url": "https://www.tikr.com/blog/coinbase-sinks-15-in-a-week-to-a-52-week-low-but-its-ceo-says-no-immediate-threat-time-to-buy?ref=yahoofinance&tlnk=yf-261205-qx53hcc8&.tsrc=rss",
-      "canonical_url": "https://tikr.com/blog/coinbase-sinks-15-in-a-week-to-a-52-week-low-but-its-ceo-says-no-immediate-threat-time-to-buy?tlnk=yf-261205-qx53hcc8&.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261130-c6ec758cb6",
-        "issue": "2026-11-30-PM",
-        "title": "Coinbase Stock Is Down 75% From Its Record. Is It Time to Buy the Dip?",
-        "published_at_taipei": "2026-11-30 23:08",
-        "url": "https://247wallst.com/investing/2026/11/30/coinbase-stock-is-down-75-from-its-record-is-it-time-to-buy-the-dip/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261205-9a33da0f65",
-      "issue": "2026-12-05-PM",
-      "published_at_utc": "2026-12-05T14:33:46Z",
-      "published_at_taipei": "2026-12-05 22:33",
-      "published_at_taipei_iso": "2026-12-05T22:33:46+08:00",
-      "first_seen_at_utc": "2026-12-05T14:41:03Z",
-      "first_seen_at_taipei": "2026-12-05 22:41",
-      "month": "2026-12",
-      "title": "If You Had Invested $10,000 in Tesla Instead of an S&P 500 ETF, How Much Would You Have Today?",
-      "url": "https://247wallst.com/investing/2026/12/05/if-you-had-invested-10000-in-tesla-instead-of-an-sp-500-etf-how-much-would-you-have-today/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/05/if-you-had-invested-10000-in-tesla-instead-of-an-sp-500-etf-how-much-would-you-have-today?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500",
-        "TSLA"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（etf）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261203-04a0248ceb",
-        "issue": "2026-12-02-PM",
-        "title": "If You'd Invested $1,000 in Clorox (CLX) Stock 3 Years Ago, Here's What You'd Have Today",
-        "published_at_taipei": "2026-12-03 06:29",
-        "url": "https://www.fool.com/investing/2026/12/02/if-youd-invested-1000-in-clorox-clx-stock-3-years-ago-heres-what-youd-have-today/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500",
-        "TSLA"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261205-d074f45ced",
-      "issue": "2026-12-05-PM",
-      "published_at_utc": "2026-12-05T14:32:09Z",
-      "published_at_taipei": "2026-12-05 22:32",
-      "published_at_taipei_iso": "2026-12-05T22:32:09+08:00",
-      "first_seen_at_utc": "2026-12-05T14:41:03Z",
-      "first_seen_at_taipei": "2026-12-05 22:41",
-      "month": "2026-12",
-      "title": "AI Is Wiping Out Crypto. Here Are the Stocks to Avoid",
-      "url": "https://247wallst.com/investing/2026/12/05/ai-is-wiping-out-crypto-here-are-the-stocks-to-avoid/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/05/ai-is-wiping-out-crypto-here-are-the-stocks-to-avoid?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261203-018d6475c6",
-        "issue": "2026-12-03-PM",
-        "title": "Why Is Circle Internet Stock Sliding Today?",
-        "published_at_taipei": "2026-12-03 19:55",
-        "url": "https://investorshub.advfn.com/market-news/article/41179/why-is-circle-internet-stock-sliding-today?.tsrc=rss"
-      },
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：selloff",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261205-ee9a002002",
-      "issue": "2026-12-05-PM",
-      "published_at_utc": "2026-12-05T14:30:06Z",
-      "published_at_taipei": "2026-12-05 22:30",
-      "published_at_taipei_iso": "2026-12-05T22:30:06+08:00",
-      "first_seen_at_utc": "2026-12-05T14:41:03Z",
-      "first_seen_at_taipei": "2026-12-05 22:41",
-      "month": "2026-12",
-      "title": "買比特幣想分散風險？彭博專欄：你可能只是繞路押注AI",
-      "url": "https://news.cnyes.com/news/id/6681151",
-      "canonical_url": "https://news.cnyes.com/news/id/6681151",
-      "source": "鉅亨網（美股）",
-      "source_id": "cnyes_us_stock",
-      "category": "總經",
-      "markets": [
-        "美股",
-        "加密貨幣",
-        "總經"
-      ],
-      "symbols": [
-        "BTCUSDT",
-        "XAUUSD",
-        "NAS100",
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：反彈",
-      "sentiment_targets": [
-        "BTCUSDT",
-        "XAUUSD",
-        "NAS100",
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261205-62989a3176",
-      "issue": "2026-12-05-PM",
-      "published_at_utc": "2026-12-05T14:28:51Z",
-      "published_at_taipei": "2026-12-05 22:28",
-      "published_at_taipei_iso": "2026-12-05T22:28:51+08:00",
-      "first_seen_at_utc": "2026-12-05T14:41:03Z",
-      "first_seen_at_taipei": "2026-12-05 22:41",
-      "month": "2026-12",
-      "title": "FinCEN delays U.S. transfer ban on crypto exchange MEXC over money laundering concerns",
-      "url": "https://www.coindesk.com/business/2026/12/05/fincen-delays-u-s-transfer-ban-on-crypto-exchange-mexc-over-money-laundering-concerns",
-      "canonical_url": "https://coindesk.com/business/2026/12/05/fincen-delays-u-s-transfer-ban-on-crypto-exchange-mexc-over-money-laundering-concerns",
-      "source": "CoinDesk",
-      "source_id": "coindesk",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261205-50f741547a",
-        "issue": "2026-12-04-PM",
-        "title": "FinCEN delays MEXC transfer ban by 30 days as exchange seeks resolution",
-        "published_at_taipei": "2026-12-05 05:48",
-        "url": "https://cointelegraph.com/news/fincen-delays-mexc-transfer-ban-30-days-exchange-seeks-resolution?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -196020,14 +195971,19 @@
       "month": "2026-12",
       "date": "2026-12-12",
       "half": "PM",
-      "updated_at_taipei": "2026-12-12 22:27",
-      "count": 35,
+      "updated_at_taipei": "2026-12-12 22:42",
+      "count": 37,
       "star3_count": 0,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "decrypt",
+          "name": "Decrypt",
+          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
