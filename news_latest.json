@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-13-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-13T14:47:55Z",
-  "updated_at_taipei": "2026-12-13 22:47",
-  "last_updated_utc": "2026-12-13T14:47:55Z",
-  "last_updated_taipei": "2026-12-13 22:47",
-  "next_update_hint": "約台北時間 23:02（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-13T15:02:48Z",
+  "updated_at_taipei": "2026-12-13 23:02",
+  "last_updated_utc": "2026-12-13T15:02:48Z",
+  "last_updated_taipei": "2026-12-13 23:02",
+  "next_update_hint": "約台北時間 23:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,23 +25,28 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
+      "id": "mempool_space",
+      "name": "mempool.space",
+      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+    },
+    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 20.126,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 2,
+    "total_elapsed_sec": 143.611,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 0,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.062,
+        "elapsed_sec": 0.053,
         "raw_count": 20,
         "items_kept": 2,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.098,
+        "elapsed_sec": 0.117,
         "raw_count": 30,
         "items_kept": 7,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.106,
+        "elapsed_sec": 0.089,
         "raw_count": 30,
         "items_kept": 3,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.197,
+        "elapsed_sec": 0.038,
         "raw_count": 10,
         "items_kept": 2,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.246,
+        "elapsed_sec": 0.135,
         "raw_count": 18,
         "items_kept": 14,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.309,
+        "elapsed_sec": 0.37,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.1,
+        "elapsed_sec": 0.07,
         "raw_count": 30,
         "items_kept": 18,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.083,
+        "elapsed_sec": 0.092,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -113,7 +118,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.068,
+        "elapsed_sec": 0.063,
         "raw_count": 37,
         "items_kept": 9,
         "error": null
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.319,
+        "elapsed_sec": 0.554,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.63,
+        "elapsed_sec": 0.539,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.494,
+        "elapsed_sec": 0.581,
         "raw_count": 15,
         "items_kept": 10,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.276,
+        "elapsed_sec": 0.358,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.568,
+        "elapsed_sec": 0.377,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.217,
+        "elapsed_sec": 0.073,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 2.347,
+        "elapsed_sec": 1.667,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.042,
+        "elapsed_sec": 0.055,
         "raw_count": 1405,
         "items_kept": 1,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.325,
+        "elapsed_sec": 1.24,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.366,
+        "elapsed_sec": 0.329,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.037,
+        "elapsed_sec": 0.912,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.308,
+        "elapsed_sec": 0.338,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -238,17 +243,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "ok",
-        "elapsed_sec": 0.512,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 128.556,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.123,
+        "elapsed_sec": 0.078,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.475,
+        "elapsed_sec": 0.453,
         "raw_count": 40,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.313,
+        "elapsed_sec": 0.325,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -282,51 +287,44 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 32.16,
-        "change_1d_pct": 0.25
+        "tvl_b": 32.2,
+        "change_1d_pct": 0.38
       },
       "Solana": {
         "tvl_b": 4.01,
-        "change_1d_pct": 0.34
+        "change_1d_pct": 0.37
       },
       "Tron": {
         "tvl_b": 3.93,
-        "change_1d_pct": 1.84
+        "change_1d_pct": 1.94
       },
       "Base": {
         "tvl_b": 3.85,
-        "change_1d_pct": 1.01
+        "change_1d_pct": 1.04
       },
       "BSC": {
         "tvl_b": 3.65,
-        "change_1d_pct": 0.15
+        "change_1d_pct": 0.27
       },
       "Hyperliquid L1": {
         "tvl_b": 2.18,
-        "change_1d_pct": 0.99
+        "change_1d_pct": 1.07
       }
     },
     "btc_spot_etf": {
       "date": "Dec 08, 2026",
-      "net_flow_usd_m": 139.6,
+      "net_flow_usd_m": 139.8,
       "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0011,
+        "funding_rate_pct": -0.0018,
         "oi_usd_b": 1.57
       },
       "ETHUSDT": {
         "funding_rate_pct": 0.0039,
-        "oi_usd_b": 1.06
+        "oi_usd_b": 1.05
       }
-    },
-    "mempool": {
-      "fastest_fee_sat_vb": 1,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 33.7,
-      "tx_count": 81158,
-      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -194568,122 +194566,6 @@
         "TWII"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261206-65fce0c1cd",
-      "issue": "2026-12-06-PM",
-      "published_at_utc": "2026-12-06T15:00:00Z",
-      "published_at_taipei": "2026-12-06 23:00",
-      "published_at_taipei_iso": "2026-12-06T23:00:00+08:00",
-      "first_seen_at_utc": "2026-12-06T16:47:48Z",
-      "first_seen_at_taipei": "2026-12-07 00:47",
-      "month": "2026-12",
-      "title": "Hedge Funds Build Longer-Term Option Bets on Wider AI Turmoil",
-      "url": "https://finance.yahoo.com/markets/options/articles/hedge-funds-build-longer-term-150000801.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/options/articles/hedge-funds-build-longer-term-150000801.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-07fcd33907",
-        "issue": "2026-12-04-PM",
-        "title": "Standard Chartered Halves Long-Term Bitcoin Forecasts Over AI, Quantum Risks",
-        "published_at_taipei": "2026-12-04 23:45",
-        "url": "https://decrypt.co/384551/standard-chartered-halves-long-term-bitcoin-forecasts-over-ai-quantum-risks"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261206-5271c57884",
-      "issue": "2026-12-06-PM",
-      "published_at_utc": "2026-12-06T14:54:00Z",
-      "published_at_taipei": "2026-12-06 22:54",
-      "published_at_taipei_iso": "2026-12-06T22:54:00+08:00",
-      "first_seen_at_utc": "2026-12-06T15:02:31Z",
-      "first_seen_at_taipei": "2026-12-06 23:02",
-      "month": "2026-12",
-      "title": "台股能喘口氣了？司法部長替黃仁勳背書 輝達暗盤股價狂噴",
-      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%83%BD%E5%96%98%E5%8F%A3%E6%B0%A3%E4%BA%86-%E5%8F%B8%E6%B3%95%E9%83%A8%E9%95%B7%E6%9B%BF%E9%BB%83%E4%BB%81%E5%8B%B3%E8%83%8C%E6%9B%B8-%E8%BC%9D%E9%81%94%E6%9A%97%E7%9B%A4%E8%82%A1%E5%83%B9%E7%8B%82%E5%99%B4-145400039.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%83%BD%E5%96%98%E5%8F%A3%E6%B0%A3%E4%BA%86-%E5%8F%B8%E6%B3%95%E9%83%A8%E9%95%B7%E6%9B%BF%E9%BB%83%E4%BB%81%E5%8B%B3%E8%83%8C%E6%9B%B8-%E8%BC%9D%E9%81%94%E6%9A%97%E7%9B%A4%E8%82%A1%E5%83%B9%E7%8B%82%E5%99%B4-145400039.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：大漲",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261206-1e1a2bfcb1",
-      "issue": "2026-12-06-PM",
-      "published_at_utc": "2026-12-06T14:50:02Z",
-      "published_at_taipei": "2026-12-06 22:50",
-      "published_at_taipei_iso": "2026-12-06T22:50:02+08:00",
-      "first_seen_at_utc": "2026-12-06T15:02:31Z",
-      "first_seen_at_taipei": "2026-12-06 23:02",
-      "month": "2026-12",
-      "title": "Tech Sell-Off: The 1 \"Magnificent Seven\" Stock Most Likely to Double by 2030",
-      "url": "https://www.fool.com/investing/2026/12/06/tech-sell-off-the-1-magnificent-seven-stock-most-likely-to-double-by-2030/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/06/tech-sell-off-the-1-magnificent-seven-stock-most-likely-to-double-by-2030?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261205-8a51b6d02c",
-        "issue": "2026-12-04-PM",
-        "title": "Prediction: This Magnificent Seven Stock Will Double by 2030",
-        "published_at_taipei": "2026-12-05 01:41",
-        "url": "https://www.fool.com/investing/2026/12/04/prediction-this-magnificent-seven-stock-will-double-by-2030/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -194692,7 +194574,7 @@
       "month": "2026-12",
       "date": "2026-12-13",
       "half": "PM",
-      "updated_at_taipei": "2026-12-13 22:47",
+      "updated_at_taipei": "2026-12-13 23:02",
       "count": 37,
       "star3_count": 0,
       "failed_sources": [
@@ -194710,6 +194592,11 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "mempool_space",
+          "name": "mempool.space",
+          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
