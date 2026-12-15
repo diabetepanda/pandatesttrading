@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-15-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-15T20:31:38Z",
-  "updated_at_taipei": "2026-12-16 04:31",
-  "last_updated_utc": "2026-12-15T20:31:38Z",
-  "last_updated_taipei": "2026-12-16 04:31",
-  "next_update_hint": "約台北時間 04:32（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-15T20:46:23Z",
+  "updated_at_taipei": "2026-12-16 04:46",
+  "last_updated_utc": "2026-12-15T20:46:23Z",
+  "last_updated_taipei": "2026-12-16 04:46",
+  "next_update_hint": "約台北時間 04:47（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,28 +25,23 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
-      "id": "mempool_space",
-      "name": "mempool.space",
-      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
-    },
-    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 147.864,
-    "sources_ok": 21,
-    "sources_failed": 5,
-    "new_items_added": 4,
+    "total_elapsed_sec": 21.621,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 10,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.039,
+        "elapsed_sec": 0.101,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -55,16 +50,16 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.107,
+        "elapsed_sec": 0.205,
         "raw_count": 30,
-        "items_kept": 10,
+        "items_kept": 11,
         "error": null
       },
       "cnbc_economy": {
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.124,
+        "elapsed_sec": 0.107,
         "raw_count": 30,
         "items_kept": 3,
         "error": null
@@ -73,25 +68,25 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.03,
+        "elapsed_sec": 0.062,
         "raw_count": 10,
-        "items_kept": 3,
+        "items_kept": 4,
         "error": null
       },
       "yahoo_finance_us": {
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.235,
+        "elapsed_sec": 0.369,
         "raw_count": 16,
-        "items_kept": 13,
+        "items_kept": 14,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.297,
+        "elapsed_sec": 0.494,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -100,7 +95,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.074,
+        "elapsed_sec": 0.121,
         "raw_count": 30,
         "items_kept": 19,
         "error": null
@@ -109,7 +104,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.07,
+        "elapsed_sec": 0.125,
         "raw_count": 20,
         "items_kept": 17,
         "error": null
@@ -118,16 +113,16 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.073,
+        "elapsed_sec": 0.126,
         "raw_count": 37,
-        "items_kept": 22,
+        "items_kept": 21,
         "error": null
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.479,
+        "elapsed_sec": 0.433,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -136,7 +131,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.456,
+        "elapsed_sec": 0.4,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -145,7 +140,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.54,
+        "elapsed_sec": 0.443,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -154,7 +149,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.862,
+        "elapsed_sec": 0.565,
         "raw_count": 15,
         "items_kept": 5,
         "error": null
@@ -163,7 +158,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.076,
+        "elapsed_sec": 0.384,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -172,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.373,
+        "elapsed_sec": 0.43,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -181,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.062,
+        "elapsed_sec": 0.123,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -190,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.719,
+        "elapsed_sec": 0.642,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -199,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.043,
+        "elapsed_sec": 0.076,
         "raw_count": 1407,
         "items_kept": 0,
         "error": null
@@ -208,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 2.22,
+        "elapsed_sec": 2.137,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -217,7 +212,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.279,
+        "elapsed_sec": 0.403,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -226,7 +221,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.396,
+        "elapsed_sec": 1.18,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -235,7 +230,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.28,
+        "elapsed_sec": 0.491,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -243,17 +238,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "failed",
-        "elapsed_sec": 128.385,
-        "raw_count": 0,
+        "status": "ok",
+        "elapsed_sec": 0.59,
+        "raw_count": 1,
         "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "error": null
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.036,
+        "elapsed_sec": 0.195,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -262,7 +257,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.531,
+        "elapsed_sec": 0.48,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -271,7 +266,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.281,
+        "elapsed_sec": 0.371,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -318,13 +313,20 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0096,
+        "funding_rate_pct": 0.0094,
         "oi_usd_b": 1.37
       },
       "ETHUSDT": {
         "funding_rate_pct": 0.0043,
         "oi_usd_b": 0.93
       }
+    },
+    "mempool": {
+      "fastest_fee_sat_vb": 4,
+      "half_hour_fee_sat_vb": 3,
+      "mempool_vsize_mb": 38.2,
+      "tx_count": 95661,
+      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -997,6 +999,124 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261216-fb8436b2b0",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:37:00Z",
+      "published_at_taipei": "2026-12-16 04:37",
+      "published_at_taipei_iso": "2026-12-16T04:37:00+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Micron’s earnings will put a new memory-chip debate on display as downturn fears creep in",
+      "url": "https://www.marketwatch.com/story/microns-earnings-will-put-a-new-memory-chip-debate-on-display-as-downturn-fears-creep-in-eae747ff?mod=mw_rss_topstories",
+      "canonical_url": "https://marketwatch.com/story/microns-earnings-will-put-a-new-memory-chip-debate-on-display-as-downturn-fears-creep-in-eae747ff?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "source_id": "marketwatch_top",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-fec63b4844",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:36:05Z",
+      "published_at_taipei": "2026-12-16 04:36",
+      "published_at_taipei_iso": "2026-12-16T04:36:05+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Can Stocks Bounce Back in 2027? Here's Where Wall Street Sees the S&P 500 in a Year.",
+      "url": "https://www.fool.com/investing/2026/12/15/can-stocks-bounce-back-in-2027-here-s-where-wall-street-sees-the-s-and-p-500-in-a-year/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/15/can-stocks-bounce-back-in-2027-here-s-where-wall-street-sees-the-s-and-p-500-in-a-year?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261214-034d451dfa",
+        "issue": "2026-12-14-AM",
+        "title": "The Stock Market Sounds an Alarm for the First Time in Nearly 27 Years. Here Is Where History Says the S&P 500 Is Headed Next.",
+        "published_at_taipei": "2026-12-14 18:20",
+        "url": "https://www.fool.com/investing/2026/12/14/the-stock-market-sounds-an-alarm-for-the-first-time-in-nearly-27-years-here-is-where-history-says-the-s-and-p-500-is-headed-next/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-3c082d8b05",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:30:00Z",
+      "published_at_taipei": "2026-12-16 04:30",
+      "published_at_taipei_iso": "2026-12-16T04:30:00+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Research shows one Bitcoin group down 41% and still buying",
+      "url": "https://www.thestreet.com/crypto/markets/research-shows-one-bitcoin-group-down-41-and-still-buying?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/crypto/markets/research-shows-one-bitcoin-group-down-41-and-still-buying?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261213-47c952e161",
+        "issue": "2026-12-12-PM",
+        "title": "How Much Bitcoin Would You Need to Become a Millionaire?",
+        "published_at_taipei": "2026-12-13 06:09",
+        "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/how-much-bitcoin-would-you-need-to-become-a-millionaire/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261216-98db7178df",
       "issue": "2026-12-15-PM",
       "published_at_utc": "2026-12-15T20:28:46Z",
@@ -1035,6 +1155,91 @@
       "sentiment_reason": "命中：liquidation",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-5a0192b7e7",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:25:57Z",
+      "published_at_taipei": "2026-12-16 04:25",
+      "published_at_taipei_iso": "2026-12-16T04:25:57+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Coinbase launches stock perpetual futures for U.S. customers in push toward round-the-clock trading",
+      "url": "https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html",
+      "canonical_url": "https://cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html",
+      "source": "CNBC",
+      "source_id": "cnbc_top",
+      "category": "衍生品",
+      "markets": [
+        "美股",
+        "加密貨幣"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（perpetual）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-081c3d5199",
+        "issue": "2026-12-13-AM",
+        "title": "[上幣] OKX to list TradFi perpetual futures for MDB, SNPS, INTU and EQT",
+        "published_at_taipei": "2026-12-10 15:05",
+        "url": "https://www.okx.com/help/okx-to-list-tradfi-perpetual-futures-for-mdb-snps-intu-and-eqt"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-189a13081c",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:25:02Z",
+      "published_at_taipei": "2026-12-16 04:25",
+      "published_at_taipei_iso": "2026-12-16T04:25:02+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Not IonQ. Not Rigetti Computing. This Magnificent Quantum Computing Stock Is the One I'd Buy and Hold Through 2030.",
+      "url": "https://www.fool.com/investing/2026/12/15/not-ionq-not-rigetti-computing-this-magnificent-quantum-computing-stock-is-the-one-i-d-buy-and-hold-through-2030/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/15/not-ionq-not-rigetti-computing-this-magnificent-quantum-computing-stock-is-the-one-i-d-buy-and-hold-through-2030?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261211-eba3217cc4",
+        "issue": "2026-12-10-PM",
+        "title": "Robinhood Markets vs. Morningstar: Which Financial Stock Is a Better Buy for 2027?",
+        "published_at_taipei": "2026-12-11 04:37",
+        "url": "https://www.fool.com/coverage/better-buy/2026/12/10/robinhood-markets-vs-morningstar-which-financial-stock-is-a-better-buy-for-2027/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
       ],
       "sentiment_method": "rule"
     },
@@ -1108,6 +1313,42 @@
       "sentiment_reason": "命中：selloff；命中：tariff",
       "sentiment_targets": [
         "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-e83d148071",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:19:30Z",
+      "published_at_taipei": "2026-12-16 04:19",
+      "published_at_taipei_iso": "2026-12-16T04:19:30+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Tesla CEO Elon Musk Eyes FSD Approval In UK By Q1 2027 After EU Greenlight",
+      "url": "https://stocktwits.com/news-articles/markets/equity/tesla-ceo-elon-musk-eyes-fsd-approval-in-uk-by-q1-2027-after-eu-greenlight/cN5yXA7RabD?.tsrc=rss",
+      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/tesla-ceo-elon-musk-eyes-fsd-approval-in-uk-by-q1-2027-after-eu-greenlight/cN5yXA7RabD?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：approved；命中：approval",
+      "sentiment_targets": [
+        "TSLA"
       ],
       "sentiment_method": "rule"
     },
@@ -10292,6 +10533,166 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261216-860a896b44",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:35:41Z",
+      "published_at_taipei": "2026-12-16 04:35",
+      "published_at_taipei_iso": "2026-12-16T04:35:41+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Sector Update: Tech Stocks Gain Late Afternoon",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-gain-afternoon-203541309.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-gain-afternoon-203541309.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261211-db6c7ad7f3",
+        "issue": "2026-12-11-AM",
+        "title": "2 Unstoppable AI Stocks to Buy After the Nasdaq Correction",
+        "published_at_taipei": "2026-12-11 17:15",
+        "url": "https://www.fool.com/investing/2026/12/11/2-unstoppable-ai-stocks-buy-after-nasdaq-correction/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-320c423f39",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:34:13Z",
+      "published_at_taipei": "2026-12-16 04:34",
+      "published_at_taipei_iso": "2026-12-16T04:34:13+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Five Resilient Dow Jones Stocks Flash Warning As Nvidia Hits A New Low",
+      "url": "https://finance.yahoo.com/m/99ec9b08-e9e8-3c8b-a37d-90f2082aebf8/five-resilient-dow-jones.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/99ec9b08-e9e8-3c8b-a37d-90f2082aebf8/five-resilient-dow-jones.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261214-ce08185673",
+        "issue": "2026-12-14-AM",
+        "title": "Five Key Market Events This Week: AI Stocks, Technology Earnings, Central Bank Decisions and US Inflation",
+        "published_at_taipei": "2026-12-14 19:22",
+        "url": "https://investorshub.advfn.com/market-news/article/41754/five-key-market-events-this-week-ai-stocks-technology-earnings-central-bank-decisions-and-us-inflation?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-c2b8b460c5",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:31:38Z",
+      "published_at_taipei": "2026-12-16 04:31",
+      "published_at_taipei_iso": "2026-12-16T04:31:38+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "The Wells Behind Your Gas Tank: $90,000 Across These 3 Shale Producers Pays More Than $2,500 a Year",
+      "url": "https://247wallst.com/investing/2026/12/15/the-wells-behind-your-gas-tank-90000-across-these-3-shale-producers-pays-more-than-2500-a-year/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/2026/12/15/the-wells-behind-your-gas-tank-90000-across-these-3-shale-producers-pays-more-than-2500-a-year?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261213-a6068a5760",
+        "issue": "2026-12-12-PM",
+        "title": "The Crude, Gas Liquids and Gathering Lines Underground: $90,000 Across These 3 Pipeline Partnerships Pays More Than $6,300 a Year",
+        "published_at_taipei": "2026-12-13 02:26",
+        "url": "https://247wallst.com/investing/2026/12/12/the-crude-gas-liquids-and-gathering-lines-underground-90000-across-these-3-pipeline-partnerships-pays-more-than-6300-a-year/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-c1965a37fb",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:12:06Z",
+      "published_at_taipei": "2026-12-16 04:12",
+      "published_at_taipei_iso": "2026-12-16T04:12:06+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Best gold IRA companies for December 2026",
+      "url": "https://nypost.com/business/what-is-a-gold-ira-best-investment-accounts/?.tsrc=rss",
+      "canonical_url": "https://nypost.com/business/what-is-a-gold-ira-best-investment-accounts?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-83372bd712",
+        "issue": "2026-12-09-PM",
+        "title": "Best gold IRA companies for small investors: Our top 3 picks",
+        "published_at_taipei": "2026-12-10 01:45",
+        "url": "https://www.usatoday.com/story/money/money-management/investing/2026/12/09/best-gold-iras-for-small-investors/93150772007/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261216-06fe26877d",
       "issue": "2026-12-15-PM",
       "published_at_utc": "2026-12-15T19:50:47Z",
@@ -13299,6 +13700,244 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261216-fb8436b2b0",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:37:00Z",
+      "published_at_taipei": "2026-12-16 04:37",
+      "published_at_taipei_iso": "2026-12-16T04:37:00+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Micron’s earnings will put a new memory-chip debate on display as downturn fears creep in",
+      "url": "https://www.marketwatch.com/story/microns-earnings-will-put-a-new-memory-chip-debate-on-display-as-downturn-fears-creep-in-eae747ff?mod=mw_rss_topstories",
+      "canonical_url": "https://marketwatch.com/story/microns-earnings-will-put-a-new-memory-chip-debate-on-display-as-downturn-fears-creep-in-eae747ff?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "source_id": "marketwatch_top",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（earnings）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-fec63b4844",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:36:05Z",
+      "published_at_taipei": "2026-12-16 04:36",
+      "published_at_taipei_iso": "2026-12-16T04:36:05+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Can Stocks Bounce Back in 2027? Here's Where Wall Street Sees the S&P 500 in a Year.",
+      "url": "https://www.fool.com/investing/2026/12/15/can-stocks-bounce-back-in-2027-here-s-where-wall-street-sees-the-s-and-p-500-in-a-year/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/15/can-stocks-bounce-back-in-2027-here-s-where-wall-street-sees-the-s-and-p-500-in-a-year?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261214-034d451dfa",
+        "issue": "2026-12-14-AM",
+        "title": "The Stock Market Sounds an Alarm for the First Time in Nearly 27 Years. Here Is Where History Says the S&P 500 Is Headed Next.",
+        "published_at_taipei": "2026-12-14 18:20",
+        "url": "https://www.fool.com/investing/2026/12/14/the-stock-market-sounds-an-alarm-for-the-first-time-in-nearly-27-years-here-is-where-history-says-the-s-and-p-500-is-headed-next/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-860a896b44",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:35:41Z",
+      "published_at_taipei": "2026-12-16 04:35",
+      "published_at_taipei_iso": "2026-12-16T04:35:41+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Sector Update: Tech Stocks Gain Late Afternoon",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-gain-afternoon-203541309.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/sector-tech-stocks-gain-afternoon-203541309.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261211-db6c7ad7f3",
+        "issue": "2026-12-11-AM",
+        "title": "2 Unstoppable AI Stocks to Buy After the Nasdaq Correction",
+        "published_at_taipei": "2026-12-11 17:15",
+        "url": "https://www.fool.com/investing/2026/12/11/2-unstoppable-ai-stocks-buy-after-nasdaq-correction/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-320c423f39",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:34:13Z",
+      "published_at_taipei": "2026-12-16 04:34",
+      "published_at_taipei_iso": "2026-12-16T04:34:13+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Five Resilient Dow Jones Stocks Flash Warning As Nvidia Hits A New Low",
+      "url": "https://finance.yahoo.com/m/99ec9b08-e9e8-3c8b-a37d-90f2082aebf8/five-resilient-dow-jones.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/m/99ec9b08-e9e8-3c8b-a37d-90f2082aebf8/five-resilient-dow-jones.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261214-ce08185673",
+        "issue": "2026-12-14-AM",
+        "title": "Five Key Market Events This Week: AI Stocks, Technology Earnings, Central Bank Decisions and US Inflation",
+        "published_at_taipei": "2026-12-14 19:22",
+        "url": "https://investorshub.advfn.com/market-news/article/41754/five-key-market-events-this-week-ai-stocks-technology-earnings-central-bank-decisions-and-us-inflation?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-c2b8b460c5",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:31:38Z",
+      "published_at_taipei": "2026-12-16 04:31",
+      "published_at_taipei_iso": "2026-12-16T04:31:38+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "The Wells Behind Your Gas Tank: $90,000 Across These 3 Shale Producers Pays More Than $2,500 a Year",
+      "url": "https://247wallst.com/investing/2026/12/15/the-wells-behind-your-gas-tank-90000-across-these-3-shale-producers-pays-more-than-2500-a-year/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/2026/12/15/the-wells-behind-your-gas-tank-90000-across-these-3-shale-producers-pays-more-than-2500-a-year?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261213-a6068a5760",
+        "issue": "2026-12-12-PM",
+        "title": "The Crude, Gas Liquids and Gathering Lines Underground: $90,000 Across These 3 Pipeline Partnerships Pays More Than $6,300 a Year",
+        "published_at_taipei": "2026-12-13 02:26",
+        "url": "https://247wallst.com/investing/2026/12/12/the-crude-gas-liquids-and-gathering-lines-underground-90000-across-these-3-pipeline-partnerships-pays-more-than-6300-a-year/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-3c082d8b05",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:30:00Z",
+      "published_at_taipei": "2026-12-16 04:30",
+      "published_at_taipei_iso": "2026-12-16T04:30:00+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Research shows one Bitcoin group down 41% and still buying",
+      "url": "https://www.thestreet.com/crypto/markets/research-shows-one-bitcoin-group-down-41-and-still-buying?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/crypto/markets/research-shows-one-bitcoin-group-down-41-and-still-buying?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261213-47c952e161",
+        "issue": "2026-12-12-PM",
+        "title": "How Much Bitcoin Would You Need to Become a Millionaire?",
+        "published_at_taipei": "2026-12-13 06:09",
+        "url": "https://247wallst.com/investing/cryptocurrency/2026/12/12/how-much-bitcoin-would-you-need-to-become-a-millionaire/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261216-98db7178df",
       "issue": "2026-12-15-PM",
       "published_at_utc": "2026-12-15T20:28:46Z",
@@ -13337,6 +13976,91 @@
       "sentiment_reason": "命中：liquidation",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-5a0192b7e7",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:25:57Z",
+      "published_at_taipei": "2026-12-16 04:25",
+      "published_at_taipei_iso": "2026-12-16T04:25:57+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Coinbase launches stock perpetual futures for U.S. customers in push toward round-the-clock trading",
+      "url": "https://www.cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html",
+      "canonical_url": "https://cnbc.com/2026/12/15/coinbase-us-stock-perpetual-futures.html",
+      "source": "CNBC",
+      "source_id": "cnbc_top",
+      "category": "衍生品",
+      "markets": [
+        "美股",
+        "加密貨幣"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（perpetual）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-081c3d5199",
+        "issue": "2026-12-13-AM",
+        "title": "[上幣] OKX to list TradFi perpetual futures for MDB, SNPS, INTU and EQT",
+        "published_at_taipei": "2026-12-10 15:05",
+        "url": "https://www.okx.com/help/okx-to-list-tradfi-perpetual-futures-for-mdb-snps-intu-and-eqt"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-189a13081c",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:25:02Z",
+      "published_at_taipei": "2026-12-16 04:25",
+      "published_at_taipei_iso": "2026-12-16T04:25:02+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Not IonQ. Not Rigetti Computing. This Magnificent Quantum Computing Stock Is the One I'd Buy and Hold Through 2030.",
+      "url": "https://www.fool.com/investing/2026/12/15/not-ionq-not-rigetti-computing-this-magnificent-quantum-computing-stock-is-the-one-i-d-buy-and-hold-through-2030/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/15/not-ionq-not-rigetti-computing-this-magnificent-quantum-computing-stock-is-the-one-i-d-buy-and-hold-through-2030?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261211-eba3217cc4",
+        "issue": "2026-12-10-PM",
+        "title": "Robinhood Markets vs. Morningstar: Which Financial Stock Is a Better Buy for 2027?",
+        "published_at_taipei": "2026-12-11 04:37",
+        "url": "https://www.fool.com/coverage/better-buy/2026/12/10/robinhood-markets-vs-morningstar-which-financial-stock-is-a-better-buy-for-2027/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
       ],
       "sentiment_method": "rule"
     },
@@ -13408,6 +14132,82 @@
       "sentiment_label": "利空",
       "sentiment_score": -2,
       "sentiment_reason": "命中：selloff；命中：tariff",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-e83d148071",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:19:30Z",
+      "published_at_taipei": "2026-12-16 04:19",
+      "published_at_taipei_iso": "2026-12-16T04:19:30+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Tesla CEO Elon Musk Eyes FSD Approval In UK By Q1 2027 After EU Greenlight",
+      "url": "https://stocktwits.com/news-articles/markets/equity/tesla-ceo-elon-musk-eyes-fsd-approval-in-uk-by-q1-2027-after-eu-greenlight/cN5yXA7RabD?.tsrc=rss",
+      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/tesla-ceo-elon-musk-eyes-fsd-approval-in-uk-by-q1-2027-after-eu-greenlight/cN5yXA7RabD?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "TSLA"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：approved；命中：approval",
+      "sentiment_targets": [
+        "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-c1965a37fb",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:12:06Z",
+      "published_at_taipei": "2026-12-16 04:12",
+      "published_at_taipei_iso": "2026-12-16T04:12:06+08:00",
+      "first_seen_at_utc": "2026-12-15T20:46:23Z",
+      "first_seen_at_taipei": "2026-12-16 04:46",
+      "month": "2026-12",
+      "title": "Best gold IRA companies for December 2026",
+      "url": "https://nypost.com/business/what-is-a-gold-ira-best-investment-accounts/?.tsrc=rss",
+      "canonical_url": "https://nypost.com/business/what-is-a-gold-ira-best-investment-accounts?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-83372bd712",
+        "issue": "2026-12-09-PM",
+        "title": "Best gold IRA companies for small investors: Our top 3 picks",
+        "published_at_taipei": "2026-12-10 01:45",
+        "url": "https://www.usatoday.com/story/money/money-management/investing/2026/12/09/best-gold-iras-for-small-investors/93150772007/?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "NAS100"
       ],
@@ -194537,158 +195337,6 @@
         "AAPL"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261209-9701c62398",
-      "issue": "2026-12-08-PM",
-      "published_at_utc": "2026-12-08T20:40:00Z",
-      "published_at_taipei": "2026-12-09 04:40",
-      "published_at_taipei_iso": "2026-12-09T04:40:00+08:00",
-      "first_seen_at_utc": "2026-12-08T20:47:25Z",
-      "first_seen_at_taipei": "2026-12-09 04:47",
-      "month": "2026-12",
-      "title": "How to stop money anxiety from ruining your holidays — without ignoring your finances",
-      "url": "https://www.marketwatch.com/story/how-to-stop-money-anxiety-from-ruining-your-holidays-without-ignoring-your-finances-b76bae95?mod=mw_rss_topstories",
-      "canonical_url": "https://marketwatch.com/story/how-to-stop-money-anxiety-from-ruining-your-holidays-without-ignoring-your-finances-b76bae95?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "source_id": "marketwatch_top",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261209-d6f0fca422",
-      "issue": "2026-12-08-PM",
-      "published_at_utc": "2026-12-08T20:37:00Z",
-      "published_at_taipei": "2026-12-09 04:37",
-      "published_at_taipei_iso": "2026-12-09T04:37:00+08:00",
-      "first_seen_at_utc": "2026-12-08T20:47:25Z",
-      "first_seen_at_taipei": "2026-12-09 04:47",
-      "month": "2026-12",
-      "title": "Elon Musk's $3.4 trillion ambition hits a major roadblock",
-      "url": "https://www.thestreet.com/investing/elon-musks-3-4-trillion-ambition-hits-a-major-roadblock?.tsrc=rss",
-      "canonical_url": "https://thestreet.com/investing/elon-musks-3-4-trillion-ambition-hits-a-major-roadblock?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-bcdae2d5d3",
-        "issue": "2026-12-03-PM",
-        "title": "Elon Musk’s Tesla chip cut sends major signal on Micron stock",
-        "published_at_taipei": "2026-12-04 07:17",
-        "url": "https://www.thestreet.com/investing/stocks/elon-musk-tesla-chip-cut-micron-stock?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261209-9deb6381ad",
-      "issue": "2026-12-08-PM",
-      "published_at_utc": "2026-12-08T20:36:44Z",
-      "published_at_taipei": "2026-12-09 04:36",
-      "published_at_taipei_iso": "2026-12-09T04:36:44+08:00",
-      "first_seen_at_utc": "2026-12-08T20:47:25Z",
-      "first_seen_at_taipei": "2026-12-09 04:47",
-      "month": "2026-12",
-      "title": "Wells Fargo Investment Institute Adjusts Equity Index Targets, Guidance as 2027 Expected to be Challenging Year",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-investment-institute-adjusts-203644998.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/wells-fargo-investment-institute-adjusts-203644998.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（guidance）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261209-aaa7e1ebbe",
-      "issue": "2026-12-08-PM",
-      "published_at_utc": "2026-12-08T20:36:02Z",
-      "published_at_taipei": "2026-12-09 04:36",
-      "published_at_taipei_iso": "2026-12-09T04:36:02+08:00",
-      "first_seen_at_utc": "2026-12-08T20:47:25Z",
-      "first_seen_at_taipei": "2026-12-09 04:47",
-      "month": "2026-12",
-      "title": "Bitcoin Developers Have a Plan B if AI or Quantum Computers Break Its Future Security",
-      "url": "https://decrypt.co/384846/bitcoin-developers-plan-b-quantum-computers-break-future-security",
-      "canonical_url": "https://decrypt.co/384846/bitcoin-developers-plan-b-quantum-computers-break-future-security",
-      "source": "Decrypt",
-      "source_id": "decrypt",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261205-93392b7e8f",
-        "issue": "2026-12-04-PM",
-        "title": "Bitcoin devs move to address quantum computing threat",
-        "published_at_taipei": "2026-12-05 00:52",
-        "url": "https://finance.yahoo.com/video/bitcoin-devs-move-to-address-quantum-computing-threat-165222018.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -194697,8 +195345,8 @@
       "month": "2026-12",
       "date": "2026-12-15",
       "half": "PM",
-      "updated_at_taipei": "2026-12-16 04:31",
-      "count": 329,
+      "updated_at_taipei": "2026-12-16 04:46",
+      "count": 339,
       "star3_count": 17,
       "failed_sources": [
         {
@@ -194715,11 +195363,6 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
-        },
-        {
-          "id": "mempool_space",
-          "name": "mempool.space",
-          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
