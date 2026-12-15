@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-15-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-15T20:16:53Z",
-  "updated_at_taipei": "2026-12-16 04:16",
-  "last_updated_utc": "2026-12-15T20:16:53Z",
-  "last_updated_taipei": "2026-12-16 04:16",
-  "next_update_hint": "約台北時間 04:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-15T20:31:38Z",
+  "updated_at_taipei": "2026-12-16 04:31",
+  "last_updated_utc": "2026-12-15T20:31:38Z",
+  "last_updated_taipei": "2026-12-16 04:31",
+  "next_update_hint": "約台北時間 04:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,23 +25,28 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
+      "id": "mempool_space",
+      "name": "mempool.space",
+      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+    },
+    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 33.705,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 7,
+    "total_elapsed_sec": 147.864,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 4,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.17,
+        "elapsed_sec": 0.039,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -50,16 +55,16 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 2.001,
+        "elapsed_sec": 0.107,
         "raw_count": 30,
-        "items_kept": 11,
+        "items_kept": 10,
         "error": null
       },
       "cnbc_economy": {
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 1.543,
+        "elapsed_sec": 0.124,
         "raw_count": 30,
         "items_kept": 3,
         "error": null
@@ -68,25 +73,25 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.278,
+        "elapsed_sec": 0.03,
         "raw_count": 10,
-        "items_kept": 2,
+        "items_kept": 3,
         "error": null
       },
       "yahoo_finance_us": {
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.337,
-        "raw_count": 18,
-        "items_kept": 16,
+        "elapsed_sec": 0.235,
+        "raw_count": 16,
+        "items_kept": 13,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.568,
+        "elapsed_sec": 0.297,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.205,
+        "elapsed_sec": 0.074,
         "raw_count": 30,
         "items_kept": 19,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.219,
+        "elapsed_sec": 0.07,
         "raw_count": 20,
         "items_kept": 17,
         "error": null
@@ -113,7 +118,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.19,
+        "elapsed_sec": 0.073,
         "raw_count": 37,
         "items_kept": 22,
         "error": null
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.47,
+        "elapsed_sec": 0.479,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.633,
+        "elapsed_sec": 0.456,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.669,
+        "elapsed_sec": 0.54,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.778,
+        "elapsed_sec": 0.862,
         "raw_count": 15,
         "items_kept": 5,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.612,
+        "elapsed_sec": 0.076,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.456,
+        "elapsed_sec": 0.373,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.214,
+        "elapsed_sec": 0.062,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.9,
+        "elapsed_sec": 0.719,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.148,
+        "elapsed_sec": 0.043,
         "raw_count": 1407,
         "items_kept": 0,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 2.368,
+        "elapsed_sec": 2.22,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.527,
+        "elapsed_sec": 0.279,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.676,
+        "elapsed_sec": 1.396,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.411,
+        "elapsed_sec": 0.28,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -238,17 +243,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "ok",
-        "elapsed_sec": 0.565,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 128.385,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.358,
+        "elapsed_sec": 0.036,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.574,
+        "elapsed_sec": 0.531,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.385,
+        "elapsed_sec": 0.281,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -282,28 +287,28 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 30.99,
-        "change_1d_pct": -3.59
+        "tvl_b": 31.02,
+        "change_1d_pct": -3.49
       },
       "Solana": {
         "tvl_b": 3.91,
         "change_1d_pct": -2.41
       },
       "Tron": {
-        "tvl_b": 3.89,
-        "change_1d_pct": -1.15
+        "tvl_b": 3.9,
+        "change_1d_pct": -0.9
       },
       "Base": {
-        "tvl_b": 3.74,
-        "change_1d_pct": -2.71
+        "tvl_b": 3.75,
+        "change_1d_pct": -2.44
       },
       "BSC": {
-        "tvl_b": 3.56,
-        "change_1d_pct": -1.04
+        "tvl_b": 3.57,
+        "change_1d_pct": -0.86
       },
       "Hyperliquid L1": {
-        "tvl_b": 2.25,
-        "change_1d_pct": 2.33
+        "tvl_b": 2.28,
+        "change_1d_pct": 3.93
       }
     },
     "btc_spot_etf": {
@@ -314,19 +319,12 @@
     "okx_derivatives": {
       "BTCUSDT": {
         "funding_rate_pct": 0.0096,
-        "oi_usd_b": 1.36
+        "oi_usd_b": 1.37
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0041,
+        "funding_rate_pct": 0.0043,
         "oi_usd_b": 0.93
       }
-    },
-    "mempool": {
-      "fastest_fee_sat_vb": 3,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 37.1,
-      "tx_count": 92252,
-      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -999,6 +997,121 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261216-98db7178df",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:28:46Z",
+      "published_at_taipei": "2026-12-16 04:28",
+      "published_at_taipei_iso": "2026-12-16T04:28:46+08:00",
+      "first_seen_at_utc": "2026-12-15T20:31:38Z",
+      "first_seen_at_taipei": "2026-12-16 04:31",
+      "month": "2026-12",
+      "title": "Bitcoin forecast 2027: Here’s what crypto analysts predict for next year",
+      "url": "https://www.independent.co.uk/tech/bitcoin-forecast-2027-next-year-b3102406.html?.tsrc=rss",
+      "canonical_url": "https://independent.co.uk/tech/bitcoin-forecast-2027-next-year-b3102406.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "衍生品",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（forecast）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261211-4c06648928",
+        "issue": "2026-12-11-AM",
+        "title": "Bitcoin Fell Below $50,000 for the First Time Since 2024. Here's What History Says Happens Next.",
+        "published_at_taipei": "2026-12-11 18:06",
+        "url": "https://www.fool.com/investing/2026/12/11/bitcoin-fell-below-usd50-000-for-the-first-time-since-2024-here-s-what-history-says-happens-next/?.tsrc=rss"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：liquidation",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-76a2a1c22e",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:25:00Z",
+      "published_at_taipei": "2026-12-16 04:25",
+      "published_at_taipei_iso": "2026-12-16T04:25:00+08:00",
+      "first_seen_at_utc": "2026-12-15T20:31:38Z",
+      "first_seen_at_taipei": "2026-12-16 04:31",
+      "month": "2026-12",
+      "title": "台股震盪誰最吸粉！人氣榜再改寫 熱門10檔中3檔是新兵",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E8%AA%B0%E6%9C%80%E5%90%B8%E7%B2%89-%E4%BA%BA%E6%B0%A3%E6%A6%9C%E5%86%8D%E6%94%B9%E5%AF%AB-%E7%86%B1%E9%96%8010%E6%AA%94%E4%B8%AD3%E6%AA%94%E6%98%AF%E6%96%B0%E5%85%B5-202500338.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E8%AA%B0%E6%9C%80%E5%90%B8%E7%B2%89-%E4%BA%BA%E6%B0%A3%E6%A6%9C%E5%86%8D%E6%94%B9%E5%AF%AB-%E7%86%B1%E9%96%8010%E6%AA%94%E4%B8%AD3%E6%AA%94%E6%98%AF%E6%96%B0%E5%85%B5-202500338.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-97cdff1f2a",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:23:00Z",
+      "published_at_taipei": "2026-12-16 04:23",
+      "published_at_taipei_iso": "2026-12-16T04:23:00+08:00",
+      "first_seen_at_utc": "2026-12-15T20:31:38Z",
+      "first_seen_at_taipei": "2026-12-16 04:31",
+      "month": "2026-12",
+      "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+      "url": "https://www.marketwatch.com/story/nasdaq-100-forms-death-cross-in-worrying-sign-for-tech-stocks-7309ae68?mod=mw_rss_topstories",
+      "canonical_url": "https://marketwatch.com/story/nasdaq-100-forms-death-cross-in-worrying-sign-for-tech-stocks-7309ae68?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "source_id": "marketwatch_top",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -2,
+      "sentiment_reason": "命中：selloff；命中：tariff",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261216-a5f03a4bb6",
       "issue": "2026-12-15-PM",
       "published_at_utc": "2026-12-15T20:10:10Z",
@@ -1073,6 +1186,42 @@
         "TWII",
         "2330",
         "2382"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-e02fcad499",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:03:25Z",
+      "published_at_taipei": "2026-12-16 04:03",
+      "published_at_taipei_iso": "2026-12-16T04:03:25+08:00",
+      "first_seen_at_utc": "2026-12-15T20:31:38Z",
+      "first_seen_at_taipei": "2026-12-16 04:31",
+      "month": "2026-12",
+      "title": "Chamath: AI Builders That Aren’t Meta or Google Will “Pay Massively” for Buildout Funding. So Where Does That Leave Oracle?",
+      "url": "https://www.tikr.com/blog/chamath-ai-builders-that-arent-meta-or-google-will-pay-massively-for-buildout-funding-so-where-does-that-leave-oracle?ref=yahoofinance&tlnk=yf-261215-m429qjjg&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/chamath-ai-builders-that-arent-meta-or-google-will-pay-massively-for-buildout-funding-so-where-does-that-leave-oracle?tlnk=yf-261215-m429qjjg&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
       ],
       "sentiment_method": "rule"
     },
@@ -13150,6 +13299,121 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261216-98db7178df",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:28:46Z",
+      "published_at_taipei": "2026-12-16 04:28",
+      "published_at_taipei_iso": "2026-12-16T04:28:46+08:00",
+      "first_seen_at_utc": "2026-12-15T20:31:38Z",
+      "first_seen_at_taipei": "2026-12-16 04:31",
+      "month": "2026-12",
+      "title": "Bitcoin forecast 2027: Here’s what crypto analysts predict for next year",
+      "url": "https://www.independent.co.uk/tech/bitcoin-forecast-2027-next-year-b3102406.html?.tsrc=rss",
+      "canonical_url": "https://independent.co.uk/tech/bitcoin-forecast-2027-next-year-b3102406.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "衍生品",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（forecast）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261211-4c06648928",
+        "issue": "2026-12-11-AM",
+        "title": "Bitcoin Fell Below $50,000 for the First Time Since 2024. Here's What History Says Happens Next.",
+        "published_at_taipei": "2026-12-11 18:06",
+        "url": "https://www.fool.com/investing/2026/12/11/bitcoin-fell-below-usd50-000-for-the-first-time-since-2024-here-s-what-history-says-happens-next/?.tsrc=rss"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：liquidation",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-76a2a1c22e",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:25:00Z",
+      "published_at_taipei": "2026-12-16 04:25",
+      "published_at_taipei_iso": "2026-12-16T04:25:00+08:00",
+      "first_seen_at_utc": "2026-12-15T20:31:38Z",
+      "first_seen_at_taipei": "2026-12-16 04:31",
+      "month": "2026-12",
+      "title": "台股震盪誰最吸粉！人氣榜再改寫 熱門10檔中3檔是新兵",
+      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E8%AA%B0%E6%9C%80%E5%90%B8%E7%B2%89-%E4%BA%BA%E6%B0%A3%E6%A6%9C%E5%86%8D%E6%94%B9%E5%AF%AB-%E7%86%B1%E9%96%8010%E6%AA%94%E4%B8%AD3%E6%AA%94%E6%98%AF%E6%96%B0%E5%85%B5-202500338.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E8%AA%B0%E6%9C%80%E5%90%B8%E7%B2%89-%E4%BA%BA%E6%B0%A3%E6%A6%9C%E5%86%8D%E6%94%B9%E5%AF%AB-%E7%86%B1%E9%96%8010%E6%AA%94%E4%B8%AD3%E6%AA%94%E6%98%AF%E6%96%B0%E5%85%B5-202500338.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-97cdff1f2a",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:23:00Z",
+      "published_at_taipei": "2026-12-16 04:23",
+      "published_at_taipei_iso": "2026-12-16T04:23:00+08:00",
+      "first_seen_at_utc": "2026-12-15T20:31:38Z",
+      "first_seen_at_taipei": "2026-12-16 04:31",
+      "month": "2026-12",
+      "title": "Nasdaq-100 forms ‘death cross’ in worrying sign for tech stocks",
+      "url": "https://www.marketwatch.com/story/nasdaq-100-forms-death-cross-in-worrying-sign-for-tech-stocks-7309ae68?mod=mw_rss_topstories",
+      "canonical_url": "https://marketwatch.com/story/nasdaq-100-forms-death-cross-in-worrying-sign-for-tech-stocks-7309ae68?mod=mw_rss_topstories",
+      "source": "MarketWatch",
+      "source_id": "marketwatch_top",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -2,
+      "sentiment_reason": "命中：selloff；命中：tariff",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261216-a5f03a4bb6",
       "issue": "2026-12-15-PM",
       "published_at_utc": "2026-12-15T20:10:10Z",
@@ -13224,6 +13488,42 @@
         "TWII",
         "2330",
         "2382"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-e02fcad499",
+      "issue": "2026-12-15-PM",
+      "published_at_utc": "2026-12-15T20:03:25Z",
+      "published_at_taipei": "2026-12-16 04:03",
+      "published_at_taipei_iso": "2026-12-16T04:03:25+08:00",
+      "first_seen_at_utc": "2026-12-15T20:31:38Z",
+      "first_seen_at_taipei": "2026-12-16 04:31",
+      "month": "2026-12",
+      "title": "Chamath: AI Builders That Aren’t Meta or Google Will “Pay Massively” for Buildout Funding. So Where Does That Leave Oracle?",
+      "url": "https://www.tikr.com/blog/chamath-ai-builders-that-arent-meta-or-google-will-pay-massively-for-buildout-funding-so-where-does-that-leave-oracle?ref=yahoofinance&tlnk=yf-261215-m429qjjg&.tsrc=rss",
+      "canonical_url": "https://tikr.com/blog/chamath-ai-builders-that-arent-meta-or-google-will-pay-massively-for-buildout-funding-so-where-does-that-leave-oracle?tlnk=yf-261215-m429qjjg&.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
       ],
       "sentiment_method": "rule"
     },
@@ -194389,224 +194689,6 @@
         "BTCUSDT"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261209-e45aa0e1a2",
-      "issue": "2026-12-08-PM",
-      "published_at_utc": "2026-12-08T20:26:50Z",
-      "published_at_taipei": "2026-12-09 04:26",
-      "published_at_taipei_iso": "2026-12-09T04:26:50+08:00",
-      "first_seen_at_utc": "2026-12-08T20:32:01Z",
-      "first_seen_at_taipei": "2026-12-09 04:32",
-      "month": "2026-12",
-      "title": "美國安局急喊升級加密後 Anthropic再出手！禁止用戶以Claude研發破解加密手法",
-      "url": "https://news.cnyes.com/news/id/6685317",
-      "canonical_url": "https://news.cnyes.com/news/id/6685317",
-      "source": "鉅亨網（美股）",
-      "source_id": "cnyes_us_stock",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：上線",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261209-71fabc2ca0",
-      "issue": "2026-12-08-PM",
-      "published_at_utc": "2026-12-08T20:20:34Z",
-      "published_at_taipei": "2026-12-09 04:20",
-      "published_at_taipei_iso": "2026-12-09T04:20:34+08:00",
-      "first_seen_at_utc": "2026-12-08T20:47:25Z",
-      "first_seen_at_taipei": "2026-12-09 04:47",
-      "month": "2026-12",
-      "title": "Josh Brown Calls Nvidia “a Perfect Tax Loss Harvest Candidate.” That Selling Ends December 31",
-      "url": "https://www.tikr.com/blog/josh-brown-calls-nvidia-a-perfect-tax-loss-harvest-candidate-that-selling-ends-december-31?ref=yahoofinance&tlnk=yf-261208-pf8wr76x&.tsrc=rss",
-      "canonical_url": "https://tikr.com/blog/josh-brown-calls-nvidia-a-perfect-tax-loss-harvest-candidate-that-selling-ends-december-31?tlnk=yf-261208-pf8wr76x&.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261209-f057969406",
-      "issue": "2026-12-08-PM",
-      "published_at_utc": "2026-12-08T20:20:00Z",
-      "published_at_taipei": "2026-12-09 04:20",
-      "published_at_taipei_iso": "2026-12-09T04:20:00+08:00",
-      "first_seen_at_utc": "2026-12-08T20:32:01Z",
-      "first_seen_at_taipei": "2026-12-09 04:32",
-      "month": "2026-12",
-      "title": "上市市值暴增5.46兆！台股一週狂漲1655點 這族群狂飆逾16％奪冠",
-      "url": "https://tw.news.yahoo.com/%E4%B8%8A%E5%B8%82%E5%B8%82%E5%80%BC%E6%9A%B4%E5%A2%9E5-46%E5%85%86-%E5%8F%B0%E8%82%A1-%E9%80%B1%E7%8B%82%E6%BC%B21655%E9%BB%9E-%E9%80%99%E6%97%8F%E7%BE%A4%E7%8B%82%E9%A3%86%E9%80%BE16-202000604.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E4%B8%8A%E5%B8%82%E5%B8%82%E5%80%BC%E6%9A%B4%E5%A2%9E5-46%E5%85%86-%E5%8F%B0%E8%82%A1-%E9%80%B1%E7%8B%82%E6%BC%B21655%E9%BB%9E-%E9%80%99%E6%97%8F%E7%BE%A4%E7%8B%82%E9%A3%86%E9%80%BE16-202000604.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261209-5e7e8e5e21",
-      "issue": "2026-12-08-PM",
-      "published_at_utc": "2026-12-08T20:20:00Z",
-      "published_at_taipei": "2026-12-09 04:20",
-      "published_at_taipei_iso": "2026-12-09T04:20:00+08:00",
-      "first_seen_at_utc": "2026-12-08T20:47:25Z",
-      "first_seen_at_taipei": "2026-12-09 04:47",
-      "month": "2026-12",
-      "title": "Scott Galloway Says Investors Paid “80 Times Revenue” for SpaceX. Gary Black Calls It Cheaper Than Tesla. Who’s Right?",
-      "url": "https://www.tikr.com/blog/scott-galloway-says-investors-paid-80-times-revenue-for-spacex-gary-black-calls-it-cheaper-than-tesla-whos-right?ref=yahoofinance&tlnk=yf-261208-5m7x6rgc&.tsrc=rss",
-      "canonical_url": "https://tikr.com/blog/scott-galloway-says-investors-paid-80-times-revenue-for-spacex-gary-black-calls-it-cheaper-than-tesla-whos-right?tlnk=yf-261208-5m7x6rgc&.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261209-2ec6684b94",
-      "issue": "2026-12-08-PM",
-      "published_at_utc": "2026-12-08T20:17:45Z",
-      "published_at_taipei": "2026-12-09 04:17",
-      "published_at_taipei_iso": "2026-12-09T04:17:45+08:00",
-      "first_seen_at_utc": "2026-12-08T20:47:25Z",
-      "first_seen_at_taipei": "2026-12-09 04:47",
-      "month": "2026-12",
-      "title": "Gold Is Down This Year and Up More Than 200% Over 10. Which Number Matters More For a Retiree Weighing Gold In Their IRA?",
-      "url": "https://247wallst.com/personal-finance/2026/12/08/gold-is-down-this-year-and-up-more-than-200-over-10-which-number-matters-more-for-a-retiree-weighing-gold-in-their-ira/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/personal-finance/2026/12/08/gold-is-down-this-year-and-up-more-than-200-over-10-which-number-matters-more-for-a-retiree-weighing-gold-in-their-ira?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261209-1d05c14bc6",
-      "issue": "2026-12-08-PM",
-      "published_at_utc": "2026-12-08T20:17:12Z",
-      "published_at_taipei": "2026-12-09 04:17",
-      "published_at_taipei_iso": "2026-12-09T04:17:12+08:00",
-      "first_seen_at_utc": "2026-12-08T20:47:25Z",
-      "first_seen_at_taipei": "2026-12-09 04:47",
-      "month": "2026-12",
-      "title": "Is the Market Overestimating Bitcoin’s Quantum Risk? Claude AI Answers Anthony Pompliano",
-      "url": "https://247wallst.com/investing/cryptocurrency/2026/12/08/is-the-market-overestimating-bitcoins-quantum-risk-claude-ai-answers-anthony-pompliano/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/cryptocurrency/2026/12/08/is-the-market-overestimating-bitcoins-quantum-risk-claude-ai-answers-anthony-pompliano?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-433a27ed9d",
-        "issue": "2026-12-03-PM",
-        "title": "The NSA never said bitcoin was at risk: Why it fell 13% anyway",
-        "published_at_taipei": "2026-12-04 02:22",
-        "url": "https://finance.yahoo.com/video/the-nsa-never-said-bitcoin-was-at-risk-why-it-fell-13-anyway-182232354.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -194615,8 +194697,8 @@
       "month": "2026-12",
       "date": "2026-12-15",
       "half": "PM",
-      "updated_at_taipei": "2026-12-16 04:16",
-      "count": 325,
+      "updated_at_taipei": "2026-12-16 04:31",
+      "count": 329,
       "star3_count": 17,
       "failed_sources": [
         {
@@ -194633,6 +194715,11 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "mempool_space",
+          "name": "mempool.space",
+          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
