@@ -2,46 +2,31 @@
   "version": 1,
   "latest_issue": "2026-12-16-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-16T18:52:53Z",
-  "updated_at_taipei": "2026-12-17 02:52",
-  "last_updated_utc": "2026-12-16T18:52:53Z",
-  "last_updated_taipei": "2026-12-17 02:52",
-  "next_update_hint": "約台北時間 03:02（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-16T19:07:22Z",
+  "updated_at_taipei": "2026-12-17 03:07",
+  "last_updated_utc": "2026-12-16T19:07:22Z",
+  "last_updated_taipei": "2026-12-17 03:07",
+  "next_update_hint": "約台北時間 03:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-    },
-    {
-      "id": "binance_derivatives",
-      "name": "Binance 永續合約",
-      "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
-    },
-    {
-      "id": "bybit_derivatives",
-      "name": "Bybit 永續合約",
-      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
-    },
-    {
-      "id": "bybit_announcements",
-      "name": "Bybit 公告",
-      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 26.152,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 10,
+    "total_elapsed_sec": 30.185,
+    "sources_ok": 25,
+    "sources_failed": 1,
+    "new_items_added": 8,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.073,
+        "elapsed_sec": 0.064,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -50,7 +35,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.359,
+        "elapsed_sec": 0.232,
         "raw_count": 30,
         "items_kept": 10,
         "error": null
@@ -59,7 +44,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.264,
+        "elapsed_sec": 0.052,
         "raw_count": 30,
         "items_kept": 3,
         "error": null
@@ -68,7 +53,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.12,
+        "elapsed_sec": 0.078,
         "raw_count": 10,
         "items_kept": 3,
         "error": null
@@ -77,7 +62,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.282,
+        "elapsed_sec": 0.231,
         "raw_count": 20,
         "items_kept": 17,
         "error": null
@@ -86,7 +71,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.346,
+        "elapsed_sec": 0.381,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +80,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.12,
+        "elapsed_sec": 0.136,
         "raw_count": 30,
         "items_kept": 19,
         "error": null
@@ -104,7 +89,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.11,
+        "elapsed_sec": 0.178,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -113,7 +98,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.115,
+        "elapsed_sec": 0.137,
         "raw_count": 37,
         "items_kept": 19,
         "error": null
@@ -122,7 +107,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.574,
+        "elapsed_sec": 0.687,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -131,16 +116,16 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.597,
+        "elapsed_sec": 0.521,
         "raw_count": 20,
-        "items_kept": 13,
+        "items_kept": 14,
         "error": null
       },
       "cnyes_macro": {
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.414,
+        "elapsed_sec": 0.427,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -149,7 +134,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.685,
+        "elapsed_sec": 0.759,
         "raw_count": 15,
         "items_kept": 6,
         "error": null
@@ -158,7 +143,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.186,
+        "elapsed_sec": 0.511,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -167,7 +152,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.438,
+        "elapsed_sec": 1.17,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -176,7 +161,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.085,
+        "elapsed_sec": 0.643,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +170,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.312,
+        "elapsed_sec": 3.249,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,16 +179,16 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.068,
-        "raw_count": 1412,
-        "items_kept": 0,
+        "elapsed_sec": 0.08,
+        "raw_count": 1414,
+        "items_kept": 1,
         "error": null
       },
       "bitbo_btc_etf": {
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.439,
+        "elapsed_sec": 1.133,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -211,17 +196,17 @@
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
-        "status": "failed",
-        "elapsed_sec": 0.503,
-        "raw_count": 0,
+        "status": "ok",
+        "elapsed_sec": 1.583,
+        "raw_count": 6,
         "items_kept": 0,
-        "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+        "error": null
       },
       "okx_derivatives": {
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.545,
+        "elapsed_sec": 1.482,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -229,17 +214,17 @@
       "bybit_derivatives": {
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
-        "status": "failed",
-        "elapsed_sec": 0.435,
-        "raw_count": 0,
+        "status": "ok",
+        "elapsed_sec": 2.389,
+        "raw_count": 6,
         "items_kept": 0,
-        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        "error": null
       },
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.826,
+        "elapsed_sec": 0.936,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +233,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.39,
+        "elapsed_sec": 0.469,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -257,53 +242,53 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.593,
+        "elapsed_sec": 0.571,
         "raw_count": 40,
-        "items_kept": 2,
+        "items_kept": 7,
         "error": null
       },
       "bybit_announcements": {
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
-        "status": "failed",
-        "elapsed_sec": 0.406,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
+        "status": "ok",
+        "elapsed_sec": 1.136,
+        "raw_count": 20,
+        "items_kept": 9,
+        "error": null
       }
     }
   },
   "data_metrics_snapshot": {
     "stablecoins": {
       "total_usd_b": 282.3,
-      "change_1d_usd_m": -175.0,
+      "change_1d_usd_m": -171.9,
       "change_1d_pct": -0.06,
       "alert_key": "stablecoins_supply:down"
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 29.81,
-        "change_1d_pct": -3.33
+        "tvl_b": 29.87,
+        "change_1d_pct": -3.15
       },
       "Solana": {
-        "tvl_b": 3.8,
-        "change_1d_pct": -2.67
+        "tvl_b": 3.79,
+        "change_1d_pct": -2.87
       },
       "Tron": {
         "tvl_b": 3.77,
-        "change_1d_pct": -2.96
+        "change_1d_pct": -2.95
       },
       "Base": {
-        "tvl_b": 3.6,
-        "change_1d_pct": -2.82
+        "tvl_b": 3.61,
+        "change_1d_pct": -2.6
       },
       "BSC": {
         "tvl_b": 3.43,
-        "change_1d_pct": -3.49
+        "change_1d_pct": -3.65
       },
       "Hyperliquid L1": {
         "tvl_b": 2.19,
-        "change_1d_pct": 0.05
+        "change_1d_pct": 0.11
       }
     },
     "btc_spot_etf": {
@@ -311,21 +296,41 @@
       "net_flow_usd_m": 0.0,
       "alert_key": "btc_spot_etf:inflow"
     },
-    "okx_derivatives": {
+    "binance_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0094,
-        "oi_usd_b": 1.42
+        "funding_rate_pct": 0.0077,
+        "oi_24h_pct": -0.56
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0006,
+        "funding_rate_pct": 0.0014,
+        "oi_24h_pct": 0.01
+      }
+    },
+    "okx_derivatives": {
+      "BTCUSDT": {
+        "funding_rate_pct": 0.0095,
+        "oi_usd_b": 1.43
+      },
+      "ETHUSDT": {
+        "funding_rate_pct": 0.0001,
         "oi_usd_b": 0.97
+      }
+    },
+    "bybit_derivatives": {
+      "BTCUSDT": {
+        "funding_rate_pct": 0.0032,
+        "oi_24h_pct": 4.29
+      },
+      "ETHUSDT": {
+        "funding_rate_pct": -0.0028,
+        "oi_24h_pct": -1.03
       }
     },
     "mempool": {
       "fastest_fee_sat_vb": 4,
       "half_hour_fee_sat_vb": 4,
-      "mempool_vsize_mb": 38.6,
-      "tx_count": 100239,
+      "mempool_vsize_mb": 38.9,
+      "tx_count": 99014,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -973,6 +978,164 @@
       "sentiment_reason": "反轉：否定「升息」",
       "sentiment_targets": [
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-3f93ac097c",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T08:00:20Z",
+      "published_at_taipei": "2026-12-16 16:00",
+      "published_at_taipei_iso": "2026-12-16T16:00:20+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[下架] OKX to delist several margin trading pairs",
+      "url": "https://www.okx.com/help/okx-to-delist-several-margin-trading-pairs-20261216",
+      "canonical_url": "https://okx.com/help/okx-to-delist-several-margin-trading-pairs-20261216",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-e1f5773f0a",
+        "issue": "2026-12-12-AM",
+        "title": "[下架] OKX to delist perpetual futures for PNUTUSDT",
+        "published_at_taipei": "2026-12-10 15:46",
+        "url": "https://www.okx.com/help/okx-to-delist-perpetual-futures-for-pnutusdt"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "命中：交易所下架公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261215-b880410bb5",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-15T09:52:12Z",
+      "published_at_taipei": "2026-12-15 17:52",
+      "published_at_taipei_iso": "2026-12-15T17:52:12+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[下架] Bybit to Delist 4 Token(s) on Dec 23, 2026",
+      "url": "https://announcements.bybit.com/en-US/article/bybit-to-delist-4-token-s-on-dec-23-2026--art4a45e4ca63db/",
+      "canonical_url": "https://announcements.bybit.com/en-US/article/bybit-to-delist-4-token-s-on-dec-23-2026--art4a45e4ca63db",
+      "source": "Bybit 公告",
+      "source_id": "bybit_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261214-07945800da",
+        "issue": "2026-12-15-AM",
+        "title": "[上幣] Bybit to List Global Dollar (USDG) on Spot",
+        "published_at_taipei": "2026-12-14 21:00",
+        "url": "https://announcements.bybit.com/en-US/article/bybit-to-list-global-dollar-usdg-on-spot--art30e6f8900672/"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "命中：交易所下架公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261217-4adf1575ec",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T19:00:03Z",
+      "published_at_taipei": "2026-12-17 03:00",
+      "published_at_taipei_iso": "2026-12-17T03:00:03+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "蘋果Vision Pro上市不到3年怎麼了？全美269家門市僅3家可預約取貨！",
+      "url": "https://news.cnyes.com/news/id/6695980",
+      "canonical_url": "https://news.cnyes.com/news/id/6695980",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261217-ec00f04ef6",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T18:54:11Z",
+      "published_at_taipei": "2026-12-17 02:54",
+      "published_at_taipei_iso": "2026-12-17T02:54:11+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
+      "url": "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "canonical_url": "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales",
+      "source": "Cointelegraph",
+      "source_id": "cointelegraph",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261211-9079f4d390",
+        "issue": "2026-12-11-AM",
+        "title": "Ledger users warned of potential Bitcoin Taproot security flaw",
+        "published_at_taipei": "2026-12-11 08:11",
+        "url": "https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -8157,6 +8320,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261216-7e54a38ef8",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T11:58:34Z",
+      "published_at_taipei": "2026-12-16 19:58",
+      "published_at_taipei_iso": "2026-12-16T19:58:34+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list Exchange OS perpetual futures for META, MAGS",
+      "url": "https://www.okx.com/help/okx-to-list-exchange-os-perpetual-futures-for-meta-mags",
+      "canonical_url": "https://okx.com/help/okx-to-list-exchange-os-perpetual-futures-for-meta-mags",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（perpetual）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-e1f5773f0a",
+        "issue": "2026-12-12-AM",
+        "title": "[下架] OKX to delist perpetual futures for PNUTUSDT",
+        "published_at_taipei": "2026-12-10 15:46",
+        "url": "https://www.okx.com/help/okx-to-delist-perpetual-futures-for-pnutusdt"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261216-6803c846d5",
       "issue": "2026-12-16-PM",
       "published_at_utc": "2026-12-16T11:51:11Z",
@@ -8548,6 +8751,119 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "2317"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-6a418b91e1",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T09:00:23Z",
+      "published_at_taipei": "2026-12-16 17:00",
+      "published_at_taipei_iso": "2026-12-16T17:00:23+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list Unified Tokenized Stocks xKUAISHOU, xBILI and more for spot trading",
+      "url": "https://www.okx.com/help/okx-to-list-unified-tokenized-stocks-xkuaishou-xbili-and-more-for-spot-trading",
+      "canonical_url": "https://okx.com/help/okx-to-list-unified-tokenized-stocks-xkuaishou-xbili-and-more-for-spot-trading",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（上幣）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-36c8584e53",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T04:00:10Z",
+      "published_at_taipei": "2026-12-16 12:00",
+      "published_at_taipei_iso": "2026-12-16T12:00:10+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list TradFi perpetual futures for ANDD, ANUU, DAMD and NVD",
+      "url": "https://www.okx.com/help/okx-to-list-tradfi-perpetual-futures-for-andd-anuu-damd-and-nvd",
+      "canonical_url": "https://okx.com/help/okx-to-list-tradfi-perpetual-futures-for-andd-anuu-damd-and-nvd",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（perpetual）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-081c3d5199",
+        "issue": "2026-12-13-AM",
+        "title": "[上幣] OKX to list TradFi perpetual futures for MDB, SNPS, INTU and EQT",
+        "published_at_taipei": "2026-12-10 15:05",
+        "url": "https://www.okx.com/help/okx-to-list-tradfi-perpetual-futures-for-mdb-snps-intu-and-eqt"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-5fa39b7d6a",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T00:00:00Z",
+      "published_at_taipei": "2026-12-16 08:00",
+      "published_at_taipei_iso": "2026-12-16T08:00:00+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[Security] Initia (Initia) Caller Impersonation: $3.50M drained",
+      "url": "https://defillama.com/hacks?q=Initia",
+      "canonical_url": "https://defillama.com/hacks?q=Initia",
+      "source": "DefiLlama 安全事件",
+      "source_id": "defillama_hacks",
+      "category": "安全事件",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": true,
+      "metrics": {
+        "amount_usd": 3500000.0,
+        "chains": [
+          "Initia"
+        ]
+      },
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "安全事件一律偏空（駭客／漏洞風險）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -11695,6 +12011,84 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261217-4adf1575ec",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T19:00:03Z",
+      "published_at_taipei": "2026-12-17 03:00",
+      "published_at_taipei_iso": "2026-12-17T03:00:03+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "蘋果Vision Pro上市不到3年怎麼了？全美269家門市僅3家可預約取貨！",
+      "url": "https://news.cnyes.com/news/id/6695980",
+      "canonical_url": "https://news.cnyes.com/news/id/6695980",
+      "source": "鉅亨網（美股）",
+      "source_id": "cnyes_us_stock",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "AAPL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "AAPL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261217-ec00f04ef6",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T18:54:11Z",
+      "published_at_taipei": "2026-12-17 02:54",
+      "published_at_taipei_iso": "2026-12-17T02:54:11+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
+      "url": "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "canonical_url": "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales",
+      "source": "Cointelegraph",
+      "source_id": "cointelegraph",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261211-9079f4d390",
+        "issue": "2026-12-11-AM",
+        "title": "Ledger users warned of potential Bitcoin Taproot security flaw",
+        "published_at_taipei": "2026-12-11 08:11",
+        "url": "https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261217-ba58c8dd9d",
       "issue": "2026-12-16-PM",
       "published_at_utc": "2026-12-16T18:49:00Z",
@@ -22544,6 +22938,46 @@
       "sentiment_reason": "反轉：否定「升息」",
       "sentiment_targets": [
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-7e54a38ef8",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T11:58:34Z",
+      "published_at_taipei": "2026-12-16 19:58",
+      "published_at_taipei_iso": "2026-12-16T19:58:34+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list Exchange OS perpetual futures for META, MAGS",
+      "url": "https://www.okx.com/help/okx-to-list-exchange-os-perpetual-futures-for-meta-mags",
+      "canonical_url": "https://okx.com/help/okx-to-list-exchange-os-perpetual-futures-for-meta-mags",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（perpetual）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-e1f5773f0a",
+        "issue": "2026-12-12-AM",
+        "title": "[下架] OKX to delist perpetual futures for PNUTUSDT",
+        "published_at_taipei": "2026-12-10 15:46",
+        "url": "https://www.okx.com/help/okx-to-delist-perpetual-futures-for-pnutusdt"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -26525,6 +26959,40 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261216-6a418b91e1",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T09:00:23Z",
+      "published_at_taipei": "2026-12-16 17:00",
+      "published_at_taipei_iso": "2026-12-16T17:00:23+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list Unified Tokenized Stocks xKUAISHOU, xBILI and more for spot trading",
+      "url": "https://www.okx.com/help/okx-to-list-unified-tokenized-stocks-xkuaishou-xbili-and-more-for-spot-trading",
+      "canonical_url": "https://okx.com/help/okx-to-list-unified-tokenized-stocks-xkuaishou-xbili-and-more-for-spot-trading",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（上幣）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261216-754894007e",
       "issue": "2026-12-16-AM",
       "published_at_utc": "2026-12-16T09:00:00Z",
@@ -27731,6 +28199,46 @@
       "sentiment_targets": [
         "TWII",
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-3f93ac097c",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T08:00:20Z",
+      "published_at_taipei": "2026-12-16 16:00",
+      "published_at_taipei_iso": "2026-12-16T16:00:20+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[下架] OKX to delist several margin trading pairs",
+      "url": "https://www.okx.com/help/okx-to-delist-several-margin-trading-pairs-20261216",
+      "canonical_url": "https://okx.com/help/okx-to-delist-several-margin-trading-pairs-20261216",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-e1f5773f0a",
+        "issue": "2026-12-12-AM",
+        "title": "[下架] OKX to delist perpetual futures for PNUTUSDT",
+        "published_at_taipei": "2026-12-10 15:46",
+        "url": "https://www.okx.com/help/okx-to-delist-perpetual-futures-for-pnutusdt"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "命中：交易所下架公告",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -31851,6 +32359,46 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-36c8584e53",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T04:00:10Z",
+      "published_at_taipei": "2026-12-16 12:00",
+      "published_at_taipei_iso": "2026-12-16T12:00:10+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list TradFi perpetual futures for ANDD, ANUU, DAMD and NVD",
+      "url": "https://www.okx.com/help/okx-to-list-tradfi-perpetual-futures-for-andd-anuu-damd-and-nvd",
+      "canonical_url": "https://okx.com/help/okx-to-list-tradfi-perpetual-futures-for-andd-anuu-damd-and-nvd",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（perpetual）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261210-081c3d5199",
+        "issue": "2026-12-13-AM",
+        "title": "[上幣] OKX to list TradFi perpetual futures for MDB, SNPS, INTU and EQT",
+        "published_at_taipei": "2026-12-10 15:05",
+        "url": "https://www.okx.com/help/okx-to-list-tradfi-perpetual-futures-for-mdb-snps-intu-and-eqt"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -37169,6 +37717,45 @@
       "sentiment_reason": "數據：偏多（空頭極端，具軋空條件）",
       "sentiment_targets": [
         "DOGEUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-5fa39b7d6a",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-16T00:00:00Z",
+      "published_at_taipei": "2026-12-16 08:00",
+      "published_at_taipei_iso": "2026-12-16T08:00:00+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[Security] Initia (Initia) Caller Impersonation: $3.50M drained",
+      "url": "https://defillama.com/hacks?q=Initia",
+      "canonical_url": "https://defillama.com/hacks?q=Initia",
+      "source": "DefiLlama 安全事件",
+      "source_id": "defillama_hacks",
+      "category": "安全事件",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": true,
+      "metrics": {
+        "amount_usd": 3500000.0,
+        "chains": [
+          "Initia"
+        ]
+      },
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "安全事件一律偏空（駭客／漏洞風險）",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -57799,6 +58386,46 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261215-b880410bb5",
+      "issue": "2026-12-16-PM",
+      "published_at_utc": "2026-12-15T09:52:12Z",
+      "published_at_taipei": "2026-12-15 17:52",
+      "published_at_taipei_iso": "2026-12-15T17:52:12+08:00",
+      "first_seen_at_utc": "2026-12-16T19:07:22Z",
+      "first_seen_at_taipei": "2026-12-17 03:07",
+      "month": "2026-12",
+      "title": "[下架] Bybit to Delist 4 Token(s) on Dec 23, 2026",
+      "url": "https://announcements.bybit.com/en-US/article/bybit-to-delist-4-token-s-on-dec-23-2026--art4a45e4ca63db/",
+      "canonical_url": "https://announcements.bybit.com/en-US/article/bybit-to-delist-4-token-s-on-dec-23-2026--art4a45e4ca63db",
+      "source": "Bybit 公告",
+      "source_id": "bybit_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261214-07945800da",
+        "issue": "2026-12-15-AM",
+        "title": "[上幣] Bybit to List Global Dollar (USDG) on Spot",
+        "published_at_taipei": "2026-12-14 21:00",
+        "url": "https://announcements.bybit.com/en-US/article/bybit-to-list-global-dollar-usdg-on-spot--art30e6f8900672/"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "命中：交易所下架公告",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -187767,719 +188394,6 @@
         "SP500"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-dfc2f66f2c",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:06:18Z",
-      "published_at_taipei": "2026-12-10 03:06",
-      "published_at_taipei_iso": "2026-12-10T03:06:18+08:00",
-      "first_seen_at_utc": "2026-12-09T19:08:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:08",
-      "month": "2026-12",
-      "title": "Costco has it mojo back. These two metrics will be key to the stock's next move",
-      "url": "https://www.cnbc.com/investingclub/2026/12/09/these-two-metrics-will-be-key-to-the-costcos-next-move.html",
-      "canonical_url": "https://cnbc.com/investingclub/2026/12/09/these-two-metrics-will-be-key-to-the-costcos-next-move.html",
-      "source": "CNBC",
-      "source_id": "cnbc_top",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261208-d3eaf9f993",
-        "issue": "2026-12-07-PM",
-        "title": "Oracle vs. Palo Alto Networks: Which Tech Stock Is a Better Buy?",
-        "published_at_taipei": "2026-12-08 02:08",
-        "url": "https://www.fool.com/coverage/better-buy/2026/12/07/oracle-vs-palo-alto-networks-which-tech-stock-is-a-better-buy/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-6b882625c7",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:05:45Z",
-      "published_at_taipei": "2026-12-10 03:05",
-      "published_at_taipei_iso": "2026-12-10T03:05:45+08:00",
-      "first_seen_at_utc": "2026-12-09T19:16:00Z",
-      "first_seen_at_taipei": "2026-12-10 03:16",
-      "month": "2026-12",
-      "title": "Fed raises interest rates by 25 basis points as crypto investors eye 2027 outlook",
-      "url": "https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "canonical_url": "https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook",
-      "source": "Cointelegraph",
-      "source_id": "cointelegraph",
-      "category": "聯準會",
-      "markets": [
-        "加密貨幣",
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261208-d55e20d4c8",
-        "issue": "2026-12-08-AM",
-        "title": "Gold Prices Mixed Ahead of Federal Reserve Rate Decision as Investors Assess Monetary Policy Outlook",
-        "published_at_taipei": "2026-12-08 18:18",
-        "url": "https://investorshub.advfn.com/market-news/article/41387/gold-prices-mixed-ahead-of-federal-reserve-rate-decision-as-investors-assess-monetary-policy-outlook?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-199d9b2dfe",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:05:13Z",
-      "published_at_taipei": "2026-12-10 03:05",
-      "published_at_taipei_iso": "2026-12-10T03:05:13+08:00",
-      "first_seen_at_utc": "2026-12-09T19:16:00Z",
-      "first_seen_at_taipei": "2026-12-10 03:16",
-      "month": "2026-12",
-      "title": "Here is what changed in the new Fed statement",
-      "url": "https://www.cnbc.com/2026/12/09/fed-decision-redline.html",
-      "canonical_url": "https://cnbc.com/2026/12/09/fed-decision-redline.html",
-      "source": "CNBC Economy",
-      "source_id": "cnbc_economy",
-      "category": "聯準會",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261208-65241fc102",
-        "issue": "2026-12-08-AM",
-        "title": "Treasury yields little changed ahead of Fed’s December meeting",
-        "published_at_taipei": "2026-12-08 15:17",
-        "url": "https://www.cnbc.com/2026/12/08/treasury-yields-fed-rate-decision-december.html"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-6568b5d68e",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:05:01Z",
-      "published_at_taipei": "2026-12-10 03:05",
-      "published_at_taipei_iso": "2026-12-10T03:05:01+08:00",
-      "first_seen_at_utc": "2026-12-09T19:38:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:38",
-      "month": "2026-12",
-      "title": "Apple Rose Nearly 30% in 2026. Can It Repeat in 2027?",
-      "url": "https://www.fool.com/investing/2026/12/09/apple-rose-nearly-30-in-2026-can-it-repeat-in-2027/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/09/apple-rose-nearly-30-in-2026-can-it-repeat-in-2027?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "AAPL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "AAPL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-f22c867a5d",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:05:01Z",
-      "published_at_taipei": "2026-12-10 03:05",
-      "published_at_taipei_iso": "2026-12-10T03:05:01+08:00",
-      "first_seen_at_utc": "2026-12-09T19:38:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:38",
-      "month": "2026-12",
-      "title": "Sandisk Is the Second-Best Performing S&P 500 Stock This Year. It Could Be the Best in 2027.",
-      "url": "https://www.fool.com/investing/2026/12/09/sandisk-is-the-second-best-performing-s-and-p-500-stock-this-year-it-could-be-the-best-in-2027/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/09/sandisk-is-the-second-best-performing-s-and-p-500-stock-this-year-it-could-be-the-best-in-2027?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500",
-        "SNDK"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-768268aed7",
-        "issue": "2026-12-04-AM",
-        "title": "This 1 Projection Could Be Why Micron Is the Best-Performing S&P 500 Stock of 2027",
-        "published_at_taipei": "2026-12-04 13:20",
-        "url": "https://www.fool.com/investing/2026/12/04/this-1-projection-could-be-why-micron-is-the-best-performing-s-and-p-500-stock-of-2027/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500",
-        "SNDK"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-e30a85176b",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:04:52Z",
-      "published_at_taipei": "2026-12-10 03:04",
-      "published_at_taipei_iso": "2026-12-10T03:04:52+08:00",
-      "first_seen_at_utc": "2026-12-09T19:08:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:08",
-      "month": "2026-12",
-      "title": "Hawkish Fed Signals Two More Rate Hikes In 2027; S&P 500 Falls (Live Coverage)",
-      "url": "https://finance.yahoo.com/m/2b410be3-3f8d-37d4-890a-50ca0d805630/hawkish-fed-signals-two-more.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/m/2b410be3-3f8d-37d4-890a-50ca0d805630/hawkish-fed-signals-two-more.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "聯準會",
-      "markets": [
-        "美股",
-        "總經"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "重大關鍵字（rate hike）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261207-b7fb77bc26",
-        "issue": "2026-12-07-PM",
-        "title": "The Fed is set to raise rates this week. Its next move is less clear.",
-        "published_at_taipei": "2026-12-07 20:00",
-        "url": "https://finance.yahoo.com/economy/article/the-fed-is-set-to-raise-rates-this-week-its-next-move-is-less-clear-120000855.html?.tsrc=rss"
-      },
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：rate hikes；命中：hawkish；反轉：否定「hawkish」",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-a022c34ede",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:04:47Z",
-      "published_at_taipei": "2026-12-10 03:04",
-      "published_at_taipei_iso": "2026-12-10T03:04:47+08:00",
-      "first_seen_at_utc": "2026-12-09T19:08:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:08",
-      "month": "2026-12",
-      "title": "Fed無懼川普施壓升息1碼 暗示2027年再升2次",
-      "url": "https://news.cnyes.com/news/id/6686594",
-      "canonical_url": "https://news.cnyes.com/news/id/6686594",
-      "source": "鉅亨網（美股）",
-      "source_id": "cnyes_us_stock",
-      "category": "聯準會",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "重大關鍵字（升息）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -3,
-      "sentiment_reason": "命中：升息",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-bdde482296",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:04:42Z",
-      "published_at_taipei": "2026-12-10 03:04",
-      "published_at_taipei_iso": "2026-12-10T03:04:42+08:00",
-      "first_seen_at_utc": "2026-12-09T19:16:00Z",
-      "first_seen_at_taipei": "2026-12-10 03:16",
-      "month": "2026-12",
-      "title": "Federal hemp ban puts THC drinks, brewers and farmers in limbo",
-      "url": "https://www.cnbc.com/2026/12/09/federal-hemp-ban-threatens-thc-drinks-gummies-and-farmers.html",
-      "canonical_url": "https://cnbc.com/2026/12/09/federal-hemp-ban-threatens-thc-drinks-gummies-and-farmers.html",
-      "source": "CNBC",
-      "source_id": "cnbc_top",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "XRPUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "XRPUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-dff344b9a7",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:04:33Z",
-      "published_at_taipei": "2026-12-10 03:04",
-      "published_at_taipei_iso": "2026-12-10T03:04:33+08:00",
-      "first_seen_at_utc": "2026-12-09T19:24:06Z",
-      "first_seen_at_taipei": "2026-12-10 03:24",
-      "month": "2026-12",
-      "title": "Options Action live trading: Fed, Nvidia 10-Q, Broadcom earnings",
-      "url": "https://www.cnbc.com/2026/12/09/options-action-live-trading-fed-nvidia-10-q-broadcom-earnings.html",
-      "canonical_url": "https://cnbc.com/2026/12/09/options-action-live-trading-fed-nvidia-10-q-broadcom-earnings.html",
-      "source": "CNBC",
-      "source_id": "cnbc_top",
-      "category": "聯準會",
-      "markets": [
-        "美股",
-        "總經"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（earnings）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-37e12a416b",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:04:07Z",
-      "published_at_taipei": "2026-12-10 03:04",
-      "published_at_taipei_iso": "2026-12-10T03:04:07+08:00",
-      "first_seen_at_utc": "2026-12-09T19:16:00Z",
-      "first_seen_at_taipei": "2026-12-10 03:16",
-      "month": "2026-12",
-      "title": "Fed hikes interest rates by 25 basis points — without any dissents",
-      "url": "https://finance.yahoo.com/video/fed-hikes-interest-rates-by-25-basis-points--without-any-dissents-190407969.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/video/fed-hikes-interest-rates-by-25-basis-points--without-any-dissents-190407969.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "聯準會",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261209-8c00755ade",
-        "issue": "2026-12-08-PM",
-        "title": "The Fed Will Decide on Interest Rates Tomorrow: Here’s What to Expect",
-        "published_at_taipei": "2026-12-09 03:16",
-        "url": "https://decrypt.co/384837/fed-decide-interest-rates-heres-what-expect"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-9c1ed129ca",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:03:59Z",
-      "published_at_taipei": "2026-12-10 03:03",
-      "published_at_taipei_iso": "2026-12-10T03:03:59+08:00",
-      "first_seen_at_utc": "2026-12-09T19:08:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:08",
-      "month": "2026-12",
-      "title": "Tesla Is Down 14% in a Week and Now Flat Over Five Years. Could a $450 Offer Revive the SpaceX Deal?",
-      "url": "https://247wallst.com/investing/2026/12/09/tesla-is-down-14-in-a-week-and-now-flat-over-five-years-could-a-450-offer-revive-the-spacex-deal/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/09/tesla-is-down-14-in-a-week-and-now-flat-over-five-years-could-a-450-offer-revive-the-spacex-deal?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261208-4caceef60e",
-        "issue": "2026-12-07-PM",
-        "title": "No Deal: Tesla Stock Downgraded Now That It’s Losing the SpaceX Safety Net",
-        "published_at_taipei": "2026-12-08 03:15",
-        "url": "https://finance.yahoo.com/m/4b9d7868-b052-387c-b3a4-5f9ffebce258/no-deal%3A-tesla-stock.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-8a5d713623",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:01:25Z",
-      "published_at_taipei": "2026-12-10 03:01",
-      "published_at_taipei_iso": "2026-12-10T03:01:25+08:00",
-      "first_seen_at_utc": "2026-12-09T19:08:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:08",
-      "month": "2026-12",
-      "title": "Fed raises rates: What it means for your credit cards, mortgages, car loans and savings",
-      "url": "https://www.cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
-      "canonical_url": "https://cnbc.com/2026/12/09/fed-december-rate-decision-loans-savings.html",
-      "source": "CNBC",
-      "source_id": "cnbc_top",
-      "category": "聯準會",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261209-dd3fc9bc35",
-        "issue": "2026-12-08-PM",
-        "title": "SEC Proposes Tweaks for Brokers to Custody More Cryptoassets",
-        "published_at_taipei": "2026-12-09 01:52",
-        "url": "https://www.wealthmanagement.com/regulation-compliance/sec-proposes-tweaks-for-brokers-to-custody-more-cryptoassets?.tsrc=rss"
-      },
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：rate hike",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-b357b2eb69",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:00:00Z",
-      "published_at_taipei": "2026-12-10 03:00",
-      "published_at_taipei_iso": "2026-12-10T03:00:00+08:00",
-      "first_seen_at_utc": "2026-12-09T19:08:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:08",
-      "month": "2026-12",
-      "title": "Federal Reserve issues FOMC statement",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-      "canonical_url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
-      "source": "Federal Reserve",
-      "source_id": "fed_press",
-      "category": "聯準會",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "官方央行決策/聲明",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261205-5f634eab22",
-        "issue": "2026-12-04-PM",
-        "title": "Federal Reserve Board announces approval of application by First Bancorp",
-        "published_at_taipei": "2026-12-05 05:30",
-        "url": "https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-0e5be61e9f",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:00:00Z",
-      "published_at_taipei": "2026-12-10 03:00",
-      "published_at_taipei_iso": "2026-12-10T03:00:00+08:00",
-      "first_seen_at_utc": "2026-12-09T19:08:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:08",
-      "month": "2026-12",
-      "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
-      "canonical_url": "https://federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
-      "source": "Federal Reserve",
-      "source_id": "fed_press",
-      "category": "聯準會",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "官方央行決策/聲明",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-a2b4f190fd",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T19:00:00Z",
-      "published_at_taipei": "2026-12-10 03:00",
-      "published_at_taipei_iso": "2026-12-10T03:00:00+08:00",
-      "first_seen_at_utc": "2026-12-09T19:08:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:08",
-      "month": "2026-12",
-      "title": "Bitcoin developers unveil 'Plan B' amid AI, Quantum fears",
-      "url": "https://www.thestreet.com/crypto/markets/bitcoin-developers-unveil-plan-b-amid-ai-quantum-fears?.tsrc=rss",
-      "canonical_url": "https://thestreet.com/crypto/markets/bitcoin-developers-unveil-plan-b-amid-ai-quantum-fears?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261209-aaa7e1ebbe",
-        "issue": "2026-12-08-PM",
-        "title": "Bitcoin Developers Have a Plan B if AI or Quantum Computers Break Its Future Security",
-        "published_at_taipei": "2026-12-09 04:36",
-        "url": "https://decrypt.co/384846/bitcoin-developers-plan-b-quantum-computers-break-future-security"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-7a3cfa46f6",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T18:56:01Z",
-      "published_at_taipei": "2026-12-10 02:56",
-      "published_at_taipei_iso": "2026-12-10T02:56:01+08:00",
-      "first_seen_at_utc": "2026-12-09T19:16:00Z",
-      "first_seen_at_taipei": "2026-12-10 03:16",
-      "month": "2026-12",
-      "title": "Warren Buffett Never Touched His American Express Stock Since 1995—Here’s What $10,000 Invested 25 Years Ago Is Worth Today",
-      "url": "https://247wallst.com/investing/2026/12/09/warren-buffett-never-touched-his-american-express-stock-since-1995-heres-what-10000-invested-25-years-ago-is-worth-today/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/09/warren-buffett-never-touched-his-american-express-stock-since-1995-heres-what-10000-invested-25-years-ago-is-worth-today?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261209-ec5406a0fc",
-        "issue": "2026-12-08-PM",
-        "title": "Warren Buffett Bought Coca-Cola in 1988 and Never Sold—Here’s What $10,000 Invested Over 25 Years Ago Is Worth Today",
-        "published_at_taipei": "2026-12-09 02:17",
-        "url": "https://247wallst.com/investing/2026/12/08/warren-buffett-bought-coca-cola-in-1988-and-never-sold-heres-what-10000-invested-over-25-years-ago-is-worth-today/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-0ebe9aecbb",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T18:55:00Z",
-      "published_at_taipei": "2026-12-10 02:55",
-      "published_at_taipei_iso": "2026-12-10T02:55:00+08:00",
-      "first_seen_at_utc": "2026-12-09T19:08:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:08",
-      "month": "2026-12",
-      "title": "Binance Says 14 AI Stock Perps Topped Its BTC/USDT Volume for the First Time",
-      "url": "https://unchainedcrypto.com/binance-says-14-ai-stock-perps-topped-its-btc-usdt-volume-for-the-first-time/?.tsrc=rss",
-      "canonical_url": "https://unchainedcrypto.com/binance-says-14-ai-stock-perps-topped-its-btc-usdt-volume-for-the-first-time?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "衍生品",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-6ef5c73a39",
-        "issue": "2026-12-04-PM",
-        "title": "Micron’s stock tends to look cheapest right before a bust. Is this time different?",
-        "published_at_taipei": "2026-12-04 20:29",
-        "url": "https://www.marketwatch.com/story/microns-stock-tends-to-look-cheapest-right-before-a-bust-is-this-time-different-7d1e5b85?mod=mw_rss_topstories"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261210-7bbc988788",
-      "issue": "2026-12-09-PM",
-      "published_at_utc": "2026-12-09T18:53:36Z",
-      "published_at_taipei": "2026-12-10 02:53",
-      "published_at_taipei_iso": "2026-12-10T02:53:36+08:00",
-      "first_seen_at_utc": "2026-12-09T19:08:59Z",
-      "first_seen_at_taipei": "2026-12-10 03:08",
-      "month": "2026-12",
-      "title": "Update: US Equity Indexes Decline as Investors Await Fed's Policy Projections, Nvidia's Regulatory Filing on Quarterly Results",
-      "url": "https://finance.yahoo.com/economy/policy/articles/us-equity-indexes-decline-investors-185336391.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/economy/policy/articles/us-equity-indexes-decline-investors-185336391.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "聯準會",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261209-30fe70161c",
-        "issue": "2026-12-08-PM",
-        "title": "Update: US Equity Indexes March Higher as Fed Kicks Off Policy Meeting, Rumors Swirl Nvidia Could Delay Filing Second Time",
-        "published_at_taipei": "2026-12-09 01:43",
-        "url": "https://finance.yahoo.com/economy/policy/articles/us-equity-indexes-march-higher-174345509.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -188488,29 +188402,14 @@
       "month": "2026-12",
       "date": "2026-12-16",
       "half": "PM",
-      "updated_at_taipei": "2026-12-17 02:52",
-      "count": 291,
-      "star3_count": 17,
+      "updated_at_taipei": "2026-12-17 03:07",
+      "count": 299,
+      "star3_count": 19,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-        },
-        {
-          "id": "binance_derivatives",
-          "name": "Binance 永續合約",
-          "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
-        },
-        {
-          "id": "bybit_derivatives",
-          "name": "Bybit 永續合約",
-          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
-        },
-        {
-          "id": "bybit_announcements",
-          "name": "Bybit 公告",
-          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
         }
       ]
     },
