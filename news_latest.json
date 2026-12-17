@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-17-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-17T20:44:28Z",
-  "updated_at_taipei": "2026-12-18 04:44",
-  "last_updated_utc": "2026-12-17T20:44:28Z",
-  "last_updated_taipei": "2026-12-18 04:44",
-  "next_update_hint": "約台北時間 04:47（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-17T20:59:21Z",
+  "updated_at_taipei": "2026-12-18 04:59",
+  "last_updated_utc": "2026-12-17T20:59:21Z",
+  "last_updated_taipei": "2026-12-18 04:59",
+  "next_update_hint": "約台北時間 05:02（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,23 +25,28 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
+      "id": "mempool_space",
+      "name": "mempool.space",
+      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+    },
+    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 22.536,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 10,
+    "total_elapsed_sec": 143.49,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 0,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.159,
+        "elapsed_sec": 0.065,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -50,16 +55,16 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.159,
+        "elapsed_sec": 0.152,
         "raw_count": 30,
-        "items_kept": 8,
+        "items_kept": 7,
         "error": null
       },
       "cnbc_economy": {
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.134,
+        "elapsed_sec": 0.091,
         "raw_count": 30,
         "items_kept": 4,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.107,
+        "elapsed_sec": 0.032,
         "raw_count": 10,
         "items_kept": 3,
         "error": null
@@ -77,16 +82,16 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.329,
+        "elapsed_sec": 0.253,
         "raw_count": 19,
-        "items_kept": 18,
+        "items_kept": 17,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.451,
+        "elapsed_sec": 0.323,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.15,
+        "elapsed_sec": 0.071,
         "raw_count": 30,
         "items_kept": 22,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.092,
+        "elapsed_sec": 0.069,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -113,7 +118,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.117,
+        "elapsed_sec": 0.066,
         "raw_count": 34,
         "items_kept": 19,
         "error": null
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.409,
+        "elapsed_sec": 0.429,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.499,
+        "elapsed_sec": 0.495,
         "raw_count": 20,
         "items_kept": 8,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.404,
+        "elapsed_sec": 0.444,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.743,
+        "elapsed_sec": 0.953,
         "raw_count": 15,
         "items_kept": 5,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.368,
+        "elapsed_sec": 0.34,
         "raw_count": 20,
         "items_kept": 10,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.281,
+        "elapsed_sec": 0.356,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.093,
+        "elapsed_sec": 0.044,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 2.023,
+        "elapsed_sec": 1.692,
         "raw_count": 6,
         "items_kept": 2,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.061,
+        "elapsed_sec": 0.042,
         "raw_count": 1417,
         "items_kept": 1,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.167,
+        "elapsed_sec": 1.687,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.457,
+        "elapsed_sec": 0.279,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 0.987,
+        "elapsed_sec": 1.35,
         "raw_count": 6,
         "items_kept": 2,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.456,
+        "elapsed_sec": 0.282,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -238,17 +243,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "ok",
-        "elapsed_sec": 0.614,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 128.478,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.255,
+        "elapsed_sec": 0.043,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.474,
+        "elapsed_sec": 0.554,
         "raw_count": 40,
         "items_kept": 1,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.361,
+        "elapsed_sec": 0.281,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -275,8 +280,8 @@
   },
   "data_metrics_snapshot": {
     "stablecoins": {
-      "total_usd_b": 282.15,
-      "change_1d_usd_m": -133.2,
+      "total_usd_b": 282.14,
+      "change_1d_usd_m": -142.8,
       "change_1d_pct": -0.05,
       "alert_key": "stablecoins_supply:down"
     },
@@ -313,20 +318,13 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0083,
+        "funding_rate_pct": 0.008,
         "oi_usd_b": 1.45
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.01,
+        "funding_rate_pct": 0.0093,
         "oi_usd_b": 1.14
       }
-    },
-    "mempool": {
-      "fastest_fee_sat_vb": 3,
-      "half_hour_fee_sat_vb": 3,
-      "mempool_vsize_mb": 41.2,
-      "tx_count": 114573,
-      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -185835,214 +185833,6 @@
         "NAS100"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-c95a135ec4",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T20:56:48Z",
-      "published_at_taipei": "2026-12-11 04:56",
-      "published_at_taipei_iso": "2026-12-11T04:56:48+08:00",
-      "first_seen_at_utc": "2026-12-10T21:16:29Z",
-      "first_seen_at_taipei": "2026-12-11 05:16",
-      "month": "2026-12",
-      "title": "Update: US Equity Indexes Plunge as Sticky Core Inflation Backs Fed's Hawkish Pivot for 2027, Nscale Datacenter Buildout Pauses",
-      "url": "https://finance.yahoo.com/economy/policy/articles/us-equity-indexes-plunge-sticky-205648960.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/economy/policy/articles/us-equity-indexes-plunge-sticky-205648960.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "聯準會",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（inflation）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261210-7bbc988788",
-        "issue": "2026-12-09-PM",
-        "title": "Update: US Equity Indexes Decline as Investors Await Fed's Policy Projections, Nvidia's Regulatory Filing on Quarterly Results",
-        "published_at_taipei": "2026-12-10 02:53",
-        "url": "https://finance.yahoo.com/economy/policy/articles/us-equity-indexes-decline-investors-185336391.html?.tsrc=rss"
-      },
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -3,
-      "sentiment_reason": "反轉：通膨／就業升溫（sticky）；命中：hawkish；命中：plunge",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-94c51811c8",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T20:52:35Z",
-      "published_at_taipei": "2026-12-11 04:52",
-      "published_at_taipei_iso": "2026-12-11T04:52:35+08:00",
-      "first_seen_at_utc": "2026-12-10T21:01:19Z",
-      "first_seen_at_taipei": "2026-12-11 05:01",
-      "month": "2026-12",
-      "title": "Ethereum considers consensus overhaul in race against quantum threats",
-      "url": "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "canonical_url": "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats",
-      "source": "Cointelegraph",
-      "source_id": "cointelegraph",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "ETHUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261210-df5a06aecf",
-        "issue": "2026-12-09-PM",
-        "title": "Ethereum Foundation Enters 'War Mode' Against Quantum Threat, Eyes Early 2027 Upgrade",
-        "published_at_taipei": "2026-12-10 04:46",
-        "url": "https://decrypt.co/384923/ethereum-foundation-war-mode-quantum-threat-2027-upgrade"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：upgrade",
-      "sentiment_targets": [
-        "ETHUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-1ecd6338f8",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T20:50:01Z",
-      "published_at_taipei": "2026-12-11 04:50",
-      "published_at_taipei_iso": "2026-12-11T04:50:01+08:00",
-      "first_seen_at_utc": "2026-12-10T21:16:29Z",
-      "first_seen_at_taipei": "2026-12-11 05:16",
-      "month": "2026-12",
-      "title": "Is AGNC Investment Stock a Buy, Sell, or Hold in December 2026?",
-      "url": "https://www.fool.com/investing/2026/12/10/is-agnc-investment-stock-a-buy-sell-or-hold-in-december-2026/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/10/is-agnc-investment-stock-a-buy-sell-or-hold-in-december-2026?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-e58e61b655",
-        "issue": "2026-12-04-AM",
-        "title": "3 Canadian AI Stocks To Own In December 2026",
-        "published_at_taipei": "2026-12-04 18:13",
-        "url": "https://finance.yahoo.com/technology/ai/articles/3-canadian-ai-stocks-own-101305911.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-20e72e9c28",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T20:46:34Z",
-      "published_at_taipei": "2026-12-11 04:46",
-      "published_at_taipei_iso": "2026-12-11T04:46:34+08:00",
-      "first_seen_at_utc": "2026-12-10T21:16:29Z",
-      "first_seen_at_taipei": "2026-12-11 05:16",
-      "month": "2026-12",
-      "title": "Strategy Sinks 8% as Hawkish Fed Erases Bitcoin’s Quantum Rally: Gundlach Says Bitcoin Would “Go to Zero”",
-      "url": "https://www.tikr.com/blog/strategy-sinks-8-as-hawkish-fed-erases-bitcoins-quantum-rally-gundlach-says-bitcoin-would-go-to-zero?ref=yahoofinance&tlnk=yf-261210-qr5chj4x&.tsrc=rss",
-      "canonical_url": "https://tikr.com/blog/strategy-sinks-8-as-hawkish-fed-erases-bitcoins-quantum-rally-gundlach-says-bitcoin-would-go-to-zero?tlnk=yf-261210-qr5chj4x&.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "聯準會",
-      "markets": [
-        "加密貨幣",
-        "總經"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261207-88450c6c89",
-        "issue": "2026-12-06-PM",
-        "title": "Strategy Trades at a 37% Discount to Its Bitcoin. Saylor Says It “Could Do Nothing for Three Years”",
-        "published_at_taipei": "2026-12-07 00:21",
-        "url": "https://www.tikr.com/blog/strategy-trades-at-a-37-discount-to-its-bitcoin-saylor-says-it-could-do-nothing-for-three-years?ref=yahoofinance&tlnk=yf-261206-wcgr4w6g&.tsrc=rss"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：hawkish；命中：rally",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-41f00f8353",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T20:46:33Z",
-      "published_at_taipei": "2026-12-11 04:46",
-      "published_at_taipei_iso": "2026-12-11T04:46:33+08:00",
-      "first_seen_at_utc": "2026-12-10T21:16:29Z",
-      "first_seen_at_taipei": "2026-12-11 05:16",
-      "month": "2026-12",
-      "title": "Riot Platforms Falls 5%, MARA Down 7% as Bitcoin Slips Below $50,000 After Hawkish Fed",
-      "url": "https://www.tikr.com/blog/riot-platforms-falls-5-mara-down-7-as-bitcoin-slips-below-50000-after-hawkish-fed?ref=yahoofinance&tlnk=yf-261210-vqhf9qj6&.tsrc=rss",
-      "canonical_url": "https://tikr.com/blog/riot-platforms-falls-5-mara-down-7-as-bitcoin-slips-below-50000-after-hawkish-fed?tlnk=yf-261210-vqhf9qj6&.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "聯準會",
-      "markets": [
-        "加密貨幣",
-        "總經"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261210-18d9218fcc",
-        "issue": "2026-12-09-PM",
-        "title": "Bitcoin Slips Below $50,000 After Fed Raises Rates by a Quarter Point",
-        "published_at_taipei": "2026-12-10 06:27",
-        "url": "https://www.cryptoprowl.com/releases/bitcoin-slips-below-50000-after-fed-raises-rates-by-a-quarter-point-8319?.tsrc=rss"
-      },
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -2,
-      "sentiment_reason": "命中：rate hike；命中：hawkish",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -186051,7 +185841,7 @@
       "month": "2026-12",
       "date": "2026-12-17",
       "half": "PM",
-      "updated_at_taipei": "2026-12-18 04:44",
+      "updated_at_taipei": "2026-12-18 04:59",
       "count": 338,
       "star3_count": 12,
       "failed_sources": [
@@ -186069,6 +185859,11 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "mempool_space",
+          "name": "mempool.space",
+          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
