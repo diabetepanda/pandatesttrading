@@ -2,17 +2,22 @@
   "version": 1,
   "latest_issue": "2026-12-17-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-17T17:14:08Z",
-  "updated_at_taipei": "2026-12-18 01:14",
-  "last_updated_utc": "2026-12-17T17:14:08Z",
-  "last_updated_taipei": "2026-12-18 01:14",
-  "next_update_hint": "約台北時間 01:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-17T17:29:02Z",
+  "updated_at_taipei": "2026-12-18 01:29",
+  "last_updated_utc": "2026-12-17T17:29:02Z",
+  "last_updated_taipei": "2026-12-18 01:29",
+  "next_update_hint": "約台北時間 01:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "bitbo_btc_etf",
+      "name": "Bitbo BTC 現貨 ETF",
+      "error": "500 Server Error: Internal Server Error for url: https://bitbo.io/treasuries/etf-flows/"
     },
     {
       "id": "binance_derivatives",
@@ -31,17 +36,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 30.073,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 10,
+    "total_elapsed_sec": 18.032,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 1,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.071,
+        "elapsed_sec": 0.066,
         "raw_count": 20,
         "items_kept": 2,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.095,
+        "elapsed_sec": 0.101,
         "raw_count": 30,
         "items_kept": 8,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.047,
+        "elapsed_sec": 0.051,
         "raw_count": 30,
         "items_kept": 4,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.063,
+        "elapsed_sec": 0.053,
         "raw_count": 10,
         "items_kept": 4,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.393,
+        "elapsed_sec": 0.294,
         "raw_count": 18,
         "items_kept": 13,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.324,
+        "elapsed_sec": 0.341,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.094,
+        "elapsed_sec": 0.156,
         "raw_count": 30,
         "items_kept": 21,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.107,
+        "elapsed_sec": 0.109,
         "raw_count": 20,
         "items_kept": 17,
         "error": null
@@ -113,7 +118,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.108,
+        "elapsed_sec": 0.107,
         "raw_count": 36,
         "items_kept": 19,
         "error": null
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.434,
+        "elapsed_sec": 0.367,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.382,
+        "elapsed_sec": 0.407,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.376,
+        "elapsed_sec": 0.363,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.64,
+        "elapsed_sec": 0.774,
         "raw_count": 15,
         "items_kept": 5,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.17,
+        "elapsed_sec": 0.31,
         "raw_count": 20,
         "items_kept": 10,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.452,
+        "elapsed_sec": 0.413,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.059,
+        "elapsed_sec": 0.062,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 8.455,
+        "elapsed_sec": 1.148,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.055,
+        "elapsed_sec": 0.051,
         "raw_count": 1414,
         "items_kept": 1,
         "error": null
@@ -202,17 +207,17 @@
       "bitbo_btc_etf": {
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
-        "status": "ok",
-        "elapsed_sec": 1.714,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 1.068,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "500 Server Error: Internal Server Error for url: https://bitbo.io/treasuries/etf-flows/"
       },
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.342,
+        "elapsed_sec": 0.315,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.09,
+        "elapsed_sec": 1.046,
         "raw_count": 6,
         "items_kept": 2,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.339,
+        "elapsed_sec": 0.329,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -239,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.553,
+        "elapsed_sec": 0.578,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.103,
+        "elapsed_sec": 0.087,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.453,
+        "elapsed_sec": 0.493,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.304,
+        "elapsed_sec": 0.321,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -282,16 +287,16 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 31.85,
-        "change_1d_pct": 4.41
+        "tvl_b": 31.82,
+        "change_1d_pct": 4.31
       },
       "Solana": {
         "tvl_b": 3.99,
-        "change_1d_pct": 3.36
+        "change_1d_pct": 3.38
       },
       "Tron": {
         "tvl_b": 3.91,
-        "change_1d_pct": 1.88
+        "change_1d_pct": 1.89
       },
       "Base": {
         "tvl_b": 3.82,
@@ -303,29 +308,24 @@
       },
       "Hyperliquid L1": {
         "tvl_b": 2.28,
-        "change_1d_pct": 3.1
+        "change_1d_pct": 2.96
       }
-    },
-    "btc_spot_etf": {
-      "date": "Dec 16, 2026",
-      "net_flow_usd_m": 1.0,
-      "alert_key": "btc_spot_etf:inflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0056,
-        "oi_usd_b": 1.44
+        "funding_rate_pct": 0.0055,
+        "oi_usd_b": 1.45
       },
       "ETHUSDT": {
         "funding_rate_pct": 0.01,
-        "oi_usd_b": 1.12
+        "oi_usd_b": 1.13
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 2,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 38.6,
-      "tx_count": 111647,
+      "fastest_fee_sat_vb": 3,
+      "half_hour_fee_sat_vb": 3,
+      "mempool_vsize_mb": 39.7,
+      "tx_count": 114751,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -7523,6 +7523,46 @@
       "sentiment_reason": "命中：大漲；命中：反彈",
       "sentiment_targets": [
         "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-a570264863",
+      "issue": "2026-12-17-PM",
+      "published_at_utc": "2026-12-16T01:30:10Z",
+      "published_at_taipei": "2026-12-16 09:30",
+      "published_at_taipei_iso": "2026-12-16T09:30:10+08:00",
+      "first_seen_at_utc": "2026-12-17T17:29:02Z",
+      "first_seen_at_taipei": "2026-12-18 01:29",
+      "month": "2026-12",
+      "title": "[上幣] Binance Will Add 3 bStocks Tokenized Securities as Collateral Assets - 2026-12-16",
+      "url": "https://www.binance.com/en/support/announcement/026dbe76b4b54807b7b0d24f280fefa9",
+      "canonical_url": "https://binance.com/en/support/announcement/026dbe76b4b54807b7b0d24f280fefa9",
+      "source": "Binance 公告",
+      "source_id": "binance_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（上幣）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261215-55eda663a2",
+        "issue": "2026-12-15-AM",
+        "title": "[上幣] Binance Futures Will Launch Multiple USDⓈ-Margined TradFi Perpetual Contract (2026-12-18)",
+        "published_at_taipei": "2026-12-15 16:15",
+        "url": "https://www.binance.com/en/support/announcement/fb1d142e0ac148b29bfde744e5f50928"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -65515,6 +65555,46 @@
         "NAS100",
         "TWII",
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261216-a570264863",
+      "issue": "2026-12-17-PM",
+      "published_at_utc": "2026-12-16T01:30:10Z",
+      "published_at_taipei": "2026-12-16 09:30",
+      "published_at_taipei_iso": "2026-12-16T09:30:10+08:00",
+      "first_seen_at_utc": "2026-12-17T17:29:02Z",
+      "first_seen_at_taipei": "2026-12-18 01:29",
+      "month": "2026-12",
+      "title": "[上幣] Binance Will Add 3 bStocks Tokenized Securities as Collateral Assets - 2026-12-16",
+      "url": "https://www.binance.com/en/support/announcement/026dbe76b4b54807b7b0d24f280fefa9",
+      "canonical_url": "https://binance.com/en/support/announcement/026dbe76b4b54807b7b0d24f280fefa9",
+      "source": "Binance 公告",
+      "source_id": "binance_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（上幣）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261215-55eda663a2",
+        "issue": "2026-12-15-AM",
+        "title": "[上幣] Binance Futures Will Launch Multiple USDⓈ-Margined TradFi Perpetual Contract (2026-12-18)",
+        "published_at_taipei": "2026-12-15 16:15",
+        "url": "https://www.binance.com/en/support/announcement/fb1d142e0ac148b29bfde744e5f50928"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -182265,375 +182345,6 @@
         "NAS100"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-5552348f59",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T17:29:00Z",
-      "published_at_taipei": "2026-12-11 01:29",
-      "published_at_taipei_iso": "2026-12-11T01:29:00+08:00",
-      "first_seen_at_utc": "2026-12-10T18:00:29Z",
-      "first_seen_at_taipei": "2026-12-11 02:00",
-      "month": "2026-12",
-      "title": "Ripple veteran denies being Satoshi but his response raises eyebrows",
-      "url": "https://www.thestreet.com/crypto/markets/ripple-veteran-denies-being-satoshi-but-his-response-raises-eyebrows?.tsrc=rss",
-      "canonical_url": "https://thestreet.com/crypto/markets/ripple-veteran-denies-being-satoshi-but-his-response-raises-eyebrows?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT",
-        "XRPUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT",
-        "XRPUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-5b2ecff874",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T17:29:00Z",
-      "published_at_taipei": "2026-12-11 01:29",
-      "published_at_taipei_iso": "2026-12-11T01:29:00+08:00",
-      "first_seen_at_utc": "2026-12-10T18:15:48Z",
-      "first_seen_at_taipei": "2026-12-11 02:15",
-      "month": "2026-12",
-      "title": "Bitcoin Tumbles Below $50,000 as the Fed Squashes the Crypto Rally",
-      "url": "https://finance.yahoo.com/m/49ab5371-b66e-3133-a6b9-f0e3c1f3f8b8/bitcoin-tumbles-below-%2450%2C000.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/m/49ab5371-b66e-3133-a6b9-f0e3c1f3f8b8/bitcoin-tumbles-below-%2450%2C000.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "聯準會",
-      "markets": [
-        "加密貨幣",
-        "總經"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-69049e8b59",
-        "issue": "2026-12-04-PM",
-        "title": "Bitcoin falls to $50,000 as quantum fears and AI selloff hit crypto",
-        "published_at_taipei": "2026-12-04 20:36",
-        "url": "https://www.proactiveinvestors.com/companies/news/1102986/bitcoin-falls-to-50-000-as-quantum-fears-and-ai-selloff-hit-crypto-1102986.html?.tsrc=rss"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：rally",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-00ac0f36bf",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T17:28:15Z",
-      "published_at_taipei": "2026-12-11 01:28",
-      "published_at_taipei_iso": "2026-12-11T01:28:15+08:00",
-      "first_seen_at_utc": "2026-12-10T18:00:29Z",
-      "first_seen_at_taipei": "2026-12-11 02:00",
-      "month": "2026-12",
-      "title": "Dow plummets 1,100 points after inflation report as interest rate, AI fears mount",
-      "url": "https://nypost.com/2026/12/10/business/dow-plummets-1100-points-after-inflation-report-as-interest-rate-ai-fears-mount/?.tsrc=rss",
-      "canonical_url": "https://nypost.com/2026/12/10/business/dow-plummets-1100-points-after-inflation-report-as-interest-rate-ai-fears-mount?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "總經",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（inflation）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261210-6c0fc75903",
-        "issue": "2026-12-09-PM",
-        "title": "US Equity Markets Mixed After Federal Reserve Raises Interest Rates",
-        "published_at_taipei": "2026-12-10 05:35",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-markets-mixed-federal-213541390.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-305a97d43d",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T17:28:01Z",
-      "published_at_taipei": "2026-12-11 01:28",
-      "published_at_taipei_iso": "2026-12-11T01:28:01+08:00",
-      "first_seen_at_utc": "2026-12-10T17:30:12Z",
-      "first_seen_at_taipei": "2026-12-11 01:30",
-      "month": "2026-12",
-      "title": "Maxine Waters retakes House Financial Services lead as Democrats eye crypto scrutiny: reports",
-      "url": "https://www.theblock.co/news/regulation/2026-12-10-maxine-waters-retakes-house-financial-services-lead-democrats-eye-crypto-scrutiny-reports-454256",
-      "canonical_url": "https://theblock.co/news/regulation/2026-12-10-maxine-waters-retakes-house-financial-services-lead-democrats-eye-crypto-scrutiny-reports-454256",
-      "source": "The Block",
-      "source_id": "theblock",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261206-ed49abb449",
-        "issue": "2026-12-06-PM",
-        "title": "Bitcoin Steadies After Reassurances Over AI Encryption Threats",
-        "published_at_taipei": "2026-12-06 22:24",
-        "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-steadies-reassurances-over-ai-142408975.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-e8cf421203",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T17:17:27Z",
-      "published_at_taipei": "2026-12-11 01:17",
-      "published_at_taipei_iso": "2026-12-11T01:17:27+08:00",
-      "first_seen_at_utc": "2026-12-10T17:30:12Z",
-      "first_seen_at_taipei": "2026-12-11 01:30",
-      "month": "2026-12",
-      "title": "$10,000 in Apple Stock vs. $10,000 in Alphabet: Which Could Be Worth More by 2030?",
-      "url": "https://247wallst.com/investing/2026/12/10/10000-in-apple-stock-vs-10000-in-alphabet-which-could-be-worth-more-by-2030/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/10/10000-in-apple-stock-vs-10000-in-alphabet-which-could-be-worth-more-by-2030?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL",
-        "AAPL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-d90797a03f",
-        "issue": "2026-12-03-PM",
-        "title": "Nvidia at $145 or Alphabet at $285: Which AI Stock Could Turn $1,000 Into More Money by 2036?",
-        "published_at_taipei": "2026-12-04 02:24",
-        "url": "https://www.fool.com/investing/2026/12/03/nvidia-at-usd145-or-alphabet-at-usd285-which-ai-stock-could-turn-usd1-000-into-more-money-by-2036/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "GOOGL",
-        "AAPL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-dbaea7d37c",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T17:17:07Z",
-      "published_at_taipei": "2026-12-11 01:17",
-      "published_at_taipei_iso": "2026-12-11T01:17:07+08:00",
-      "first_seen_at_utc": "2026-12-10T17:30:12Z",
-      "first_seen_at_taipei": "2026-12-11 01:30",
-      "month": "2026-12",
-      "title": "Tesla buys 1,345 acres in Fort Bend County for proposed solar factory",
-      "url": "https://finance.yahoo.com/real-estate/articles/tesla-buys-1-345-acres-171707578.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/real-estate/articles/tesla-buys-1-345-acres-171707578.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA",
-        "GOOGL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261204-503c0ea3a6",
-        "issue": "2026-12-04-PM",
-        "title": "Tesla At $425 Prices In Four Centuries Of Profit",
-        "published_at_taipei": "2026-12-04 19:43",
-        "url": "https://www.trefis.com/stock/tsla/articles/631307/tesla-at-425-prices-in-four-centuries-of-profit/2026-12-04?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA",
-        "GOOGL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-8885ecf05e",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T17:16:13Z",
-      "published_at_taipei": "2026-12-11 01:16",
-      "published_at_taipei_iso": "2026-12-11T01:16:13+08:00",
-      "first_seen_at_utc": "2026-12-10T17:30:12Z",
-      "first_seen_at_taipei": "2026-12-11 01:30",
-      "month": "2026-12",
-      "title": "Cummins shares slip as Morgan Stanley flags power generation demand risks",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/cummins-shares-slip-morgan-stanley-171613501.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/cummins-shares-slip-morgan-stanley-171613501.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-297c7c44b4",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T17:15:39Z",
-      "published_at_taipei": "2026-12-11 01:15",
-      "published_at_taipei_iso": "2026-12-11T01:15:39+08:00",
-      "first_seen_at_utc": "2026-12-10T18:00:29Z",
-      "first_seen_at_taipei": "2026-12-11 02:00",
-      "month": "2026-12",
-      "title": "Musk: “They’re Running Out of Math Puzzles That AI Can’t Solve.” Good News for SpaceX’s Grok",
-      "url": "https://www.tikr.com/blog/musk-theyre-running-out-of-math-puzzles-that-ai-cant-solve-good-news-for-spacexs-grok?ref=yahoofinance&tlnk=yf-261210-xvghj7mh&.tsrc=rss",
-      "canonical_url": "https://tikr.com/blog/musk-theyre-running-out-of-math-puzzles-that-ai-cant-solve-good-news-for-spacexs-grok?tlnk=yf-261210-xvghj7mh&.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261209-f4053ecd1b",
-        "issue": "2026-12-09-PM",
-        "title": "The SpaceX-Tesla Merger Is Off. Is That Good or Bad News for Tesla Investors?",
-        "published_at_taipei": "2026-12-09 22:04",
-        "url": "https://www.fool.com/investing/2026/12/09/the-spacex-tesla-merger-is-off-is-that-good-or-bad-news-for-tesla-investors/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "GOOGL",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261211-6d15fdc82a",
-      "issue": "2026-12-10-PM",
-      "published_at_utc": "2026-12-10T17:15:02Z",
-      "published_at_taipei": "2026-12-11 01:15",
-      "published_at_taipei_iso": "2026-12-11T01:15:02+08:00",
-      "first_seen_at_utc": "2026-12-10T17:15:12Z",
-      "first_seen_at_taipei": "2026-12-11 01:15",
-      "month": "2026-12",
-      "title": "Bitcoin Core developer may sell bitcoin held since 2011 unless security migration advances by March",
-      "url": "https://www.theblock.co/news/ecosystems/2026-12-10-bitcoin-core-developer-may-sell-bitcoin-held-since-2011-unless-security-migration-advances-by-march-454244",
-      "canonical_url": "https://theblock.co/news/ecosystems/2026-12-10-bitcoin-core-developer-may-sell-bitcoin-held-since-2011-unless-security-migration-advances-by-march-454244",
-      "source": "The Block",
-      "source_id": "theblock",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261210-4453bbc6ee",
-        "issue": "2026-12-09-PM",
-        "title": "How bitcoin developers are upgrading their quantum-security plans",
-        "published_at_taipei": "2026-12-10 01:57",
-        "url": "https://finance.yahoo.com/video/how-bitcoin-developers-are-upgrading-their-quantum-security-plans-175707674.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -182642,14 +182353,19 @@
       "month": "2026-12",
       "date": "2026-12-17",
       "half": "PM",
-      "updated_at_taipei": "2026-12-18 01:14",
-      "count": 245,
+      "updated_at_taipei": "2026-12-18 01:29",
+      "count": 246,
       "star3_count": 9,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "bitbo_btc_etf",
+          "name": "Bitbo BTC 現貨 ETF",
+          "error": "500 Server Error: Internal Server Error for url: https://bitbo.io/treasuries/etf-flows/"
         },
         {
           "id": "binance_derivatives",
