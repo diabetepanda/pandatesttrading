@@ -1,0 +1,424 @@
+"""Comprehensive unit tests & accounting identity (<1e-6) checks for Signal Desk V2."""
+
+from __future__ import annotations
+
+import json
+import math
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pytest
+
+from src.v2.archive_settle_v1 import archive_and_settle_v1
+from src.v2.dca_pk import (
+    TW_BUY_FEE_RATE,
+    compute_xirr,
+    create_initial_pk_state,
+    step_pk_board,
+    verify_pk_accounting,
+)
+from src.v2.engine1_weekly_ls import (
+    FEE_RATE,
+    SLIP_RATE,
+    STOP_EXTRA_SLIP,
+    calc_capped_inv_vol_weights,
+    compute_vol_target_leverage,
+    create_initial_engine1_state,
+    select_engine1_targets,
+    should_rebalance_engine1,
+    step_engine1,
+    verify_engine1_accounting,
+)
+from src.v2.engine2_spot_carry import (
+    calc_carry_cap,
+    create_initial_engine2_state,
+    step_engine2,
+    verify_engine2_accounting,
+)
+from src.v2.market_data import (
+    DAY_MS,
+    FOUR_H_MS,
+    FundingSeries,
+    KlineSeries4h,
+    SymbolMarketBundle,
+    resolve_spot_symbol,
+)
+from src.v2.runner import run_v2_cycle
+from src.v2.state_io import verify_all_v2_accounting
+
+
+def _make_synthetic_klines(
+    sym: str,
+    end_bar_ts: int,
+    n_bars: int = 380,
+    start_px: float = 100.0,
+    drift_per_bar: float = 0.0002,
+    vol_amp: float = 0.005,
+    price_mult: float = 1.0,
+) -> KlineSeries4h:
+    ts = [end_bar_ts - (n_bars - 1 - i) * FOUR_H_MS for i in range(n_bars)]
+    closes = []
+    px = start_px
+    for i in range(n_bars):
+        wave = vol_amp * math.sin(i * 0.37 + (hash(sym) % 13))
+        px = max(0.0001, px * (1.0 + drift_per_bar + wave))
+        closes.append(px)
+    o = [closes[max(0, i - 1)] for i in range(n_bars)]
+    h = [max(o[i], closes[i]) * 1.004 for i in range(n_bars)]
+    l = [min(o[i], closes[i]) * 0.996 for i in range(n_bars)]
+    return KlineSeries4h(sym, ts, o, h, l, closes, price_mult=price_mult)
+
+
+def _make_regular_funding(end_ms: int, rate: float = 0.0001, n_events: int = 30, interval_h: int = 8) -> FundingSeries:
+    step_ms = interval_h * 3600 * 1000
+    base = (end_ms // step_ms) * step_ms
+    times = [base - (n_events - 1 - i) * step_ms for i in range(n_events)]
+    rates = [rate] * n_events
+    return FundingSeries(times, rates)
+
+
+def _make_snapshot(now: datetime, n_coins: int = 24, spot_uptrend_count: int = 4, high_carry_syms: set[str] | None = None) -> dict[str, Any]:
+    now_ms = int(now.timestamp() * 1000)
+    latest_bar = ((now_ms // FOUR_H_MS) - 1) * FOUR_H_MS
+    high_carry_syms = high_carry_syms or set()
+
+    syms = ["BTCUSDT", "ETHUSDT"] + [f"COIN{i:02d}USDT" for i in range(1, n_coins - 1)]
+    bundles: dict[str, SymbolMarketBundle] = {}
+    for idx, sym in enumerate(syms):
+        # First `spot_uptrend_count` coins trending up, remaining trending down
+        if idx < spot_uptrend_count:
+            drift = 0.0012 - idx * 0.00003
+        elif spot_uptrend_count == 0:
+            drift = -0.0012 - idx * 0.00005
+        elif idx < n_coins // 2:
+            drift = 0.0004 - idx * 0.00002
+        else:
+            drift = -0.0008 - (idx - n_coins // 2) * 0.00008
+
+        perp_ks = _make_synthetic_klines(sym, latest_bar, n_bars=380, start_px=100.0 + idx * 5.0, drift_per_bar=drift)
+        spot_ks = _make_synthetic_klines(sym, latest_bar, n_bars=380, start_px=99.9 + idx * 5.0, drift_per_bar=drift)
+        fr = 0.00025 if sym in high_carry_syms else 0.00008
+        fund = _make_regular_funding(now_ms, rate=fr, n_events=30, interval_h=8)
+
+        bundles[sym] = SymbolMarketBundle(
+            symbol=sym,
+            quote_volume_24h=1_000_000_000.0 - idx * 10_000_000.0,
+            onboard_ts_ms=now_ms - 365 * DAY_MS,
+            perp_klines=perp_ks,
+            perp_price=float(perp_ks.c[-1]),
+            funding=fund,
+            spot_symbol=sym,
+            price_mult=1.0,
+            spot_klines=spot_ks,
+            spot_price_raw=float(spot_ks.c[-1]),
+            source="binance",
+        )
+
+    return {
+        "now_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "now_ms": now_ms,
+        "latest_closed_bar_ts": latest_bar,
+        "ranked_perp_symbols": syms,
+        "pool_top40": syms,
+        "bundles": bundles,
+    }
+
+
+def test_engine1_filters_weighting_rebalance_and_short_only_35pct_sl() -> None:
+    # Monday 2026-12-21 04:05 UTC -> rebalance allowed
+    t0 = datetime(2026, 12, 21, 4, 5, 0, tzinfo=timezone.utc)
+    snap = _make_snapshot(t0, n_coins=24)
+
+    # Inject 1h squeeze coin (must be excluded from both legs)
+    sq_sym = "COIN01USDT"
+    snap["bundles"][sq_sym].funding = _make_regular_funding(snap["now_ms"], rate=0.0002, n_events=24, interval_h=1)
+    # Inject extreme funding >= 0.5% coin (must be excluded)
+    ext_sym = "COIN02USDT"
+    snap["bundles"][ext_sym].funding = _make_regular_funding(snap["now_ms"], rate=0.006, n_events=24, interval_h=8)
+    # Inject negative funding < -0.03% on weakest coin (must be excluded from SHORT leg)
+    neg_short_sym = "COIN21USDT"
+    snap["bundles"][neg_short_sym].funding = _make_regular_funding(snap["now_ms"], rate=-0.0005, n_events=24, interval_h=8)
+
+    lw, sw, meta = select_engine1_targets(snap["latest_closed_bar_ts"], snap["pool_top40"], snap["bundles"])
+    assert sq_sym not in lw and sq_sym not in sw
+    assert ext_sym not in lw and ext_sym not in sw
+    assert neg_short_sym not in sw
+    assert len(lw) == 8 and len(sw) == 8
+    assert abs(sum(lw.values()) - 1.0) < 1e-9
+    assert abs(sum(sw.values()) - 1.0) < 1e-9
+    # Single-coin cap <= 30% of leg (= 15% of total gross)
+    assert max(lw.values()) <= 0.30 + 1e-9
+    assert max(sw.values()) <= 0.30 + 1e-9
+
+    # Run initial rebalance
+    st = create_initial_engine1_state(51200.0, t0.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    res = step_engine1(st, snap, now_utc=t0, force_initial_rebalance=True)
+    assert res["did_rebalance"] is True
+    assert abs(res["accounting_error_usd"]) < 1e-6
+    # Long notional == Short notional (equal dollar legs)
+    assert abs(res["long_notional_usd"] - res["short_notional_usd"]) < 1e-6
+
+    # Mid-week (Wednesday): must NOT open new positions
+    t_wed = datetime(2026, 12, 23, 8, 5, 0, tzinfo=timezone.utc)
+    assert should_rebalance_engine1(st, t_wed, force_initial=False) is False
+
+    # Trigger SHORT -35% hard stop-loss on one short, and -45% drop on one long (LONG must NOT stop out!)
+    short_sym = next(s for s, p in st["positions"].items() if p["side"] == "SHORT")
+    long_sym = next(s for s, p in st["positions"].items() if p["side"] == "LONG")
+    short_entry = st["positions"][short_sym]["entry_px"]
+    long_entry = st["positions"][long_sym]["entry_px"]
+
+    snap_wed = _make_snapshot(t_wed, n_coins=24)
+    # Copy prices so only test coins move sharply
+    for s, pos in st["positions"].items():
+        if s in snap_wed["bundles"]:
+            snap_wed["bundles"][s].perp_price = pos["last_mark"]
+    snap_wed["bundles"][short_sym].perp_price = short_entry * 1.40  # breaches +35% short SL
+    snap_wed["bundles"][long_sym].perp_price = long_entry * 0.55    # -45% on long -> NO hard SL!
+
+    res_wed = step_engine1(st, snap_wed, now_utc=t_wed, force_initial_rebalance=False)
+    assert res_wed["did_rebalance"] is False
+    assert short_sym not in st["positions"]          # Short stopped out at -35%
+    assert long_sym in st["positions"]               # Long has NO hard stop-loss
+    assert len(st["stop_events"]) == 1
+    ev = st["stop_events"][0]
+    assert ev["symbol"] == short_sym
+    # Verify stop-loss cost includes extra 50 bps slip (total 59.5 bps one-way)
+    expected_slip = ev["turnover_usd"] * (SLIP_RATE + STOP_EXTRA_SLIP)
+    expected_fee = ev["turnover_usd"] * FEE_RATE
+    assert abs(ev["slip_usd"] - expected_slip) < 1e-6
+    assert abs(ev["fee_usd"] - expected_fee) < 1e-6
+    assert abs(verify_engine1_accounting(st)) < 1e-6
+
+
+def test_engine1_vol_target_scaling_clamped_03_to_15() -> None:
+    # < 28 days warmup -> 1.0x
+    short_hist = [{"date": f"2026-12-{i:02d}", "ret": 0.01} for i in range(1, 15)]
+    lev, vol = compute_vol_target_leverage(short_hist, before_date="2026-12-20")
+    assert lev == 1.0 and vol is None
+
+    # Very high vol -> clamped to 0.3x
+    high_vol = [{"date": f"2026-11-{i:02d}", "ret": 0.08 if i % 2 == 0 else -0.08} for i in range(1, 30)]
+    lev_hi, _ = compute_vol_target_leverage(high_vol, before_date="2026-12-05")
+    assert abs(lev_hi - 0.30) < 1e-9
+
+    # Very low vol -> clamped to 1.5x
+    low_vol = [{"date": f"2026-11-{i:02d}", "ret": 0.001 if i % 2 == 0 else -0.001} for i in range(1, 30)]
+    lev_lo, _ = compute_vol_target_leverage(low_vol, before_date="2026-12-05")
+    assert abs(lev_lo - 1.50) < 1e-9
+
+
+def test_engine2_spot_priority_carry_scaledown_and_180d_cb() -> None:
+    t0 = datetime(2026, 12, 19, 4, 5, 0, tzinfo=timezone.utc)
+    # Day 1: 0 coins above MA50 -> idle cash flows into veteran Carry (up to 80% / 5 slots)
+    snap0 = _make_snapshot(t0, n_coins=16, spot_uptrend_count=0, high_carry_syms={"BTCUSDT", "ETHUSDT", "COIN01USDT", "COIN02USDT"})
+    # Make COIN02USDT only 60 days old -> must be rejected by 180d veteran whitelist!
+    snap0["bundles"]["COIN02USDT"].onboard_ts_ms = snap0["now_ms"] - 60 * DAY_MS
+
+    st2 = create_initial_engine2_state(51200.0, t0.strftime("%Y-%m-%dT%H:%M:%SZ"))
+    res0 = step_engine2(st2, snap0, now_utc=t0, force_initial=True)
+    assert len(st2["spot_positions"]) == 0
+    assert "COIN02USDT" not in st2["carry_positions"]  # < 180 days excluded!
+    assert set(st2["carry_positions"].keys()) == {"BTCUSDT", "ETHUSDT", "COIN01USDT"}
+    assert res0["total_utilization_pct"] <= 100.0
+    assert abs(res0["accounting_error_usd"]) < 1e-6
+
+    # Day 2 04:05 UTC: 10 coins surge above MA50 -> Spot demands ~100% equity!
+    # Engine 2 MUST release Carry positions FIRST so total utilization NEVER exceeds 100%!
+    t1 = datetime(2026, 12, 20, 4, 5, 0, tzinfo=timezone.utc)
+    snap1 = _make_snapshot(t1, n_coins=16, spot_uptrend_count=10, high_carry_syms={"BTCUSDT", "ETHUSDT", "COIN01USDT"})
+    res1 = step_engine2(st2, snap1, now_utc=t1, force_initial=False)
+    assert len(st2["spot_positions"]) >= 5
+    # With ~100% spot demand, carry cap is 0 -> Carry MUST be scaled down / closed completely
+    assert len(st2["carry_positions"]) == 0
+    assert res1["total_utilization_pct"] <= 100.0001
+    assert abs(verify_engine2_accounting(st2)) < 1e-6
+
+    # Verify 4h Circuit Breaker on negative funding rate
+    t2 = datetime(2026, 12, 21, 4, 5, 0, tzinfo=timezone.utc)
+    snap2 = _make_snapshot(t2, n_coins=16, spot_uptrend_count=0, high_carry_syms={"BTCUSDT"})
+    step_engine2(st2, snap2, now_utc=t2, force_initial=False)
+    assert "BTCUSDT" in st2["carry_positions"]
+
+    t3 = datetime(2026, 12, 21, 8, 5, 0, tzinfo=timezone.utc)
+    snap3 = _make_snapshot(t3, n_coins=16, spot_uptrend_count=0, high_carry_syms=set())
+    snap3["bundles"]["BTCUSDT"].funding = _make_regular_funding(snap3["now_ms"], rate=-0.0002, n_events=10, interval_h=8)
+    step_engine2(st2, snap3, now_utc=t3, force_initial=False)
+    assert "BTCUSDT" not in st2["carry_positions"]
+    assert any(ev["action"] == "CARRY_CLOSE_CB_NEG_FUND" for ev in st2["cb_events"])
+    assert abs(verify_engine2_accounting(st2)) < 1e-6
+
+
+def test_pk_twd_strict_accounting_xirr_mdd_and_jan_rebalance() -> None:
+    pk = create_initial_pk_state("2026-12-19")
+    quotes_m1 = {
+        "0050.TW": [{"date": "2026-12-18", "close": 200.0, "dividend": 0.0}],
+        "00631L.TW": [{"date": "2026-12-18", "close": 250.0, "dividend": 0.0}],
+        "TWD=X": [{"date": "2026-12-19", "close": 32.5, "dividend": 0.0}],
+    }
+    res1 = step_pk_board(pk, engine1_nav=1.0, engine2_nav=1.0, pk_quotes=quotes_m1, now_utc=datetime(2026, 12, 19, 8, 0, tzinfo=timezone.utc))
+    assert res1["did_contribute"] is True
+    for cid, rec in pk["contestants"].items():
+        assert abs(rec["cumulative_invested_twd"] - 10000.0) < 1e-9
+    # Pure 0050 fee exactly 8.55 bps
+    p3 = pk["contestants"]["p3_0050"]
+    expected_mv3 = 10000.0 / (1.0 + TW_BUY_FEE_RATE)
+    assert abs(p3["market_value_twd"] - expected_mv3) < 1e-6
+    assert abs(p3["net_pnl_twd"] - (expected_mv3 - 10000.0)) < 1e-6
+
+    # Month 2: January 2027 first trading day (2027-01-04) — 00631L doubles to 500, 0050 stays 200
+    # Must contribute another NT$10,000 AND trigger annual 70/30 rebalance on p4_7030!
+    # Also verify new deposit does NOT fake profit or distort TWR MDD!
+    quotes_m2 = {
+        "0050.TW": [
+            {"date": "2026-12-18", "close": 200.0, "dividend": 0.0},
+            {"date": "2027-01-04", "close": 200.0, "dividend": 0.0},
+        ],
+        "00631L.TW": [
+            {"date": "2026-12-18", "close": 250.0, "dividend": 0.0},
+            {"date": "2027-01-04", "close": 500.0, "dividend": 0.0},
+        ],
+        "TWD=X": [
+            {"date": "2026-12-19", "close": 32.5, "dividend": 0.0},
+            {"date": "2027-01-04", "close": 32.5, "dividend": 0.0},
+        ],
+    }
+    res2 = step_pk_board(pk, engine1_nav=1.0, engine2_nav=1.0, pk_quotes=quotes_m2, now_utc=datetime(2027, 1, 4, 4, 5, tzinfo=timezone.utc))
+    assert res2["did_contribute"] is True
+    assert res2["months_count"] == 2
+    # Contestant 1 had flat NAV (1.0) & flat FX (32.5) -> net PnL MUST be exactly 0.0 despite +NT$10,000 deposit!
+    p1 = pk["contestants"]["p1_weekly_ls"]
+    assert abs(p1["cumulative_invested_twd"] - 20000.0) < 1e-9
+    assert abs(p1["market_value_twd"] - 20000.0) < 1e-6
+    assert abs(p1["net_pnl_twd"]) < 1e-6
+    assert abs(p1["twr_nav"] - 1.0) < 1e-9
+
+    # Contestant 4 MUST have rebalanced in Jan 2027 back to exactly 70.00% 0050 / 30.00% 00631L
+    p4 = pk["contestants"]["p4_7030"]
+    assert 2027 in p4["rebalanced_years"]
+    assert len(p4["rebalance_events"]) == 1
+    v_50 = p4["shares_0050"] * 200.0
+    v_631 = p4["shares_00631L"] * 500.0
+    assert abs((v_50 / (v_50 + v_631)) - 0.70) < 1e-4
+
+    # XIRR check on known exact 10% annualized cashflow
+    xirr_val = compute_xirr([("2026-01-01", -10000.0)], "2027-01-01", 11000.0, min_days=7)
+    assert xirr_val is not None and abs(xirr_val - 0.10) < 1e-4
+
+    verify_pk_accounting(pk)
+
+
+def test_v1_archive_settle_and_full_v2_bootstrap_continuity(tmp_path: Path) -> None:
+    # Build minimal realistic V1 data directory with 1 active trade + Day-1 equity snapshot
+    from src.config_loader import load_config
+    from src.engine.simulator import SimulationEngine, TradeRecord
+    from src.signals.models import LifecycleState
+
+    cfg = load_config()
+    eng = SimulationEngine(cfg, out_dir=tmp_path)
+    eng.ledger.strategy_realized_pnl["L1"] = 2000.0  # Realized profit from prior closed trades
+    tr = TradeRecord(
+        signal_id="SIG-20261201-0001",
+        strategy="L1",
+        symbol="BTCUSDT",
+        market="crypto",
+        correlation_group="crypto_major",
+        direction="long",
+        state=LifecycleState.ACTIVE,
+        entry_price=50000.0,
+        initial_stop_loss=45000.0,
+        current_stop_loss=45000.0,
+        r_plan_usd=200.0,
+        planned_notional_usd=5000.0,
+        subaccount_capital_usd=20000.0,
+        assumed_spread_bps=2.0,
+        fee_rate=0.0005,
+        slippage_bps=1.0,
+        overnight_cost_daily_bps=0.0,
+        avg_entry_price=50000.0,
+        remaining_qty=0.1,
+        initial_filled_qty=0.1,
+        entered_at_utc="2026-12-01T00:00:00Z",
+        published_at_utc="2026-12-01T00:00:00Z",
+    )
+    eng.ledger.trades[tr.signal_id] = tr
+    eng.latest_marks["BTCUSDT"] = 55000.0
+    eng.save_state("2026-12-19T07:00:00Z")
+
+    # Add Day-1 snapshot
+    eq_snap_dir = tmp_path / "equity_snapshots"
+    (eq_snap_dir / "2026-11.jsonl").write_text(
+        json.dumps({"ts_utc": "2026-11-16T06:40:07Z", "total_equity_usd": 100000.0, "short_term_equity_usd": 20000.0, "long_term_equity_usd": 80000.0}) + "\n",
+        encoding="utf-8",
+    )
+
+    now = datetime(2026, 12, 19, 8, 5, 0, tzinfo=timezone.utc)
+    snap = _make_snapshot(now, n_coins=24, spot_uptrend_count=3, high_carry_syms={"BTCUSDT"})
+    pk_quotes = {
+        "0050.TW": [{"date": "2026-12-18", "close": 195.0, "dividend": 0.0}],
+        "00631L.TW": [{"date": "2026-12-18", "close": 240.0, "dividend": 0.0}],
+        "TWD=X": [{"date": "2026-12-19", "close": 33.0, "dividend": 0.0}],
+    }
+
+    res = run_v2_cycle(
+        out_dir=tmp_path,
+        now_utc=now,
+        force_initial=True,
+        snapshot_override=snap,
+        pk_quotes_override=pk_quotes,
+        settlement_price_overrides={"BTCUSDT": 55000.0},
+    )
+
+    # 1. V1 archived strictly under archive/v1/
+    assert (tmp_path / "archive" / "v1" / "v1_settlement_report.json").exists()
+    assert (tmp_path / "archive" / "v1" / "pre_settlement" / "trades.json").exists()
+    report = json.loads((tmp_path / "archive" / "v1" / "v1_settlement_report.json").read_text(encoding="utf-8"))
+    assert report["remaining_active_positions"] == 0
+    assert report["settled_positions_count"] == 1
+    # Settled equity must be ~102,496 (NOT reset to 100,000!)
+    assert 102400.0 < report["final_settled_equity_usd"] < 102500.0
+
+    # 2. V2 starts with exact settled equity split 50% / 50%
+    v2_state = json.loads((tmp_path / "v2_state.json").read_text(encoding="utf-8"))
+    errs = verify_all_v2_accounting(v2_state)
+    assert abs(errs["engine1_err_usd"]) < 1e-6
+    assert abs(errs["engine2_err_usd"]) < 1e-6
+    assert abs(errs["initial_split_err_usd"]) < 1e-6
+
+    # 3. Continuous equity curve starts from Day 1 (2026-11-16) and has V1 -> V2 marker
+    dash = res["dashboard"]
+    pts = dash["equity_curve"]["points"]
+    assert pts[0]["ts_utc"] == "2026-11-16T06:40:07Z"
+    assert pts[0]["total_equity_usd"] == 100000.0
+    assert dash["equity_curve"]["transition_marker"]["label"] == "V1 → V2 策略改版分界線"
+
+
+def test_frontend_v2_traditional_chinese_and_no_internal_codenames() -> None:
+    root = Path(__file__).resolve().parent.parent
+    index_html = (root / "index.html").read_text(encoding="utf-8")
+    v2_js = (root / "assets" / "v2.js").read_text(encoding="utf-8")
+
+    # Plain Traditional Chinese full strategy names required
+    for expected in (
+        "加密每週強弱配對合約",
+        "加密現貨 50 日均線＋閒錢套利",
+        "每月 NT$10,000 四選手定期定額 PK 看板",
+        "V1 → V2 策略改版分界線",
+        "./assets/v2.js",
+    ):
+        assert expected in index_html or expected in v2_js
+
+    # Internal research codenames strictly forbidden in UI files
+    for forbidden in ("B3_VT20_B1", "P8_2", "P8_1B", "A_SL_S35"):
+        assert forbidden not in index_html
+        assert forbidden not in v2_js
+
+
+def test_resolve_spot_symbol_handles_1000_prefix() -> None:
+    active = {"BTCUSDT", "PEPEUSDT", "SHIBUSDT"}
+    assert resolve_spot_symbol("BTCUSDT", active) == ("BTCUSDT", 1.0)
+    assert resolve_spot_symbol("1000PEPEUSDT", active) == ("PEPEUSDT", 1000.0)
+    assert resolve_spot_symbol("1000SHIBUSDT", active) == ("SHIBUSDT", 1000.0)
+    assert resolve_spot_symbol("UNKNOWNUSDT", active) == (None, 1.0)

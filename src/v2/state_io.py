@@ -1,0 +1,439 @@
+"""State persistence, accounting verification, and frontend dashboard JSON builders for Signal Desk V2."""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from src.v2.dca_pk import CONTESTANT_META, verify_pk_accounting
+from src.v2.engine1_weekly_ls import verify_engine1_accounting
+from src.v2.engine2_spot_carry import verify_engine2_accounting
+
+
+TAIPEI_TZ = timezone(timedelta(hours=8))
+
+
+def fmt_taipei(iso_utc: str | None) -> str:
+    if not iso_utc:
+        return "--"
+    try:
+        dt = datetime.strptime(iso_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return dt.astimezone(TAIPEI_TZ).strftime("%Y/%m/%d %H:%M")
+    except Exception:
+        return str(iso_utc)
+
+
+def compute_next_4h_run(now_utc: datetime) -> tuple[str, str]:
+    """Next scheduled 4h run at 00:05, 04:05, 08:05, 12:05, 16:05, 20:05 UTC."""
+    dt = now_utc.astimezone(timezone.utc)
+    base_hour = (dt.hour // 4) * 4
+    cand = dt.replace(hour=base_hour, minute=5, second=0, microsecond=0)
+    if cand <= dt:
+        cand = cand + timedelta(hours=4)
+    iso_u = cand.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return iso_u, cand.astimezone(TAIPEI_TZ).strftime("%Y/%m/%d %H:%M")
+
+
+def write_json_atomic(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def load_v2_state(out_dir: Path) -> dict[str, Any] | None:
+    p = out_dir / "v2_state.json"
+    if not p.exists():
+        return None
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def verify_all_v2_accounting(v2_state: dict[str, Any], tol: float = 1e-6) -> dict[str, float]:
+    """Verify Engine 1, Engine 2, Portfolio Sum, and PK Board accounting identities (< 1e-6)."""
+    e1 = v2_state["engine1"]
+    e2 = v2_state["engine2"]
+    err1 = verify_engine1_accounting(e1, tol=tol)
+    err2 = verify_engine2_accounting(e2, tol=tol)
+
+    v2_init = float(v2_state["v1_handoff"]["v2_start_equity_usd"])
+    init_sum_err = (float(e1["initial_equity_usd"]) + float(e2["initial_equity_usd"])) - v2_init
+    if abs(init_sum_err) >= tol:
+        raise AssertionError(f"Engine1+Engine2 initial equity mismatch: {init_sum_err}")
+
+    if "pk_twd" in v2_state and v2_state["pk_twd"]:
+        verify_pk_accounting(v2_state["pk_twd"], tol=tol)
+
+    return {
+        "engine1_err_usd": err1,
+        "engine2_err_usd": err2,
+        "initial_split_err_usd": init_sum_err,
+    }
+
+
+def _compute_combined_mdd_pct(v2_points: list[dict[str, Any]], v2_start_eq: float) -> float:
+    peak = max(1e-9, float(v2_start_eq))
+    mdd = 0.0
+    for pt in v2_points:
+        eq = float(pt.get("total_equity_usd", v2_start_eq))
+        if eq > peak:
+            peak = eq
+        dd = ((peak - eq) / peak * 100.0) if peak > 0 else 0.0
+        if dd > mdd:
+            mdd = dd
+    return mdd
+
+
+def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> dict[str, Any]:
+    """Build clean Traditional Chinese (Taiwan) frontend payload for Upper Main Account (Dual Engines)."""
+    now = now_utc.astimezone(timezone.utc)
+    now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+    next_u, next_tp = compute_next_4h_run(now)
+
+    handoff = v2_state["v1_handoff"]
+    e1 = v2_state["engine1"]
+    e2 = v2_state["engine2"]
+
+    e1_init = float(e1["initial_equity_usd"])
+    e1_eq = float(e1["equity_usd"])
+    e1_pnl = e1_eq - e1_init
+    e1_ret_pct = (e1_pnl / e1_init * 100.0) if e1_init > 0 else 0.0
+
+    e2_init = float(e2["initial_equity_usd"])
+    e2_eq = float(e2["equity_usd"])
+    e2_pnl = e2_eq - e2_init
+    e2_ret_pct = (e2_pnl / e2_init * 100.0) if e2_init > 0 else 0.0
+
+    v1_init = float(handoff.get("v1_initial_capital_usd", 100000.0))
+    v2_start_eq = float(handoff["v2_start_equity_usd"])
+    total_eq = e1_eq + e2_eq
+    v2_pnl = total_eq - v2_start_eq
+    v2_ret_pct = (v2_pnl / v2_start_eq * 100.0) if v2_start_eq > 0 else 0.0
+    since_day1_ret_pct = ((total_eq / v1_init) - 1.0) * 100.0 if v1_init > 0 else 0.0
+
+    acct_errs = verify_all_v2_accounting(v2_state)
+
+    # Engine 1 positions table
+    e1_positions_out: list[dict[str, Any]] = []
+    e1_long_notl = 0.0
+    e1_short_notl = 0.0
+    for sym, p in sorted(e1["positions"].items(), key=lambda kv: (0 if kv[1]["side"] == "LONG" else 1, -abs(kv[1]["qty"] * kv[1]["last_mark"]))):
+        qty = float(p["qty"])
+        mark = float(p["last_mark"])
+        entry = float(p["entry_px"])
+        notl = abs(qty * mark)
+        if qty > 0:
+            e1_long_notl += notl
+        else:
+            e1_short_notl += notl
+        unreal_pnl = qty * (mark - entry)
+        ret_pct = ((mark / entry - 1.0) * 100.0 if qty > 0 else (1.0 - mark / entry) * 100.0) if entry > 0 else 0.0
+        stop_px = p.get("stop_px")
+        dist_to_sl_pct = ((float(stop_px) / mark - 1.0) * 100.0) if (stop_px and mark > 0) else None
+        e1_positions_out.append(
+            {
+                "symbol": sym,
+                "side": p["side"],
+                "side_zh": "做多" if p["side"] == "LONG" else "做空",
+                "qty": round(qty, 8),
+                "entry_px": round(entry, 8),
+                "mark_px": round(mark, 8),
+                "stop_px": round(float(stop_px), 8) if stop_px is not None else None,
+                "dist_to_sl_pct": round(dist_to_sl_pct, 2) if dist_to_sl_pct is not None else None,
+                "notional_usd": round(notl, 2),
+                "weight_of_equity_pct": round((notl / e1_eq * 100.0) if e1_eq > 0 else 0.0, 2),
+                "unrealized_pnl_usd": round(unreal_pnl, 2),
+                "unrealized_ret_pct": round(ret_pct, 2),
+                "acc_funding_usd": round(float(p.get("acc_funding_usd", 0.0)), 4),
+                "entry_utc": p.get("entry_utc"),
+                "entry_taipei": fmt_taipei(p.get("entry_utc")),
+            }
+        )
+
+    e1_gross_notl = e1_long_notl + e1_short_notl
+    e1_eff_lev = (e1_gross_notl / e1_eq) if e1_eq > 0 else 0.0
+
+    # Engine 2 spot & carry positions tables
+    ma_by_sym = {
+        c["symbol"]: c
+        for c in (e2.get("last_spot_meta", {}).get("coin_checks") or [])
+        if isinstance(c, dict) and "symbol" in c
+    }
+    carry_diag_by_sym = {
+        c["symbol"]: c
+        for c in (e2.get("last_carry_meta", {}).get("candidates") or [])
+        if isinstance(c, dict) and "symbol" in c
+    }
+
+    e2_spot_out: list[dict[str, Any]] = []
+    e2_spot_notl = 0.0
+    for sym, p in sorted(e2["spot_positions"].items(), key=lambda kv: -(kv[1]["qty"] * kv[1]["last_px"])):
+        qty = float(p["qty"])
+        entry = float(p["entry_px"])
+        mark = float(p["last_px"])
+        notl = qty * mark
+        e2_spot_notl += notl
+        unreal_pnl = qty * (mark - entry)
+        ret_pct = ((mark / entry - 1.0) * 100.0) if entry > 0 else 0.0
+        ma_info = ma_by_sym.get(sym, {})
+        e2_spot_out.append(
+            {
+                "symbol": sym,
+                "spot_symbol": p.get("spot_symbol", sym),
+                "qty": round(qty, 8),
+                "entry_px": round(entry, 8),
+                "mark_px": round(mark, 8),
+                "ma50": ma_info.get("ma50"),
+                "notional_usd": round(notl, 2),
+                "weight_of_equity_pct": round((notl / e2_eq * 100.0) if e2_eq > 0 else 0.0, 2),
+                "unrealized_pnl_usd": round(unreal_pnl, 2),
+                "unrealized_ret_pct": round(ret_pct, 2),
+                "entry_utc": p.get("entry_utc"),
+                "entry_taipei": fmt_taipei(p.get("entry_utc")),
+            }
+        )
+
+    e2_carry_out: list[dict[str, Any]] = []
+    e2_carry_spot_notl = 0.0
+    e2_carry_perp_notl = 0.0
+    for sym, p in sorted(e2["carry_positions"].items(), key=lambda kv: -(kv[1]["qty"] * kv[1]["last_spot_px"])):
+        qty = float(p["qty"])
+        s_px = float(p["last_spot_px"])
+        p_px = float(p["last_perp_px"])
+        s_notl = qty * s_px
+        p_notl = qty * p_px
+        e2_carry_spot_notl += s_notl
+        e2_carry_perp_notl += p_notl
+        basis_pct = ((p_px - s_px) / s_px * 100.0) if s_px > 0 else 0.0
+        basis_pnl = float(p.get("acc_spot_pnl_usd", 0.0)) + float(p.get("acc_perp_pnl_usd", 0.0))
+        diag = carry_diag_by_sym.get(sym, {})
+        e2_carry_out.append(
+            {
+                "symbol": sym,
+                "spot_symbol": p.get("spot_symbol"),
+                "price_mult": p.get("price_mult", 1.0),
+                "qty": round(qty, 8),
+                "entry_spot_px": round(float(p["entry_spot_px"]), 8),
+                "entry_perp_px": round(float(p["entry_perp_px"]), 8),
+                "last_spot_px": round(s_px, 8),
+                "last_perp_px": round(p_px, 8),
+                "basis_pct": round(basis_pct, 4),
+                "notional_usd": round(0.5 * (s_notl + p_notl), 2),
+                "weight_of_equity_pct": round((s_notl / e2_eq * 100.0) if e2_eq > 0 else 0.0, 2),
+                "avg_7d_rate_8h_pct": round(float(diag.get("avg_7d_rate_8h", p.get("entry_avg_8h", 0.0))) * 100.0, 4),
+                "acc_funding_usd": round(float(p.get("acc_funding_usd", 0.0)), 4),
+                "basis_pnl_usd": round(basis_pnl, 4),
+                "entry_utc": p.get("entry_utc"),
+                "entry_taipei": fmt_taipei(p.get("entry_utc")),
+            }
+        )
+
+    e2_carry_notl = 0.5 * (e2_carry_spot_notl + e2_carry_perp_notl)
+    e2_free_cash = max(0.0, e2_eq - e2_spot_notl - e2_carry_spot_notl)
+    e2_util_pct = ((e2_spot_notl + e2_carry_spot_notl) / e2_eq * 100.0) if e2_eq > 0 else 0.0
+
+    # Continuous Day-1 -> V1 Settlement -> V2 Equity Curve
+    v1_pts = v2_state.get("v1_equity_points", [])
+    v2_pts = v2_state.get("v2_equity_points", [])
+    all_curve_pts = v1_pts + v2_pts
+
+    v2_mdd_pct = _compute_combined_mdd_pct(v2_pts, v2_start_eq)
+
+    return {
+        "version": "2.0",
+        "updated_at_utc": now_iso,
+        "updated_at_taipei": fmt_taipei(now_iso),
+        "next_scheduled_utc": next_u,
+        "next_scheduled_taipei": next_tp,
+        "v1_handoff": {
+            "v1_start_ts_utc": handoff.get("v1_start_ts_utc"),
+            "v1_start_taipei": fmt_taipei(handoff.get("v1_start_ts_utc")),
+            "v1_settled_at_utc": handoff.get("v1_settled_at_utc"),
+            "v1_settled_taipei": fmt_taipei(handoff.get("v1_settled_at_utc")),
+            "v1_initial_capital_usd": round(v1_init, 2),
+            "v1_final_equity_usd": round(v2_start_eq, 2),
+            "v1_realized_pnl_usd": round(v2_start_eq - v1_init, 2),
+            "v1_return_pct": round(((v2_start_eq / v1_init) - 1.0) * 100.0, 2) if v1_init > 0 else 0.0,
+            "v1_settled_positions_count": int(handoff.get("settled_positions_count", 0)),
+            "archive_path": "archive/v1/",
+            "transition_label": "V1 → V2 策略改版分界線",
+        },
+        "summary": {
+            "total_equity_usd": round(total_eq, 2),
+            "v2_start_equity_usd": round(v2_start_eq, 2),
+            "v2_net_pnl_usd": round(v2_pnl, 2),
+            "v2_return_pct": round(v2_ret_pct, 2),
+            "since_day1_return_pct": round(since_day1_ret_pct, 2),
+            "v2_max_drawdown_pct": round(v2_mdd_pct, 2),
+            "engine1_equity_usd": round(e1_eq, 2),
+            "engine2_equity_usd": round(e2_eq, 2),
+            "total_funding_pnl_usd": round(float(e1["cum_funding_pnl_usd"]) + float(e2["cum_carry_funding_pnl_usd"]), 4),
+            "total_fee_usd": round(float(e1["cum_fee_usd"]) + float(e2["cum_fee_usd"]), 4),
+            "total_slip_usd": round(float(e1["cum_slip_usd"]) + float(e2["cum_slip_usd"]), 4),
+            "accounting_errors": acct_errs,
+        },
+        "equity_curve": {
+            "transition_marker": {
+                "ts_utc": handoff.get("v1_settled_at_utc"),
+                "taipei": fmt_taipei(handoff.get("v1_settled_at_utc")),
+                "label": "V1 → V2 策略改版分界線",
+                "v1_final_equity_usd": round(v2_start_eq, 2),
+            },
+            "points": all_curve_pts,
+        },
+        "engine1": {
+            "name_zh": "加密每週強弱配對合約",
+            "subtitle_zh": "50% 本金｜幣安永續前 40 大、多 8 強空 8 弱、每週一 12:00（台北時間）換倉、空單 -35% 硬停損",
+            "initial_equity_usd": round(e1_init, 2),
+            "equity_usd": round(e1_eq, 2),
+            "net_pnl_usd": round(e1_pnl, 2),
+            "return_pct": round(e1_ret_pct, 2),
+            "max_drawdown_pct": round(float(e1["max_drawdown_pct"]), 2),
+            "week_leverage": round(float(e1["current_week_leverage"]), 3),
+            "vol_warmup_days": len(e1.get("unscaled_1x", {}).get("daily_returns", [])),
+            "ref_vol_28d_pct": round(float(e1["current_ref_vol_28d"]) * 100.0, 2) if e1.get("current_ref_vol_28d") is not None else None,
+            "long_notional_usd": round(e1_long_notl, 2),
+            "short_notional_usd": round(e1_short_notl, 2),
+            "gross_notional_usd": round(e1_gross_notl, 2),
+            "eff_leverage": round(e1_eff_lev, 3),
+            "n_long": sum(1 for p in e1_positions_out if p["side"] == "LONG"),
+            "n_short": sum(1 for p in e1_positions_out if p["side"] == "SHORT"),
+            "cum_price_pnl_usd": round(float(e1["cum_price_pnl_usd"]), 4),
+            "cum_funding_pnl_usd": round(float(e1["cum_funding_pnl_usd"]), 4),
+            "cum_fee_usd": round(float(e1["cum_fee_usd"]), 4),
+            "cum_slip_usd": round(float(e1["cum_slip_usd"]), 4),
+            "last_rebal_utc": e1.get("last_rebal_utc"),
+            "last_rebal_taipei": fmt_taipei(e1.get("last_rebal_utc")),
+            "positions": e1_positions_out,
+            "recent_trades": list(reversed(e1.get("trades", [])[-40:])),
+            "recent_funding": list(reversed(e1.get("funding_events", [])[-40:])),
+            "stop_events": list(reversed(e1.get("stop_events", [])[-20:])),
+            "selection_meta": e1.get("last_selection_meta", {}),
+        },
+        "engine2": {
+            "name_zh": "加密現貨 50 日均線＋閒錢套利",
+            "subtitle_zh": "50% 本金｜前 10 大真實現貨每日 12:00（台北時間）站上 50 日均線持有、空手閒錢自動投入 180 天老幣期現套利",
+            "initial_equity_usd": round(e2_init, 2),
+            "equity_usd": round(e2_eq, 2),
+            "net_pnl_usd": round(e2_pnl, 2),
+            "return_pct": round(e2_ret_pct, 2),
+            "max_drawdown_pct": round(float(e2["max_drawdown_pct"]), 2),
+            "vt_scale": round(float(e2["current_vt_scale"]), 3),
+            "vol_warmup_days": len(e2.get("unscaled_spot_1x", {}).get("daily_returns", [])),
+            "ref_vol_28d_pct": round(float(e2["current_ref_vol_28d"]) * 100.0, 2) if e2.get("current_ref_vol_28d") is not None else None,
+            "spot_notional_usd": round(e2_spot_notl, 2),
+            "spot_pct_equity": round((e2_spot_notl / e2_eq * 100.0) if e2_eq > 0 else 0.0, 2),
+            "carry_notional_usd": round(e2_carry_notl, 2),
+            "carry_pct_equity": round((e2_carry_spot_notl / e2_eq * 100.0) if e2_eq > 0 else 0.0, 2),
+            "free_cash_usd": round(e2_free_cash, 2),
+            "free_cash_pct": round((e2_free_cash / e2_eq * 100.0) if e2_eq > 0 else 0.0, 2),
+            "total_utilization_pct": round(e2_util_pct, 2),
+            "n_spot": len(e2_spot_out),
+            "n_carry": len(e2_carry_out),
+            "cum_spot_trend_pnl_usd": round(float(e2["cum_spot_trend_pnl_usd"]), 4),
+            "cum_carry_basis_pnl_usd": round(float(e2["cum_carry_spot_pnl_usd"]) + float(e2["cum_carry_perp_pnl_usd"]), 4),
+            "cum_carry_funding_pnl_usd": round(float(e2["cum_carry_funding_pnl_usd"]), 4),
+            "cum_fee_usd": round(float(e2["cum_fee_usd"]), 4),
+            "cum_slip_usd": round(float(e2["cum_slip_usd"]), 4),
+            "last_spot_rebal_utc": e2.get("last_spot_rebal_utc"),
+            "last_spot_rebal_taipei": fmt_taipei(e2.get("last_spot_rebal_utc")),
+            "spot_positions": e2_spot_out,
+            "carry_positions": e2_carry_out,
+            "spot_checks": e2.get("last_spot_meta", {}).get("coin_checks", []),
+            "carry_candidates": e2.get("last_carry_meta", {}).get("candidates", []),
+            "recent_trades": list(reversed(e2.get("trades", [])[-40:])),
+            "recent_funding": list(reversed(e2.get("funding_events", [])[-40:])),
+            "cb_events": list(reversed(e2.get("cb_events", [])[-20:])),
+        },
+    }
+
+
+def build_pk_twd_payload(pk_state: dict[str, Any], now_utc: datetime) -> dict[str, Any]:
+    """Build clean Traditional Chinese (Taiwan) frontend payload for Lower Monthly NT$10,000 PK Board."""
+    now_iso = now_utc.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    ordered_ids = ("p1_weekly_ls", "p2_spot_carry", "p3_0050", "p4_7030", "ref_dual_5050")
+    contestants_list: list[dict[str, Any]] = []
+    for cid in ordered_ids:
+        rec = pk_state["contestants"][cid]
+        meta = CONTESTANT_META[cid]
+        last_contrib = rec["contributions"][-1] if rec.get("contributions") else None
+        contestants_list.append(
+            {
+                "id": cid,
+                "rank_label": meta["rank_label"],
+                "name_zh": meta["name_zh"],
+                "short_name_zh": meta["short_name_zh"],
+                "description_zh": meta["description_zh"],
+                "is_reference": meta["is_reference"],
+                "color": meta["color"],
+                "cumulative_invested_twd": round(float(rec["cumulative_invested_twd"]), 2),
+                "market_value_twd": round(float(rec["market_value_twd"]), 2),
+                "net_pnl_twd": round(float(rec["net_pnl_twd"]), 2),
+                "return_on_cost_pct": round(float(rec["return_on_cost_pct"]), 2),
+                "xirr_pct": round(float(rec["xirr_pct"]), 2) if rec.get("xirr_pct") is not None else None,
+                "max_drawdown_pct": round(float(rec["max_drawdown_pct"]), 2),
+                "cum_fees_and_tax_twd": round(float(rec.get("cum_fees_and_tax_twd", 0.0)), 2),
+                "cum_dividends_twd": round(float(rec.get("cum_dividends_twd", 0.0)), 2),
+                "contributions_count": len(rec.get("contributions", [])),
+                "last_contribution": last_contrib,
+                "rebalance_events": rec.get("rebalance_events", []),
+                "holdings": {
+                    k: round(float(rec[k]), 6)
+                    for k in ("units", "units_e1", "units_e2", "shares_0050", "shares_00631L")
+                    if k in rec
+                },
+            }
+        )
+
+    return {
+        "title_zh": "每月 NT$10,000 四選手定期定額 PK 看板",
+        "subtitle_zh": "統一新台幣（TWD）計價｜上線首月即刻投入 NT$10,000 起跑，後續每月 1 號（台股遇假日順延至首交易日）同步加碼 NT$10,000；嚴格分離本金投入與真實投資損益。",
+        "currency": "TWD",
+        "monthly_amount_twd": float(pk_state.get("monthly_amount_twd", 10000.0)),
+        "started_date_taipei": pk_state.get("started_date_taipei"),
+        "contributed_months": pk_state.get("contributed_months", []),
+        "months_count": len(pk_state.get("contributed_months", [])),
+        "updated_at_utc": now_iso,
+        "updated_at_taipei": fmt_taipei(now_iso),
+        "latest_quotes": pk_state.get("latest_quotes", {}),
+        "contestants": contestants_list,
+        "daily_series": pk_state.get("daily_series", []),
+    }
+
+
+def save_v2_outputs(out_dir: Path, v2_state: dict[str, Any], now_utc: datetime) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Verify accounting, persist v2_state.json + v2_dashboard.json + v2_pk_twd.json + compatible equity_curve.json."""
+    verify_all_v2_accounting(v2_state)
+    dashboard = build_v2_dashboard_payload(v2_state, now_utc)
+    pk_payload = build_pk_twd_payload(v2_state["pk_twd"], now_utc)
+
+    write_json_atomic(out_dir / "v2_state.json", v2_state)
+    write_json_atomic(out_dir / "v2_dashboard.json", dashboard)
+    write_json_atomic(out_dir / "v2_pk_twd.json", pk_payload)
+
+    # Also keep equity_curve.json updated with continuous Day-1 -> V1->V2 marker -> V2 points
+    write_json_atomic(
+        out_dir / "equity_curve.json",
+        {
+            "updated_at_utc": dashboard["updated_at_utc"],
+            "version": "2.0",
+            "transition_marker": dashboard["equity_curve"]["transition_marker"],
+            "points": dashboard["equity_curve"]["points"],
+        },
+    )
+
+    # Append lightweight V2 4h snapshot log for immutable audit trail
+    snap_dir = out_dir / "v2_equity_snapshots"
+    snap_dir.mkdir(parents=True, exist_ok=True)
+    month_key = dashboard["updated_at_utc"][:7]
+    snap_line = {
+        "ts_utc": dashboard["updated_at_utc"],
+        "total_equity_usd": dashboard["summary"]["total_equity_usd"],
+        "engine1_equity_usd": dashboard["summary"]["engine1_equity_usd"],
+        "engine2_equity_usd": dashboard["summary"]["engine2_equity_usd"],
+    }
+    with (snap_dir / f"{month_key}.jsonl").open("a", encoding="utf-8") as f:
+        f.write(json.dumps(snap_line, ensure_ascii=False) + "\n")
+
+    return dashboard, pk_payload

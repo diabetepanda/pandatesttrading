@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Signal Desk 報單網站｜模擬驗證中</title>
-  <link rel="stylesheet" href="./assets/style.css?v=20261127c" />
+  <title>Signal Desk V2｜真實模擬雙引擎與定期定額 PK 看板</title>
+  <link rel="stylesheet" href="./assets/style.css?v=20261219v2" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -61,9 +61,123 @@
   <main class="container">
     <section id="fetch-error-box" class="error-box hidden"></section>
 
-    <!-- 頁面 1：訊號與報單（首頁） -->
+    <!-- 頁面 1：Signal Desk V2 主控台（上層雙引擎主帳 ＋ 下層台幣定期定額 PK 看板 ＋ V1 封存抽屜） -->
     <section id="view-wall" class="route-view">
-      <section class="card" id="simple-open-now-card">
+      <!-- ========== 上層：真實模擬主帳（延續結算後總淨值，50% / 50% 獨立雙引擎） ========== -->
+      <section class="card" id="v2-upper-main-card">
+        <div class="section-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h1>真實模擬主帳｜加密雙引擎（50% / 50%）</h1>
+              <span class="v2-section-badge">Signal Desk V2</span>
+            </div>
+            <p class="subtitle" id="v2-updated-badge">資料載入中（所有行情、資金費率、手續費與滑價皆取自幣安公開真實市場數據）...</p>
+          </div>
+          <span class="badge badge-warn">模擬驗證中，非投資建議</span>
+        </div>
+
+        <div id="v1-handoff-banner" class="v2-handoff-banner">
+          正在讀取 V1 結算交接與 Day 1 連續淨值資料...
+        </div>
+
+        <div class="v2-summary-grid">
+          <div class="v2-stat-card v2-stat-highlight">
+            <span class="v2-card-label">全站真實總淨值（USD）</span>
+            <span id="v2-total-eq" class="v2-card-val">--</span>
+            <span id="v2-total-ret" class="v2-card-sub">--</span>
+          </div>
+          <div class="v2-stat-card">
+            <span class="v2-card-label">引擎一｜加密每週強弱配對合約（50%）</span>
+            <span id="v2-e1-eq" class="v2-card-val">--</span>
+            <span id="v2-e1-sub" class="v2-card-sub">--</span>
+          </div>
+          <div class="v2-stat-card">
+            <span class="v2-card-label">引擎二｜加密現貨 50 日均線＋閒錢套利（50%）</span>
+            <span id="v2-e2-eq" class="v2-card-val">--</span>
+            <span id="v2-e2-sub" class="v2-card-sub">--</span>
+          </div>
+          <div class="v2-stat-card">
+            <span class="v2-card-label">雙引擎累計資金費率與交易成本</span>
+            <span id="v2-cost-fund" class="v2-card-val" style="font-size:1.05rem;">--</span>
+            <span class="v2-card-sub">每 4 小時巡邏停損與套利｜每日 12:00 台北時間檢查現貨與台幣 PK｜每週一 12:00 換倉</span>
+          </div>
+        </div>
+
+        <div class="v2-chart-header">
+          <h2 style="margin:0;">全站歷史淨值總覽曲線（Day 1 連續不斷線）</h2>
+          <div class="filter-tabs" id="v2-eq-mode-tabs" style="margin:0;">
+            <button class="tab active" data-eq-mode="total" type="button">全站總淨值（含 V1→V2 分界線）</button>
+            <button class="tab" data-eq-mode="engines" type="button">雙引擎各自淨值對照</button>
+          </div>
+        </div>
+        <div id="v2-equity-chart-box" class="chart-container"></div>
+        <p id="v2-equity-chart-note" class="muted" style="margin-top:8px;">載入中...</p>
+      </section>
+
+      <section class="card" id="v2-engines-detail-card">
+        <div class="v2-chart-header">
+          <h2 style="margin:0;">雙引擎持倉、交易與費用明細</h2>
+          <div class="filter-tabs" id="v2-engine-tabs" style="margin:0;">
+            <button class="tab active" data-engine-tab="engine1" type="button">引擎一｜加密每週強弱配對合約</button>
+            <button class="tab" data-engine-tab="engine2" type="button">引擎二｜加密現貨 50 日均線＋閒錢套利</button>
+          </div>
+        </div>
+        <div id="v2-engine1-detail">
+          <div class="empty-state">載入引擎一持倉與明細中...</div>
+        </div>
+        <div id="v2-engine2-detail" class="hidden">
+          <div class="empty-state">載入引擎二持倉與明細中...</div>
+        </div>
+      </section>
+
+      <!-- ========== 下層：四選手「每月 NT$10,000 定期定額 PK 看板」（統一台幣 TWD 計價） ========== -->
+      <section class="card v2-pk-card" id="v2-pk-twd-card">
+        <div class="section-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2>每月 NT$10,000 四選手定期定額 PK 看板（新台幣計價）</h2>
+              <span class="v2-section-badge">嚴格分離本金與獲利</span>
+            </div>
+            <p class="subtitle">上線當月起跑各投入 NT$10,000，之後每月 1 號（台股遇假日順延至當月首交易日）同步加碼 NT$10,000；XIRR 與最大回撤（MDD）完全排除新投入本金干擾。</p>
+          </div>
+        </div>
+
+        <p id="v2-pk-meta" class="muted" style="margin-bottom:10px;">載入台幣定期定額 PK 資料中...</p>
+
+        <div class="v2-chart-header">
+          <div id="v2-pk-legend" class="v2-pk-legend"></div>
+          <div class="filter-tabs" id="v2-pk-mode-tabs" style="margin:0;">
+            <button class="tab active" data-pk-mode="value" type="button">目前總市值（TWD）</button>
+            <button class="tab" data-pk-mode="return" type="button">累計報酬率（%）</button>
+          </div>
+        </div>
+        <div id="v2-pk-chart-box" class="chart-container" style="min-height:320px;"></div>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="data-table mobile-cards" id="v2-pk-table">
+            <thead>
+              <tr>
+                <th>選手 / 策略全名</th>
+                <th>累計投入本金 (TWD)</th>
+                <th>目前總市值 (TWD)</th>
+                <th>淨損益 (TWD / %)</th>
+                <th>內部報酬率 (XIRR)</th>
+                <th>最大回撤 (MDD)</th>
+                <th>最近一筆定投明細</th>
+              </tr>
+            </thead>
+            <tbody id="v2-pk-tbody">
+              <tr><td colspan="7" class="muted center">定期定額 PK 資料載入中...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== V1 歷史封存紀錄（預設收合，保留完整舊資料與 DOM 相容性） ========== -->
+      <details class="card v1-archive-drawer" id="v1-archive-drawer">
+        <summary>V1 歷史封存紀錄（舊 6 套策略 S2、S3、L1～L4 已停用平倉，32 天交易與淨值完整封存於 archive/v1/，點擊展開檢視）</summary>
+        <div class="v1-archive-body">
+          <section class="card" id="simple-open-now-card">
         <div class="section-header">
           <div>
             <h1>現在還可以開的單</h1>
@@ -186,6 +300,8 @@
           <button id="watch-toggle-btn" class="btn" type="button">顯示全部</button>
         </div>
       </section>
+        </div>
+      </details>
     </section>
 
     <!-- 單張報單頁 -->
@@ -566,5 +682,6 @@
   <script src="./assets/glossary.js?v=20261127c"></script>
   <script src="./assets/flow_tw.js?v=20261127c"></script>
   <script src="./assets/app.js?v=20261127c"></script>
+  <script src="./assets/v2.js?v=20261219v2"></script>
 </body>
 </html>

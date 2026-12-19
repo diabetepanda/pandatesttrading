@@ -1,9 +1,9 @@
-name: Scheduler Keeper
+name: Scheduler Keeper (V2)
 
-# GitHub 的 schedule 在新 repo 可能長時間不觸發。
-# 這個流程每 15 分鐘用 workflow_dispatch 觸發 Market Scan 與 News Digest，
-# 並在每日／每週時段觸發 Daily／Weekly；約 5.5 小時後自己接力啟動下一輪。
-# 公開 repo 的 Actions 免費；GITHUB_TOKEN 觸發 workflow_dispatch 是官方允許的例外。
+# GitHub 的 schedule 在 repo 可能延遲觸發。
+# 這個流程每 15 分鐘觸發 News Digest，並每 4 小時（00/04/08/12/16/20 UTC :00~:15）
+# 觸發 V2 雙引擎與台幣 PK 看板（含每日 04:00 UTC 引擎二現貨檢查與每週一 04:00 UTC 引擎一換倉），
+# 每日 00:15 UTC 觸發宏觀與台股籌碼更新。約 5.5 小時後自己接力啟動下一輪。
 
 on:
   workflow_dispatch:
@@ -26,18 +26,17 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: Trigger scans every 15 minutes
+      - name: Trigger V2 engines (4h) and News Digest (15m)
         run: |
           end=$(( $(date +%s) + 330*60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
-            gh workflow run scan.yml -f probe_all=false || echo "scan dispatch failed"
             gh workflow run news.yml || echo "news dispatch failed"
-            hm=$(date -u +%H%M); dow=$(date -u +%u)
+            hh=$(date -u +%H); mm=$(date -u +%M); hm=$(date -u +%H%M)
+            if [ $((10#$hh % 4)) -eq 0 ] && [ "$((10#$mm))" -lt 15 ]; then
+              gh workflow run v2_engines.yml || echo "v2_engines dispatch failed"
+            fi
             if [ "$hm" -ge 0015 ] && [ "$hm" -lt 0030 ]; then
               gh workflow run daily.yml || echo "daily dispatch failed"
-            fi
-            if [ "$dow" = 7 ] && [ "$hm" -ge 0200 ] && [ "$hm" -lt 0215 ]; then
-              gh workflow run weekly.yml || echo "weekly dispatch failed"
             fi
             sleep 900
           done

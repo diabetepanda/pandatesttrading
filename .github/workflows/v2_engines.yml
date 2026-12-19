@@ -1,0 +1,68 @@
+name: Signal Desk V2 Dual Engines (4h / Daily 12:00 TPE / Weekly Mon 12:00 TPE)
+
+on:
+  schedule:
+    # Every 4 hours (00:05, 04:05, 08:05, 12:05, 16:05, 20:05 UTC = 08:05, 12:05, 16:05, 20:05, 00:05, 04:05 Taipei)
+    # 04:05 UTC (12:05 TPE) triggers daily Engine 2 Spot MA50 + TWD PK update; Monday 04:05 UTC triggers Engine 1 weekly rebalance.
+    - cron: "5 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-writer-v2
+  cancel-in-progress: false
+
+jobs:
+  v2_update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          path: main_repo
+
+      - name: Prepare data branch workspace
+        shell: bash
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads https://github.com/${{ github.repository }}.git data >/dev/null 2>&1; then
+            git clone --branch data --single-branch --depth=5 https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git data_repo
+          else
+            git clone --no-checkout https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git data_repo
+            cd data_repo
+            git checkout --orphan data
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: main_repo/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r main_repo/requirements.txt
+
+      - name: Run Signal Desk V2 Dual Engines & TWD PK update
+        working-directory: main_repo
+        run: python -m src.v2.runner --out-dir ../data_repo
+
+      - name: Commit and push V2 outputs to data branch
+        working-directory: data_repo
+        run: |
+          git add v2_state.json v2_dashboard.json v2_pk_twd.json equity_curve.json data_health.json run_log.json v2_equity_snapshots archive/v1 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No V2 data changes to commit."
+          else
+            git commit -m "chore(data): v2 engines update $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          fi
+          if git rev-parse --verify origin/data >/dev/null 2>&1; then
+            python3 ../main_repo/src/jobs/data_sync.py --repo-dir . --branch data --max-retries 3
+          else
+            git push origin data
+          fi

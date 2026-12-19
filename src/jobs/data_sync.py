@@ -209,7 +209,13 @@ def merge_conflicted_content(rel_path: str, remote_text: str, local_text: str) -
                 ("ts_utc",),
             )
             merged_pts.sort(key=lambda x: str(x.get("ts_utc", "")) if isinstance(x, dict) else "")
-            return json.dumps({**remote_obj, **local_obj, "points": merged_pts[-2000:]}, ensure_ascii=False, indent=2) + "\n"
+            return json.dumps({**remote_obj, **local_obj, "points": merged_pts[-5000:]}, ensure_ascii=False, indent=2) + "\n"
+
+        if norm in ("v2_state.json", "v2_dashboard.json", "v2_pk_twd.json") and isinstance(remote_obj, dict) and isinstance(local_obj, dict):
+            r_ts = str(remote_obj.get("updated_at_utc") or remote_obj.get("created_at_utc") or "")
+            l_ts = str(local_obj.get("updated_at_utc") or local_obj.get("created_at_utc") or "")
+            winner = local_obj if l_ts >= r_ts else remote_obj
+            return json.dumps(winner, ensure_ascii=False, indent=2) + "\n"
 
         if norm == "news_index.json" and isinstance(remote_obj, dict) and isinstance(local_obj, dict):
             merged_issues = _merge_list_by_id(

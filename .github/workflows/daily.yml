@@ -1,4 +1,4 @@
-name: Daily Scan (S3, L1-L3)
+name: Daily Macro & Taiwan Flow (V2)
 
 on:
   schedule:
@@ -27,7 +27,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads https://github.com/${{ github.repository }}.git data >/dev/null 2>&1; then
-            git clone --branch data --single-branch https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git data_repo
+            git clone --branch data --single-branch --depth=5 https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git data_repo
           else
             git clone --no-checkout https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git data_repo
             cd data_repo
@@ -45,10 +45,6 @@ jobs:
       - name: Install dependencies
         run: pip install -r main_repo/requirements.txt
 
-      - name: Run daily L1-L3 scan
-        working-directory: main_repo
-        run: python -m src.jobs.daily --out-dir ../data_repo
-
       - name: Generate macro data
         working-directory: main_repo
         run: python -m src.macro --out-dir ../data_repo
@@ -60,20 +56,11 @@ jobs:
       - name: Commit and push to data branch
         working-directory: data_repo
         run: |
-          if [ -f new_signals_to_commit.json ]; then
-            SIGNAL_IDS=$(python3 -c 'import json; print(" ".join(json.load(open("new_signals_to_commit.json")).get("signal_ids", [])))')
-            for sid in $SIGNAL_IDS; do
-              git add "signals/${sid}.json" "snapshots/SNAP-${sid}.json" 2>/dev/null || true
-              if ! git diff --cached --quiet; then
-                git commit -m "feat(signal): publish ${sid}"
-              fi
-            done
-          fi
-          git add -A
+          git add macro.json flow_tw.json 2>/dev/null || true
           if git diff --cached --quiet; then
-            echo "No daily scan changes to commit."
+            echo "No daily macro/flow changes to commit."
           else
-            git commit -m "chore(data): daily L1-L3 scan $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            git commit -m "chore(data): daily macro & flow update $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           fi
           if git rev-parse --verify origin/data >/dev/null 2>&1; then
             python3 ../main_repo/src/jobs/data_sync.py --repo-dir . --branch data --max-retries 3
