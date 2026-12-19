@@ -2064,6 +2064,18 @@
   }
 
   function updateLights(health, control) {
+    if (window.__SIGNAL_DESK_V2__ || document.getElementById("v2-upper-main-card")) {
+      const controlBanner = document.getElementById("control-banner");
+      if (control && control.paused) {
+        if (controlBanner) {
+          controlBanner.textContent = `⛔ 目前已暫停報單：${control.pause_reason || "手動暫停"}`;
+          controlBanner.classList.remove("hidden");
+        }
+      } else if (controlBanner) {
+        controlBanner.classList.add("hidden");
+      }
+      return;
+    }
     const riskLight = document.getElementById("risk-light");
     const controlBanner = document.getElementById("control-banner");
     if (control && control.paused) {
@@ -5763,7 +5775,7 @@
       const control = controlRes.status === "fulfilled" ? controlRes.value : null;
       updateLights(health, control);
 
-      if (health && health.total_equity_usd !== undefined) {
+      if (!(window.__SIGNAL_DESK_V2__ || document.getElementById("v2-upper-main-card")) && health && health.total_equity_usd !== undefined) {
         document.getElementById("total-equity").textContent = formatUsd(health.total_equity_usd);
         document.getElementById("short-equity").textContent = formatUsd(health.short_term_equity_usd);
         document.getElementById("long-equity").textContent = formatUsd(health.long_term_equity_usd);

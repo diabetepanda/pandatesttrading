@@ -119,6 +119,27 @@ def fetch_live_settlement_prices(
     return prices, sources
 
 
+def filter_equity_glitches(points: list[dict[str, Any]], jump_threshold_usd: float = 1000.0) -> list[dict[str, Any]]:
+    """Remove isolated single-point corrupted equity glitches (e.g. momentary drop to ~$100,000 that snaps back)."""
+    if len(points) < 3:
+        return list(points)
+    cleaned: list[dict[str, Any]] = [points[0]]
+    for i in range(1, len(points) - 1):
+        prev_v = float(cleaned[-1].get("total_equity_usd", 0.0))
+        cur_v = float(points[i].get("total_equity_usd", 0.0))
+        next_v = float(points[i + 1].get("total_equity_usd", 0.0))
+        # Isolated transient spike/drop: deviates sharply from both neighbors while neighbors agree
+        if (
+            abs(cur_v - prev_v) > jump_threshold_usd
+            and abs(cur_v - next_v) > jump_threshold_usd
+            and abs(next_v - prev_v) < jump_threshold_usd * 0.6
+        ):
+            continue
+        cleaned.append(points[i])
+    cleaned.append(points[-1])
+    return cleaned
+
+
 def extract_v1_day1_equity_history(
     data_dir: Path,
     settlement_ts_utc: str,
@@ -168,6 +189,7 @@ def extract_v1_day1_equity_history(
                 )
 
     raw_points.sort(key=lambda x: x["ts_utc"])
+    raw_points = filter_equity_glitches(raw_points)
     if not raw_points:
         return [
             {

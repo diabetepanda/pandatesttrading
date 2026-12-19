@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from src.v2.archive_settle_v1 import filter_equity_glitches
 from src.v2.dca_pk import CONTESTANT_META, verify_pk_accounting
 from src.v2.engine1_weekly_ls import verify_engine1_accounting
 from src.v2.engine2_spot_carry import verify_engine2_accounting
@@ -233,10 +234,10 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
     e2_free_cash = max(0.0, e2_eq - e2_spot_notl - e2_carry_spot_notl)
     e2_util_pct = ((e2_spot_notl + e2_carry_spot_notl) / e2_eq * 100.0) if e2_eq > 0 else 0.0
 
-    # Continuous Day-1 -> V1 Settlement -> V2 Equity Curve
-    v1_pts = v2_state.get("v1_equity_points", [])
+    # Continuous Day-1 -> V1 Settlement -> V2 Equity Curve (glitch-filtered)
+    v1_pts = filter_equity_glitches(v2_state.get("v1_equity_points", []))
     v2_pts = v2_state.get("v2_equity_points", [])
-    all_curve_pts = v1_pts + v2_pts
+    all_curve_pts = filter_equity_glitches(v1_pts + v2_pts)
 
     v2_mdd_pct = _compute_combined_mdd_pct(v2_pts, v2_start_eq)
 

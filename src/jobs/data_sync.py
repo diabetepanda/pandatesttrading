@@ -203,6 +203,10 @@ def merge_conflicted_content(rel_path: str, remote_text: str, local_text: str) -
             return json.dumps(_merge_list_by_id(remote_obj, local_obj, ("signal_id",)), ensure_ascii=False, indent=2) + "\n"
 
         if norm == "equity_curve.json" and isinstance(remote_obj, dict) and isinstance(local_obj, dict):
+            if local_obj.get("version") == "2.0" and remote_obj.get("version") != "2.0":
+                return json.dumps(local_obj, ensure_ascii=False, indent=2) + "\n"
+            if remote_obj.get("version") == "2.0" and local_obj.get("version") != "2.0":
+                return json.dumps(remote_obj, ensure_ascii=False, indent=2) + "\n"
             merged_pts = _merge_list_by_id(
                 remote_obj.get("points") or [],
                 local_obj.get("points") or [],

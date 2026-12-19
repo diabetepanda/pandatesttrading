@@ -9,6 +9,7 @@
   let cachedDash = null;
   let cachedPk = null;
   let v2EquityChart = null;
+  let accEquityChart = null;
   let v2PkChart = null;
   let equityChartMode = "total"; // "total" | "engines"
   let pkChartMode = "value";     // "value" | "return"
@@ -116,6 +117,41 @@
     return map[action] || String(action || "--");
   }
 
+  function filterEquityGlitches(pts) {
+    if (!Array.isArray(pts) || pts.length < 3) return Array.isArray(pts) ? pts.slice() : [];
+    const out = [pts[0]];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const prevV = Number(out[out.length - 1].total_equity_usd);
+      const curV = Number(pts[i].total_equity_usd);
+      const nextV = Number(pts[i + 1].total_equity_usd);
+      if (
+        Math.abs(curV - prevV) > 1000 &&
+        Math.abs(curV - nextV) > 1000 &&
+        Math.abs(nextV - prevV) < 600
+      ) {
+        continue;
+      }
+      out.push(pts[i]);
+    }
+    out.push(pts[pts.length - 1]);
+    return out;
+  }
+
+  function prepareCleanCurvePoints(rawPts) {
+    const filtered = filterEquityGlitches(rawPts || []);
+    const bySec = new Map();
+    for (const pt of filtered) {
+      const sec = Math.floor(new Date(pt.ts_utc).getTime() / 1000);
+      if (!Number.isFinite(sec) || sec <= 0) continue;
+      const val = Number(pt.total_equity_usd);
+      if (!Number.isFinite(val) || val <= 0) continue;
+      // Preserve both V1 settlement and V2 initial point if they share the exact same second
+      const key = bySec.has(sec) ? sec + 1 : sec;
+      bySec.set(key, { ...pt, time: key });
+    }
+    return Array.from(bySec.values()).sort((a, b) => a.time - b.time);
+  }
+
   async function fetchJsonWithFallback(filename) {
     const bust = `t=${Date.now()}`;
     const urls = [`${DATA_BASE}/${filename}?${bust}`, `data/${filename}?${bust}`];
@@ -159,71 +195,66 @@
     if (lastUpEl && dash.updated_at_taipei) {
       lastUpEl.textContent = dash.updated_at_taipei;
     }
-    if (nextEstEl && dash.next_scheduled_taipei) {
-      nextEstEl.textContent = `（下次巡邏：${dash.next_scheduled_taipei}）`;
+    if (nextEstEl) {
+      nextEstEl.textContent = "";
+      nextEstEl.classList.add("hidden");
     }
-    // Keep topbar status lights aligned with V2 4h schedule (stale threshold = 5h)
+
+    // Minimalist status light: single green "系統正常" pill; hide noisy technical pills
     const schedLight = document.getElementById("sched-light");
-    const dataLight = document.getElementById("data-light");
-    const riskLight = document.getElementById("risk-light");
     const delayBanner = document.getElementById("delay-banner");
-    const ageMin = dash.updated_at_utc ? (Date.now() - new Date(dash.updated_at_utc).getTime()) / 60000 : 9999;
+    for (const hid of ["risk-light", "data-light", "live-light"]) {
+      document.getElementById(hid)?.classList.add("hidden");
+    }
+
+    const ageMin = dash.updated_at_utc ? (Date.now() - new Date(dash.updated_at_utc).getTime()) / 60000 : 0;
     if (schedLight) {
       if (ageMin <= 300) {
         schedLight.className = "light light-ok";
-        schedLight.textContent = "排程：V2 正常（每 4h）";
+        schedLight.textContent = "系統正常";
       } else {
         schedLight.className = "light light-warn";
-        schedLight.textContent = `排程：延遲 (${Math.round(ageMin / 60)}h)`;
+        schedLight.textContent = `資料更新延遲 (${Math.round(ageMin / 60)}h)`;
       }
-    }
-    if (dataLight) {
-      dataLight.className = "light light-ok";
-      dataLight.textContent = "資料：幣安＋Yahoo 即時";
-    }
-    if (riskLight) {
-      riskLight.className = "light light-ok";
-      riskLight.textContent = "風控：雙引擎正常";
     }
     if (delayBanner) {
       if (ageMin <= 300) {
         delayBanner.classList.add("hidden");
       } else {
-        delayBanner.textContent = `⚠️ V2 排程延遲：距離最後更新已超過 ${Math.round(ageMin / 60)} 小時，資料可能不是最新`;
+        delayBanner.textContent = `⚠️ V2 資料更新延遲：距離最後更新已超過 ${Math.round(ageMin / 60)} 小時`;
         delayBanner.classList.remove("hidden");
       }
     }
   }
 
-  function renderV2EquityChart(dash) {
-    const box = document.getElementById("v2-equity-chart-box");
-    const noteEl = document.getElementById("v2-equity-chart-note");
-    if (!box || !dash || !dash.equity_curve) return;
+  function renderSingleLineEquityChart(boxId, dash, existingChartRef, mode = "total", markerLabelOverride = null) {
+    const box = document.getElementById(boxId);
+    if (!box || !dash || !dash.equity_curve) return existingChartRef;
 
-    const pts = Array.isArray(dash.equity_curve.points) ? dash.equity_curve.points : [];
+    const cleanPts = prepareCleanCurvePoints(dash.equity_curve.points);
     const marker = dash.equity_curve.transition_marker || null;
-    if (!pts.length || typeof window.LightweightCharts === "undefined") {
+    if (!cleanPts.length || typeof window.LightweightCharts === "undefined") {
       box.innerHTML = '<div class="empty-state">尚無歷史淨值曲線資料。</div>';
-      return;
+      return null;
     }
 
-    if (v2EquityChart) {
-      try { v2EquityChart.remove(); } catch (_) {}
-      v2EquityChart = null;
+    if (existingChartRef) {
+      try { existingChartRef.remove(); } catch (_) {}
     }
     box.innerHTML = "";
 
+    const chartWidth = Math.max(300, box.clientWidth || 760);
     const chart = window.LightweightCharts.createChart(box, {
-      width: Math.max(300, box.clientWidth || 760),
-      height: 340,
+      width: chartWidth,
+      height: 320,
       layout: {
         background: { color: "#0f172a" },
         textColor: "#cbd5e1",
         fontFamily: "system-ui, -apple-system, sans-serif",
       },
       grid: {
-        vertLines: { color: "rgba(148,163,184,0.12)" },
-        horzLines: { color: "rgba(148,163,184,0.12)" },
+        vertLines: { color: "rgba(148,163,184,0.10)" },
+        horzLines: { color: "rgba(148,163,184,0.10)" },
       },
       rightPriceScale: { borderColor: "rgba(148,163,184,0.25)" },
       timeScale: { borderColor: "rgba(148,163,184,0.25)", timeVisible: true, secondsVisible: false },
@@ -231,30 +262,17 @@
         priceFormatter: (p) => fmtUsd(p, 2),
       },
     });
-    v2EquityChart = chart;
 
-    // Deduplicate ascending timestamps (seconds)
-    const seen = new Set();
-    const cleanPts = [];
-    for (const pt of pts) {
-      const sec = Math.floor(new Date(pt.ts_utc).getTime() / 1000);
-      if (!Number.isFinite(sec) || sec <= 0 || seen.has(sec)) continue;
-      seen.add(sec);
-      cleanPts.push({ ...pt, time: sec });
-    }
-    cleanPts.sort((a, b) => a.time - b.time);
-
-    if (equityChartMode === "total") {
+    if (mode === "total") {
       const areaSeries = chart.addAreaSeries({
         lineColor: "#38bdf8",
-        topColor: "rgba(56, 189, 248, 0.28)",
+        topColor: "rgba(56, 189, 248, 0.25)",
         bottomColor: "rgba(56, 189, 248, 0.02)",
         lineWidth: 2,
-        title: "全站總淨值 (USD)",
+        title: "總淨值 (USD)",
       });
       areaSeries.setData(cleanPts.map((p) => ({ time: p.time, value: Number(p.total_equity_usd) })));
 
-      // Mark V1 -> V2 strategy upgrade boundary clearly
       if (marker && marker.ts_utc) {
         const mSec = Math.floor(new Date(marker.ts_utc).getTime() / 1000);
         let closest = cleanPts[cleanPts.length - 1];
@@ -263,6 +281,7 @@
           const d = Math.abs(p.time - mSec);
           if (d < bestDiff) { bestDiff = d; closest = p; }
         }
+        const mText = markerLabelOverride || marker.label || "V1 → V2 策略改版";
         if (closest) {
           areaSeries.setMarkers([
             {
@@ -270,17 +289,17 @@
               position: "aboveBar",
               color: "#f59e0b",
               shape: "arrowDown",
-              text: `${marker.label || "V1 → V2 策略改版分界線"} (${fmtUsd(marker.v1_final_equity_usd)})`,
+              text: `${mText} (2026/12/19)`,
             },
           ]);
         }
         areaSeries.createPriceLine({
           price: Number(marker.v1_final_equity_usd),
-          color: "rgba(245, 158, 11, 0.75)",
+          color: "rgba(245, 158, 11, 0.85)",
           lineWidth: 1,
-          lineStyle: 2,
+          lineStyle: 2, // dashed
           axisLabelVisible: true,
-          title: "V1 → V2 交接淨值",
+          title: mText,
         });
       }
     } else {
@@ -304,13 +323,176 @@
     }
 
     chart.timeScale().fitContent();
+    return chart;
+  }
 
-    if (noteEl && dash.v1_handoff) {
+  function renderV2EquityChart(dash) {
+    v2EquityChart = renderSingleLineEquityChart("v2-equity-chart-box", dash, v2EquityChart, equityChartMode, "V1 → V2 策略改版分界線");
+    const noteEl = document.getElementById("v2-equity-chart-note");
+    if (noteEl && dash && dash.v1_handoff) {
       const h = dash.v1_handoff;
       noteEl.innerHTML =
         `歷史淨值自 Day 1（${escHtml(h.v1_start_taipei)}，${fmtUsd(h.v1_initial_capital_usd)}）起連續不斷線；` +
         `<strong style="color:#f59e0b;">${escHtml(h.transition_label)}</strong>：${escHtml(h.v1_settled_taipei)} 結清 V1 全部 ${h.v1_settled_positions_count} 筆部位，` +
         `以真實結算淨值 <strong>${fmtUsd(h.v1_final_equity_usd)}</strong>（${fmtPct(h.v1_return_pct)}）直接延續至 V2 雙引擎（各 50%）。`;
+    }
+  }
+
+  function renderAccountV2Page(dash, pk) {
+    if (dash) {
+      const s = dash.summary;
+      const e1 = dash.engine1;
+      const e2 = dash.engine2;
+      const h = dash.v1_handoff;
+
+      const introEl = document.getElementById("acc-v2-intro");
+      if (introEl && h) {
+        introEl.textContent =
+          `原始本金 $100,000 USD（前 32 天 V1 舊策略實測結算 ${fmtUsd(h.v1_final_equity_usd)}）；` +
+          `2026/12/19 起升級為兩套加密主動策略（各配 50%），並同步與每月 NT$10,000 定期定額 0050 進行長期實戰對照。`;
+      }
+
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt("acc-v2-total-eq", fmtUsd(s.total_equity_usd));
+      const totRetEl = document.getElementById("acc-v2-total-ret");
+      if (totRetEl) {
+        totRetEl.textContent = `自 Day 1 累計 ${fmtPct(s.since_day1_return_pct)}（V2 起 ${fmtSignedUsd(s.v2_net_pnl_usd)}）`;
+        totRetEl.className = `v2-card-sub ${pnlClass(s.since_day1_return_pct)}`;
+      }
+      setTxt("acc-v2-e1-eq", fmtUsd(e1.equity_usd));
+      setTxt("acc-v2-e1-sub", `持倉 ${e1.n_long + e1.n_short} 檔（做多 ${e1.n_long}／放空 ${e1.n_short}）｜${fmtPct(e1.return_pct)}`);
+
+      setTxt("acc-v2-e2-eq", fmtUsd(e2.equity_usd));
+      setTxt("acc-v2-e2-sub", `自由現金 ${e2.free_cash_pct.toFixed(1)}%｜現貨 ${e2.n_spot} 檔、套利 ${e2.n_carry} 檔`);
+
+      setTxt("acc-v2-mdd", `${Number(s.v2_max_drawdown_pct || 0).toFixed(2)}%`);
+
+      // Only draw chart if #view-account is visible (has non-zero width); otherwise hashchange triggers redraw
+      const accBox = document.getElementById("acc-v2-equity-chart");
+      if (accBox && accBox.clientWidth > 0) {
+        accEquityChart = renderSingleLineEquityChart("acc-v2-equity-chart", dash, accEquityChart, "total", "V1 → V2 策略改版");
+      }
+      const accNote = document.getElementById("acc-v2-equity-note");
+      if (accNote && h) {
+        accNote.innerHTML =
+          `自 2026/11/16 原始本金 $100,000 USD 起連續記錄；虛線處為 <strong style="color:#f59e0b;">V1 → V2 策略改版（2026/12/19，結算交接 ${fmtUsd(h.v1_final_equity_usd)}）</strong>。`;
+      }
+
+      // 區塊三｜精簡可折疊持倉表（幣種、方向、投入金額、進場價、現價、未實現損益、停損價）
+      const e1Title = document.getElementById("acc-v2-e1-fold-title");
+      if (e1Title) {
+        e1Title.textContent = `引擎一：每週強弱配對（做多 ${e1.n_long} 檔／放空 ${e1.n_short} 檔，空單 -35% 停損）`;
+      }
+      const e1Tbody = document.getElementById("acc-v2-e1-tbody");
+      if (e1Tbody) {
+        e1Tbody.innerHTML = (e1.positions || []).length
+          ? e1.positions.map((p) => {
+              const dirBadge = p.side === "LONG"
+                ? '<span class="pill pill-ok">做多</span>'
+                : '<span class="pill pill-fail">做空</span>';
+              const slTxt = p.stop_px != null ? fmtPrice(p.stop_px) : '<span class="muted">—</span>';
+              return `
+                <tr>
+                  <td><strong>${escHtml(p.symbol)}</strong></td>
+                  <td>${dirBadge}</td>
+                  <td>${fmtUsd(p.notional_usd)}</td>
+                  <td>${fmtPrice(p.entry_px)}</td>
+                  <td>${fmtPrice(p.mark_px)}</td>
+                  <td class="${pnlClass(p.unrealized_pnl_usd)}">${fmtSignedUsd(p.unrealized_pnl_usd)} (${fmtPct(p.unrealized_ret_pct)})</td>
+                  <td>${slTxt}</td>
+                </tr>`;
+            }).join("")
+          : '<tr><td colspan="7" class="muted center">目前尚無持倉。</td></tr>';
+      }
+
+      const e2Title = document.getElementById("acc-v2-e2-fold-title");
+      if (e2Title) {
+        e2Title.textContent = `引擎二：現貨 50 日均線＋閒錢套利（現金 ${e2.free_cash_pct.toFixed(1)}%｜現貨 ${e2.n_spot} 檔、套利 ${e2.n_carry} 檔）`;
+      }
+      const e2Line = document.getElementById("acc-v2-e2-status-line");
+      if (e2Line) {
+        const carryStatus = e2.n_carry > 0
+          ? `目前開啟 ${e2.n_carry} 檔老幣期現套利（名目 ${fmtUsd(e2.carry_notional_usd)}）`
+          : "目前主流老幣資金費率尚未達進場門檻（>0.015%/8h），閒置資金維持安全現金水位";
+        e2Line.textContent = `自由現金：${fmtUsd(e2.free_cash_usd)}（佔 ${e2.free_cash_pct.toFixed(1)}%）｜總資金動用率：${e2.total_utilization_pct.toFixed(1)}%｜${carryStatus}。`;
+      }
+      const e2Tbody = document.getElementById("acc-v2-e2-tbody");
+      if (e2Tbody) {
+        const rows = [];
+        for (const p of (e2.spot_positions || [])) {
+          rows.push(`
+            <tr>
+              <td><strong>${escHtml(p.spot_symbol || p.symbol)}</strong></td>
+              <td><span class="pill pill-ok">現貨買進</span></td>
+              <td>${fmtUsd(p.notional_usd)}</td>
+              <td>${fmtPrice(p.entry_px)}</td>
+              <td>${fmtPrice(p.mark_px)}</td>
+              <td class="${pnlClass(p.unrealized_pnl_usd)}">${fmtSignedUsd(p.unrealized_pnl_usd)} (${fmtPct(p.unrealized_ret_pct)})</td>
+              <td class="muted">跌破 50 日線出場</td>
+            </tr>`);
+        }
+        for (const p of (e2.carry_positions || [])) {
+          const pnl = Number(p.acc_funding_usd || 0) + Number(p.basis_pnl_usd || 0);
+          rows.push(`
+            <tr>
+              <td><strong>${escHtml(p.symbol)}</strong></td>
+              <td><span class="pill pill-neutral">期現套利</span></td>
+              <td>${fmtUsd(p.notional_usd)}</td>
+              <td>${fmtPrice(p.entry_spot_px)}</td>
+              <td>${fmtPrice(p.last_spot_px)}</td>
+              <td class="${pnlClass(pnl)}">${fmtSignedUsd(pnl, 2)}</td>
+              <td class="muted">費率轉弱即刻熔斷</td>
+            </tr>`);
+        }
+        e2Tbody.innerHTML = rows.length
+          ? rows.join("")
+          : '<tr><td colspan="7" class="muted center">目前主流幣位於 50 日均線下方且套利費率未達門檻，全數保持安全現金部位。</td></tr>';
+      }
+
+      // 區塊四｜歷史封存摘要
+      const v1Box = document.getElementById("acc-v1-settlement-box");
+      if (v1Box && h) {
+        v1Box.innerHTML =
+          `<strong>V1 舊版 6 策略（S2、S3、L1～L4）已於 ${escHtml(h.v1_settled_taipei)} 全數平倉停用：</strong>` +
+          `原始本金 ${fmtUsd(h.v1_initial_capital_usd)} → 結清 ${h.v1_settled_positions_count} 筆部位後真實總淨值 ` +
+          `<strong>${fmtUsd(h.v1_final_equity_usd)}</strong>（${fmtPct(h.v1_return_pct)}），完整 32 天交易與淨值紀錄封存於 <code>archive/v1/</code>。`;
+      }
+    }
+
+    if (pk) {
+      const q = pk.latest_quotes || {};
+      const fx = q["TWD=X"]?.close;
+      const p50 = q["0050.TW"]?.close;
+      const p631 = q["00631L.TW"]?.close;
+      const metaEl = document.getElementById("acc-v2-pk-meta");
+      if (metaEl) {
+        metaEl.textContent =
+          `起跑日：${pk.started_date_taipei || "2026-12-19"}｜已定投 ${pk.months_count || 1} 期（每期 NT$10,000）｜` +
+          `參考匯率 ${fx ? Number(fx).toFixed(2) : "--"}｜0050：${p50 ? Number(p50).toFixed(2) : "--"}｜00631L：${p631 ? Number(p631).toFixed(2) : "--"}`;
+      }
+      const tbody = document.getElementById("acc-v2-pk-tbody");
+      if (tbody) {
+        tbody.innerHTML = (pk.contestants || []).map((c) => {
+          const rowCls = c.is_reference ? "v2-pk-ref-row" : "";
+          const xirrTxt = c.xirr_pct != null ? fmtPct(c.xirr_pct) : '<span class="muted">起跑未滿 7 日</span>';
+          const pnlColor = pnlClass(c.net_pnl_twd);
+          return `
+            <tr class="${rowCls}">
+              <td>
+                <span class="v2-dot" style="background:${escHtml(c.color)};margin-right:6px;"></span>
+                <strong>${escHtml(c.rank_label)}｜${escHtml(c.name_zh)}</strong>
+              </td>
+              <td>${fmtTwd(c.cumulative_invested_twd, 0)}</td>
+              <td><strong>${fmtTwd(c.market_value_twd, 0)}</strong></td>
+              <td class="${pnlColor}"><strong>${fmtSignedTwd(c.net_pnl_twd, 0)}</strong> (${fmtPct(c.return_on_cost_pct)})</td>
+              <td class="${c.xirr_pct != null ? pnlClass(c.xirr_pct) : "muted"}">${xirrTxt}</td>
+              <td>${Number(c.max_drawdown_pct || 0).toFixed(2)}%</td>
+            </tr>`;
+        }).join("");
+      }
     }
   }
 
@@ -540,7 +722,7 @@
       "v2-e2-eq": fmtUsd(e2.equity_usd),
       "v2-e2-sub": `初始 ${fmtUsd(e2.initial_equity_usd)}｜損益 ${fmtSignedUsd(e2.net_pnl_usd)} (${fmtPct(e2.return_pct)})｜MDD ${e2.max_drawdown_pct.toFixed(2)}%`,
       "v2-cost-fund": `資費 ${fmtSignedUsd(s.total_funding_pnl_usd, 2)}｜成本 ${fmtUsd(Number(s.total_fee_usd) + Number(s.total_slip_usd), 2)}`,
-      "v2-updated-badge": `最後更新（台北時間）：${dash.updated_at_taipei}｜下次巡邏：${dash.next_scheduled_taipei}`,
+      "v2-updated-badge": `最後更新（台北時間）：${dash.updated_at_taipei}`,
     };
     for (const [id, text] of Object.entries(elMap)) {
       const node = document.getElementById(id);
@@ -557,7 +739,10 @@
         `32 天歷史資料完整封存於 <code>${escHtml(h.archive_path)}</code>，並以真實結算淨值 <strong>${fmtUsd(h.v1_final_equity_usd)}</strong> 延續啟動 V2 雙引擎（各 50%：${fmtUsd(e1.initial_equity_usd)}）。`;
     }
 
-    renderV2EquityChart(dash);
+    const wallBox = document.getElementById("v2-equity-chart-box");
+    if (wallBox && wallBox.clientWidth > 0) {
+      renderV2EquityChart(dash);
+    }
     renderEngine1Panel(e1);
     renderEngine2Panel(e2);
     applyEngineTabUI();
@@ -573,7 +758,7 @@
 
   function renderPkChart(pk) {
     const box = document.getElementById("v2-pk-chart-box");
-    if (!box || !pk || !Array.isArray(pk.daily_series)) return;
+    if (!box || !pk || !Array.isArray(pk.daily_series) || box.clientWidth <= 0) return;
     if (!pk.daily_series.length || typeof window.LightweightCharts === "undefined") {
       box.innerHTML = '<div class="empty-state">尚無定期定額 PK 走勢資料。</div>';
       return;
@@ -619,7 +804,7 @@
     for (const c of pk.contestants || []) {
       const line = chart.addLineSeries({
         color: c.color || "#38bdf8",
-        lineWidth: c.is_reference ? 2 : 2,
+        lineWidth: 2,
         lineStyle: c.is_reference ? 1 : 0,
         title: c.short_name_zh || c.name_zh,
       });
@@ -704,6 +889,25 @@
     renderPkChart(pk);
   }
 
+  function rerenderVisibleCharts() {
+    if (cachedDash) {
+      const wallBox = document.getElementById("v2-equity-chart-box");
+      if (wallBox && wallBox.clientWidth > 0) {
+        renderV2EquityChart(cachedDash);
+      }
+      const accBox = document.getElementById("acc-v2-equity-chart");
+      if (accBox && accBox.clientWidth > 0) {
+        accEquityChart = renderSingleLineEquityChart("acc-v2-equity-chart", cachedDash, accEquityChart, "total", "V1 → V2 策略改版");
+      }
+    }
+    if (cachedPk) {
+      const pkBox = document.getElementById("v2-pk-chart-box");
+      if (pkBox && pkBox.clientWidth > 0) {
+        renderPkChart(cachedPk);
+      }
+    }
+  }
+
   async function refreshV2() {
     const [dash, pk] = await Promise.all([
       fetchJsonWithFallback("v2_dashboard.json"),
@@ -717,6 +921,9 @@
     if (pk) {
       cachedPk = pk;
       renderPkBoard(pk);
+    }
+    if (dash || pk) {
+      renderAccountV2Page(cachedDash, cachedPk);
     }
   }
 
@@ -752,10 +959,24 @@
       refreshV2();
     });
 
+    window.addEventListener("hashchange", () => {
+      // Wait one animation frame for route-view .hidden toggle in app.js to complete
+      setTimeout(() => {
+        if (cachedDash || cachedPk) {
+          renderAccountV2Page(cachedDash, cachedPk);
+        }
+        rerenderVisibleCharts();
+      }, 30);
+    });
+
     window.addEventListener("resize", () => {
       if (v2EquityChart) {
         const box = document.getElementById("v2-equity-chart-box");
-        if (box && box.clientWidth > 0) v2EquityChart.applyOptions({ width: box.clientWidth, height: 340 });
+        if (box && box.clientWidth > 0) v2EquityChart.applyOptions({ width: box.clientWidth, height: 320 });
+      }
+      if (accEquityChart) {
+        const box = document.getElementById("acc-v2-equity-chart");
+        if (box && box.clientWidth > 0) accEquityChart.applyOptions({ width: box.clientWidth, height: 320 });
       }
       if (v2PkChart) {
         const box = document.getElementById("v2-pk-chart-box");
@@ -764,13 +985,15 @@
     });
   }
 
-  bindEvents();
-  refreshV2();
-  setInterval(refreshV2, REFRESH_MS);
-
   window.__SIGNAL_DESK_V2__ = {
     refreshV2,
     renderUpperDashboard,
+    renderAccountV2Page,
     renderPkBoard,
+    filterEquityGlitches,
   };
+
+  bindEvents();
+  refreshV2();
+  setInterval(refreshV2, REFRESH_MS);
 })();

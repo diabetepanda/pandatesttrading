@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Signal Desk V2｜真實模擬雙引擎與定期定額 PK 看板</title>
-  <link rel="stylesheet" href="./assets/style.css?v=20261219v2" />
+  <link rel="stylesheet" href="./assets/style.css?v=20261219v3" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -15,32 +15,32 @@
         <span class="badge badge-warn">模擬驗證中，非投資建議</span>
       </div>
       <div class="status-lights">
-        <span id="risk-light" class="light light-neutral">風控：讀取中</span>
-        <span id="data-light" class="light light-neutral">資料：讀取中</span>
-        <span id="sched-light" class="light light-neutral">排程：讀取中</span>
-        <span id="live-light" class="light light-neutral">即時：讀取中</span>
+        <span id="sched-light" class="light light-ok">系統正常</span>
+        <span id="risk-light" class="light light-neutral hidden">風控：讀取中</span>
+        <span id="data-light" class="light light-neutral hidden">資料：讀取中</span>
+        <span id="live-light" class="light light-neutral hidden">即時：讀取中</span>
       </div>
     </div>
     <div class="topbar-metrics">
       <div class="metric">
         <span class="metric-label">總淨值</span>
-        <span id="total-equity" class="metric-value">$100,000.00</span>
+        <span id="total-equity" class="metric-value">--</span>
       </div>
       <div class="metric">
-        <span class="metric-label">短線池</span>
-        <span id="short-equity" class="metric-value">$20,000</span>
+        <span class="metric-label">引擎一｜加密每週強弱配對合約</span>
+        <span id="short-equity" class="metric-value">--</span>
       </div>
       <div class="metric">
-        <span class="metric-label">長線池</span>
-        <span id="long-equity" class="metric-value">$80,000</span>
+        <span class="metric-label">引擎二｜加密現貨 50 日均線＋閒錢套利</span>
+        <span id="long-equity" class="metric-value">--</span>
       </div>
-      <div class="metric">
+      <div class="metric hidden">
         <span class="metric-label">即時價格更新 (瀏覽器)</span>
         <span id="live-updated" class="metric-value">--</span>
       </div>
       <div class="metric">
-        <span class="metric-label">最後排程更新 (Actions, 台北時間)</span>
-        <span class="metric-value"><span id="last-updated">--</span> <span id="next-scan-est" class="muted"></span></span>
+        <span class="metric-label">最後更新（台北時間）</span>
+        <span class="metric-value"><span id="last-updated">--</span><span id="next-scan-est" class="hidden"></span></span>
       </div>
     </div>
     <nav class="main-nav" aria-label="主導覽">
@@ -309,56 +309,144 @@
       <div id="signal-detail-root"></div>
     </section>
 
-    <!-- 頁面 2：模擬帳戶（含帳戶總覽 / 績效統計 / 成績總表 / 風控中心子分頁） -->
+    <!-- 頁面 2：模擬帳戶（極簡 V2 旁觀者看板） -->
     <section id="view-account" class="route-view hidden">
-      <div class="tabs account-subtabs" id="account-subtabs" role="tablist" aria-label="模擬帳戶子分頁">
-        <a href="#/account" class="tab active" role="tab" data-account-tab="overview" aria-selected="true">帳戶總覽</a>
-        <a href="#/account/stats" class="tab" role="tab" data-account-tab="stats" aria-selected="false">績效統計</a>
-        <a href="#/account/results" class="tab" role="tab" data-account-tab="results" aria-selected="false">成績總表</a>
-        <a href="#/account/risk" class="tab" role="tab" data-account-tab="risk" aria-selected="false">風控中心</a>
-      </div>
-
-      <!-- 子分頁 1：帳戶總覽 -->
+      <!-- 子分頁 1：極簡 V2 模擬帳戶總覽 -->
       <div id="account-panel-overview" class="account-subpanel">
-        <section class="card">
-          <div class="section-header">
-            <div>
-              <h1>模擬帳戶與資金曲線</h1>
-              <p class="subtitle">虛擬總資金 100,000 USD（6 個獨立策略子帳戶：S2～S3 各 $10,000，L1～L4 各 $20,000）；現價浮動損益由瀏覽器即時價格估算。</p>
+        <!-- 最上方一句話白話簡介 -->
+        <p class="v2-intro-line" id="acc-v2-intro">
+          原始本金 $100,000 USD（前 32 天 V1 舊策略實測結算 $102,265.69）；2026/12/19 起升級為兩套加密主動策略（各配 50%），並同步與每月 NT$10,000 定期定額 0050 進行長期實戰對照。
+        </p>
+
+        <!-- 區塊一｜總覽卡片（4 張大字卡片）＋ 連續總淨值曲線 -->
+        <section class="card" id="acc-v2-overview-card">
+          <div class="v2-summary-grid v2-summary-4">
+            <div class="v2-stat-card v2-stat-highlight">
+              <span class="v2-card-label">總淨值（USD）</span>
+              <span id="acc-v2-total-eq" class="v2-card-val">--</span>
+              <span id="acc-v2-total-ret" class="v2-card-sub">自 Day 1 累計 --</span>
             </div>
-            <span class="badge badge-warn">模擬驗證中，非投資建議</span>
+            <div class="v2-stat-card">
+              <span class="v2-card-label">引擎一｜加密每週強弱配對</span>
+              <span id="acc-v2-e1-eq" class="v2-card-val">--</span>
+              <span id="acc-v2-e1-sub" class="v2-card-sub">--</span>
+            </div>
+            <div class="v2-stat-card">
+              <span class="v2-card-label">引擎二｜現貨 50 日均線＋閒錢套利</span>
+              <span id="acc-v2-e2-eq" class="v2-card-val">--</span>
+              <span id="acc-v2-e2-sub" class="v2-card-sub">--</span>
+            </div>
+            <div class="v2-stat-card">
+              <span class="v2-card-label">V2 最大回撤</span>
+              <span id="acc-v2-mdd" class="v2-card-val">--</span>
+              <span id="acc-v2-mdd-sub" class="v2-card-sub">自 2026/12/19 V2 上線起算</span>
+            </div>
           </div>
-          <div class="summary-grid" id="account-summary-grid">
-            <div class="summary-card"><span class="metric-label">總淨值</span><span id="acc-total-eq" class="summary-val">--</span></div>
-            <div class="summary-card"><span class="metric-label">短線池淨值</span><span id="acc-short-eq" class="summary-val">--</span></div>
-            <div class="summary-card"><span class="metric-label">長線池淨值</span><span id="acc-long-eq" class="summary-val">--</span></div>
-            <div class="summary-card"><span class="metric-label">進行中持倉 / 總名目</span><span id="acc-open-margin" class="summary-val">--</span></div>
-          </div>
-          <h2 style="margin-top:14px;">帳戶資金曲線</h2>
-          <div id="equity-chart-box" class="chart-container"></div>
-          <p id="equity-chart-note" class="muted" style="margin-top:6px;">尚無淨值快照資料。</p>
+
+          <h2 style="margin:6px 0 8px;">全站連續總淨值曲線</h2>
+          <div id="acc-v2-equity-chart" class="chart-container"></div>
+          <p id="acc-v2-equity-note" class="muted" style="margin-top:8px;">載入連續淨值曲線中...</p>
         </section>
 
-        <section class="card">
-          <h2>目前持倉明細</h2>
+        <!-- 區塊二｜每月 NT$10,000 四選手定期定額 PK 看板（TWD 計價） -->
+        <section class="card v2-pk-card" id="acc-v2-pk-card">
+          <div class="section-header">
+            <div>
+              <h2>每月 NT$10,000 四選手定期定額 PK 看板（台幣計價）</h2>
+              <p class="subtitle" id="acc-v2-pk-meta">統一新台幣計價，每月同步投入 NT$10,000，嚴格分離本金投入與真實投資損益。</p>
+            </div>
+          </div>
           <div class="table-wrap">
-            <table class="data-table mobile-cards">
+            <table class="data-table mobile-cards" id="acc-v2-pk-table">
               <thead>
                 <tr>
-                  <th>報單 / 標的</th>
-                  <th>進場時間 (台北) / 成本 / 數量</th>
-                  <th>倉位名目 / 佔策略資金</th>
-                  <th>即時現價 / 未實現損益</th>
-                  <th>止損 / 預估 SL 虧損</th>
-                  <th>出場規則</th>
+                  <th>選手</th>
+                  <th>累計投入（台幣）</th>
+                  <th>目前市值（台幣）</th>
+                  <th>淨賺（台幣）</th>
+                  <th>年化報酬（XIRR）</th>
+                  <th>最大回撤</th>
                 </tr>
               </thead>
-              <tbody id="account-positions-tbody">
-                <tr><td colspan="6" class="muted center">目前尚無模擬持倉資料。</td></tr>
+              <tbody id="acc-v2-pk-tbody">
+                <tr><td colspan="6" class="muted center">載入定期定額 PK 看板中...</td></tr>
               </tbody>
             </table>
           </div>
         </section>
+
+        <!-- 區塊三｜兩套策略現在持有哪些幣（精簡可折疊表格） -->
+        <section class="card" id="acc-v2-holdings-card">
+          <h2 style="margin-bottom:10px;">兩套策略現在持有哪些幣</h2>
+
+          <details class="v2-holdings-fold" open>
+            <summary id="acc-v2-e1-fold-title">引擎一：每週強弱配對（做多 8 檔／放空 8 檔，空單 -35% 停損）</summary>
+            <div class="table-wrap" style="margin-top:10px;">
+              <table class="data-table mobile-cards">
+                <thead>
+                  <tr>
+                    <th>幣種</th>
+                    <th>方向</th>
+                    <th>投入金額</th>
+                    <th>進場價</th>
+                    <th>現價</th>
+                    <th>未實現損益</th>
+                    <th>停損價（僅空單）</th>
+                  </tr>
+                </thead>
+                <tbody id="acc-v2-e1-tbody">
+                  <tr><td colspan="7" class="muted center">載入中...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <details class="v2-holdings-fold" open style="margin-top:12px;">
+            <summary id="acc-v2-e2-fold-title">引擎二：現貨 50 日均線＋閒錢套利</summary>
+            <p id="acc-v2-e2-status-line" class="muted" style="margin:8px 0 8px;font-size:0.86rem;">載入中...</p>
+            <div class="table-wrap">
+              <table class="data-table mobile-cards">
+                <thead>
+                  <tr>
+                    <th>幣種</th>
+                    <th>方向</th>
+                    <th>投入金額</th>
+                    <th>進場價</th>
+                    <th>現價</th>
+                    <th>未實現損益</th>
+                    <th>停損價（僅空單）</th>
+                  </tr>
+                </thead>
+                <tbody id="acc-v2-e2-tbody">
+                  <tr><td colspan="7" class="muted center">載入中...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <!-- 區塊四｜歷史封存（預設收合折疊） -->
+        <details class="card v1-archive-drawer" id="acc-v1-archive-drawer">
+          <summary>📁 歷史封存：V1 舊版 6 策略紀錄（已結算停用）</summary>
+          <div class="v1-archive-body">
+            <div id="acc-v1-settlement-box" class="v2-meta-strip">正在讀取 V1 結算摘要...</div>
+            <div class="tabs account-subtabs" id="account-subtabs" role="tablist" aria-label="V1 歷史封存子分頁" style="margin:10px 0;">
+              <a href="#/account" class="tab active" role="tab" data-account-tab="overview" aria-selected="true">帳戶總覽</a>
+              <a href="#/account/stats" class="tab" role="tab" data-account-tab="stats" aria-selected="false">V1 績效統計</a>
+              <a href="#/account/results" class="tab" role="tab" data-account-tab="results" aria-selected="false">V1 成績總表</a>
+              <a href="#/account/risk" class="tab" role="tab" data-account-tab="risk" aria-selected="false">V1 風控紀錄</a>
+            </div>
+            <div class="hidden" aria-hidden="true">
+              <span id="acc-total-eq">--</span>
+              <span id="acc-short-eq">--</span>
+              <span id="acc-long-eq">--</span>
+              <span id="acc-open-margin">--</span>
+              <div id="equity-chart-box"></div>
+              <p id="equity-chart-note"></p>
+              <table><tbody id="account-positions-tbody"><tr><td colspan="6">V1 已全數平倉結算。</td></tr></tbody></table>
+            </div>
+          </div>
+        </details>
       </div>
 
       <!-- 子分頁 2：績效統計 -->
@@ -681,7 +769,7 @@
   <script src="./assets/config.js?v=20261127c"></script>
   <script src="./assets/glossary.js?v=20261127c"></script>
   <script src="./assets/flow_tw.js?v=20261127c"></script>
-  <script src="./assets/app.js?v=20261127c"></script>
-  <script src="./assets/v2.js?v=20261219v2"></script>
+  <script src="./assets/app.js?v=20261219v3"></script>
+  <script src="./assets/v2.js?v=20261219v3"></script>
 </body>
 </html>

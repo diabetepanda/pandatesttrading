@@ -4350,3 +4350,44 @@ tr.ta-detail-row > td.ta-detail-cell {
 .v1-archive-body {
   margin-top: 14px;
 }
+
+
+/* Minimalist V2 Account Page (#/account) */
+.v2-intro-line {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #e2e8f0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.v2-summary-4 {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.v2-holdings-fold {
+  background: #0f141b;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.v2-holdings-fold > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #f1f5f9;
+  list-style: none;
+}
+
+.v2-holdings-fold > summary::before {
+  content: "▸ ";
+  color: #38bdf8;
+}
+
+.v2-holdings-fold[open] > summary::before {
+  content: "▾ ";
+}

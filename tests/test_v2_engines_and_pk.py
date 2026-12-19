@@ -422,3 +422,58 @@ def test_resolve_spot_symbol_handles_1000_prefix() -> None:
     assert resolve_spot_symbol("1000PEPEUSDT", active) == ("PEPEUSDT", 1000.0)
     assert resolve_spot_symbol("1000SHIBUSDT", active) == ("SHIBUSDT", 1000.0)
     assert resolve_spot_symbol("UNKNOWNUSDT", active) == (None, 1.0)
+
+
+def test_filter_equity_glitches_removes_transient_100k_drop() -> None:
+    from src.v2.archive_settle_v1 import filter_equity_glitches
+
+    raw = [
+        {"ts_utc": "2026-12-18T22:21:16Z", "total_equity_usd": 102456.84},
+        {"ts_utc": "2026-12-18T22:36:12Z", "total_equity_usd": 100089.45},  # corrupted glitch
+        {"ts_utc": "2026-12-18T22:38:13Z", "total_equity_usd": 101947.34},
+        {"ts_utc": "2026-12-19T07:53:16Z", "total_equity_usd": 102460.35},
+    ]
+    cleaned = filter_equity_glitches(raw)
+    assert len(cleaned) == 3
+    assert all(pt["ts_utc"] != "2026-12-18T22:36:12Z" for pt in cleaned)
+
+
+def test_account_page_v2_minimalist_and_header_clean() -> None:
+    root = Path(__file__).resolve().parent.parent
+    index_html = (root / "index.html").read_text(encoding="utf-8")
+    v2_js = (root / "assets" / "v2.js").read_text(encoding="utf-8")
+    app_js = (root / "assets" / "app.js").read_text(encoding="utf-8")
+
+    # 1. Header binds V2 labels, removes V1 pool labels & hides noisy technical pills
+    topbar = index_html.split('<header class="topbar">', 1)[1].split("</header>", 1)[0]
+    assert "短線池" not in topbar
+    assert "長線池" not in topbar
+    assert "引擎一｜加密每週強弱配對合約" in topbar
+    assert "引擎二｜加密現貨 50 日均線＋閒錢套利" in topbar
+    assert 'id="sched-light" class="light light-ok">系統正常</span>' in topbar
+    assert 'id="risk-light" class="light light-neutral hidden"' in topbar
+    assert 'id="data-light" class="light light-neutral hidden"' in topbar
+    assert 'id="live-light" class="light light-neutral hidden"' in topbar
+
+    # 2. #/account overview panel has minimalist 4 V2 blocks & zero V1 legacy copy
+    acc_ov = index_html.split('id="account-panel-overview"', 1)[1].split('id="account-panel-stats"', 1)[0]
+    for legacy_phrase in ("6 個獨立策略子帳戶", "短線池淨值", "長線池淨值", "進行中持倉 / 總名目"):
+        assert legacy_phrase not in acc_ov
+    for required_phrase in (
+        "原始本金 $100,000 USD",
+        "acc-v2-equity-chart",
+        "每月 NT$10,000 四選手定期定額 PK 看板",
+        "兩套策略現在持有哪些幣",
+        "📁 歷史封存：V1 舊版 6 策略紀錄（已結算停用）",
+    ):
+        assert required_phrase in acc_ov
+
+    # 3. Cache-busting version bumped for modified assets
+    assert "./assets/style.css?v=20261219v3" in index_html
+    assert "./assets/app.js?v=20261219v3" in index_html
+    assert "./assets/v2.js?v=20261219v3" in index_html
+
+    # 4. app.js yields topbar control to V2 so V1 health never overwrites header numbers
+    assert "window.__SIGNAL_DESK_V2__" in app_js
+    assert "renderAccountV2Page" in v2_js
+    assert "filterEquityGlitches" in v2_js
