@@ -5582,15 +5582,16 @@
     const entries = Object.values(livePrices);
     const okCount = entries.filter((x) => x && !x.failed && x.price !== undefined).length;
     const totalLive = entries.length;
+    const hideLive = (window.__SIGNAL_DESK_V2__ || document.getElementById("v2-upper-main-card")) ? " hidden" : "";
     if (okCount === 0) {
-      liveLight.className = "light light-danger";
+      liveLight.className = "light light-danger" + hideLive;
       liveLight.textContent = "即時：即時價格來源失敗";
     } else if (okCount < totalLive) {
-      liveLight.className = "light light-warn";
+      liveLight.className = "light light-warn" + hideLive;
       liveLight.textContent = `即時：部分成功 (${okCount}/${totalLive})`;
       liveUpdatedEl.textContent = formatTaipeiTime(new Date());
     } else {
-      liveLight.className = "light light-ok";
+      liveLight.className = "light light-ok" + hideLive;
       liveLight.textContent = `即時：正常 (${okCount}/${totalLive})`;
       liveUpdatedEl.textContent = formatTaipeiTime(new Date());
     }

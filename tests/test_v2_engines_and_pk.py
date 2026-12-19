@@ -469,9 +469,9 @@ def test_account_page_v2_minimalist_and_header_clean() -> None:
         assert required_phrase in acc_ov
 
     # 3. Cache-busting version bumped for modified assets
-    assert "./assets/style.css?v=20261219v3" in index_html
-    assert "./assets/app.js?v=20261219v3" in index_html
-    assert "./assets/v2.js?v=20261219v3" in index_html
+    assert "./assets/style.css?v=20261219v4" in index_html
+    assert "./assets/app.js?v=20261219v4" in index_html
+    assert "./assets/v2.js?v=20261219v4" in index_html
 
     # 4. app.js yields topbar control to V2 so V1 health never overwrites header numbers
     assert "window.__SIGNAL_DESK_V2__" in app_js
