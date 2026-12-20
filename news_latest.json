@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-20-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-20T03:41:52Z",
-  "updated_at_taipei": "2026-12-20 11:41",
-  "last_updated_utc": "2026-12-20T03:41:52Z",
-  "last_updated_taipei": "2026-12-20 11:41",
-  "next_update_hint": "約台北時間 11:47（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-20T03:56:49Z",
+  "updated_at_taipei": "2026-12-20 11:56",
+  "last_updated_utc": "2026-12-20T03:56:49Z",
+  "last_updated_taipei": "2026-12-20 11:56",
+  "next_update_hint": "約台北時間 12:02（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,23 +25,28 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
+      "id": "mempool_space",
+      "name": "mempool.space",
+      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+    },
+    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 16.848,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 3,
+    "total_elapsed_sec": 143.261,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 1,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.148,
+        "elapsed_sec": 0.057,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.115,
+        "elapsed_sec": 0.16,
         "raw_count": 30,
         "items_kept": 7,
         "error": null
@@ -59,16 +64,16 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.069,
+        "elapsed_sec": 0.078,
         "raw_count": 30,
-        "items_kept": 3,
+        "items_kept": 2,
         "error": null
       },
       "marketwatch_top": {
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.037,
+        "elapsed_sec": 0.027,
         "raw_count": 10,
         "items_kept": 0,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.227,
+        "elapsed_sec": 0.223,
         "raw_count": 19,
         "items_kept": 16,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.374,
+        "elapsed_sec": 0.301,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.075,
+        "elapsed_sec": 0.069,
         "raw_count": 30,
         "items_kept": 24,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.075,
+        "elapsed_sec": 0.061,
         "raw_count": 20,
         "items_kept": 15,
         "error": null
@@ -113,7 +118,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.071,
+        "elapsed_sec": 0.061,
         "raw_count": 37,
         "items_kept": 18,
         "error": null
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.481,
+        "elapsed_sec": 0.477,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.517,
+        "elapsed_sec": 0.643,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.309,
+        "elapsed_sec": 0.318,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.436,
+        "elapsed_sec": 0.717,
         "raw_count": 15,
         "items_kept": 11,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.426,
+        "elapsed_sec": 0.329,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.295,
+        "elapsed_sec": 0.104,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.075,
+        "elapsed_sec": 0.061,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 2.479,
+        "elapsed_sec": 0.811,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.058,
+        "elapsed_sec": 0.029,
         "raw_count": 1426,
         "items_kept": 2,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.049,
+        "elapsed_sec": 1.482,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.332,
+        "elapsed_sec": 0.285,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 0.93,
+        "elapsed_sec": 1.277,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.332,
+        "elapsed_sec": 0.283,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -238,17 +243,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "ok",
-        "elapsed_sec": 1.238,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 128.551,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.109,
+        "elapsed_sec": 0.036,
         "raw_count": 20,
         "items_kept": 2,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.415,
+        "elapsed_sec": 0.552,
         "raw_count": 40,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.308,
+        "elapsed_sec": 0.28,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -283,11 +288,11 @@
     "chains_tvl": {
       "Ethereum": {
         "tvl_b": 32.97,
-        "change_1d_pct": 1.41
+        "change_1d_pct": 1.4
       },
       "Solana": {
         "tvl_b": 4.06,
-        "change_1d_pct": 0.87
+        "change_1d_pct": 0.86
       },
       "Tron": {
         "tvl_b": 3.98,
@@ -299,7 +304,7 @@
       },
       "BSC": {
         "tvl_b": 3.58,
-        "change_1d_pct": 0.59
+        "change_1d_pct": 0.49
       },
       "Hyperliquid L1": {
         "tvl_b": 2.24,
@@ -313,20 +318,13 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0066,
+        "funding_rate_pct": 0.0064,
         "oi_usd_b": 1.47
       },
       "ETHUSDT": {
         "funding_rate_pct": 0.0034,
         "oi_usd_b": 1.11
       }
-    },
-    "mempool": {
-      "fastest_fee_sat_vb": 2,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 40.9,
-      "tx_count": 114245,
-      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -786,6 +784,43 @@
       "sentiment_label": "中性",
       "sentiment_score": 0,
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261220-c07f03a81d",
+      "issue": "2026-12-20-AM",
+      "published_at_utc": "2026-12-20T01:39:18Z",
+      "published_at_taipei": "2026-12-20 09:39",
+      "published_at_taipei_iso": "2026-12-20T09:39:18+08:00",
+      "first_seen_at_utc": "2026-12-20T03:56:49Z",
+      "first_seen_at_taipei": "2026-12-20 11:56",
+      "month": "2026-12",
+      "title": "台股破底翻單周大漲1,622點！強弱勢股排行一次看 內外資罕見聯手鎖碼「這4檔」抗震股",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%A0%B4%E5%BA%95%E7%BF%BB%E5%96%AE%E5%91%A8%E5%A4%A7%E6%BC%B21-622%E9%BB%9E-%E5%BC%B7%E5%BC%B1%E5%8B%A2%E8%82%A1%E6%8E%92%E8%A1%8C-%E6%AC%A1%E7%9C%8B-%E5%85%A7%E5%A4%96%E8%B3%87%E7%BD%95%E8%A6%8B%E8%81%AF%E6%89%8B%E9%8E%96%E7%A2%BC-013918343.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%A0%B4%E5%BA%95%E7%BF%BB%E5%96%AE%E5%91%A8%E5%A4%A7%E6%BC%B21-622%E9%BB%9E-%E5%BC%B7%E5%BC%B1%E5%8B%A2%E8%82%A1%E6%8E%92%E8%A1%8C-%E6%AC%A1%E7%9C%8B-%E5%85%A7%E5%A4%96%E8%B3%87%E7%BD%95%E8%A6%8B%E8%81%AF%E6%89%8B%E9%8E%96%E7%A2%BC-013918343.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（外資）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 3,
+      "sentiment_reason": "命中：國安基金護盤；命中：大漲",
       "sentiment_targets": [
         "TWII"
       ],
@@ -1957,6 +1992,43 @@
       "sentiment_label": "中性",
       "sentiment_score": 0,
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261220-c07f03a81d",
+      "issue": "2026-12-20-AM",
+      "published_at_utc": "2026-12-20T01:39:18Z",
+      "published_at_taipei": "2026-12-20 09:39",
+      "published_at_taipei_iso": "2026-12-20T09:39:18+08:00",
+      "first_seen_at_utc": "2026-12-20T03:56:49Z",
+      "first_seen_at_taipei": "2026-12-20 11:56",
+      "month": "2026-12",
+      "title": "台股破底翻單周大漲1,622點！強弱勢股排行一次看 內外資罕見聯手鎖碼「這4檔」抗震股",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%A0%B4%E5%BA%95%E7%BF%BB%E5%96%AE%E5%91%A8%E5%A4%A7%E6%BC%B21-622%E9%BB%9E-%E5%BC%B7%E5%BC%B1%E5%8B%A2%E8%82%A1%E6%8E%92%E8%A1%8C-%E6%AC%A1%E7%9C%8B-%E5%85%A7%E5%A4%96%E8%B3%87%E7%BD%95%E8%A6%8B%E8%81%AF%E6%89%8B%E9%8E%96%E7%A2%BC-013918343.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%A0%B4%E5%BA%95%E7%BF%BB%E5%96%AE%E5%91%A8%E5%A4%A7%E6%BC%B21-622%E9%BB%9E-%E5%BC%B7%E5%BC%B1%E5%8B%A2%E8%82%A1%E6%8E%92%E8%A1%8C-%E6%AC%A1%E7%9C%8B-%E5%85%A7%E5%A4%96%E8%B3%87%E7%BD%95%E8%A6%8B%E8%81%AF%E6%89%8B%E9%8E%96%E7%A2%BC-013918343.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（外資）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 3,
+      "sentiment_reason": "命中：國安基金護盤；命中：大漲",
       "sentiment_targets": [
         "TWII"
       ],
@@ -172437,90 +172509,6 @@
         "TWII"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261213-b6f38944b8",
-      "issue": "2026-12-13-AM",
-      "published_at_utc": "2026-12-13T03:53:10Z",
-      "published_at_taipei": "2026-12-13 11:53",
-      "published_at_taipei_iso": "2026-12-13T11:53:10+08:00",
-      "first_seen_at_utc": "2026-12-13T04:00:22Z",
-      "first_seen_at_taipei": "2026-12-13 12:00",
-      "month": "2026-12",
-      "title": "台積電11月營收史上第二高 AI需求外溢成熟製程",
-      "url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB11%E6%9C%88%E7%87%9F%E6%94%B6%E5%8F%B2%E4%B8%8A%E7%AC%AC%E4%BA%8C%E9%AB%98-ai%E9%9C%80%E6%B1%82%E5%A4%96%E6%BA%A2%E6%88%90%E7%86%9F%E8%A3%BD%E7%A8%8B-035310456.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB11%E6%9C%88%E7%87%9F%E6%94%B6%E5%8F%B2%E4%B8%8A%E7%AC%AC%E4%BA%8C%E9%AB%98-ai%E9%9C%80%E6%B1%82%E5%A4%96%E6%BA%A2%E6%88%90%E7%86%9F%E8%A3%BD%E7%A8%8B-035310456.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2330"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（營收）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261208-696b098da1",
-        "issue": "2026-12-08-AM",
-        "title": "國巨11月營收連9個月創高 AI需求強勁助攻",
-        "published_at_taipei": "2026-12-08 15:36",
-        "url": "https://money.udn.com/money/story/5710/9927467"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "2330"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261213-95311d11eb",
-      "issue": "2026-12-13-AM",
-      "published_at_utc": "2026-12-13T03:44:00Z",
-      "published_at_taipei": "2026-12-13 11:44",
-      "published_at_taipei_iso": "2026-12-13T11:44:00+08:00",
-      "first_seen_at_utc": "2026-12-13T04:00:22Z",
-      "first_seen_at_taipei": "2026-12-13 12:00",
-      "month": "2026-12",
-      "title": "獨家專訪》張忠謀指台積電海外設廠因缺電 鄭麗君回應了",
-      "url": "https://tw.news.yahoo.com/%E7%8D%A8%E5%AE%B6%E5%B0%88%E8%A8%AA-%E5%BC%B5%E5%BF%A0%E8%AC%80%E6%8C%87%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B5%B7%E5%A4%96%E8%A8%AD%E5%BB%A0%E5%9B%A0%E7%BC%BA%E9%9B%BB-%E9%84%AD%E9%BA%97%E5%90%9B%E5%9B%9E%E6%87%89%E4%BA%86-034400640.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E7%8D%A8%E5%AE%B6%E5%B0%88%E8%A8%AA-%E5%BC%B5%E5%BF%A0%E8%AC%80%E6%8C%87%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%B5%B7%E5%A4%96%E8%A8%AD%E5%BB%A0%E5%9B%A0%E7%BC%BA%E9%9B%BB-%E9%84%AD%E9%BA%97%E5%90%9B%E5%9B%9E%E6%87%89%E4%BA%86-034400640.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2330"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261210-692d301043",
-        "issue": "2026-12-10-AM",
-        "title": "張忠謀指台積電非矽盾、海外設廠因缺電 經濟部回應了",
-        "published_at_taipei": "2026-12-10 14:32",
-        "url": "https://tw.news.yahoo.com/%E5%BC%B5%E5%BF%A0%E8%AC%80%E6%8C%87%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%9D%9E%E7%9F%BD%E7%9B%BE-%E6%B5%B7%E5%A4%96%E8%A8%AD%E5%BB%A0%E5%9B%A0%E7%BC%BA%E9%9B%BB-%E7%B6%93%E6%BF%9F%E9%83%A8%E5%9B%9E%E6%87%89%E4%BA%86-063200006.html"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "2330"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -172529,8 +172517,8 @@
       "month": "2026-12",
       "date": "2026-12-20",
       "half": "AM",
-      "updated_at_taipei": "2026-12-20 11:41",
-      "count": 29,
+      "updated_at_taipei": "2026-12-20 11:56",
+      "count": 30,
       "star3_count": 1,
       "failed_sources": [
         {
@@ -172547,6 +172535,11 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "mempool_space",
+          "name": "mempool.space",
+          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
