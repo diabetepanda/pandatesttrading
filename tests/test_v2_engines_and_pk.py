@@ -356,6 +356,11 @@ def test_v1_archive_settle_and_full_v2_bootstrap_continuity(tmp_path: Path) -> N
 
     now = datetime(2026, 12, 19, 8, 5, 0, tzinfo=timezone.utc)
     snap = _make_snapshot(now, n_coins=24, spot_uptrend_count=3, high_carry_syms={"BTCUSDT"})
+    # Ensure one Top-10 coin is clearly below its 50-day MA so MA50 board tests both hold & cash states
+    down_sym = "COIN05USDT"
+    down_ks = _make_synthetic_klines(down_sym, snap["latest_closed_bar_ts"], n_bars=380, start_px=120.0, drift_per_bar=-0.0015)
+    snap["bundles"][down_sym].spot_klines = down_ks
+    snap["bundles"][down_sym].spot_price_raw = float(down_ks.c[-1])
     pk_quotes = {
         "0050.TW": [{"date": "2026-12-18", "close": 195.0, "dividend": 0.0}],
         "00631L.TW": [{"date": "2026-12-18", "close": 240.0, "dividend": 0.0}],
@@ -394,6 +399,96 @@ def test_v1_archive_settle_and_full_v2_bootstrap_continuity(tmp_path: Path) -> N
     assert pts[0]["total_equity_usd"] == 100000.0
     assert dash["equity_curve"]["transition_marker"]["label"] == "V1 → V2 策略改版分界線"
 
+    # 4. New structured V2 dashboard fields for #/wall
+    ts = dash["today_summary"]
+    assert ts["date_taipei"] == "2026-12-19"
+    assert isinstance(ts["headline_zh"], str) and ts["headline_zh"]
+    assert isinstance(ts["engine1_status_zh"], str) and ts["engine1_status_zh"]
+    assert isinstance(ts["engine2_status_zh"], str) and ts["engine2_status_zh"]
+    assert ts["has_actions_today"] is True
+    assert len(ts["actions"]) >= 1
+
+    mom_board = dash["engine1_momentum_board"]
+    assert len(mom_board) == 24
+    assert [r["rank"] for r in mom_board] == list(range(1, 25))
+    long_tags = [r for r in mom_board if r["selection_tag"] == "LONG_TOP8"]
+    short_tags = [r for r in mom_board if r["selection_tag"] == "SHORT_BOTTOM8"]
+    assert len(long_tags) == 8
+    assert len(short_tags) == 8
+    # Sorted descending by momentum_z among scored rows
+    scored_z = [r["momentum_z"] for r in mom_board if r["momentum_z"] is not None]
+    assert scored_z == sorted(scored_z, reverse=True)
+    for r in mom_board[:5]:
+        assert r["change_24h_pct"] is not None
+        assert r["ret_14d_pct"] is not None
+        assert r["ret_28d_pct"] is not None
+        assert r["ret_60d_pct"] is not None
+        assert "squeeze_status" in r
+
+    ma_board = dash["engine2_ma50_board"]
+    assert len(ma_board) == 10
+    assert [r["rank"] for r in ma_board] == list(range(1, 11))
+    assert any(r["status"] == "above_ma50_hold" and r["dist_ma50_pct"] > 0 for r in ma_board)
+    assert any(r["status"] == "below_ma50_cash" and r["dist_ma50_pct"] < 0 for r in ma_board)
+
+
+def test_align_extra_symbols_and_perp_provider_failover() -> None:
+    from src.v2.market_data import BinancePublicClient, align_extra_symbols_in_catalog
+
+    # 1. Align 1000-prefixed Binance symbol to Gate.io/OKX 1x base symbol with 1000x price multiplier
+    catalog = {
+        "BTCUSDT": {"symbol": "BTCUSDT", "baseAsset": "BTC", "provider": "gateio", "provider_symbol": "BTC_USDT", "perp_price_mult": 1.0},
+        "PEPEUSDT": {"symbol": "PEPEUSDT", "baseAsset": "PEPE", "provider": "gateio", "provider_symbol": "PEPE_USDT", "perp_price_mult": 1.0},
+    }
+    align_extra_symbols_in_catalog(catalog, {"1000PEPEUSDT", "BTCUSDT"})
+    assert "PEPEUSDT" not in catalog
+    assert "1000PEPEUSDT" in catalog
+    assert catalog["1000PEPEUSDT"]["provider_symbol"] == "PEPE_USDT"
+    assert catalog["1000PEPEUSDT"]["perp_price_mult"] == 1000.0
+
+    # 2. Verify automatic failover when Binance FAPI raises HTTP 451
+    client = BinancePublicClient(perp_providers=("binance", "gateio"))
+    calls: list[str] = []
+
+    def fake_catalog(prov: str):
+        calls.append(prov)
+        if prov == "binance":
+            raise RuntimeError("HTTP 451 geo/WAF block")
+        meta = {
+            f"C{i:02d}USDT": {
+                "symbol": f"C{i:02d}USDT",
+                "baseAsset": f"C{i:02d}",
+                "onboardDate": 1_600_000_000_000,
+                "provider": "gateio",
+                "provider_symbol": f"C{i:02d}_USDT",
+                "perp_price_mult": 1.0,
+            }
+            for i in range(25)
+        }
+        ticks = {
+            f"C{i:02d}_USDT": {"last_price": 10.0 + i, "quote_volume": 1e8 - i * 1e5, "price_change_pct_24h": 1.5}
+            for i in range(25)
+        }
+        return meta, ticks
+
+    now = datetime(2026, 12, 20, 4, 5, 0, tzinfo=timezone.utc)
+    now_ms = int(now.timestamp() * 1000)
+    latest_bar = ((now_ms // FOUR_H_MS) - 1) * FOUR_H_MS
+
+    client._fetch_provider_catalog = fake_catalog  # type: ignore[method-assign]
+    client._fetch_provider_klines_4h = lambda prov, canonical_sym, provider_sym, limit, now_ms, scale_mult=1.0: _make_synthetic_klines(canonical_sym, latest_bar, n_bars=60)  # type: ignore[method-assign]
+    client._fetch_provider_funding = lambda prov, provider_sym, start_ms, end_ms: _make_regular_funding(end_ms)  # type: ignore[method-assign]
+    client.fetch_spot_exchange_info = lambda: {"C00USDT"}  # type: ignore[method-assign]
+    client.fetch_spot_prices = lambda: {"C00USDT": 10.0}  # type: ignore[method-assign]
+    client.fetch_klines_4h = lambda symbol, limit=400, is_perp=False, now_ms=None, price_mult=1.0: _make_synthetic_klines(symbol, latest_bar, n_bars=60)  # type: ignore[method-assign]
+
+    snap = client.build_market_snapshot(top_n=20, now_utc=now)
+    assert calls == ["binance", "gateio"]
+    assert snap["perp_source"] == "gateio"
+    assert len(snap["pool_top40"]) == 20
+    assert snap["bundles"]["C00USDT"].source == "gateio"
+    assert snap["bundles"]["C00USDT"].price_change_pct_24h == 1.5
+
 
 def test_frontend_v2_traditional_chinese_and_no_internal_codenames() -> None:
     root = Path(__file__).resolve().parent.parent
@@ -404,7 +499,7 @@ def test_frontend_v2_traditional_chinese_and_no_internal_codenames() -> None:
     for expected in (
         "加密每週強弱配對合約",
         "加密現貨 50 日均線＋閒錢套利",
-        "每月 NT$10,000 四選手定期定額 PK 看板",
+        "主動交易 vs 被動理財：每月 NT$10,000 定期定額 PK",
         "V1 → V2 策略改版分界線",
         "./assets/v2.js",
     ):
@@ -438,42 +533,69 @@ def test_filter_equity_glitches_removes_transient_100k_drop() -> None:
     assert all(pt["ts_utc"] != "2026-12-18T22:36:12Z" for pt in cleaned)
 
 
-def test_account_page_v2_minimalist_and_header_clean() -> None:
+def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
     root = Path(__file__).resolve().parent.parent
     index_html = (root / "index.html").read_text(encoding="utf-8")
     v2_js = (root / "assets" / "v2.js").read_text(encoding="utf-8")
     app_js = (root / "assets" / "app.js").read_text(encoding="utf-8")
 
-    # 1. Header binds V2 labels, removes V1 pool labels & hides noisy technical pills
+    # 1. Header binds V2 labels, renames #/account nav to 主動 vs 理財 PK, & hides noisy technical pills
     topbar = index_html.split('<header class="topbar">', 1)[1].split("</header>", 1)[0]
     assert "短線池" not in topbar
     assert "長線池" not in topbar
     assert "引擎一｜加密每週強弱配對合約" in topbar
     assert "引擎二｜加密現貨 50 日均線＋閒錢套利" in topbar
+    assert 'href="#/account" class="nav-link" data-route="account">主動 vs 理財 PK</a>' in topbar
     assert 'id="sched-light" class="light light-ok">系統正常</span>' in topbar
     assert 'id="risk-light" class="light light-neutral hidden"' in topbar
     assert 'id="data-light" class="light light-neutral hidden"' in topbar
     assert 'id="live-light" class="light light-neutral hidden"' in topbar
 
-    # 2. #/account overview panel has minimalist 4 V2 blocks & zero V1 legacy copy
+    # 2. #/wall focuses purely on $100k main account + today summary + Engine 1 & 2 + boards (NO TWD PK board!)
+    wall_html = index_html.split('<section id="view-wall"', 1)[1].split('<!-- 單張報單頁 -->', 1)[0]
+    assert "v2-today-summary-card" in wall_html
+    assert "v2-upper-main-card" in wall_html
+    assert "v2-engine1-section" in wall_html
+    assert "v2-engine2-section" in wall_html
+    assert "v2-pk-twd-card" not in wall_html
+    assert "每月 NT$10,000 四選手定期定額 PK" not in wall_html
+    # Strict top-to-bottom order on #/wall
+    assert (
+        wall_html.index("v2-today-summary-card")
+        < wall_html.index("v2-upper-main-card")
+        < wall_html.index("v2-engine1-section")
+        < wall_html.index("v2-engine2-section")
+    )
+
+    # 3. #/account overview panel focuses PURELY on Monthly NT$10,000 Active vs Passive PK (NO duplicated $100k main account/holdings!)
     acc_ov = index_html.split('id="account-panel-overview"', 1)[1].split('id="account-panel-stats"', 1)[0]
-    for legacy_phrase in ("6 個獨立策略子帳戶", "短線池淨值", "長線池淨值", "進行中持倉 / 總名目"):
-        assert legacy_phrase not in acc_ov
-    for required_phrase in (
-        "原始本金 $100,000 USD",
+    for removed_from_account in (
+        "acc-v2-overview-card",
         "acc-v2-equity-chart",
-        "每月 NT$10,000 四選手定期定額 PK 看板",
+        "acc-v2-holdings-card",
         "兩套策略現在持有哪些幣",
-        "📁 歷史封存：V1 舊版 6 策略紀錄（已結算停用）",
+        "6 個獨立策略子帳戶",
     ):
-        assert required_phrase in acc_ov
+        assert removed_from_account not in acc_ov
+    for required_in_account in (
+        "主動交易 vs 被動理財：每月 NT$10,000 定期定額 PK",
+        "v2-pk-chart-box",
+        "v2-pk-mode-tabs",
+        "v2-pk-table",
+        "v2-pk-rules-fold",
+        "0050 / 00631L（70/30）年度再平衡",
+    ):
+        assert required_in_account in acc_ov
 
-    # 3. Cache-busting version bumped for modified assets
-    assert "./assets/style.css?v=20261219v4" in index_html
-    assert "./assets/app.js?v=20261219v4" in index_html
-    assert "./assets/v2.js?v=20261219v4" in index_html
+    # 4. Cache-busting version bumped for modified assets
+    assert "./assets/style.css?v=20261220v5" in index_html
+    assert "./assets/app.js?v=20261220v5" in index_html
+    assert "./assets/v2.js?v=20261220v5" in index_html
 
-    # 4. app.js yields topbar control to V2 so V1 health never overwrites header numbers
+    # 5. JS hooks for today summary, momentum board, MA50 board, and PK chart
     assert "window.__SIGNAL_DESK_V2__" in app_js
-    assert "renderAccountV2Page" in v2_js
+    assert "renderTodaySummary" in v2_js
+    assert "engine1_momentum_board" in v2_js
+    assert "engine2_ma50_board" in v2_js
+    assert "renderPkBoard" in v2_js
     assert "filterEquityGlitches" in v2_js

@@ -9,11 +9,10 @@
   let cachedDash = null;
   let cachedPk = null;
   let v2EquityChart = null;
-  let accEquityChart = null;
   let v2PkChart = null;
   let equityChartMode = "total"; // "total" | "engines"
   let pkChartMode = "value";     // "value" | "return"
-  let activeEngineTab = "engine1"; // "engine1" | "engine2"
+  let momentumBoardExpanded = false;
 
   function escHtml(s) {
     return String(s == null ? "" : s)
@@ -52,6 +51,7 @@
   }
 
   function fmtPct(val, signed = true) {
+    if (val == null || val === "") return "--";
     const n = Number(val);
     if (!Number.isFinite(n)) return "--";
     const sign = signed && n > 0 ? "+" : "";
@@ -87,6 +87,7 @@
   }
 
   function pnlClass(val) {
+    if (val == null || val === "") return "muted";
     const n = Number(val);
     if (!Number.isFinite(n) || Math.abs(n) < 1e-9) return "muted";
     return n > 0 ? "chg-up" : "chg-down";
@@ -106,6 +107,7 @@
       CARRY_REBAL_DRIFT: "套利雙腿再平衡",
       CARRY_IDLE_SCALE_DOWN: "騰出現金給現貨（縮減套利）",
       CARRY_REBAL_DRIFT_SCALE_DOWN: "再平衡並縮減套利",
+      "CARRY_REBAL_DRIFT+SCALE_DOWN": "再平衡並縮減套利",
       CARRY_CLOSE_CB_1H_SETTLE: "熔斷平倉（1 小時結算）",
       CARRY_CLOSE_CB_EXTREME_RATE: "熔斷平倉（極端費率）",
       CARRY_CLOSE_CB_NEG_FUND: "熔斷平倉（費率轉負）",
@@ -227,6 +229,66 @@
     }
   }
 
+  function renderTodaySummary(dash) {
+    const ts = dash?.today_summary;
+    const badgeEl = document.getElementById("v2-today-badge");
+    const headlineEl = document.getElementById("v2-today-headline");
+    const dateEl = document.getElementById("v2-today-date");
+    const e1El = document.getElementById("v2-today-e1-status");
+    const e2El = document.getElementById("v2-today-e2-status");
+    const actionsWrap = document.getElementById("v2-today-actions-wrap");
+    const actionsTbody = document.getElementById("v2-today-actions-tbody");
+
+    if (!headlineEl) return;
+
+    if (!ts) {
+      const e1 = dash?.engine1 || {};
+      const e2 = dash?.engine2 || {};
+      if (badgeEl) {
+        badgeEl.className = "pill pill-neutral";
+        badgeEl.textContent = "正常巡邏中";
+      }
+      headlineEl.textContent = `引擎一維持 ${e1.n_long || 0} 多 / ${e1.n_short || 0} 空，引擎二現貨 ${e2.n_spot || 0} 檔、套利 ${e2.n_carry || 0} 檔。`;
+      if (dateEl) dateEl.textContent = dash?.updated_at_taipei || "--";
+      if (e1El) e1El.textContent = `上次換倉：${e1.last_rebal_taipei || "--"}`;
+      if (e2El) e2El.textContent = `上次現貨檢查：${e2.last_spot_rebal_taipei || "--"}`;
+      actionsWrap?.classList.add("hidden");
+      return;
+    }
+
+    if (badgeEl) {
+      if (ts.has_actions_today) {
+        badgeEl.className = "pill pill-ok";
+        badgeEl.textContent = `今日有 ${ts.actions_count || (ts.actions || []).length} 筆操作`;
+      } else {
+        badgeEl.className = "pill pill-neutral";
+        badgeEl.textContent = "今日無新開單";
+      }
+    }
+    headlineEl.textContent = ts.headline_zh || "--";
+    if (dateEl) dateEl.textContent = `台北日期：${ts.date_taipei || "--"}（更新於 ${ts.updated_at_taipei || dash.updated_at_taipei || "--"}）`;
+    if (e1El) e1El.textContent = ts.engine1_status_zh || "--";
+    if (e2El) e2El.textContent = ts.engine2_status_zh || "--";
+
+    const actions = Array.isArray(ts.actions) ? ts.actions : [];
+    if (actionsWrap && actionsTbody) {
+      if (actions.length > 0) {
+        actionsWrap.classList.remove("hidden");
+        actionsTbody.innerHTML = actions.map((a) => `
+          <tr>
+            <td>${escHtml(a.time_taipei || "--")}</td>
+            <td><span class="pill ${a.engine === "engine1" ? "pill-ok" : "pill-neutral"}">${escHtml(a.engine_zh || a.engine)}</span></td>
+            <td><strong>${escHtml(a.symbol)}</strong></td>
+            <td>${escHtml(a.action_zh || actionZh(a.action))}</td>
+            <td class="muted">${escHtml(a.detail_zh || "--")}</td>
+          </tr>`).join("");
+      } else {
+        actionsWrap.classList.add("hidden");
+        actionsTbody.innerHTML = "";
+      }
+    }
+  }
+
   function renderSingleLineEquityChart(boxId, dash, existingChartRef, mode = "total", markerLabelOverride = null) {
     const box = document.getElementById(boxId);
     if (!box || !dash || !dash.equity_curve) return existingChartRef;
@@ -297,7 +359,7 @@
           price: Number(marker.v1_final_equity_usd),
           color: "rgba(245, 158, 11, 0.85)",
           lineWidth: 1,
-          lineStyle: 2, // dashed
+          lineStyle: 2,
           axisLabelVisible: true,
           title: mText,
         });
@@ -338,165 +400,77 @@
     }
   }
 
-  function renderAccountV2Page(dash, pk) {
-    if (dash) {
-      const s = dash.summary;
-      const e1 = dash.engine1;
-      const e2 = dash.engine2;
-      const h = dash.v1_handoff;
+  function renderMomentumBoardRows(board) {
+    if (!Array.isArray(board) || !board.length) {
+      return { html: '<tr><td colspan="9" class="muted center">尚未產生前 40 大漲跌幅與選幣榜資料（等待下次 4 小時更新）。</td></tr>', hiddenCount: 0, total: 0 };
+    }
 
-      const introEl = document.getElementById("acc-v2-intro");
-      if (introEl && h) {
-        introEl.textContent =
-          `原始本金 $100,000 USD（前 32 天 V1 舊策略實測結算 ${fmtUsd(h.v1_final_equity_usd)}）；` +
-          `2026/12/19 起升級為兩套加密主動策略（各配 50%），並同步與每月 NT$10,000 定期定額 0050 進行長期實戰對照。`;
-      }
+    const total = board.length;
+    let displayRows = [];
+    let hiddenCount = 0;
 
-      const setTxt = (id, txt) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = txt;
-      };
-      setTxt("acc-v2-total-eq", fmtUsd(s.total_equity_usd));
-      const totRetEl = document.getElementById("acc-v2-total-ret");
-      if (totRetEl) {
-        totRetEl.textContent = `自 Day 1 累計 ${fmtPct(s.since_day1_return_pct)}（V2 起 ${fmtSignedUsd(s.v2_net_pnl_usd)}）`;
-        totRetEl.className = `v2-card-sub ${pnlClass(s.since_day1_return_pct)}`;
-      }
-      setTxt("acc-v2-e1-eq", fmtUsd(e1.equity_usd));
-      setTxt("acc-v2-e1-sub", `持倉 ${e1.n_long + e1.n_short} 檔（做多 ${e1.n_long}／放空 ${e1.n_short}）｜${fmtPct(e1.return_pct)}`);
-
-      setTxt("acc-v2-e2-eq", fmtUsd(e2.equity_usd));
-      setTxt("acc-v2-e2-sub", `自由現金 ${e2.free_cash_pct.toFixed(1)}%｜現貨 ${e2.n_spot} 檔、套利 ${e2.n_carry} 檔`);
-
-      setTxt("acc-v2-mdd", `${Number(s.v2_max_drawdown_pct || 0).toFixed(2)}%`);
-
-      // Only draw chart if #view-account is visible (has non-zero width); otherwise hashchange triggers redraw
-      const accBox = document.getElementById("acc-v2-equity-chart");
-      if (accBox && accBox.clientWidth > 0) {
-        accEquityChart = renderSingleLineEquityChart("acc-v2-equity-chart", dash, accEquityChart, "total", "V1 → V2 策略改版");
-      }
-      const accNote = document.getElementById("acc-v2-equity-note");
-      if (accNote && h) {
-        accNote.innerHTML =
-          `自 2026/11/16 原始本金 $100,000 USD 起連續記錄；虛線處為 <strong style="color:#f59e0b;">V1 → V2 策略改版（2026/12/19，結算交接 ${fmtUsd(h.v1_final_equity_usd)}）</strong>。`;
-      }
-
-      // 區塊三｜精簡可折疊持倉表（幣種、方向、投入金額、進場價、現價、未實現損益、停損價）
-      const e1Title = document.getElementById("acc-v2-e1-fold-title");
-      if (e1Title) {
-        e1Title.textContent = `引擎一：每週強弱配對（做多 ${e1.n_long} 檔／放空 ${e1.n_short} 檔，空單 -35% 停損）`;
-      }
-      const e1Tbody = document.getElementById("acc-v2-e1-tbody");
-      if (e1Tbody) {
-        e1Tbody.innerHTML = (e1.positions || []).length
-          ? e1.positions.map((p) => {
-              const dirBadge = p.side === "LONG"
-                ? '<span class="pill pill-ok">做多</span>'
-                : '<span class="pill pill-fail">做空</span>';
-              const slTxt = p.stop_px != null ? fmtPrice(p.stop_px) : '<span class="muted">—</span>';
-              return `
-                <tr>
-                  <td><strong>${escHtml(p.symbol)}</strong></td>
-                  <td>${dirBadge}</td>
-                  <td>${fmtUsd(p.notional_usd)}</td>
-                  <td>${fmtPrice(p.entry_px)}</td>
-                  <td>${fmtPrice(p.mark_px)}</td>
-                  <td class="${pnlClass(p.unrealized_pnl_usd)}">${fmtSignedUsd(p.unrealized_pnl_usd)} (${fmtPct(p.unrealized_ret_pct)})</td>
-                  <td>${slTxt}</td>
-                </tr>`;
-            }).join("")
-          : '<tr><td colspan="7" class="muted center">目前尚無持倉。</td></tr>';
-      }
-
-      const e2Title = document.getElementById("acc-v2-e2-fold-title");
-      if (e2Title) {
-        e2Title.textContent = `引擎二：現貨 50 日均線＋閒錢套利（現金 ${e2.free_cash_pct.toFixed(1)}%｜現貨 ${e2.n_spot} 檔、套利 ${e2.n_carry} 檔）`;
-      }
-      const e2Line = document.getElementById("acc-v2-e2-status-line");
-      if (e2Line) {
-        const carryStatus = e2.n_carry > 0
-          ? `目前開啟 ${e2.n_carry} 檔老幣期現套利（名目 ${fmtUsd(e2.carry_notional_usd)}）`
-          : "目前主流老幣資金費率尚未達進場門檻（>0.015%/8h），閒置資金維持安全現金水位";
-        e2Line.textContent = `自由現金：${fmtUsd(e2.free_cash_usd)}（佔 ${e2.free_cash_pct.toFixed(1)}%）｜總資金動用率：${e2.total_utilization_pct.toFixed(1)}%｜${carryStatus}。`;
-      }
-      const e2Tbody = document.getElementById("acc-v2-e2-tbody");
-      if (e2Tbody) {
-        const rows = [];
-        for (const p of (e2.spot_positions || [])) {
-          rows.push(`
-            <tr>
-              <td><strong>${escHtml(p.spot_symbol || p.symbol)}</strong></td>
-              <td><span class="pill pill-ok">現貨買進</span></td>
-              <td>${fmtUsd(p.notional_usd)}</td>
-              <td>${fmtPrice(p.entry_px)}</td>
-              <td>${fmtPrice(p.mark_px)}</td>
-              <td class="${pnlClass(p.unrealized_pnl_usd)}">${fmtSignedUsd(p.unrealized_pnl_usd)} (${fmtPct(p.unrealized_ret_pct)})</td>
-              <td class="muted">跌破 50 日線出場</td>
-            </tr>`);
-        }
-        for (const p of (e2.carry_positions || [])) {
-          const pnl = Number(p.acc_funding_usd || 0) + Number(p.basis_pnl_usd || 0);
-          rows.push(`
-            <tr>
-              <td><strong>${escHtml(p.symbol)}</strong></td>
-              <td><span class="pill pill-neutral">期現套利</span></td>
-              <td>${fmtUsd(p.notional_usd)}</td>
-              <td>${fmtPrice(p.entry_spot_px)}</td>
-              <td>${fmtPrice(p.last_spot_px)}</td>
-              <td class="${pnlClass(pnl)}">${fmtSignedUsd(pnl, 2)}</td>
-              <td class="muted">費率轉弱即刻熔斷</td>
-            </tr>`);
-        }
-        e2Tbody.innerHTML = rows.length
-          ? rows.join("")
-          : '<tr><td colspan="7" class="muted center">目前主流幣位於 50 日均線下方且套利費率未達門檻，全數保持安全現金部位。</td></tr>';
-      }
-
-      // 區塊四｜歷史封存摘要
-      const v1Box = document.getElementById("acc-v1-settlement-box");
-      if (v1Box && h) {
-        v1Box.innerHTML =
-          `<strong>V1 舊版 6 策略（S2、S3、L1～L4）已於 ${escHtml(h.v1_settled_taipei)} 全數平倉停用：</strong>` +
-          `原始本金 ${fmtUsd(h.v1_initial_capital_usd)} → 結清 ${h.v1_settled_positions_count} 筆部位後真實總淨值 ` +
-          `<strong>${fmtUsd(h.v1_final_equity_usd)}</strong>（${fmtPct(h.v1_return_pct)}），完整 32 天交易與淨值紀錄封存於 <code>archive/v1/</code>。`;
+    if (momentumBoardExpanded || total <= 16) {
+      displayRows = board.map((r) => ({ type: "row", data: r }));
+    } else {
+      const topRows = board.filter((r) => r.selection_tag === "LONG_TOP8");
+      const botRows = board.filter((r) => r.selection_tag === "SHORT_BOTTOM8");
+      if (topRows.length > 0 && botRows.length > 0) {
+        const pickedSyms = new Set([...topRows.map((r) => r.symbol), ...botRows.map((r) => r.symbol)]);
+        hiddenCount = Math.max(0, total - pickedSyms.size);
+        displayRows = [
+          ...topRows.map((r) => ({ type: "row", data: r })),
+          ...(hiddenCount > 0 ? [{ type: "divider", count: hiddenCount }] : []),
+          ...botRows.map((r) => ({ type: "row", data: r })),
+        ];
+      } else {
+        displayRows = board.slice(0, 16).map((r) => ({ type: "row", data: r }));
+        hiddenCount = Math.max(0, total - 16);
       }
     }
 
-    if (pk) {
-      const q = pk.latest_quotes || {};
-      const fx = q["TWD=X"]?.close;
-      const p50 = q["0050.TW"]?.close;
-      const p631 = q["00631L.TW"]?.close;
-      const metaEl = document.getElementById("acc-v2-pk-meta");
-      if (metaEl) {
-        metaEl.textContent =
-          `起跑日：${pk.started_date_taipei || "2026-12-19"}｜已定投 ${pk.months_count || 1} 期（每期 NT$10,000）｜` +
-          `參考匯率 ${fx ? Number(fx).toFixed(2) : "--"}｜0050：${p50 ? Number(p50).toFixed(2) : "--"}｜00631L：${p631 ? Number(p631).toFixed(2) : "--"}`;
+    const html = displayRows.map((item) => {
+      if (item.type === "divider") {
+        return `<tr class="v2-board-divider"><td colspan="9" class="muted center">⋯ 中間觀望／排除共 ${item.count} 檔已收合（點擊右上角按鈕可展開全部 ${total} 檔）⋯</td></tr>`;
       }
-      const tbody = document.getElementById("acc-v2-pk-tbody");
-      if (tbody) {
-        tbody.innerHTML = (pk.contestants || []).map((c) => {
-          const rowCls = c.is_reference ? "v2-pk-ref-row" : "";
-          const xirrTxt = c.xirr_pct != null ? fmtPct(c.xirr_pct) : '<span class="muted">起跑未滿 7 日</span>';
-          const pnlColor = pnlClass(c.net_pnl_twd);
-          return `
-            <tr class="${rowCls}">
-              <td>
-                <span class="v2-dot" style="background:${escHtml(c.color)};margin-right:6px;"></span>
-                <strong>${escHtml(c.rank_label)}｜${escHtml(c.name_zh)}</strong>
-              </td>
-              <td>${fmtTwd(c.cumulative_invested_twd, 0)}</td>
-              <td><strong>${fmtTwd(c.market_value_twd, 0)}</strong></td>
-              <td class="${pnlColor}"><strong>${fmtSignedTwd(c.net_pnl_twd, 0)}</strong> (${fmtPct(c.return_on_cost_pct)})</td>
-              <td class="${c.xirr_pct != null ? pnlClass(c.xirr_pct) : "muted"}">${xirrTxt}</td>
-              <td>${Number(c.max_drawdown_pct || 0).toFixed(2)}%</td>
-            </tr>`;
-        }).join("");
-      }
-    }
+      const r = item.data;
+      const rowCls =
+        r.selection_tag === "LONG_TOP8" ? "v2-row-long" :
+        r.selection_tag === "SHORT_BOTTOM8" ? "v2-row-short" :
+        r.selection_tag === "EXCLUDED" ? "v2-row-excluded" : "";
+
+      const tagPill =
+        r.selection_tag === "LONG_TOP8" ? '<span class="pill pill-ok">前 8 強做多</span>' :
+        r.selection_tag === "SHORT_BOTTOM8" ? '<span class="pill pill-fail">後 8 弱放空</span>' :
+        r.selection_tag === "EXCLUDED" ? `<span class="pill pill-warn">${escHtml(r.selection_tag_zh || "排除")}</span>` :
+        '<span class="pill pill-neutral">觀望</span>';
+
+      const heldTag = r.held_side === "LONG"
+        ? '<span class="v2-held-tag v2-held-long">持多</span>'
+        : r.held_side === "SHORT"
+        ? '<span class="v2-held-tag v2-held-short">持空</span>'
+        : "";
+
+      const zStr = r.momentum_z != null ? `${Number(r.momentum_z) >= 0 ? "+" : ""}${Number(r.momentum_z).toFixed(2)}` : "--";
+      const sqCls = r.squeeze_status === "pass" ? "muted" : "chg-down";
+
+      return `
+        <tr class="${rowCls}">
+          <td><strong>#${r.rank}</strong></td>
+          <td><strong>${escHtml(r.symbol)}</strong> ${heldTag}<div class="muted" style="font-size:11px;">${fmtPrice(r.price)}</div></td>
+          <td class="${pnlClass(r.change_24h_pct)}">${fmtPct(r.change_24h_pct)}</td>
+          <td class="${pnlClass(r.ret_14d_pct)}">${fmtPct(r.ret_14d_pct)}</td>
+          <td class="${pnlClass(r.ret_28d_pct)}">${fmtPct(r.ret_28d_pct)}</td>
+          <td class="${pnlClass(r.ret_60d_pct)}">${fmtPct(r.ret_60d_pct)}</td>
+          <td class="${pnlClass(r.momentum_z)}"><strong>${zStr}</strong></td>
+          <td class="${sqCls}" style="font-size:0.82rem;">${escHtml(r.squeeze_status_zh || "通過")}</td>
+          <td>${tagPill}</td>
+        </tr>`;
+    }).join("");
+
+    return { html, hiddenCount, total };
   }
 
-  function renderEngine1Panel(e1) {
+  function renderEngine1Panel(e1, momentumBoard) {
     const root = document.getElementById("v2-engine1-detail");
     if (!root || !e1) return;
 
@@ -514,16 +488,21 @@
             : '<span class="muted">多單無硬停損</span>';
           return `
             <tr>
-              <td><strong>${escHtml(p.symbol)}</strong> ${badge}</td>
+              <td><strong>${escHtml(p.symbol)}</strong></td>
+              <td>${badge}</td>
+              <td>${fmtUsd(p.notional_usd)} <span class="muted">(${p.weight_of_equity_pct.toFixed(1)}%)</span></td>
               <td>${fmtPrice(p.entry_px)}</td>
               <td>${fmtPrice(p.mark_px)}</td>
-              <td>${slCell}</td>
-              <td>${fmtUsd(p.notional_usd)} <span class="muted">(${p.weight_of_equity_pct.toFixed(1)}%)</span></td>
               <td class="${pnlClass(p.unrealized_pnl_usd)}">${fmtSignedUsd(p.unrealized_pnl_usd)} (${fmtPct(p.unrealized_ret_pct)})</td>
-              <td class="${pnlClass(p.acc_funding_usd)}">${fmtSignedUsd(p.acc_funding_usd, 4)}</td>
+              <td>${slCell}</td>
             </tr>`;
         }).join("")
       : '<tr><td colspan="7" class="muted center">目前尚無持倉。</td></tr>';
+
+    const boardRes = renderMomentumBoardRows(momentumBoard);
+    const toggleBtnHtml = boardRes.total > 16
+      ? `<button id="v2-momentum-toggle-btn" class="btn btn-sm" type="button">${momentumBoardExpanded ? "收合為前 8 強＋後 8 弱（16 檔）" : `展開全部 ${boardRes.total} 檔`}</button>`
+      : "";
 
     const tradeRows = (e1.recent_trades || []).slice(0, 20).map((t) => `
       <tr>
@@ -541,12 +520,17 @@
         <td><strong>${escHtml(f.symbol)}</strong> (${f.side === "LONG" ? "多" : "空"})</td>
         <td>${(Number(f.funding_rate) * 100).toFixed(4)}%</td>
         <td class="${pnlClass(f.funding_pnl_usd)}">${fmtSignedUsd(f.funding_pnl_usd, 4)}</td>
-      </tr>`).join("") || '<tr><td colspan="4" class="muted center">等待下一次每 8 小時幣安資金費率結算。</td></tr>';
+      </tr>`).join("") || '<tr><td colspan="4" class="muted center">等待下一次每 8 小時資金費率結算。</td></tr>';
 
     root.innerHTML = `
-      <div class="v2-meta-strip">
-        <span><strong>規則：</strong>幣安永續前 40 大、14/28/60 日波動調整動能、多 8 強空 8 弱、28 日波動倒數加權（單幣上限總名目 15%）、每週一 12:00（台北時間）換倉、僅空單設 -35% 硬停損。</span>
+      <div class="v2-logic-card">
+        <div class="v2-logic-title">策略邏輯</div>
+        <p class="v2-logic-text">
+          固定<strong>每週一 12:00（台北時間）換倉</strong>：從前 40 大 USDT 永續合約中，依 <strong>14 / 28 / 60 日波動調整綜合動能</strong>挑選最強 8 檔做多、最弱 8 檔放空（自動排除軋空異常幣與極端負費率放空）；
+          採 28 日波動倒數加權（單幣上限總名目 15%），<strong>空單設 -35% 硬停損、多單無硬停損、不設止盈</strong>，週中每 4 小時巡邏停損與資金費率，絕不於週中亂開新單。
+        </p>
       </div>
+
       <div class="v2-kv-grid">
         <div class="v2-kv"><span>目前動態倍數</span><strong>${escHtml(volDesc)}</strong></div>
         <div class="v2-kv"><span>多單 / 空單名目</span><strong>${fmtUsd(e1.long_notional_usd)} / ${fmtUsd(e1.short_notional_usd)}（${e1.n_long} 多 / ${e1.n_short} 空）</strong></div>
@@ -556,48 +540,84 @@
         <div class="v2-kv"><span>最大回撤（MDD）</span><strong>${e1.max_drawdown_pct.toFixed(2)}%</strong></div>
       </div>
 
-      <h3 class="v2-subhead">當下持倉明細（共 ${e1.n_long + e1.n_short} 檔）</h3>
+      <h3 class="v2-subhead">目前 8 多 / 8 空完整持倉表（共 ${e1.n_long + e1.n_short} 檔）</h3>
       <div class="table-wrap">
         <table class="data-table mobile-cards">
           <thead>
             <tr>
-              <th>標的 / 方向</th>
+              <th>幣種</th>
+              <th>方向</th>
+              <th>金額（佔淨值）</th>
               <th>進場價</th>
-              <th>最新市價</th>
+              <th>現價</th>
+              <th>浮動盈虧</th>
               <th>空單 -35% 停損價（距離）</th>
-              <th>名目倉位（佔淨值）</th>
-              <th>未實現損益</th>
-              <th>累計資費</th>
             </tr>
           </thead>
           <tbody>${posRows}</tbody>
         </table>
       </div>
 
-      <div class="v2-two-col">
+      <div class="v2-chart-header" style="margin-top:20px;">
         <div>
-          <h3 class="v2-subhead">最近交易與換倉紀錄</h3>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>台北時間</th><th>標的</th><th>動作</th><th>成交價</th><th>成交額</th><th>手續費＋滑價</th></tr></thead>
-              <tbody>${tradeRows}</tbody>
-            </table>
-          </div>
+          <h3 class="v2-subhead" style="margin:0;">前 40 大 USDT 永續合約漲跌幅與選幣排行榜</h3>
+          <p class="muted" style="margin:3px 0 0;font-size:0.82rem;">依 14d / 28d / 60d 綜合波動調整動能由強到弱排序；每 4 小時更新即時排行（實際換倉於週一 12:00 台北時間執行）。</p>
         </div>
-        <div>
-          <h3 class="v2-subhead">最近資金費率明細</h3>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>台北時間</th><th>標的</th><th>結算費率</th><th>資費損益</th></tr></thead>
-              <tbody>${fundRows}</tbody>
-            </table>
-          </div>
-        </div>
+        ${toggleBtnHtml}
       </div>
+      <div class="table-wrap">
+        <table class="data-table mobile-cards" id="v2-momentum-board-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>幣種 / 現價</th>
+              <th>24h 漲跌</th>
+              <th>14d 漲跌</th>
+              <th>28d 漲跌</th>
+              <th>60d 漲跌</th>
+              <th>綜合動能 Z</th>
+              <th>軋空過濾</th>
+              <th>入選標記</th>
+            </tr>
+          </thead>
+          <tbody>${boardRes.html}</tbody>
+        </table>
+      </div>
+
+      <details class="v2-holdings-fold" style="margin-top:16px;">
+        <summary>檢視引擎一最近交易、換倉與資金費率明細</summary>
+        <div class="v2-two-col" style="margin-top:12px;">
+          <div>
+            <h4 class="v2-subhead" style="margin-top:0;">最近交易與換倉紀錄</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>台北時間</th><th>標的</th><th>動作</th><th>成交價</th><th>成交額</th><th>成本</th></tr></thead>
+                <tbody>${tradeRows}</tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h4 class="v2-subhead" style="margin-top:0;">最近資金費率明細</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>台北時間</th><th>標的</th><th>結算費率</th><th>資費損益</th></tr></thead>
+                <tbody>${fundRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </details>
     `;
+
+    document.getElementById("v2-momentum-toggle-btn")?.addEventListener("click", () => {
+      momentumBoardExpanded = !momentumBoardExpanded;
+      if (cachedDash) {
+        renderEngine1Panel(cachedDash.engine1, cachedDash.engine1_momentum_board);
+      }
+    });
   }
 
-  function renderEngine2Panel(e2) {
+  function renderEngine2Panel(e2, ma50Board) {
     const root = document.getElementById("v2-engine2-detail");
     if (!root || !e2) return;
 
@@ -611,7 +631,7 @@
             <td>${fmtUsd(p.notional_usd)} <span class="muted">(${p.weight_of_equity_pct.toFixed(1)}%)</span></td>
             <td class="${pnlClass(p.unrealized_pnl_usd)}">${fmtSignedUsd(p.unrealized_pnl_usd)} (${fmtPct(p.unrealized_ret_pct)})</td>
           </tr>`).join("")
-      : '<tr><td colspan="6" class="muted center">目前前 10 大幣多數位於 50 日均線下方，現貨主部位暫為空手觀望（資金交由閒錢套利與現金緩衝運用）。</td></tr>';
+      : '<tr><td colspan="6" class="muted center">目前前 10 大主流幣多位於 50 日均線下方，現貨主部位暫維持空手觀望（資金交由閒錢套利與現金緩衝運用）。</td></tr>';
 
     const carryRows = (e2.carry_positions || []).length
       ? e2.carry_positions.map((p) => `
@@ -624,22 +644,48 @@
             <td class="${pnlClass(p.acc_funding_usd)}">${fmtSignedUsd(p.acc_funding_usd, 4)}</td>
             <td class="${pnlClass(p.basis_pnl_usd)}">${fmtSignedUsd(p.basis_pnl_usd, 4)}</td>
           </tr>`).join("")
-      : '<tr><td colspan="7" class="muted center">目前沒有符合進場門檻（上線滿 180 天、近 7 日平均 8h 費率 > 0.015% 且最新費率 ≥ 0）的老幣套利部位，維持安全現金水位。</td></tr>';
+      : '<tr><td colspan="7" class="muted center">目前尚無符合門檻（上線滿 180 天、近 7 日平均 8h 費率 > 0.015% 且最新費率 ≥ 0）之老幣套利機會，維持安全現金水位。</td></tr>';
 
-    const checkRows = (e2.spot_checks || []).map((c) => {
-      const stBadge = c.status === "hold"
-        ? '<span class="pill pill-ok">站上 50 日線（持有）</span>'
-        : c.status === "cash"
-        ? '<span class="pill pill-neutral">低於 50 日線（空手）</span>'
-        : '<span class="pill pill-warn">風控排除</span>';
-      return `
-        <tr>
-          <td><strong>${escHtml(c.spot_symbol || c.symbol)}</strong></td>
-          <td>${c.close != null ? fmtPrice(c.close) : "--"}</td>
-          <td>${c.ma50 != null ? fmtPrice(c.ma50) : "--"}</td>
-          <td>${stBadge}</td>
-        </tr>`;
-    }).join("") || '<tr><td colspan="4" class="muted center">尚無檢查紀錄。</td></tr>';
+    const boardList = Array.isArray(ma50Board) && ma50Board.length
+      ? ma50Board
+      : (e2.spot_checks || []).map((c, idx) => {
+          const px = c.close != null ? Number(c.close) : null;
+          const ma = c.ma50 != null ? Number(c.ma50) : null;
+          const dist = (px != null && ma != null && ma > 0) ? ((px / ma) - 1) * 100 : null;
+          return {
+            rank: idx + 1,
+            symbol: c.symbol,
+            spot_symbol: c.spot_symbol || c.symbol,
+            price: px,
+            ma50: ma,
+            dist_ma50_pct: dist,
+            change_24h_pct: null,
+            status: c.status === "hold" ? "above_ma50_hold" : c.status === "cash" ? "below_ma50_cash" : "excluded",
+            status_zh: c.status === "hold" ? "站上持有" : c.status === "cash" ? "跌破空手" : "風控排除",
+            is_held: false,
+          };
+        });
+
+    const ma50Rows = boardList.length
+      ? boardList.map((r) => {
+          const rowCls = r.status === "above_ma50_hold" ? "v2-row-long" : r.status === "excluded" ? "v2-row-excluded" : "";
+          const stBadge =
+            r.status === "above_ma50_hold" ? '<span class="pill pill-ok">站上持有</span>' :
+            r.status === "below_ma50_cash" ? '<span class="pill pill-neutral">跌破空手</span>' :
+            `<span class="pill pill-warn">${escHtml(r.status_zh || "風控排除")}</span>`;
+          const heldTag = r.is_held ? '<span class="v2-held-tag v2-held-long">持有中</span>' : "";
+          return `
+            <tr class="${rowCls}">
+              <td><strong>#${r.rank}</strong></td>
+              <td><strong>${escHtml(r.spot_symbol || r.symbol)}</strong> ${heldTag}</td>
+              <td>${r.price != null ? fmtPrice(r.price) : "--"}</td>
+              <td class="${pnlClass(r.change_24h_pct)}">${fmtPct(r.change_24h_pct)}</td>
+              <td>${r.ma50 != null ? fmtPrice(r.ma50) : "--"}</td>
+              <td class="${pnlClass(r.dist_ma50_pct)}"><strong>${fmtPct(r.dist_ma50_pct)}</strong></td>
+              <td>${stBadge}</td>
+            </tr>`;
+        }).join("")
+      : '<tr><td colspan="7" class="muted center">尚無前 10 大現貨 50 日均線資料。</td></tr>';
 
     const tradeRows = (e2.recent_trades || []).slice(0, 20).map((t) => `
       <tr>
@@ -655,60 +701,91 @@
       ? `${e2.vt_scale.toFixed(2)}x（28 日波動 ${e2.ref_vol_28d_pct.toFixed(1)}%，上限 1.0x）`
       : `${e2.vt_scale.toFixed(2)}x（28 日暖身期第 ${e2.vol_warmup_days} 天，上限 1.0x）`;
 
+    const spotPct = Math.max(0, Math.min(100, Number(e2.spot_pct_equity || 0)));
+    const carryPct = Math.max(0, Math.min(100 - spotPct, Number(e2.carry_pct_equity || 0)));
+    const cashPct = Math.max(0, 100 - spotPct - carryPct);
+
     root.innerHTML = `
-      <div class="v2-meta-strip">
-        <span><strong>規則：</strong>幣安前 10 大真實現貨（上限 1x、零槓桿、零資費）每日 12:00（台北時間）檢查 50 日均線；空手閒錢扣除 10% 流動性緩衝後投入 180 天老幣期現套利（最多 5 槽、單槽上限 16%、總動用率嚴禁 > 100%）。</span>
+      <div class="v2-logic-card">
+        <div class="v2-logic-title">策略邏輯</div>
+        <p class="v2-logic-text">
+          <strong>每日 12:00（台北時間）</strong>檢查前 10 大主流現貨：<strong>站上 50 日均線才持有</strong>（零槓桿、單幣上限 20%、總曝險上限 1.0x），跌破即換回現金；
+          空手閒錢扣除 <strong>10% 流動性緩衝</strong>後，自動投入上線滿 180 天老幣之正資費期現套利（買現貨＋空永續、最多 5 槽、總動用率嚴禁超過 100%，費率轉負或異常即時熔斷）。
+        </p>
       </div>
+
+      <div class="v2-alloc-bar-wrap">
+        <div class="v2-alloc-bar">
+          <div class="v2-alloc-seg v2-alloc-spot" style="width:${spotPct.toFixed(1)}%" title="現貨 ${spotPct.toFixed(1)}%"></div>
+          <div class="v2-alloc-seg v2-alloc-carry" style="width:${carryPct.toFixed(1)}%" title="套利 ${carryPct.toFixed(1)}%"></div>
+          <div class="v2-alloc-seg v2-alloc-cash" style="width:${cashPct.toFixed(1)}%" title="現金 ${cashPct.toFixed(1)}%"></div>
+        </div>
+        <div class="v2-alloc-legend">
+          <span><i class="v2-dot" style="background:#34d399;"></i> 現貨主部位：<strong>${spotPct.toFixed(1)}%</strong>（${fmtUsd(e2.spot_notional_usd)}）</span>
+          <span><i class="v2-dot" style="background:#38bdf8;"></i> 閒錢期現套利：<strong>${carryPct.toFixed(1)}%</strong>（${fmtUsd(e2.carry_notional_usd)}）</span>
+          <span><i class="v2-dot" style="background:#64748b;"></i> 自由現金緩衝：<strong>${cashPct.toFixed(1)}%</strong>（${fmtUsd(e2.free_cash_usd)}）</span>
+        </div>
+      </div>
+
       <div class="v2-kv-grid">
         <div class="v2-kv"><span>現貨主部位曝險</span><strong>${fmtUsd(e2.spot_notional_usd)}（${e2.spot_pct_equity.toFixed(1)}%，${e2.n_spot} 檔）</strong></div>
         <div class="v2-kv"><span>閒錢期現套利名目</span><strong>${fmtUsd(e2.carry_notional_usd)}（${e2.carry_pct_equity.toFixed(1)}%，${e2.n_carry} / 5 槽）</strong></div>
-        <div class="v2-kv"><span>流動性緩衝現金 / 總動用率</span><strong>${fmtUsd(e2.free_cash_usd)}（${e2.free_cash_pct.toFixed(1)}%）｜總動用 ${e2.total_utilization_pct.toFixed(1)}%</strong></div>
+        <div class="v2-kv"><span>現金比例 / 總動用率</span><strong>現金 ${e2.free_cash_pct.toFixed(1)}%｜總動用 ${e2.total_utilization_pct.toFixed(1)}%</strong></div>
         <div class="v2-kv"><span>現貨波動縮放</span><strong>${escHtml(vtDesc)}</strong></div>
         <div class="v2-kv"><span>累計套利資費 / 基差損益</span><strong class="${pnlClass(e2.cum_carry_funding_pnl_usd)}">${fmtSignedUsd(e2.cum_carry_funding_pnl_usd, 4)}</strong> / <strong class="${pnlClass(e2.cum_carry_basis_pnl_usd)}">${fmtSignedUsd(e2.cum_carry_basis_pnl_usd, 4)}</strong></div>
-        <div class="v2-kv"><span>累計手續費 / 滑價</span><strong>${fmtUsd(e2.cum_fee_usd, 2)} / ${fmtUsd(e2.cum_slip_usd, 2)}</strong></div>
+        <div class="v2-kv"><span>上次每日 50MA 檢查</span><strong>${escHtml(e2.last_spot_rebal_taipei)}</strong></div>
       </div>
 
       <h3 class="v2-subhead">現貨 50 日均線主部位（${e2.n_spot} 檔）</h3>
       <div class="table-wrap">
         <table class="data-table mobile-cards">
-          <thead><tr><th>現貨標的</th><th>進場價</th><th>最新現貨價</th><th>50 日均線</th><th>名目倉位（佔淨值）</th><th>未實現損益</th></tr></thead>
+          <thead><tr><th>現貨標的</th><th>進場價</th><th>最新現貨價</th><th>50 日均線</th><th>金額（佔淨值）</th><th>未實現損益</th></tr></thead>
           <tbody>${spotRows}</tbody>
         </table>
       </div>
 
-      <h3 class="v2-subhead">空手閒錢老幣期現套利部位（${e2.n_carry} / 5 槽）</h3>
+      <h3 class="v2-subhead">空手閒錢老幣期現套利雙腿持倉（${e2.n_carry} / 5 槽）</h3>
       <div class="table-wrap">
         <table class="data-table mobile-cards">
-          <thead><tr><th>標的（現貨對）</th><th>現貨價 / 永續價</th><th>即時基差</th><th>近 7 日平均 8h 費率</th><th>套利名目（佔淨值）</th><th>累計資費</th><th>基差損益</th></tr></thead>
+          <thead><tr><th>標的（現貨對）</th><th>現貨價 / 永續價</th><th>即時基差</th><th>近 7 日平均 8h 費率</th><th>套利金額（佔淨值）</th><th>累計資費</th><th>基差損益</th></tr></thead>
           <tbody>${carryRows}</tbody>
         </table>
       </div>
 
-      <div class="v2-two-col">
-        <div>
-          <h3 class="v2-subhead">前 10 大幣 50 日均線狀態（上次檢查：${escHtml(e2.last_spot_rebal_taipei)}）</h3>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>標的</th><th>收盤價</th><th>50 日均線</th><th>狀態</th></tr></thead>
-              <tbody>${checkRows}</tbody>
-            </table>
-          </div>
-        </div>
-        <div>
-          <h3 class="v2-subhead">最近交易與再平衡／熔斷紀錄</h3>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>台北時間</th><th>標的</th><th>動作</th><th>成交價</th><th>成交額</th><th>手續費＋滑價</th></tr></thead>
-              <tbody>${tradeRows}</tbody>
-            </table>
-          </div>
-        </div>
+      <h3 class="v2-subhead" style="margin-top:20px;">前 10 大主流現貨 vs 50 日均線狀態表</h3>
+      <div class="table-wrap">
+        <table class="data-table mobile-cards" id="v2-ma50-board-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>幣種</th>
+              <th>現價</th>
+              <th>24h 漲跌</th>
+              <th>50 日均線價格</th>
+              <th>距離 50MA %</th>
+              <th>狀態</th>
+            </tr>
+          </thead>
+          <tbody>${ma50Rows}</tbody>
+        </table>
       </div>
+
+      <details class="v2-holdings-fold" style="margin-top:16px;">
+        <summary>檢視引擎二最近交易、再平衡與熔斷紀錄</summary>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table class="data-table">
+            <thead><tr><th>台北時間</th><th>標的</th><th>動作</th><th>成交價</th><th>成交額</th><th>手續費＋滑價</th></tr></thead>
+            <tbody>${tradeRows}</tbody>
+          </table>
+        </div>
+      </details>
     `;
   }
 
   function renderUpperDashboard(dash) {
     if (!dash) return;
+    renderTodaySummary(dash);
+
     const s = dash.summary;
     const e1 = dash.engine1;
     const e2 = dash.engine2;
@@ -743,17 +820,8 @@
     if (wallBox && wallBox.clientWidth > 0) {
       renderV2EquityChart(dash);
     }
-    renderEngine1Panel(e1);
-    renderEngine2Panel(e2);
-    applyEngineTabUI();
-  }
-
-  function applyEngineTabUI() {
-    document.querySelectorAll("#v2-engine-tabs .tab").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.engineTab === activeEngineTab);
-    });
-    document.getElementById("v2-engine1-detail")?.classList.toggle("hidden", activeEngineTab !== "engine1");
-    document.getElementById("v2-engine2-detail")?.classList.toggle("hidden", activeEngineTab !== "engine2");
+    renderEngine1Panel(e1, dash.engine1_momentum_board);
+    renderEngine2Panel(e2, dash.engine2_ma50_board);
   }
 
   function renderPkChart(pk) {
@@ -772,7 +840,7 @@
 
     const chart = window.LightweightCharts.createChart(box, {
       width: Math.max(300, box.clientWidth || 760),
-      height: 320,
+      height: 340,
       layout: {
         background: { color: "#0f172a" },
         textColor: "#cbd5e1",
@@ -835,7 +903,7 @@
     if (metaEl) {
       metaEl.innerHTML =
         `起跑日期：<strong>${escHtml(pk.started_date_taipei || "--")}</strong>｜` +
-        `已投入期數：<strong>${pk.months_count || 0} 個月</strong>（累計本金 ${fmtTwd((pk.months_count || 0) * (pk.monthly_amount_twd || 10000))}）｜` +
+        `已投入期數：<strong>${pk.months_count || 0} 期</strong>（累計本金 ${fmtTwd((pk.months_count || 0) * (pk.monthly_amount_twd || 10000))}）｜` +
         `參考匯率 USD/TWD：<strong>${fx ? Number(fx).toFixed(2) : "--"}</strong>｜` +
         `0050：<strong>${p50 ? Number(p50).toFixed(2) : "--"}</strong>｜` +
         `00631L：<strong>${p631 ? Number(p631).toFixed(2) : "--"}</strong>｜` +
@@ -881,7 +949,7 @@
           <td><strong>${fmtTwd(c.market_value_twd, 0)}</strong></td>
           <td class="${pnlClass(c.net_pnl_twd)}"><strong>${fmtSignedTwd(c.net_pnl_twd, 0)}</strong> (${fmtPct(c.return_on_cost_pct)})</td>
           <td class="${c.xirr_pct != null ? pnlClass(c.xirr_pct) : "muted"}">${xirrText}</td>
-          <td>${c.max_drawdown_pct.toFixed(2)}%</td>
+          <td>${Number(c.max_drawdown_pct || 0).toFixed(2)}%</td>
           <td class="muted" style="font-size:12px;">${escHtml(detailText)}</td>
         </tr>`;
     }).join("");
@@ -894,10 +962,6 @@
       const wallBox = document.getElementById("v2-equity-chart-box");
       if (wallBox && wallBox.clientWidth > 0) {
         renderV2EquityChart(cachedDash);
-      }
-      const accBox = document.getElementById("acc-v2-equity-chart");
-      if (accBox && accBox.clientWidth > 0) {
-        accEquityChart = renderSingleLineEquityChart("acc-v2-equity-chart", cachedDash, accEquityChart, "total", "V1 → V2 策略改版");
       }
     }
     if (cachedPk) {
@@ -922,9 +986,6 @@
       cachedPk = pk;
       renderPkBoard(pk);
     }
-    if (dash || pk) {
-      renderAccountV2Page(cachedDash, cachedPk);
-    }
   }
 
   function bindEvents() {
@@ -936,13 +997,6 @@
         b.classList.toggle("active", b.dataset.eqMode === equityChartMode)
       );
       if (cachedDash) renderV2EquityChart(cachedDash);
-    });
-
-    document.getElementById("v2-engine-tabs")?.addEventListener("click", (e) => {
-      const btn = e.target.closest(".tab");
-      if (!btn || !btn.dataset.engineTab) return;
-      activeEngineTab = btn.dataset.engineTab;
-      applyEngineTabUI();
     });
 
     document.getElementById("v2-pk-mode-tabs")?.addEventListener("click", (e) => {
@@ -962,9 +1016,6 @@
     window.addEventListener("hashchange", () => {
       // Wait one animation frame for route-view .hidden toggle in app.js to complete
       setTimeout(() => {
-        if (cachedDash || cachedPk) {
-          renderAccountV2Page(cachedDash, cachedPk);
-        }
         rerenderVisibleCharts();
       }, 30);
     });
@@ -974,21 +1025,17 @@
         const box = document.getElementById("v2-equity-chart-box");
         if (box && box.clientWidth > 0) v2EquityChart.applyOptions({ width: box.clientWidth, height: 320 });
       }
-      if (accEquityChart) {
-        const box = document.getElementById("acc-v2-equity-chart");
-        if (box && box.clientWidth > 0) accEquityChart.applyOptions({ width: box.clientWidth, height: 320 });
-      }
       if (v2PkChart) {
         const box = document.getElementById("v2-pk-chart-box");
-        if (box && box.clientWidth > 0) v2PkChart.applyOptions({ width: box.clientWidth, height: 320 });
+        if (box && box.clientWidth > 0) v2PkChart.applyOptions({ width: box.clientWidth, height: 340 });
       }
     });
   }
 
   window.__SIGNAL_DESK_V2__ = {
     refreshV2,
+    renderTodaySummary,
     renderUpperDashboard,
-    renderAccountV2Page,
     renderPkBoard,
     filterEquityGlitches,
   };

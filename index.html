@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Signal Desk V2｜真實模擬雙引擎與定期定額 PK 看板</title>
-  <link rel="stylesheet" href="./assets/style.css?v=20261219v4" />
+  <title>Signal Desk V2｜真實模擬雙引擎與主動 vs 理財 PK</title>
+  <link rel="stylesheet" href="./assets/style.css?v=20261220v5" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -45,7 +45,7 @@
     </div>
     <nav class="main-nav" aria-label="主導覽">
       <a href="#/wall" class="nav-link" data-route="wall">訊號與報單</a>
-      <a href="#/account" class="nav-link" data-route="account">模擬帳戶</a>
+      <a href="#/account" class="nav-link" data-route="account">主動 vs 理財 PK</a>
       <a href="#/data" class="nav-link" data-route="data">市場與資料</a>
       <a href="#/research" class="nav-link" data-route="research">深度研究</a>
       <a href="#/news" class="nav-link" data-route="news">消息面</a>
@@ -61,9 +61,50 @@
   <main class="container">
     <section id="fetch-error-box" class="error-box hidden"></section>
 
-    <!-- 頁面 1：Signal Desk V2 主控台（上層雙引擎主帳 ＋ 下層台幣定期定額 PK 看板 ＋ V1 封存抽屜） -->
+    <!-- 頁面 1：Signal Desk V2 主帳、今日開單／持倉、策略邏輯與漲跌幅選幣榜 -->
     <section id="view-wall" class="route-view">
-      <!-- ========== 上層：真實模擬主帳（延續結算後總淨值，50% / 50% 獨立雙引擎） ========== -->
+      <!-- (1) 今日操作與最新開倉摘要卡片 -->
+      <section class="card v2-today-card" id="v2-today-summary-card">
+        <div class="section-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2>今日操作與最新開倉摘要</h2>
+              <span id="v2-today-badge" class="pill pill-neutral">讀取中</span>
+            </div>
+            <p class="subtitle" id="v2-today-headline">正在讀取今日雙引擎操作與巡邏狀態...</p>
+          </div>
+          <span class="muted" id="v2-today-date" style="font-size:0.84rem;">--</span>
+        </div>
+        <div class="v2-today-engines">
+          <div class="v2-today-engine-item">
+            <span class="v2-today-engine-lbl">引擎一｜每週強弱配對合約</span>
+            <p id="v2-today-e1-status" class="v2-today-engine-txt">--</p>
+          </div>
+          <div class="v2-today-engine-item">
+            <span class="v2-today-engine-lbl">引擎二｜現貨 50 日均線＋閒錢套利</span>
+            <p id="v2-today-e2-status" class="v2-today-engine-txt">--</p>
+          </div>
+        </div>
+        <div id="v2-today-actions-wrap" class="hidden" style="margin-top:12px;">
+          <h3 class="v2-subhead" style="margin-top:0;">今日動作明細</h3>
+          <div class="table-wrap">
+            <table class="data-table mobile-cards">
+              <thead>
+                <tr>
+                  <th>時間（台北）</th>
+                  <th>引擎</th>
+                  <th>標的</th>
+                  <th>動作</th>
+                  <th>成交明細</th>
+                </tr>
+              </thead>
+              <tbody id="v2-today-actions-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- (2) 10 萬美元真實模擬主帳總覽卡片 ＋ Day 1 連續淨值曲線 -->
       <section class="card" id="v2-upper-main-card">
         <div class="section-header">
           <div>
@@ -71,7 +112,7 @@
               <h1>真實模擬主帳｜加密雙引擎（50% / 50%）</h1>
               <span class="v2-section-badge">Signal Desk V2</span>
             </div>
-            <p class="subtitle" id="v2-updated-badge">資料載入中（所有行情、資金費率、手續費與滑價皆取自幣安公開真實市場數據）...</p>
+            <p class="subtitle" id="v2-updated-badge">資料載入中（所有行情、資金費率、手續費與滑價皆取自公開真實市場數據）...</p>
           </div>
           <span class="badge badge-warn">模擬驗證中，非投資建議</span>
         </div>
@@ -99,7 +140,7 @@
           <div class="v2-stat-card">
             <span class="v2-card-label">雙引擎累計資金費率與交易成本</span>
             <span id="v2-cost-fund" class="v2-card-val" style="font-size:1.05rem;">--</span>
-            <span class="v2-card-sub">每 4 小時巡邏停損與套利｜每日 12:00 台北時間檢查現貨與台幣 PK｜每週一 12:00 換倉</span>
+            <span class="v2-card-sub">每 4 小時巡邏停損與套利｜每日 12:00 台北時間檢查現貨｜每週一 12:00 換倉</span>
           </div>
         </div>
 
@@ -114,62 +155,35 @@
         <p id="v2-equity-chart-note" class="muted" style="margin-top:8px;">載入中...</p>
       </section>
 
-      <section class="card" id="v2-engines-detail-card">
-        <div class="v2-chart-header">
-          <h2 style="margin:0;">雙引擎持倉、交易與費用明細</h2>
-          <div class="filter-tabs" id="v2-engine-tabs" style="margin:0;">
-            <button class="tab active" data-engine-tab="engine1" type="button">引擎一｜加密每週強弱配對合約</button>
-            <button class="tab" data-engine-tab="engine2" type="button">引擎二｜加密現貨 50 日均線＋閒錢套利</button>
-          </div>
-        </div>
-        <div id="v2-engine1-detail">
-          <div class="empty-state">載入引擎一持倉與明細中...</div>
-        </div>
-        <div id="v2-engine2-detail" class="hidden">
-          <div class="empty-state">載入引擎二持倉與明細中...</div>
-        </div>
-      </section>
-
-      <!-- ========== 下層：四選手「每月 NT$10,000 定期定額 PK 看板」（統一台幣 TWD 計價） ========== -->
-      <section class="card v2-pk-card" id="v2-pk-twd-card">
+      <!-- (3) 引擎一：每週強弱配對合約（策略邏輯 ＋ 8 多 / 8 空持倉 ＋ 前 40 大漲跌幅與選幣榜） -->
+      <section class="card" id="v2-engine1-section">
         <div class="section-header">
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <h2>每月 NT$10,000 四選手定期定額 PK 看板（新台幣計價）</h2>
-              <span class="v2-section-badge">嚴格分離本金與獲利</span>
+              <h2>引擎一：加密每週強弱配對合約</h2>
+              <span class="v2-section-badge">50% 本金｜8 多 / 8 空</span>
             </div>
-            <p class="subtitle">上線當月起跑各投入 NT$10,000，之後每月 1 號（台股遇假日順延至當月首交易日）同步加碼 NT$10,000；XIRR 與最大回撤（MDD）完全排除新投入本金干擾。</p>
+            <p class="subtitle">週頻多空配對，捕捉強弱分化並以空單硬停損防範軋空。</p>
           </div>
         </div>
+        <div id="v2-engine1-detail">
+          <div class="empty-state">載入引擎一持倉與前 40 大選幣排行榜中...</div>
+        </div>
+      </section>
 
-        <p id="v2-pk-meta" class="muted" style="margin-bottom:10px;">載入台幣定期定額 PK 資料中...</p>
-
-        <div class="v2-chart-header">
-          <div id="v2-pk-legend" class="v2-pk-legend"></div>
-          <div class="filter-tabs" id="v2-pk-mode-tabs" style="margin:0;">
-            <button class="tab active" data-pk-mode="value" type="button">目前總市值（TWD）</button>
-            <button class="tab" data-pk-mode="return" type="button">累計報酬率（%）</button>
+      <!-- (4) 引擎二：現貨 50 日均線 ＋ 閒錢套利（策略邏輯 ＋ 現貨／套利／現金 ＋ 前 10 大 50MA 狀態表） -->
+      <section class="card" id="v2-engine2-section">
+        <div class="section-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2>引擎二：加密現貨 50 日均線＋閒錢套利</h2>
+              <span class="v2-section-badge">50% 本金｜零槓桿現貨＋老幣套利</span>
+            </div>
+            <p class="subtitle">主流現貨順勢持有、跌破換現金，閒置資金扣除 10% 緩衝自動投入正資費老幣套利。</p>
           </div>
         </div>
-        <div id="v2-pk-chart-box" class="chart-container" style="min-height:320px;"></div>
-
-        <div class="table-wrap" style="margin-top:14px;">
-          <table class="data-table mobile-cards" id="v2-pk-table">
-            <thead>
-              <tr>
-                <th>選手 / 策略全名</th>
-                <th>累計投入本金 (TWD)</th>
-                <th>目前總市值 (TWD)</th>
-                <th>淨損益 (TWD / %)</th>
-                <th>內部報酬率 (XIRR)</th>
-                <th>最大回撤 (MDD)</th>
-                <th>最近一筆定投明細</th>
-              </tr>
-            </thead>
-            <tbody id="v2-pk-tbody">
-              <tr><td colspan="7" class="muted center">定期定額 PK 資料載入中...</td></tr>
-            </tbody>
-          </table>
+        <div id="v2-engine2-detail">
+          <div class="empty-state">載入引擎二持倉與前 10 大現貨 50 日均線狀態中...</div>
         </div>
       </section>
 
@@ -309,144 +323,78 @@
       <div id="signal-detail-root"></div>
     </section>
 
-    <!-- 頁面 2：模擬帳戶（極簡 V2 旁觀者看板） -->
+    <!-- 頁面 2：主動 vs 理財 PK（路由維持 #/account，純粹專注每月 NT$10,000 四選手定期定額 PK） -->
     <section id="view-account" class="route-view hidden">
-      <!-- 子分頁 1：極簡 V2 模擬帳戶總覽 -->
+      <!-- 子分頁 1：主動交易 vs 被動理財定期定額 PK 專區 -->
       <div id="account-panel-overview" class="account-subpanel">
-        <!-- 最上方一句話白話簡介 -->
-        <p class="v2-intro-line" id="acc-v2-intro">
-          原始本金 $100,000 USD（前 32 天 V1 舊策略實測結算 $102,265.69）；2026/12/19 起升級為兩套加密主動策略（各配 50%），並同步與每月 NT$10,000 定期定額 0050 進行長期實戰對照。
-        </p>
-
-        <!-- 區塊一｜總覽卡片（4 張大字卡片）＋ 連續總淨值曲線 -->
-        <section class="card" id="acc-v2-overview-card">
-          <div class="v2-summary-grid v2-summary-4">
-            <div class="v2-stat-card v2-stat-highlight">
-              <span class="v2-card-label">總淨值（USD）</span>
-              <span id="acc-v2-total-eq" class="v2-card-val">--</span>
-              <span id="acc-v2-total-ret" class="v2-card-sub">自 Day 1 累計 --</span>
-            </div>
-            <div class="v2-stat-card">
-              <span class="v2-card-label">引擎一｜加密每週強弱配對</span>
-              <span id="acc-v2-e1-eq" class="v2-card-val">--</span>
-              <span id="acc-v2-e1-sub" class="v2-card-sub">--</span>
-            </div>
-            <div class="v2-stat-card">
-              <span class="v2-card-label">引擎二｜現貨 50 日均線＋閒錢套利</span>
-              <span id="acc-v2-e2-eq" class="v2-card-val">--</span>
-              <span id="acc-v2-e2-sub" class="v2-card-sub">--</span>
-            </div>
-            <div class="v2-stat-card">
-              <span class="v2-card-label">V2 最大回撤</span>
-              <span id="acc-v2-mdd" class="v2-card-val">--</span>
-              <span id="acc-v2-mdd-sub" class="v2-card-sub">自 2026/12/19 V2 上線起算</span>
-            </div>
-          </div>
-
-          <h2 style="margin:6px 0 8px;">全站連續總淨值曲線</h2>
-          <div id="acc-v2-equity-chart" class="chart-container"></div>
-          <p id="acc-v2-equity-note" class="muted" style="margin-top:8px;">載入連續淨值曲線中...</p>
-        </section>
-
-        <!-- 區塊二｜每月 NT$10,000 四選手定期定額 PK 看板（TWD 計價） -->
-        <section class="card v2-pk-card" id="acc-v2-pk-card">
+        <!-- (1) 頂部說明 -->
+        <section class="card v2-pk-card" id="v2-pk-twd-card">
           <div class="section-header">
             <div>
-              <h2>每月 NT$10,000 四選手定期定額 PK 看板（台幣計價）</h2>
-              <p class="subtitle" id="acc-v2-pk-meta">統一新台幣計價，每月同步投入 NT$10,000，嚴格分離本金投入與真實投資損益。</p>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h1>主動交易 vs 被動理財：每月 NT$10,000 定期定額 PK</h1>
+                <span class="v2-section-badge">統一新台幣 TWD 計價</span>
+              </div>
+              <p class="subtitle">長期實戰對照：比較兩套加密主動策略（引擎一「每週強弱配對合約」、引擎二「現貨 50 日均線＋閒錢套利」及 50/50 雙引擎參考線）與台灣指數 ETF 定期定額（純 0050、0050/00631L 70/30）的真實長期績效差異。</p>
+            </div>
+            <span class="badge badge-warn">模擬驗證中，非投資建議</span>
+          </div>
+
+          <p id="v2-pk-meta" class="v2-intro-line" style="margin-bottom:14px;">載入台幣定期定額 PK 資料中...</p>
+
+          <!-- (2) 互動走勢圖 -->
+          <div class="v2-chart-header">
+            <div id="v2-pk-legend" class="v2-pk-legend"></div>
+            <div class="filter-tabs" id="v2-pk-mode-tabs" style="margin:0;">
+              <button class="tab active" data-pk-mode="value" type="button">目前總市值（TWD）</button>
+              <button class="tab" data-pk-mode="return" type="button">累計報酬率（%）</button>
             </div>
           </div>
+          <div id="v2-pk-chart-box" class="chart-container" style="min-height:340px;"></div>
+
+          <!-- (3) 4 選手＋參考線詳細對比表 -->
+          <h2 style="margin:18px 0 10px;">四選手＋雙引擎 50/50 參考線詳細對比</h2>
           <div class="table-wrap">
-            <table class="data-table mobile-cards" id="acc-v2-pk-table">
+            <table class="data-table mobile-cards" id="v2-pk-table">
               <thead>
                 <tr>
-                  <th>選手</th>
-                  <th>累計投入（台幣）</th>
-                  <th>目前市值（台幣）</th>
-                  <th>淨賺（台幣）</th>
-                  <th>年化報酬（XIRR）</th>
-                  <th>最大回撤</th>
+                  <th>選手 / 策略全名</th>
+                  <th>累計投入 (TWD)</th>
+                  <th>目前市值 (TWD)</th>
+                  <th>淨賺 (TWD / %)</th>
+                  <th>年化報酬 (XIRR)</th>
+                  <th>最大回撤 (MDD)</th>
+                  <th>最近一筆定投明細</th>
                 </tr>
               </thead>
-              <tbody id="acc-v2-pk-tbody">
-                <tr><td colspan="6" class="muted center">載入定期定額 PK 看板中...</td></tr>
+              <tbody id="v2-pk-tbody">
+                <tr><td colspan="7" class="muted center">定期定額 PK 資料載入中...</td></tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <!-- 區塊三｜兩套策略現在持有哪些幣（精簡可折疊表格） -->
-        <section class="card" id="acc-v2-holdings-card">
-          <h2 style="margin-bottom:10px;">兩套策略現在持有哪些幣</h2>
-
-          <details class="v2-holdings-fold" open>
-            <summary id="acc-v2-e1-fold-title">引擎一：每週強弱配對（做多 8 檔／放空 8 檔，空單 -35% 停損）</summary>
-            <div class="table-wrap" style="margin-top:10px;">
-              <table class="data-table mobile-cards">
-                <thead>
-                  <tr>
-                    <th>幣種</th>
-                    <th>方向</th>
-                    <th>投入金額</th>
-                    <th>進場價</th>
-                    <th>現價</th>
-                    <th>未實現損益</th>
-                    <th>停損價（僅空單）</th>
-                  </tr>
-                </thead>
-                <tbody id="acc-v2-e1-tbody">
-                  <tr><td colspan="7" class="muted center">載入中...</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-
-          <details class="v2-holdings-fold" open style="margin-top:12px;">
-            <summary id="acc-v2-e2-fold-title">引擎二：現貨 50 日均線＋閒錢套利</summary>
-            <p id="acc-v2-e2-status-line" class="muted" style="margin:8px 0 8px;font-size:0.86rem;">載入中...</p>
-            <div class="table-wrap">
-              <table class="data-table mobile-cards">
-                <thead>
-                  <tr>
-                    <th>幣種</th>
-                    <th>方向</th>
-                    <th>投入金額</th>
-                    <th>進場價</th>
-                    <th>現價</th>
-                    <th>未實現損益</th>
-                    <th>停損價（僅空單）</th>
-                  </tr>
-                </thead>
-                <tbody id="acc-v2-e2-tbody">
-                  <tr><td colspan="7" class="muted center">載入中...</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
-        </section>
-
-        <!-- 區塊四｜歷史封存（預設收合折疊） -->
-        <details class="card v1-archive-drawer" id="acc-v1-archive-drawer">
-          <summary>📁 歷史封存：V1 舊版 6 策略紀錄（已結算停用）</summary>
-          <div class="v1-archive-body">
-            <div id="acc-v1-settlement-box" class="v2-meta-strip">正在讀取 V1 結算摘要...</div>
-            <div class="tabs account-subtabs" id="account-subtabs" role="tablist" aria-label="V1 歷史封存子分頁" style="margin:10px 0;">
-              <a href="#/account" class="tab active" role="tab" data-account-tab="overview" aria-selected="true">帳戶總覽</a>
-              <a href="#/account/stats" class="tab" role="tab" data-account-tab="stats" aria-selected="false">V1 績效統計</a>
-              <a href="#/account/results" class="tab" role="tab" data-account-tab="results" aria-selected="false">V1 成績總表</a>
-              <a href="#/account/risk" class="tab" role="tab" data-account-tab="risk" aria-selected="false">V1 風控紀錄</a>
-            </div>
-            <div class="hidden" aria-hidden="true">
-              <span id="acc-total-eq">--</span>
-              <span id="acc-short-eq">--</span>
-              <span id="acc-long-eq">--</span>
-              <span id="acc-open-margin">--</span>
-              <div id="equity-chart-box"></div>
-              <p id="equity-chart-note"></p>
-              <table><tbody id="account-positions-tbody"><tr><td colspan="6">V1 已全數平倉結算。</td></tr></tbody></table>
-            </div>
+        <!-- (4) 簡明規則說明折疊區 -->
+        <details class="card v2-holdings-fold" id="v2-pk-rules-fold">
+          <summary>📖 定期定額 PK 計算規則與公平性說明（點擊展開）</summary>
+          <div class="v2-rules-body">
+            <ul>
+              <li><strong>固定投入節奏：</strong>上線首月即刻同步投入 NT$10,000 起跑，後續於<strong>每月 1 號</strong>同步加碼 NT$10,000（四位選手與 50/50 參考線投入金額與時點完全一致）。</li>
+              <li><strong>台股遇假日順延：</strong>若當月 1 號適逢台股休市或國定假日，0050 與 00631L 自動順延至當月第一個交易日，依當日真實收盤價買進並納入真實手續費與配息再投入。</li>
+              <li><strong>嚴格分離本金與獲利：</strong>每筆新投入的 NT$10,000 只增加「累計投入本金」，絕不灌水為獲利；年化報酬率採真實現金流內部報酬率（<strong>XIRR</strong>），最大回撤（<strong>MDD</strong>）採時間加權淨值（TWR）計算，完全排除新投入本金干擾。</li>
+              <li><strong>0050 / 00631L（70/30）年度再平衡：</strong>70% 0050 ＋ 30% 00631L 組合於<strong>每年 1 月第一個交易日</strong>自動再平衡回 70% / 30%，並扣除實際賣出證交稅與買賣手續費。</li>
+              <li><strong>統一新台幣（TWD）計價：</strong>加密主動引擎以實際美元淨值成長率為基準，並依當日真實 USD/TWD 匯率即時換算為新台幣市值與損益，真實反映匯率影響。</li>
+            </ul>
           </div>
         </details>
+      </div>
+
+      <!-- 保留隱藏之 V1 舊子分頁路由掛點以維持向後相容 -->
+      <div class="tabs account-subtabs hidden" id="account-subtabs" role="tablist" aria-hidden="true">
+        <a href="#/account" class="tab active" role="tab" data-account-tab="overview" aria-selected="true">主動 vs 理財 PK</a>
+        <a href="#/account/stats" class="tab" role="tab" data-account-tab="stats" aria-selected="false">V1 績效統計</a>
+        <a href="#/account/results" class="tab" role="tab" data-account-tab="results" aria-selected="false">V1 成績總表</a>
+        <a href="#/account/risk" class="tab" role="tab" data-account-tab="risk" aria-selected="false">V1 風控紀錄</a>
       </div>
 
       <!-- 子分頁 2：績效統計 -->
@@ -769,7 +717,7 @@
   <script src="./assets/config.js?v=20261127c"></script>
   <script src="./assets/glossary.js?v=20261127c"></script>
   <script src="./assets/flow_tw.js?v=20261127c"></script>
-  <script src="./assets/app.js?v=20261219v4"></script>
-  <script src="./assets/v2.js?v=20261219v4"></script>
+  <script src="./assets/app.js?v=20261220v5"></script>
+  <script src="./assets/v2.js?v=20261220v5"></script>
 </body>
 </html>

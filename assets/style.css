@@ -4400,8 +4400,172 @@ tr.ta-detail-row > td.ta-detail-cell {
 }
 
 #acc-v2-pk-table th,
-#acc-v2-pk-table td {
+#acc-v2-pk-table td,
+#v2-pk-table th,
+#v2-pk-table td {
   padding: 9px 10px;
   font-size: 0.88rem;
-  white-space: nowrap;
+}
+
+/* Today Summary Card (#/wall) */
+.v2-today-card {
+  border-top: 3px solid #38bdf8;
+}
+
+.v2-today-engines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.v2-today-engine-item {
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.v2-today-engine-lbl {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.v2-today-engine-txt {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #e2e8f0;
+  line-height: 1.5;
+}
+
+/* Strategy Logic Card */
+.v2-logic-card {
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+}
+
+.v2-logic-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.v2-logic-text {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+/* Engine 2 Allocation Stacked Bar */
+.v2-alloc-bar-wrap {
+  margin-bottom: 14px;
+}
+
+.v2-alloc-bar {
+  display: flex;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #1e293b;
+  border: 1px solid var(--border);
+}
+
+.v2-alloc-seg {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.v2-alloc-spot {
+  background: #34d399;
+}
+
+.v2-alloc-carry {
+  background: #38bdf8;
+}
+
+.v2-alloc-cash {
+  background: #475569;
+}
+
+.v2-alloc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.v2-alloc-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Momentum Top-40 & MA50 Top-10 Highlighting */
+.v2-row-long {
+  background: rgba(16, 185, 129, 0.10) !important;
+}
+
+.v2-row-short {
+  background: rgba(239, 68, 68, 0.10) !important;
+}
+
+.v2-row-excluded {
+  opacity: 0.72;
+}
+
+.v2-board-divider td {
+  background: rgba(148, 163, 184, 0.06);
+  font-size: 0.8rem;
+  padding: 8px 10px !important;
+}
+
+.v2-held-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.v2-held-long {
+  background: rgba(16, 185, 129, 0.22);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.v2-held-short {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+}
+
+/* PK Rules Collapsible Body (#/account) */
+.v2-rules-body {
+  margin-top: 12px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  line-height: 1.65;
+}
+
+.v2-rules-body ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }

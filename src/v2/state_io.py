@@ -73,6 +73,197 @@ def verify_all_v2_accounting(v2_state: dict[str, Any], tol: float = 1e-6) -> dic
     }
 
 
+ACTION_ZH_MAP = {
+    "OPEN_LONG": "建立多單",
+    "OPEN_SHORT": "建立空單",
+    "CLOSE": "換倉平倉",
+    "REBALANCE": "每週調倉",
+    "STOP_LOSS_S35": "空單 -35% 硬停損",
+    "SPOT_MA50_ENTRY": "站上 50 日均線買進",
+    "SPOT_MA50_EXIT": "跌破 50 日均線賣出",
+    "SPOT_WEIGHT_ADJ": "現貨權重微調",
+    "CARRY_ENTRY": "開啟期現套利",
+    "CARRY_REBAL_DRIFT": "套利雙腿再平衡",
+    "CARRY_IDLE_SCALE_DOWN": "縮減套利騰出現金",
+    "CARRY_REBAL_DRIFT+SCALE_DOWN": "再平衡並縮減套利",
+    "CARRY_CLOSE_CB_1H_SETTLE": "熔斷平倉（1 小時結算）",
+    "CARRY_CLOSE_CB_EXTREME_RATE": "熔斷平倉（極端費率）",
+    "CARRY_CLOSE_CB_NEG_FUND": "熔斷平倉（費率轉負）",
+    "CARRY_CLOSE_DEMON_EXIT": "極端幣風控出場",
+    "CARRY_CLOSE_NEG_FUNDING": "費率轉負平倉",
+    "CARRY_CLOSE_LOW_AVG_FUNDING": "費率轉弱平倉",
+    "CARRY_CLOSE_IDLE_CASH_CLOSE": "全平套利騰出現金",
+}
+
+
+def _taipei_date_str(iso_utc: str | None) -> str:
+    if not iso_utc:
+        return ""
+    try:
+        dt = datetime.strptime(iso_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return dt.astimezone(TAIPEI_TZ).strftime("%Y-%m-%d")
+    except Exception:
+        return ""
+
+
+def _taipei_time_hm(iso_utc: str | None) -> str:
+    if not iso_utc:
+        return "--:--"
+    try:
+        dt = datetime.strptime(iso_utc, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return dt.astimezone(TAIPEI_TZ).strftime("%H:%M")
+    except Exception:
+        return "--:--"
+
+
+def _fmt_px_short(px: Any) -> str:
+    try:
+        v = float(px)
+    except Exception:
+        return "--"
+    if v <= 0:
+        return "--"
+    if v >= 1000:
+        return f"${v:,.2f}"
+    if v >= 1:
+        return f"${v:,.4f}"
+    return f"${v:.6f}".rstrip("0").rstrip(".")
+
+
+def build_today_summary(v2_state: dict[str, Any], now_utc: datetime) -> dict[str, Any]:
+    """Build plain-language Traditional Chinese daily summary + structured action list for #/wall."""
+    now = now_utc.astimezone(timezone.utc)
+    now_tp = now.astimezone(TAIPEI_TZ)
+    today_tp = now_tp.strftime("%Y-%m-%d")
+    now_iso = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    e1 = v2_state["engine1"]
+    e2 = v2_state["engine2"]
+
+    e1_n_long = sum(1 for p in e1.get("positions", {}).values() if float(p.get("qty", 0.0)) > 0)
+    e1_n_short = sum(1 for p in e1.get("positions", {}).values() if float(p.get("qty", 0.0)) < 0)
+    e2_n_spot = len(e2.get("spot_positions", {}))
+    e2_n_carry = len(e2.get("carry_positions", {}))
+    e2_eq = float(e2.get("equity_usd", 0.0))
+    e2_spot_notl = sum(float(p["qty"]) * float(p["last_px"]) for p in e2.get("spot_positions", {}).values())
+    e2_carry_spot_notl = sum(float(p["qty"]) * float(p["last_spot_px"]) for p in e2.get("carry_positions", {}).values())
+    e2_free_cash_pct = (max(0.0, e2_eq - e2_spot_notl - e2_carry_spot_notl) / e2_eq * 100.0) if e2_eq > 0 else 0.0
+
+    actions: list[dict[str, Any]] = []
+
+    e1_today_trades = [t for t in e1.get("trades", []) if _taipei_date_str(t.get("ts_utc")) == today_tp]
+    e2_today_trades = [t for t in e2.get("trades", []) if _taipei_date_str(t.get("ts_utc")) == today_tp]
+
+    e1_rebal_today = _taipei_date_str(e1.get("last_rebal_utc")) == today_tp
+    e1_stops_today = [t for t in e1_today_trades if t.get("action") == "STOP_LOSS_S35"]
+
+    for t in e1_today_trades:
+        act = str(t.get("action", ""))
+        px = t.get("exec_px") or t.get("fill_px")
+        turn = float(t.get("turnover_usd") or 0.0)
+        actions.append(
+            {
+                "ts_utc": t.get("ts_utc"),
+                "time_taipei": _taipei_time_hm(t.get("ts_utc")),
+                "engine": "engine1",
+                "engine_zh": "引擎一（強弱配對）",
+                "symbol": str(t.get("symbol", "")),
+                "action": act,
+                "action_zh": ACTION_ZH_MAP.get(act, act),
+                "price": px,
+                "turnover_usd": round(turn, 2),
+                "detail_zh": f"成交價 {_fmt_px_short(px)}，成交額 ${turn:,.2f}",
+            }
+        )
+
+    e2_spot_buys: list[str] = []
+    e2_spot_sells: list[str] = []
+    e2_carry_changes: list[str] = []
+
+    for t in e2_today_trades:
+        act = str(t.get("action", ""))
+        sym = str(t.get("spot_symbol") or t.get("symbol") or "")
+        px = t.get("exec_px") or t.get("spot_px")
+        turn = float(t.get("turnover_usd") or 0.0)
+        if act == "SPOT_MA50_ENTRY":
+            e2_spot_buys.append(sym)
+        elif act == "SPOT_MA50_EXIT":
+            e2_spot_sells.append(sym)
+        elif str(t.get("module")) == "CARRY" or act.startswith("CARRY_"):
+            e2_carry_changes.append(f"{sym}（{ACTION_ZH_MAP.get(act, act)}）")
+        actions.append(
+            {
+                "ts_utc": t.get("ts_utc"),
+                "time_taipei": _taipei_time_hm(t.get("ts_utc")),
+                "engine": "engine2",
+                "engine_zh": "引擎二（現貨＋套利）",
+                "symbol": sym,
+                "action": act,
+                "action_zh": ACTION_ZH_MAP.get(act, act),
+                "price": px,
+                "turnover_usd": round(turn, 2),
+                "detail_zh": f"成交價 {_fmt_px_short(px)}，成交額 ${turn:,.2f}",
+            }
+        )
+
+    actions.sort(key=lambda a: str(a.get("ts_utc") or ""), reverse=True)
+
+    # Engine 1 plain-language status
+    if e1_rebal_today:
+        e1_status_zh = f"今日已執行每週換倉，目前持有 {e1_n_long} 多 / {e1_n_short} 空（共調整 {len(e1_today_trades)} 筆）。"
+    elif e1_stops_today:
+        stop_syms = "、".join(str(t.get("symbol", "")) for t in e1_stops_today)
+        e1_status_zh = f"今日觸發空單 -35% 停損：{stop_syms}；目前維持 {e1_n_long} 多 / {e1_n_short} 空，下次換倉為週一 12:00（台北時間）。"
+    else:
+        e1_status_zh = f"今日無換倉、無停損，維持週中 {e1_n_long} 多 / {e1_n_short} 空持倉（固定每週一 12:00 台北時間換倉）。"
+
+    # Engine 2 plain-language status
+    e2_spot_checked_today = _taipei_date_str(e2.get("last_spot_rebal_utc")) == today_tp
+    e2_parts: list[str] = []
+    if e2_spot_buys or e2_spot_sells:
+        seg = []
+        if e2_spot_buys:
+            seg.append(f"買進 {'、'.join(e2_spot_buys)}")
+        if e2_spot_sells:
+            seg.append(f"賣出 {'、'.join(e2_spot_sells)}")
+        e2_parts.append(f"今日 12:00 現貨檢查{'，'.join(seg)}")
+    elif e2_spot_checked_today:
+        e2_parts.append(f"今日 12:00 現貨 50MA 檢查完成，持倉維持不變（現貨 {e2_n_spot} 檔）")
+    else:
+        e2_parts.append(f"等待今日 12:00（台北時間）執行前 10 大現貨 50MA 檢查（目前現貨 {e2_n_spot} 檔）")
+
+    if e2_carry_changes:
+        e2_parts.append(f"套利變動：{'、'.join(e2_carry_changes[:4])}")
+    else:
+        e2_parts.append(f"套利部位無變動（{e2_n_carry} / 5 槽，自由現金 {e2_free_cash_pct:.1f}%）")
+    e2_status_zh = "；".join(e2_parts) + "。"
+
+    # Overall headline
+    if actions:
+        e1_cnt = len(e1_today_trades)
+        e2_cnt = len(e2_today_trades)
+        segs = []
+        if e1_cnt:
+            segs.append(f"引擎一 {e1_cnt} 筆")
+        if e2_cnt:
+            segs.append(f"引擎二 {e2_cnt} 筆")
+        headline_zh = f"今日（{today_tp}）共執行 {len(actions)} 筆操作（{'、'.join(segs)}），請見下方明細。"
+    else:
+        headline_zh = f"今日（{today_tp}）尚無新開倉或平倉動作；雙引擎每 4 小時正常巡邏中（引擎一維持 {e1_n_long} 多 / {e1_n_short} 空，引擎二現貨 {e2_n_spot} 檔、套利 {e2_n_carry} 檔）。"
+
+    return {
+        "date_taipei": today_tp,
+        "updated_at_utc": now_iso,
+        "updated_at_taipei": fmt_taipei(now_iso),
+        "has_actions_today": len(actions) > 0,
+        "actions_count": len(actions),
+        "headline_zh": headline_zh,
+        "engine1_status_zh": e1_status_zh,
+        "engine2_status_zh": e2_status_zh,
+        "actions": actions[:30],
+    }
+
+
 def _compute_combined_mdd_pct(v2_points: list[dict[str, Any]], v2_start_eq: float) -> float:
     peak = max(1e-9, float(v2_start_eq))
     mdd = 0.0
@@ -240,6 +431,9 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
     all_curve_pts = filter_equity_glitches(v1_pts + v2_pts)
 
     v2_mdd_pct = _compute_combined_mdd_pct(v2_pts, v2_start_eq)
+    today_summary = build_today_summary(v2_state, now)
+    e1_momentum_board = list(e1.get("latest_momentum_board") or [])
+    e2_ma50_board = list(e2.get("latest_ma50_board") or [])
 
     return {
         "version": "2.0",
@@ -247,6 +441,9 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
         "updated_at_taipei": fmt_taipei(now_iso),
         "next_scheduled_utc": next_u,
         "next_scheduled_taipei": next_tp,
+        "today_summary": today_summary,
+        "engine1_momentum_board": e1_momentum_board,
+        "engine2_ma50_board": e2_ma50_board,
         "v1_handoff": {
             "v1_start_ts_utc": handoff.get("v1_start_ts_utc"),
             "v1_start_taipei": fmt_taipei(handoff.get("v1_start_ts_utc")),

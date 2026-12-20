@@ -12,6 +12,7 @@ from typing import Any
 
 import numpy as np
 import requests
+from requests.adapters import HTTPAdapter
 import yfinance as yf
 
 USER_AGENT = "SignalDeskV2/2.0 (+https://github.com/diabetepanda/pandatesttrading)"
@@ -56,7 +57,22 @@ BINANCE_SPOT_HOSTS = (
     "https://api.binance.com",
     "https://api1.binance.com",
     "https://api2.binance.com",
+    "https://api3.binance.com",
+    "https://api4.binance.com",
 )
+
+PERP_PROVIDER_ORDER = (
+    "binance",
+    "gateio",
+    "mexc",
+    "bitget",
+    "okx",
+)
+
+GATEIO_FAPI_BASE = "https://api.gateio.ws/api/v4/futures/usdt"
+MEXC_FAPI_BASE = "https://contract.mexc.com/api/v1/contract"
+BITGET_FAPI_BASE = "https://api.bitget.com/api/v2/mix/market"
+OKX_API_BASE = "https://www.okx.com/api/v5"
 
 
 class FundingSeries:
@@ -271,6 +287,7 @@ class SymbolMarketBundle:
     spot_klines: KlineSeries4h | None = None
     spot_price_raw: float | None = None
     source: str = "binance"
+    price_change_pct_24h: float | None = None
 
     @property
     def spot_price_scaled(self) -> float | None:
@@ -298,16 +315,91 @@ def resolve_spot_symbol(perp_symbol: str, active_spot_symbols: set[str]) -> tupl
     return None, 1.0
 
 
-class BinancePublicClient:
-    """Resilient Binance public REST client (no API key required) with multi-host failover."""
+def align_extra_symbols_in_catalog(
+    perp_meta: dict[str, dict[str, Any]],
+    extra_symbols: set[str] | None,
+) -> None:
+    """
+    Align held canonical symbols (e.g. '1000PEPEUSDT') with fallback exchange naming (e.g. 'PEPEUSDT')
+    by remapping the catalog entry in-place and attaching `perp_price_mult` so prices stay in exact units.
+    """
+    if not extra_symbols:
+        return
+    for sym in sorted(extra_symbols):
+        if sym in perp_meta:
+            continue
+        matched = False
+        for prefix, mult in (("1000000", 1_000_000.0), ("1000", 1000.0)):
+            if sym.startswith(prefix):
+                stripped = sym[len(prefix) :]
+                if stripped in perp_meta:
+                    entry = dict(perp_meta.pop(stripped))
+                    entry["symbol"] = sym
+                    entry["perp_price_mult"] = float(entry.get("perp_price_mult", 1.0)) * mult
+                    perp_meta[sym] = entry
+                    matched = True
+                    break
+        if matched:
+            continue
+        for prefix, mult in (("1000000", 1_000_000.0), ("1000", 1000.0)):
+            prefixed = f"{prefix}{sym}"
+            if prefixed in perp_meta:
+                entry = dict(perp_meta.pop(prefixed))
+                entry["symbol"] = sym
+                entry["perp_price_mult"] = float(entry.get("perp_price_mult", 1.0)) / mult
+                perp_meta[sym] = entry
+                break
 
-    def __init__(self, timeout_sec: int = 12, max_workers: int = 8) -> None:
+
+class BinancePublicClient:
+    """Resilient public crypto market client (Binance primary + Gate.io / MEXC / Bitget / OKX perp failover)."""
+
+    def __init__(
+        self,
+        timeout_sec: int = 12,
+        max_workers: int = 8,
+        perp_providers: tuple[str, ...] = PERP_PROVIDER_ORDER,
+    ) -> None:
         self.timeout_sec = timeout_sec
         self.max_workers = max_workers
+        self.perp_providers = tuple(perp_providers)
         self._session = requests.Session()
+        adapter = HTTPAdapter(pool_connections=max(16, max_workers * 2), pool_maxsize=max(16, max_workers * 2))
+        self._session.mount("https://", adapter)
+        self._session.mount("http://", adapter)
         self._session.headers.update({"User-Agent": USER_AGENT})
         self._preferred_fapi: str | None = None
         self._preferred_spot: str | None = None
+        self._active_perp_provider: str | None = None
+
+    def _get_json_url(self, url: str, params: dict[str, Any] | None = None, attempts: int = 2) -> Any:
+        last_err: Exception | None = None
+        for attempt in range(attempts):
+            try:
+                resp = self._session.get(url, params=params, timeout=self.timeout_sec)
+                if resp.status_code in (403, 451):
+                    raise RuntimeError(f"HTTP {resp.status_code} geo/WAF block at {url}")
+                if resp.status_code == 429:
+                    time.sleep(0.6 * (attempt + 1))
+                    last_err = RuntimeError(f"HTTP 429 rate limit at {url}")
+                    continue
+                if resp.status_code >= 500:
+                    time.sleep(0.4 * (attempt + 1))
+                    last_err = RuntimeError(f"HTTP {resp.status_code} at {url}")
+                    continue
+                resp.raise_for_status()
+                if not resp.text or not resp.text.strip():
+                    raise RuntimeError(f"Empty body from {url}")
+                return resp.json()
+            except RuntimeError as exc:
+                last_err = exc
+                if "403" in str(exc) or "451" in str(exc) or "Empty body" in str(exc):
+                    break
+                time.sleep(0.25)
+            except Exception as exc:
+                last_err = exc
+                time.sleep(0.25)
+        raise RuntimeError(f"Failed GET {url}: {last_err}")
 
     def _get_json(self, hosts: tuple[str, ...], path: str, params: dict[str, Any] | None = None, is_fapi: bool = True) -> tuple[Any, str]:
         preferred = self._preferred_fapi if is_fapi else self._preferred_spot
@@ -315,29 +407,19 @@ class BinancePublicClient:
         last_err: Exception | None = None
         for host in ordered:
             url = f"{host}{path}"
-            for attempt in range(2):
-                try:
-                    resp = self._session.get(url, params=params, timeout=self.timeout_sec)
-                    if resp.status_code == 451:
-                        last_err = RuntimeError(f"HTTP 451 region block at {host}")
-                        break
-                    if resp.status_code == 429:
-                        time.sleep(0.6 * (attempt + 1))
-                        continue
-                    resp.raise_for_status()
-                    data = resp.json()
-                    if is_fapi:
-                        self._preferred_fapi = host
-                    else:
-                        self._preferred_spot = host
-                    return data, host
-                except Exception as exc:
-                    last_err = exc
-                    time.sleep(0.2)
+            try:
+                data = self._get_json_url(url, params=params, attempts=2)
+                if is_fapi:
+                    self._preferred_fapi = host
+                else:
+                    self._preferred_spot = host
+                return data, host
+            except Exception as exc:
+                last_err = exc
         raise RuntimeError(f"Failed GET {path} across hosts {ordered}: {last_err}")
 
     def fetch_perp_exchange_info(self) -> dict[str, dict[str, Any]]:
-        """Return active USDT perpetual symbols mapped to metadata (baseAsset, onboardDate)."""
+        """Return active USDT perpetual symbols mapped to metadata (baseAsset, onboardDate) from Binance FAPI."""
         data, _ = self._get_json(BINANCE_FAPI_HOSTS, "/fapi/v1/exchangeInfo", is_fapi=True)
         out: dict[str, dict[str, Any]] = {}
         for s in data.get("symbols", []):
@@ -355,11 +437,14 @@ class BinancePublicClient:
                 "symbol": sym,
                 "baseAsset": base,
                 "onboardDate": int(s.get("onboardDate") or 0),
+                "provider": "binance",
+                "provider_symbol": sym,
+                "perp_price_mult": 1.0,
             }
         return out
 
     def fetch_spot_exchange_info(self) -> set[str]:
-        """Return set of active USDT spot symbols on Binance."""
+        """Return set of active USDT spot symbols on Binance (via data-api.binance.vision first)."""
         data, _ = self._get_json(BINANCE_SPOT_HOSTS, "/api/v3/exchangeInfo", is_fapi=False)
         active: set[str] = set()
         for s in data.get("symbols", []):
@@ -367,23 +452,25 @@ class BinancePublicClient:
                 active.add(str(s["symbol"]))
         return active
 
-    def fetch_perp_24h_tickers(self) -> dict[str, dict[str, float]]:
-        """Return 24h lastPrice & quoteVolume for all USDT perpetual contracts."""
+    def fetch_perp_24h_tickers(self) -> dict[str, dict[str, float | None]]:
+        """Return 24h lastPrice, quoteVolume & price_change_pct_24h for all Binance USDT perpetual contracts."""
         rows, _ = self._get_json(BINANCE_FAPI_HOSTS, "/fapi/v1/ticker/24hr", is_fapi=True)
-        out: dict[str, dict[str, float]] = {}
+        out: dict[str, dict[str, float | None]] = {}
         for r in rows:
             sym = str(r.get("symbol", ""))
             try:
                 px = float(r.get("lastPrice", 0.0))
                 qv = float(r.get("quoteVolume", 0.0))
+                chg_raw = r.get("priceChangePercent")
+                chg = float(chg_raw) if chg_raw is not None else None
             except Exception:
                 continue
             if sym and px > 0:
-                out[sym] = {"last_price": px, "quote_volume": qv}
+                out[sym] = {"last_price": px, "quote_volume": qv, "price_change_pct_24h": chg}
         return out
 
     def fetch_spot_prices(self) -> dict[str, float]:
-        """Return latest price for all Binance Spot symbols."""
+        """Return latest price for all Binance Spot symbols (via data-api.binance.vision first)."""
         rows, _ = self._get_json(BINANCE_SPOT_HOSTS, "/api/v3/ticker/price", is_fapi=False)
         out: dict[str, float] = {}
         for r in rows:
@@ -404,7 +491,7 @@ class BinancePublicClient:
         now_ms: int | None = None,
         price_mult: float = 1.0,
     ) -> KlineSeries4h:
-        """Fetch closed 4h klines (up to `limit` bars)."""
+        """Fetch closed 4h klines (up to `limit` bars) from Binance FAPI or Binance Spot."""
         cur_ms = now_ms if now_ms is not None else int(datetime.now(timezone.utc).timestamp() * 1000)
         hosts = BINANCE_FAPI_HOSTS if is_perp else BINANCE_SPOT_HOSTS
         path = "/fapi/v1/klines" if is_perp else "/api/v3/klines"
@@ -477,6 +564,410 @@ class BinancePublicClient:
             cursor = last_t + 1
         return FundingSeries(times, rates)
 
+    # ---------- Multi-provider Perpetual Futures Failover (Gate.io / MEXC / Bitget / OKX) ----------
+
+    def _fetch_provider_catalog(
+        self,
+        provider: str,
+    ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, float | None]]]:
+        """Fetch active USDT perpetual metadata & 24h tickers from a specific provider."""
+        if provider == "binance":
+            return self.fetch_perp_exchange_info(), self.fetch_perp_24h_tickers()
+
+        if provider == "gateio":
+            contracts = self._get_json_url(f"{GATEIO_FAPI_BASE}/contracts")
+            tickers = self._get_json_url(f"{GATEIO_FAPI_BASE}/tickers")
+            meta: dict[str, dict[str, Any]] = {}
+            for c in contracts:
+                if not isinstance(c, dict) or c.get("in_delisting"):
+                    continue
+                raw_name = str(c.get("name", ""))
+                if not raw_name.endswith("_USDT"):
+                    continue
+                base = raw_name[:-5].upper()
+                if not base or base in STABLECOIN_BASES:
+                    continue
+                sym = f"{base}USDT"
+                launch_s = int(c.get("launch_time") or c.get("create_time") or 0)
+                meta[sym] = {
+                    "symbol": sym,
+                    "baseAsset": base,
+                    "onboardDate": launch_s * 1000 if launch_s > 0 else 0,
+                    "provider": "gateio",
+                    "provider_symbol": raw_name,
+                    "perp_price_mult": 1.0,
+                }
+            tick_out: dict[str, dict[str, float | None]] = {}
+            for t in tickers:
+                if not isinstance(t, dict):
+                    continue
+                raw_name = str(t.get("contract", ""))
+                try:
+                    px = float(t.get("last", 0.0))
+                    qv = float(t.get("volume_24h_quote") or t.get("volume_24h_settle") or 0.0)
+                    chg_raw = t.get("change_percentage")
+                    chg = float(chg_raw) if chg_raw is not None and str(chg_raw) != "" else None
+                except Exception:
+                    continue
+                if raw_name and px > 0:
+                    tick_out[raw_name] = {"last_price": px, "quote_volume": qv, "price_change_pct_24h": chg}
+            return meta, tick_out
+
+        if provider == "mexc":
+            detail_payload = self._get_json_url(f"{MEXC_FAPI_BASE}/detail")
+            ticker_payload = self._get_json_url(f"{MEXC_FAPI_BASE}/ticker")
+            meta = {}
+            for c in detail_payload.get("data", []) or []:
+                if not isinstance(c, dict):
+                    continue
+                if c.get("quoteCoin") != "USDT" or int(c.get("state", -1)) != 0:
+                    continue
+                raw_name = str(c.get("symbol", ""))
+                base = str(c.get("baseCoin", "")).upper()
+                if not raw_name or not base or base in STABLECOIN_BASES:
+                    continue
+                sym = f"{base}USDT"
+                onboard_ms = int(c.get("createTime") or 0)
+                meta[sym] = {
+                    "symbol": sym,
+                    "baseAsset": base,
+                    "onboardDate": onboard_ms,
+                    "provider": "mexc",
+                    "provider_symbol": raw_name,
+                    "perp_price_mult": 1.0,
+                }
+            tick_out = {}
+            for t in ticker_payload.get("data", []) or []:
+                if not isinstance(t, dict):
+                    continue
+                raw_name = str(t.get("symbol", ""))
+                try:
+                    px = float(t.get("lastPrice", 0.0))
+                    qv = float(t.get("amount24") or 0.0)
+                    chg_raw = t.get("riseFallRate")
+                    chg = float(chg_raw) * 100.0 if chg_raw is not None else None
+                except Exception:
+                    continue
+                if raw_name and px > 0:
+                    tick_out[raw_name] = {"last_price": px, "quote_volume": qv, "price_change_pct_24h": chg}
+            return meta, tick_out
+
+        if provider == "bitget":
+            c_payload = self._get_json_url(f"{BITGET_FAPI_BASE}/contracts", params={"productType": "USDT-FUTURES"})
+            t_payload = self._get_json_url(f"{BITGET_FAPI_BASE}/tickers", params={"productType": "USDT-FUTURES"})
+            if str(c_payload.get("code")) != "00000" or str(t_payload.get("code")) != "00000":
+                raise RuntimeError(f"Bitget API error: {c_payload.get('msg') or t_payload.get('msg')}")
+            meta = {}
+            for c in c_payload.get("data", []) or []:
+                if not isinstance(c, dict):
+                    continue
+                if c.get("quoteCoin") != "USDT" or c.get("symbolStatus") != "normal":
+                    continue
+                raw_name = str(c.get("symbol", ""))
+                base = str(c.get("baseCoin", "")).upper()
+                if not raw_name or not base or base in STABLECOIN_BASES:
+                    continue
+                sym = raw_name if raw_name.endswith("USDT") else f"{base}USDT"
+                launch_raw = c.get("launchTime") or c.get("openTime") or 0
+                try:
+                    onboard_ms = int(launch_raw) if str(launch_raw).strip() else 0
+                except Exception:
+                    onboard_ms = 0
+                meta[sym] = {
+                    "symbol": sym,
+                    "baseAsset": base,
+                    "onboardDate": onboard_ms,
+                    "provider": "bitget",
+                    "provider_symbol": raw_name,
+                    "perp_price_mult": 1.0,
+                }
+            tick_out = {}
+            for t in t_payload.get("data", []) or []:
+                if not isinstance(t, dict):
+                    continue
+                raw_name = str(t.get("symbol", ""))
+                try:
+                    px = float(t.get("lastPr", 0.0))
+                    qv = float(t.get("usdtVolume") or t.get("quoteVolume") or 0.0)
+                    chg_raw = t.get("change24h")
+                    chg = float(chg_raw) * 100.0 if chg_raw is not None and str(chg_raw) != "" else None
+                except Exception:
+                    continue
+                if raw_name and px > 0:
+                    tick_out[raw_name] = {"last_price": px, "quote_volume": qv, "price_change_pct_24h": chg}
+            return meta, tick_out
+
+        if provider == "okx":
+            i_payload = self._get_json_url(f"{OKX_API_BASE}/public/instruments", params={"instType": "SWAP"})
+            t_payload = self._get_json_url(f"{OKX_API_BASE}/market/tickers", params={"instType": "SWAP"})
+            if str(i_payload.get("code")) != "0" or str(t_payload.get("code")) != "0":
+                raise RuntimeError(f"OKX API error: {i_payload.get('msg') or t_payload.get('msg')}")
+            meta = {}
+            for c in i_payload.get("data", []) or []:
+                if not isinstance(c, dict):
+                    continue
+                if c.get("settleCcy") != "USDT" or c.get("state") != "live":
+                    continue
+                inst_id = str(c.get("instId", ""))
+                if not inst_id.endswith("-USDT-SWAP"):
+                    continue
+                base = inst_id.split("-", 1)[0].upper()
+                if not base or base in STABLECOIN_BASES:
+                    continue
+                sym = f"{base}USDT"
+                onboard_ms = int(c.get("listTime") or 0)
+                meta[sym] = {
+                    "symbol": sym,
+                    "baseAsset": base,
+                    "onboardDate": onboard_ms,
+                    "provider": "okx",
+                    "provider_symbol": inst_id,
+                    "perp_price_mult": 1.0,
+                }
+            tick_out = {}
+            for t in t_payload.get("data", []) or []:
+                if not isinstance(t, dict):
+                    continue
+                inst_id = str(t.get("instId", ""))
+                try:
+                    px = float(t.get("last", 0.0))
+                    vol_base = float(t.get("volCcy24h") or 0.0)
+                    qv = vol_base * px
+                    open24 = float(t.get("open24h") or 0.0)
+                    chg = ((px / open24) - 1.0) * 100.0 if open24 > 0 else None
+                except Exception:
+                    continue
+                if inst_id and px > 0:
+                    tick_out[inst_id] = {"last_price": px, "quote_volume": qv, "price_change_pct_24h": chg}
+            return meta, tick_out
+
+        raise ValueError(f"Unsupported perpetual provider: {provider}")
+
+    def _fetch_provider_klines_4h(
+        self,
+        provider: str,
+        canonical_sym: str,
+        provider_sym: str,
+        limit: int,
+        now_ms: int,
+        scale_mult: float = 1.0,
+    ) -> KlineSeries4h:
+        """Fetch closed 4h perpetual klines from the given provider and scale OHLC to canonical units."""
+        if provider == "binance":
+            ks = self.fetch_klines_4h(provider_sym, limit=limit, is_perp=True, now_ms=now_ms, price_mult=1.0)
+            if abs(scale_mult - 1.0) > 1e-12:
+                return KlineSeries4h(
+                    canonical_sym,
+                    ks.ts,
+                    ks.o * scale_mult,
+                    ks.h * scale_mult,
+                    ks.l * scale_mult,
+                    ks.c * scale_mult,
+                    price_mult=1.0,
+                )
+            return ks
+
+        rows_by_ts: dict[int, tuple[float, float, float, float]] = {}
+
+        if provider == "gateio":
+            raw = self._get_json_url(
+                f"{GATEIO_FAPI_BASE}/candlesticks",
+                params={"contract": provider_sym, "interval": "4h", "limit": min(limit + 2, 1000)},
+            )
+            for row in raw or []:
+                open_ms = int(row["t"]) * 1000
+                if open_ms + FOUR_H_MS > now_ms:
+                    continue
+                rows_by_ts[open_ms] = (
+                    float(row["o"]) * scale_mult,
+                    float(row["h"]) * scale_mult,
+                    float(row["l"]) * scale_mult,
+                    float(row["c"]) * scale_mult,
+                )
+
+        elif provider == "mexc":
+            now_s = int(now_ms // 1000)
+            start_s = now_s - (limit + 10) * 4 * 3600
+            payload = self._get_json_url(
+                f"{MEXC_FAPI_BASE}/kline/{provider_sym}",
+                params={"interval": "Hour4", "start": start_s, "end": now_s},
+            )
+            d = payload.get("data") or {}
+            times = d.get("time") or []
+            opens = d.get("open") or []
+            highs = d.get("high") or []
+            lows = d.get("low") or []
+            closes = d.get("close") or []
+            for t_s, o_v, h_v, l_v, c_v in zip(times, opens, highs, lows, closes):
+                open_ms = int(t_s) * 1000
+                if open_ms + FOUR_H_MS > now_ms:
+                    continue
+                rows_by_ts[open_ms] = (
+                    float(o_v) * scale_mult,
+                    float(h_v) * scale_mult,
+                    float(l_v) * scale_mult,
+                    float(c_v) * scale_mult,
+                )
+
+        elif provider == "bitget":
+            payload = self._get_json_url(
+                f"{BITGET_FAPI_BASE}/candles",
+                params={
+                    "symbol": provider_sym,
+                    "productType": "USDT-FUTURES",
+                    "granularity": "4H",
+                    "limit": min(limit + 2, 1000),
+                },
+            )
+            for row in payload.get("data") or []:
+                open_ms = int(row[0])
+                if open_ms + FOUR_H_MS > now_ms:
+                    continue
+                rows_by_ts[open_ms] = (
+                    float(row[1]) * scale_mult,
+                    float(row[2]) * scale_mult,
+                    float(row[3]) * scale_mult,
+                    float(row[4]) * scale_mult,
+                )
+
+        elif provider == "okx":
+            def _consume_okx(raw_rows: list[Any]) -> int | None:
+                earliest_local: int | None = None
+                for row in raw_rows:
+                    open_ms = int(row[0])
+                    if earliest_local is None or open_ms < earliest_local:
+                        earliest_local = open_ms
+                    if open_ms + FOUR_H_MS > now_ms:
+                        continue
+                    rows_by_ts[open_ms] = (
+                        float(row[1]) * scale_mult,
+                        float(row[2]) * scale_mult,
+                        float(row[3]) * scale_mult,
+                        float(row[4]) * scale_mult,
+                    )
+                return earliest_local
+
+            p1 = self._get_json_url(
+                f"{OKX_API_BASE}/market/candles",
+                params={"instId": provider_sym, "bar": "4H", "limit": min(limit + 2, 300)},
+            )
+            earliest = _consume_okx(p1.get("data") or [])
+            pages = 0
+            while len(rows_by_ts) < limit and earliest is not None and pages < 4:
+                pages += 1
+                p_hist = self._get_json_url(
+                    f"{OKX_API_BASE}/market/history-candles",
+                    params={"instId": provider_sym, "bar": "4H", "limit": 100, "after": str(earliest)},
+                )
+                h_rows = p_hist.get("data") or []
+                if not h_rows:
+                    break
+                new_earliest = _consume_okx(h_rows)
+                if new_earliest is None or new_earliest >= earliest:
+                    break
+                earliest = new_earliest
+
+        ordered_ts = sorted(rows_by_ts.keys())[-limit:]
+        o_arr = [rows_by_ts[t][0] for t in ordered_ts]
+        h_arr = [rows_by_ts[t][1] for t in ordered_ts]
+        l_arr = [rows_by_ts[t][2] for t in ordered_ts]
+        c_arr = [rows_by_ts[t][3] for t in ordered_ts]
+        return KlineSeries4h(canonical_sym, ordered_ts, o_arr, h_arr, l_arr, c_arr, price_mult=1.0)
+
+    def _fetch_provider_funding(
+        self,
+        provider: str,
+        provider_sym: str,
+        start_ms: int,
+        end_ms: int,
+    ) -> FundingSeries:
+        """Fetch historical funding settlements in [start_ms, end_ms] from the given provider."""
+        if provider == "binance":
+            return self.fetch_funding_history(provider_sym, start_ms, end_ms)
+
+        times: list[int] = []
+        rates: list[float] = []
+
+        if provider == "gateio":
+            raw = self._get_json_url(
+                f"{GATEIO_FAPI_BASE}/funding_rate",
+                params={"contract": provider_sym, "limit": 200},
+            )
+            for row in raw or []:
+                ft = int(row["t"]) * 1000
+                if start_ms <= ft <= end_ms:
+                    times.append(ft)
+                    rates.append(float(row["r"]))
+
+        elif provider == "mexc":
+            for page in (1, 2):
+                payload = self._get_json_url(
+                    f"{MEXC_FAPI_BASE}/funding_rate/history",
+                    params={"symbol": provider_sym, "page_num": page, "page_size": 100},
+                )
+                rows = (payload.get("data") or {}).get("resultList") or []
+                if not rows:
+                    break
+                min_t = end_ms
+                for row in rows:
+                    ft = int(round(int(row["settleTime"]) / 1000.0) * 1000)
+                    if ft < min_t:
+                        min_t = ft
+                    if start_ms <= ft <= end_ms:
+                        times.append(ft)
+                        rates.append(float(row["fundingRate"]))
+                if len(rows) < 100 or min_t < start_ms:
+                    break
+
+        elif provider == "bitget":
+            for page in (1, 2):
+                payload = self._get_json_url(
+                    f"{BITGET_FAPI_BASE}/history-fund-rate",
+                    params={
+                        "symbol": provider_sym,
+                        "productType": "USDT-FUTURES",
+                        "pageSize": 100,
+                        "pageNo": page,
+                    },
+                )
+                rows = payload.get("data") or []
+                if not rows:
+                    break
+                min_t = end_ms
+                for row in rows:
+                    ft = int(round(int(row["fundingTime"]) / 1000.0) * 1000)
+                    if ft < min_t:
+                        min_t = ft
+                    if start_ms <= ft <= end_ms:
+                        times.append(ft)
+                        rates.append(float(row["fundingRate"]))
+                if len(rows) < 100 or min_t < start_ms:
+                    break
+
+        elif provider == "okx":
+            after_ts: str | None = None
+            for _ in range(3):
+                params: dict[str, Any] = {"instId": provider_sym, "limit": 100}
+                if after_ts is not None:
+                    params["after"] = after_ts
+                payload = self._get_json_url(f"{OKX_API_BASE}/public/funding-rate-history", params=params)
+                rows = payload.get("data") or []
+                if not rows:
+                    break
+                min_t = end_ms
+                for row in rows:
+                    ft = int(round(int(row["fundingTime"]) / 1000.0) * 1000)
+                    if ft < min_t:
+                        min_t = ft
+                    if start_ms <= ft <= end_ms:
+                        times.append(ft)
+                        rates.append(float(row["fundingRate"]))
+                if len(rows) < 100 or min_t < start_ms:
+                    break
+                after_ts = str(min_t)
+
+        return FundingSeries(times, rates)
+
     def build_market_snapshot(
         self,
         top_n: int = 40,
@@ -486,22 +977,82 @@ class BinancePublicClient:
         now_utc: datetime | None = None,
     ) -> dict[str, Any]:
         """
-        Fetch full real-time Binance snapshot for Engine 1 (Top 40 Perp) & Engine 2 (Top 10 Spot + Veteran Carry).
+        Fetch full real-time crypto snapshot for Engine 1 (Top 40 Perp) & Engine 2 (Top 10 Spot + Veteran Carry).
+        Automatically fails over from Binance FAPI (geo-blocked on US Actions runners) to Gate.io / MEXC / Bitget / OKX,
+        while fetching real Spot data from data-api.binance.vision first.
         """
         now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
         now_ms = int(now.timestamp() * 1000)
         # Latest closed 4h bar open timestamp
         latest_closed_bar_ts = ((now_ms // FOUR_H_MS) - 1) * FOUR_H_MS
 
-        perp_meta = self.fetch_perp_exchange_info()
+        perp_meta: dict[str, dict[str, Any]] = {}
+        perp_tickers_by_provider: dict[str, dict[str, dict[str, float | None]]] = {}
+        primary_perp_provider: str | None = None
+        provider_errors: list[str] = []
+
+        for prov in self.perp_providers:
+            try:
+                p_meta, p_ticks = self._fetch_provider_catalog(prov)
+                if len(p_meta) >= 20 and len(p_ticks) >= 20:
+                    perp_meta = p_meta
+                    perp_tickers_by_provider[prov] = p_ticks
+                    primary_perp_provider = prov
+                    self._active_perp_provider = prov
+                    break
+                provider_errors.append(f"{prov}: insufficient contracts ({len(p_meta)})")
+            except Exception as exc:
+                provider_errors.append(f"{prov}: {exc}")
+
+        if primary_perp_provider is None:
+            raise RuntimeError(f"All perpetual futures providers failed: {'; '.join(provider_errors)}")
+
+        # Align held canonical symbols (e.g. 1000PEPEUSDT -> Gate PEPE_USDT * 1000)
+        align_extra_symbols_in_catalog(perp_meta, extra_symbols)
+
+        # Cross-provider backfill for any held extra_symbols missing from the primary provider
+        missing_extras = [s for s in sorted(extra_symbols or ()) if s not in perp_meta]
+        if missing_extras:
+            for alt_prov in self.perp_providers:
+                if alt_prov == primary_perp_provider or not missing_extras:
+                    continue
+                try:
+                    alt_meta, alt_ticks = self._fetch_provider_catalog(alt_prov)
+                    align_extra_symbols_in_catalog(alt_meta, set(missing_extras))
+                    perp_tickers_by_provider[alt_prov] = alt_ticks
+                    still_missing: list[str] = []
+                    for sym in missing_extras:
+                        if sym in alt_meta and alt_meta[sym]["provider_symbol"] in alt_ticks:
+                            perp_meta[sym] = alt_meta[sym]
+                        else:
+                            still_missing.append(sym)
+                    missing_extras = still_missing
+                except Exception:
+                    continue
+
+        # Build canonical perp_tickers map (scaled to canonical symbol units)
+        perp_tickers: dict[str, dict[str, float | None]] = {}
+        for sym, m in perp_meta.items():
+            prov = str(m["provider"])
+            psym = str(m["provider_symbol"])
+            mult = float(m.get("perp_price_mult", 1.0))
+            raw_t = (perp_tickers_by_provider.get(prov) or {}).get(psym)
+            if raw_t is None:
+                continue
+            perp_tickers[sym] = {
+                "last_price": float(raw_t["last_price"] or 0.0) * mult,
+                "quote_volume": float(raw_t["quote_volume"] or 0.0),
+                "price_change_pct_24h": raw_t.get("price_change_pct_24h"),
+            }
+
         spot_active = self.fetch_spot_exchange_info()
-        perp_tickers = self.fetch_perp_24h_tickers()
         spot_prices = self.fetch_spot_prices()
+        spot_source = self._preferred_spot or BINANCE_SPOT_HOSTS[0]
 
         # Rank USDT perps by 24h quoteVolume (always keep BTCUSDT, ETHUSDT at top matching Phase 4/8)
         ranked_alts = sorted(
             [
-                (sym, perp_tickers[sym]["quote_volume"])
+                (sym, float(perp_tickers[sym]["quote_volume"] or 0.0))
                 for sym in perp_meta
                 if sym in perp_tickers and sym not in ("BTCUSDT", "ETHUSDT")
             ],
@@ -528,8 +1079,20 @@ class BinancePublicClient:
 
         def _load_one(sym: str) -> SymbolMarketBundle | None:
             try:
-                perp_ks = self.fetch_klines_4h(sym, limit=kline_limit, is_perp=True, now_ms=now_ms)
-                fund = self.fetch_funding_history(sym, funding_start_ms, now_ms)
+                m = perp_meta[sym]
+                prov = str(m["provider"])
+                psym = str(m["provider_symbol"])
+                pmult = float(m.get("perp_price_mult", 1.0))
+
+                perp_ks = self._fetch_provider_klines_4h(
+                    prov,
+                    canonical_sym=sym,
+                    provider_sym=psym,
+                    limit=kline_limit,
+                    now_ms=now_ms,
+                    scale_mult=pmult,
+                )
+                fund = self._fetch_provider_funding(prov, psym, funding_start_ms, now_ms)
                 sp_sym, mult = resolve_spot_symbol(sym, spot_active)
                 spot_ks: KlineSeries4h | None = None
                 spot_px_raw: float | None = None
@@ -547,16 +1110,17 @@ class BinancePublicClient:
                         )
                 return SymbolMarketBundle(
                     symbol=sym,
-                    quote_volume_24h=float(perp_tickers[sym]["quote_volume"]),
-                    onboard_ts_ms=int(perp_meta[sym]["onboardDate"]),
+                    quote_volume_24h=float(perp_tickers[sym]["quote_volume"] or 0.0),
+                    onboard_ts_ms=int(m["onboardDate"]),
                     perp_klines=perp_ks,
-                    perp_price=float(perp_tickers[sym]["last_price"]),
+                    perp_price=float(perp_tickers[sym]["last_price"] or 0.0),
                     funding=fund,
                     spot_symbol=sp_sym,
                     price_mult=mult,
                     spot_klines=spot_ks,
                     spot_price_raw=spot_px_raw,
-                    source="binance",
+                    source=prov,
+                    price_change_pct_24h=perp_tickers[sym].get("price_change_pct_24h"),
                 )
             except Exception:
                 return None
@@ -573,6 +1137,8 @@ class BinancePublicClient:
             "now_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
             "now_ms": now_ms,
             "latest_closed_bar_ts": latest_closed_bar_ts,
+            "perp_source": primary_perp_provider,
+            "spot_source": spot_source,
             "ranked_perp_symbols": ranked_all,
             "pool_top40": [s for s in pool_top40 if s in bundles],
             "bundles": bundles,

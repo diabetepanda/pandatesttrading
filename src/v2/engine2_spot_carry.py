@@ -173,6 +173,96 @@ def select_spot_ma50_targets(
     return target_w, base_1x_w, meta
 
 
+def build_engine2_ma50_board(
+    sig_ts_ms: int,
+    ranked_perp_symbols: list[str],
+    bundles: dict[str, SymbolMarketBundle],
+    spot_positions: dict[str, dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """
+    Build Top-10 mainstream Spot vs 50-day MA distance table for frontend #/wall display,
+    updated on every 4h cycle with live spot price, 50MA, distance %, and hold/cash status.
+    """
+    held_map = spot_positions or {}
+    raw_pool: list[str] = []
+    for sym in ranked_perp_symbols:
+        b = bundles.get(sym)
+        if b is None or b.spot_klines is None or b.spot_price_raw is None or b.spot_price_raw <= 0:
+            continue
+        if len(b.spot_klines.ts) == 0:
+            continue
+        raw_pool.append(sym)
+        if len(raw_pool) >= SPOT_TOP_N:
+            break
+
+    # Also append any currently held spot symbol if temporarily outside Top 10
+    for sym in sorted(held_map.keys()):
+        if sym not in raw_pool:
+            b = bundles.get(sym)
+            if b is not None and b.spot_klines is not None and b.spot_price_raw is not None and b.spot_price_raw > 0:
+                raw_pool.append(sym)
+
+    rows: list[dict[str, Any]] = []
+    for vol_idx, sym in enumerate(raw_pool, start=1):
+        b = bundles[sym]
+        assert b.spot_klines is not None and b.spot_price_raw is not None
+        eval_ts = sig_ts_ms if b.spot_klines.has_bar(sig_ts_ms) else b.spot_klines.last_ts
+        live_px = float(b.spot_price_raw)
+        is_sq, has_1h, has_ext = b.funding.is_1h_or_extreme_in_window(
+            sig_ts_ms - WEEK_MS, sig_ts_ms, EXTREME_FUNDING_ABS
+        )
+        r24_bars, _ = b.spot_klines.ret_and_vol(eval_ts, 6) if eval_ts > 0 else (None, None)
+        chg_24h = (
+            float(b.price_change_pct_24h)
+            if b.price_change_pct_24h is not None
+            else (r24_bars * 100.0 if r24_bars is not None else None)
+        )
+        c_now, ma50, _v28 = b.spot_klines.ma_daily_and_vol28(eval_ts, ma_days=SPOT_MA_DAYS)
+        dist_pct = ((live_px / ma50) - 1.0) * 100.0 if (ma50 is not None and ma50 > 0) else None
+        above = bool(ma50 is not None and live_px > ma50)
+
+        if is_sq:
+            status = "excluded"
+            status_zh = "風控排除"
+        elif ma50 is None:
+            status = "insufficient_history"
+            status_zh = "歷史不足"
+        elif above:
+            status = "above_ma50_hold"
+            status_zh = "站上持有"
+        else:
+            status = "below_ma50_cash"
+            status_zh = "跌破空手"
+
+        rows.append(
+            {
+                "vol_rank": vol_idx,
+                "symbol": sym,
+                "spot_symbol": b.spot_symbol or sym,
+                "price": round(live_px, 8),
+                "close_4h": round(float(c_now), 8) if c_now is not None else None,
+                "ma50": round(float(ma50), 8) if ma50 is not None else None,
+                "dist_ma50_pct": round(dist_pct, 2) if dist_pct is not None else None,
+                "change_24h_pct": round(chg_24h, 2) if chg_24h is not None else None,
+                "above_ma50": above,
+                "is_held": sym in held_map,
+                "status": status,
+                "status_zh": status_zh,
+            }
+        )
+
+    rows.sort(
+        key=lambda r: (
+            0 if r["status"] == "above_ma50_hold" else (1 if r["status"] == "below_ma50_cash" else 2),
+            -(r["dist_ma50_pct"] if r["dist_ma50_pct"] is not None else -9999.0),
+            r["vol_rank"],
+        )
+    )
+    for idx, row in enumerate(rows, start=1):
+        row["rank"] = idx
+    return rows
+
+
 def create_initial_engine2_state(initial_equity_usd: float, start_ts_utc: str) -> dict[str, Any]:
     """Initialize Engine 2 standalone account state (Spot MA50 + Idle Cash Veteran Carry)."""
     eq = float(initial_equity_usd)
@@ -867,6 +957,12 @@ def step_engine2(
     state["trades"] = state["trades"][-500:]
     state["funding_events"] = state["funding_events"][-1000:]
     state["cb_events"] = state["cb_events"][-200:]
+    state["latest_ma50_board"] = build_engine2_ma50_board(
+        sig_ts_ms=latest_closed_bar_ts,
+        ranked_perp_symbols=snapshot["ranked_perp_symbols"],
+        bundles=bundles,
+        spot_positions=state["spot_positions"],
+    )
     state["last_step_utc"] = now_iso
 
     acct_err = verify_engine2_accounting(state)

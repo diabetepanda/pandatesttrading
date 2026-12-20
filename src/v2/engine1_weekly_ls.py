@@ -233,6 +233,197 @@ def select_engine1_targets(
     return long_weights, short_weights, meta
 
 
+def build_engine1_momentum_board(
+    sig_ts_ms: int,
+    pool_top40: list[str],
+    bundles: dict[str, SymbolMarketBundle],
+    current_positions: dict[str, dict[str, Any]] | None = None,
+    k_per_leg: int = K_PER_LEG,
+) -> list[dict[str, Any]]:
+    """
+    Build the complete Top-40 USDT Perpetual momentum & return ranking board for frontend #/wall display,
+    sorted strongest-to-weakest by composite 14d/28d/60d vol-adjusted momentum Z-score.
+    """
+    held_map = current_positions or {}
+    eligible_rows: list[dict[str, Any]] = []
+    excluded_rows: list[dict[str, Any]] = []
+
+    for sym in pool_top40[:POOL_SIZE]:
+        b = bundles.get(sym)
+        if b is None or b.perp_klines is None or len(b.perp_klines.ts) == 0:
+            continue
+
+        eval_ts = sig_ts_ms if b.perp_klines.has_bar(sig_ts_ms) else b.perp_klines.last_ts
+        r24_bars, _ = b.perp_klines.ret_and_vol(eval_ts, 6) if eval_ts > 0 else (None, None)
+        chg_24h = (
+            float(b.price_change_pct_24h)
+            if b.price_change_pct_24h is not None
+            else (r24_bars * 100.0 if r24_bars is not None else None)
+        )
+
+        r14, v14 = b.perp_klines.ret_and_vol(eval_ts, 84) if eval_ts > 0 else (None, None)
+        r28, v28 = b.perp_klines.ret_and_vol(eval_ts, 168) if eval_ts > 0 else (None, None)
+        r60, v60 = b.perp_klines.ret_and_vol(eval_ts, 360) if eval_ts > 0 else (None, None)
+
+        is_sq, has_1h, has_ext = b.funding.is_1h_or_extreme_in_window(
+            sig_ts_ms - WEEK_MS, sig_ts_ms, EXTREME_FUNDING_ABS
+        )
+        f24_sum, f24_cnt = b.funding.sum_and_count_in_window(sig_ts_ms - DAY_MS, sig_ts_ms)
+        f24_8h = (f24_sum / 3.0) if f24_cnt > 0 else None
+
+        held_side = held_map[sym].get("side") if sym in held_map else None
+        base_row: dict[str, Any] = {
+            "symbol": sym,
+            "price": round(float(b.perp_price), 8),
+            "change_24h_pct": round(chg_24h, 2) if chg_24h is not None else None,
+            "ret_14d_pct": round(r14 * 100.0, 2) if r14 is not None else None,
+            "ret_28d_pct": round(r28 * 100.0, 2) if r28 is not None else None,
+            "ret_60d_pct": round(r60 * 100.0, 2) if r60 is not None else None,
+            "momentum_z": None,
+            "f24_8h": f24_8h,
+            "held_side": held_side,
+        }
+
+        if is_sq:
+            if has_1h and has_ext:
+                sq_code, sq_zh = "1h_and_extreme", "排除（1h 結算＋極端費率）"
+            elif has_1h:
+                sq_code, sq_zh = "1h_funding", "排除（1h 高頻結算）"
+            else:
+                sq_code, sq_zh = "extreme_funding", "排除（|費率| ≥ 0.5%）"
+            excluded_rows.append(
+                {
+                    **base_row,
+                    "squeeze_status": sq_code,
+                    "squeeze_status_zh": sq_zh,
+                    "selection_tag": "EXCLUDED",
+                    "selection_tag_zh": "軋空排除",
+                }
+            )
+            continue
+
+        stale_bar = eval_ts <= 0 or abs(sig_ts_ms - eval_ts) > 2 * FOUR_H_MS
+        if (
+            stale_bar
+            or r14 is None or v14 is None or v14 < 1e-6
+            or r28 is None or v28 is None or v28 < 1e-6
+            or r60 is None or v60 is None or v60 < 1e-6
+        ):
+            excluded_rows.append(
+                {
+                    **base_row,
+                    "squeeze_status": "insufficient_history",
+                    "squeeze_status_zh": "排除（歷史未滿 60 天）",
+                    "selection_tag": "EXCLUDED",
+                    "selection_tag_zh": "資料不足排除",
+                }
+            )
+            continue
+
+        eligible_rows.append(
+            {
+                **base_row,
+                "va_14d": r14 / v14,
+                "va_28d": r28 / v28,
+                "va_60d": r60 / v60,
+                "squeeze_status": "pass",
+                "squeeze_status_zh": "通過",
+            }
+        )
+
+    n_cand = len(eligible_rows)
+    k = min(k_per_leg, n_cand // 2)
+    if n_cand > 0:
+        z14 = zscore_map({x["symbol"]: x["va_14d"] for x in eligible_rows})
+        z28 = zscore_map({x["symbol"]: x["va_28d"] for x in eligible_rows})
+        z60 = zscore_map({x["symbol"]: x["va_60d"] for x in eligible_rows})
+        for x in eligible_rows:
+            s = x["symbol"]
+            x["momentum_z"] = round((z14[s] + z28[s] + z60[s]) / 3.0, 4)
+
+    desc = sorted(eligible_rows, key=lambda x: (-(x["momentum_z"] if x["momentum_z"] is not None else -999.0), x["symbol"]))
+    long_set = {x["symbol"] for x in desc[:k]} if k > 0 else set()
+
+    asc = sorted(eligible_rows, key=lambda x: ((x["momentum_z"] if x["momentum_z"] is not None else 999.0), x["symbol"]))
+    short_set: set[str] = set()
+    neg_fund_excluded: set[str] = set()
+    if k > 0:
+        for x in asc:
+            s = x["symbol"]
+            if s in long_set:
+                continue
+            f24 = x.get("f24_8h")
+            if f24 is None or f24 < SHORT_NEG_FUNDING_THRESH:
+                if f24 is not None and f24 < SHORT_NEG_FUNDING_THRESH:
+                    neg_fund_excluded.add(s)
+                continue
+            short_set.add(s)
+            if len(short_set) >= k:
+                break
+
+    final_rows: list[dict[str, Any]] = []
+    for x in desc:
+        s = x["symbol"]
+        if s in long_set:
+            tag, tag_zh = "LONG_TOP8", "前 8 強做多"
+            sq_st, sq_zh = "pass", "通過"
+        elif s in short_set:
+            tag, tag_zh = "SHORT_BOTTOM8", "後 8 弱放空"
+            sq_st, sq_zh = "pass", "通過"
+        elif s in neg_fund_excluded:
+            tag, tag_zh = "EXCLUDED", "負費率禁空"
+            sq_st, sq_zh = "neg_funding_short_block", "禁空（負費率 < -0.03%）"
+        else:
+            tag, tag_zh = "NEUTRAL", "觀望"
+            sq_st, sq_zh = "pass", "通過"
+        final_rows.append(
+            {
+                "symbol": s,
+                "price": x["price"],
+                "change_24h_pct": x["change_24h_pct"],
+                "ret_14d_pct": x["ret_14d_pct"],
+                "ret_28d_pct": x["ret_28d_pct"],
+                "ret_60d_pct": x["ret_60d_pct"],
+                "momentum_z": x["momentum_z"],
+                "squeeze_status": sq_st,
+                "squeeze_status_zh": sq_zh,
+                "selection_tag": tag,
+                "selection_tag_zh": tag_zh,
+                "held_side": x["held_side"],
+            }
+        )
+
+    excluded_rows.sort(
+        key=lambda x: (
+            -(x["ret_28d_pct"] if x["ret_28d_pct"] is not None else -9999.0),
+            -(x["change_24h_pct"] if x["change_24h_pct"] is not None else -9999.0),
+            x["symbol"],
+        )
+    )
+    for x in excluded_rows:
+        final_rows.append(
+            {
+                "symbol": x["symbol"],
+                "price": x["price"],
+                "change_24h_pct": x["change_24h_pct"],
+                "ret_14d_pct": x["ret_14d_pct"],
+                "ret_28d_pct": x["ret_28d_pct"],
+                "ret_60d_pct": x["ret_60d_pct"],
+                "momentum_z": None,
+                "squeeze_status": x["squeeze_status"],
+                "squeeze_status_zh": x["squeeze_status_zh"],
+                "selection_tag": "EXCLUDED",
+                "selection_tag_zh": x["selection_tag_zh"],
+                "held_side": x["held_side"],
+            }
+        )
+
+    for idx, row in enumerate(final_rows, start=1):
+        row["rank"] = idx
+
+    return final_rows
+
+
 def compute_vol_target_leverage(
     unscaled_1x_daily_returns: list[dict[str, Any]],
     before_date: str,
@@ -676,6 +867,13 @@ def step_engine1(
     state["trades"] = state["trades"][-500:]
     state["funding_events"] = state["funding_events"][-1000:]
     state["stop_events"] = state["stop_events"][-200:]
+    state["latest_momentum_board"] = build_engine1_momentum_board(
+        sig_ts_ms=latest_closed_bar_ts,
+        pool_top40=snapshot["pool_top40"],
+        bundles=bundles,
+        current_positions=state["positions"],
+        k_per_leg=K_PER_LEG,
+    )
     state["last_step_utc"] = now_iso
 
     acct_err = verify_engine1_accounting(state)

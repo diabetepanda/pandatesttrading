@@ -187,6 +187,8 @@ def run_v2_cycle(
 
     # Keep data_health.json & run_log.json fresh for site status lights
     duration_sec = round(time.monotonic() - t0, 2)
+    perp_source = str(snapshot.get("perp_source") or "binance")
+    spot_source = str(snapshot.get("spot_source") or "binance")
     write_json_atomic(
         out_dir / "data_health.json",
         {
@@ -194,6 +196,8 @@ def run_v2_cycle(
             "version": "2.0",
             "status": "ok",
             "scheduler_status": "ok",
+            "perp_source": perp_source,
+            "spot_source": spot_source,
             "engine1_equity_usd": dashboard["summary"]["engine1_equity_usd"],
             "engine2_equity_usd": dashboard["summary"]["engine2_equity_usd"],
             "total_equity_usd": dashboard["summary"]["total_equity_usd"],
@@ -207,6 +211,8 @@ def run_v2_cycle(
             "job": "v2_engines",
             "status": "ok",
             "duration_sec": duration_sec,
+            "perp_source": perp_source,
+            "spot_source": spot_source,
             "engine1_rebalanced": e1_res["did_rebalance"],
             "engine2_spot_checked": e2_res["did_spot_check"],
             "total_equity_usd": dashboard["summary"]["total_equity_usd"],
@@ -218,6 +224,8 @@ def run_v2_cycle(
         "bootstrap": is_bootstrap,
         "updated_at_utc": now_iso,
         "duration_sec": duration_sec,
+        "perp_source": perp_source,
+        "spot_source": spot_source,
         "engine1": e1_res,
         "engine2": e2_res,
         "pk_twd": pk_res,
@@ -241,6 +249,7 @@ def main() -> None:
     summary = res["dashboard"]["summary"]
     print(
         f"[Signal Desk V2] updated={res['updated_at_utc']} "
+        f"perp_source={res.get('perp_source')} spot_source={res.get('spot_source')} "
         f"total=${summary['total_equity_usd']:,.2f} "
         f"(E1=${summary['engine1_equity_usd']:,.2f}, E2=${summary['engine2_equity_usd']:,.2f}) "
         f"duration={res['duration_sec']}s"
