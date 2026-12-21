@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-21-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-21T13:02:40Z",
-  "updated_at_taipei": "2026-12-21 21:02",
-  "last_updated_utc": "2026-12-21T13:02:40Z",
-  "last_updated_taipei": "2026-12-21 21:02",
-  "next_update_hint": "約台北時間 21:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-21T13:17:26Z",
+  "updated_at_taipei": "2026-12-21 21:17",
+  "last_updated_utc": "2026-12-21T13:17:26Z",
+  "last_updated_taipei": "2026-12-21 21:17",
+  "next_update_hint": "約台北時間 21:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,23 +25,28 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
+      "id": "mempool_space",
+      "name": "mempool.space",
+      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+    },
+    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 27.762,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 13,
+    "total_elapsed_sec": 142.665,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 2,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.069,
+        "elapsed_sec": 0.038,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -50,16 +55,16 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.13,
+        "elapsed_sec": 0.085,
         "raw_count": 30,
-        "items_kept": 7,
+        "items_kept": 8,
         "error": null
       },
       "cnbc_economy": {
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.098,
+        "elapsed_sec": 0.032,
         "raw_count": 30,
         "items_kept": 0,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.102,
+        "elapsed_sec": 0.029,
         "raw_count": 10,
         "items_kept": 4,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.401,
+        "elapsed_sec": 0.16,
         "raw_count": 20,
         "items_kept": 20,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.414,
+        "elapsed_sec": 0.306,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.169,
+        "elapsed_sec": 0.071,
         "raw_count": 30,
         "items_kept": 19,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.141,
+        "elapsed_sec": 0.059,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -113,8 +118,8 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.111,
-        "raw_count": 37,
+        "elapsed_sec": 0.047,
+        "raw_count": 36,
         "items_kept": 9,
         "error": null
       },
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.583,
+        "elapsed_sec": 0.476,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.662,
+        "elapsed_sec": 0.424,
         "raw_count": 20,
         "items_kept": 10,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.572,
+        "elapsed_sec": 0.438,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.904,
+        "elapsed_sec": 0.578,
         "raw_count": 15,
         "items_kept": 5,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.416,
+        "elapsed_sec": 0.387,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.536,
+        "elapsed_sec": 0.104,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.136,
+        "elapsed_sec": 0.047,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.359,
+        "elapsed_sec": 1.398,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.074,
+        "elapsed_sec": 0.038,
         "raw_count": 1426,
         "items_kept": 1,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.356,
+        "elapsed_sec": 1.475,
         "raw_count": 1,
         "items_kept": 1,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.508,
+        "elapsed_sec": 0.286,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.397,
+        "elapsed_sec": 1.349,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.453,
+        "elapsed_sec": 0.296,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -238,17 +243,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "ok",
-        "elapsed_sec": 0.646,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 128.389,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.298,
+        "elapsed_sec": 0.041,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.565,
+        "elapsed_sec": 0.547,
         "raw_count": 40,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.412,
+        "elapsed_sec": 0.286,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -276,7 +281,7 @@
   "data_metrics_snapshot": {
     "stablecoins": {
       "total_usd_b": 281.51,
-      "change_1d_usd_m": 102.2,
+      "change_1d_usd_m": 101.5,
       "change_1d_pct": 0.04,
       "alert_key": "stablecoins_supply:up"
     },
@@ -308,25 +313,18 @@
     },
     "btc_spot_etf": {
       "date": "Dec 17, 2026",
-      "net_flow_usd_m": -183.0,
+      "net_flow_usd_m": -183.3,
       "alert_key": "btc_spot_etf:outflow"
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0043,
+        "funding_rate_pct": 0.0037,
         "oi_usd_b": 1.45
       },
       "ETHUSDT": {
         "funding_rate_pct": 0.0085,
         "oi_usd_b": 1.05
       }
-    },
-    "mempool": {
-      "fastest_fee_sat_vb": 3,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 37.0,
-      "tx_count": 83908,
-      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -450,6 +448,43 @@
       "sentiment_targets": [
         "NAS100",
         "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261221-227364693e",
+      "issue": "2026-12-21-PM",
+      "published_at_utc": "2026-12-21T13:15:00Z",
+      "published_at_taipei": "2026-12-21 21:15",
+      "published_at_taipei_iso": "2026-12-21T21:15:00+08:00",
+      "first_seen_at_utc": "2026-12-21T13:17:26Z",
+      "first_seen_at_taipei": "2026-12-21 21:17",
+      "month": "2026-12",
+      "title": "AI重心跨向能源！Anthropic入列納指 專家揭4大核心供應鏈被帶飛",
+      "url": "https://news.cnyes.com/news/id/6700809",
+      "canonical_url": "https://news.cnyes.com/news/id/6700809",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
       ],
       "sentiment_method": "rule"
     },
@@ -2022,6 +2057,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261221-bcd70c792e",
+      "issue": "2026-12-21-PM",
+      "published_at_utc": "2026-12-21T13:00:01Z",
+      "published_at_taipei": "2026-12-21 21:00",
+      "published_at_taipei_iso": "2026-12-21T21:00:01+08:00",
+      "first_seen_at_utc": "2026-12-21T13:17:26Z",
+      "first_seen_at_taipei": "2026-12-21 21:17",
+      "month": "2026-12",
+      "title": "How wealthy investors use stock-market volatility to save on taxes",
+      "url": "https://www.cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html",
+      "canonical_url": "https://cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html",
+      "source": "CNBC",
+      "source_id": "cnbc_top",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261218-15bbc9aed7",
+        "issue": "2026-12-18-PM",
+        "title": "UBS outlines four ways investors can navigate market volatility",
+        "published_at_taipei": "2026-12-18 20:02",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/ubs-outlines-four-ways-investors-120224818.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261221-5fdf9341b2",
       "issue": "2026-12-21-PM",
       "published_at_utc": "2026-12-21T12:57:00Z",
@@ -2776,6 +2851,43 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261221-227364693e",
+      "issue": "2026-12-21-PM",
+      "published_at_utc": "2026-12-21T13:15:00Z",
+      "published_at_taipei": "2026-12-21 21:15",
+      "published_at_taipei_iso": "2026-12-21T21:15:00+08:00",
+      "first_seen_at_utc": "2026-12-21T13:17:26Z",
+      "first_seen_at_taipei": "2026-12-21 21:17",
+      "month": "2026-12",
+      "title": "AI重心跨向能源！Anthropic入列納指 專家揭4大核心供應鏈被帶飛",
+      "url": "https://news.cnyes.com/news/id/6700809",
+      "canonical_url": "https://news.cnyes.com/news/id/6700809",
+      "source": "鉅亨網（台股）",
+      "source_id": "cnyes_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "NAS100"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261221-2dc82de00c",
       "issue": "2026-12-21-PM",
       "published_at_utc": "2026-12-21T13:01:10Z",
@@ -2814,6 +2926,46 @@
       "sentiment_reason": "命中：upgrades",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261221-bcd70c792e",
+      "issue": "2026-12-21-PM",
+      "published_at_utc": "2026-12-21T13:00:01Z",
+      "published_at_taipei": "2026-12-21 21:00",
+      "published_at_taipei_iso": "2026-12-21T21:00:01+08:00",
+      "first_seen_at_utc": "2026-12-21T13:17:26Z",
+      "first_seen_at_taipei": "2026-12-21 21:17",
+      "month": "2026-12",
+      "title": "How wealthy investors use stock-market volatility to save on taxes",
+      "url": "https://www.cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html",
+      "canonical_url": "https://cnbc.com/2026/12/21/how-wealthy-investors-use-stock-market-volatility-to-save-on-taxes.html",
+      "source": "CNBC",
+      "source_id": "cnbc_top",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261218-15bbc9aed7",
+        "issue": "2026-12-18-PM",
+        "title": "UBS outlines four ways investors can navigate market volatility",
+        "published_at_taipei": "2026-12-18 20:02",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/ubs-outlines-four-ways-investors-120224818.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
       ],
       "sentiment_method": "rule"
     },
@@ -171090,523 +171242,6 @@
         "SP500"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-5f143c2f19",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:16:19Z",
-      "published_at_taipei": "2026-12-14 21:16",
-      "published_at_taipei_iso": "2026-12-14T21:16:19+08:00",
-      "first_seen_at_utc": "2026-12-14T13:38:26Z",
-      "first_seen_at_taipei": "2026-12-14 21:38",
-      "month": "2026-12",
-      "title": "Apple Stock Could Outperform Again In 2027 Despite Smartphone Market Pressure, Citi Says — Raises AAPL Price Target",
-      "url": "https://stocktwits.com/news-articles/markets/equity/apple-stock-could-outperform-again-in-2027-despite-smartphone-market-pressure-citi-says-raises-target-to-400/cN5vwO3R96e?.tsrc=rss",
-      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/apple-stock-could-outperform-again-in-2027-despite-smartphone-market-pressure-citi-says-raises-target-to-400/cN5vwO3R96e?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "AAPL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "AAPL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-437d345dc2",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:15:00Z",
-      "published_at_taipei": "2026-12-14 21:15",
-      "published_at_taipei_iso": "2026-12-14T21:15:00+08:00",
-      "first_seen_at_utc": "2026-12-14T13:38:26Z",
-      "first_seen_at_taipei": "2026-12-14 21:38",
-      "month": "2026-12",
-      "title": "Mega rich Americans are silently leaving Trump’s stock market. Here’s where their money’s going instead",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/mega-rich-americans-silently-leaving-131500180.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/mega-rich-americans-silently-leaving-131500180.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261207-278911fcf2",
-        "issue": "2026-12-07-PM",
-        "title": "The Magnificent Seven Are No Longer Leading Wall Street’s Recovery. Here’s Where the Money Is Going.",
-        "published_at_taipei": "2026-12-07 23:51",
-        "url": "https://247wallst.com/investing/etf/2026/12/07/the-magnificent-seven-are-no-longer-leading-wall-streets-recovery-heres-where-the-money-is-going/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-b2ba8007e0",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:13:18Z",
-      "published_at_taipei": "2026-12-14 21:13",
-      "published_at_taipei_iso": "2026-12-14T21:13:18+08:00",
-      "first_seen_at_utc": "2026-12-14T13:38:26Z",
-      "first_seen_at_taipei": "2026-12-14 21:38",
-      "month": "2026-12",
-      "title": "Goldman Sachs Sees the S&P 500 Rising 23% by the End of 2027",
-      "url": "https://247wallst.com/investing/2026/12/14/goldman-sachs-sees-the-sp-500-rising-23-by-the-end-of-2027/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/14/goldman-sachs-sees-the-sp-500-rising-23-by-the-end-of-2027?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261211-69dac70728",
-        "issue": "2026-12-10-PM",
-        "title": "Sweetgreen Crushed the S&P 500 in 2026. Is It a Buy Before the End of the Year?",
-        "published_at_taipei": "2026-12-11 03:04",
-        "url": "https://www.fool.com/investing/2026/12/10/sweetgreen-crushed-the-s-and-p-500-in-2026-is-it-a-buy-before-the-end-of-the-year/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-e016fe79e7",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:11:22Z",
-      "published_at_taipei": "2026-12-14 21:11",
-      "published_at_taipei_iso": "2026-12-14T21:11:22+08:00",
-      "first_seen_at_utc": "2026-12-14T13:38:26Z",
-      "first_seen_at_taipei": "2026-12-14 21:38",
-      "month": "2026-12",
-      "title": "Target vs. Walmart: Which Stock Is Better Positioned for 2027?",
-      "url": "https://www.fool.com/coverage/better-buy/2026/12/14/target-vs-walmart-which-stock-is-better-positioned-for-2027/?.tsrc=rss",
-      "canonical_url": "https://fool.com/coverage/better-buy/2026/12/14/target-vs-walmart-which-stock-is-better-positioned-for-2027?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261210-89bab2c7f2",
-        "issue": "2026-12-09-PM",
-        "title": "Corning vs. Honeywell Technologies: Which Stock Is a Better Buy for 2027?",
-        "published_at_taipei": "2026-12-10 01:44",
-        "url": "https://www.fool.com/coverage/better-buy/2026/12/09/corning-vs-honeywell-technologies-which-stock-is-a-better-buy-for-2027/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-da9935a59f",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:11:00Z",
-      "published_at_taipei": "2026-12-14 21:11",
-      "published_at_taipei_iso": "2026-12-14T21:11:00+08:00",
-      "first_seen_at_utc": "2026-12-14T13:23:16Z",
-      "first_seen_at_taipei": "2026-12-14 21:23",
-      "month": "2026-12",
-      "title": "The S&P 500 will rise 21% next year, according to these strategists. Here’s what investors are getting wrong about tech stocks.",
-      "url": "https://www.marketwatch.com/story/the-s-p-500-will-rise-21-next-year-according-to-these-strategists-heres-what-investors-are-getting-wrong-about-tech-stocks-837e23fe?mod=mw_rss_topstories",
-      "canonical_url": "https://marketwatch.com/story/the-s-p-500-will-rise-21-next-year-according-to-these-strategists-heres-what-investors-are-getting-wrong-about-tech-stocks-837e23fe?mod=mw_rss_topstories",
-      "source": "MarketWatch",
-      "source_id": "marketwatch_top",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-160d82efae",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:09:10Z",
-      "published_at_taipei": "2026-12-14 21:09",
-      "published_at_taipei_iso": "2026-12-14T21:09:10+08:00",
-      "first_seen_at_utc": "2026-12-14T13:23:16Z",
-      "first_seen_at_taipei": "2026-12-14 21:23",
-      "month": "2026-12",
-      "title": "MicroStrategy Buys 500 Bitcoin Under $48,000 Despite a $24 Billion Paper Loss",
-      "url": "https://beincrypto.com/microstrategy-500-bitcoin-24-billion-loss/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-      "canonical_url": "https://beincrypto.com/microstrategy-500-bitcoin-24-billion-loss?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261207-11c2f8acf1",
-        "issue": "2026-12-07-PM",
-        "title": "Strategy buys 500 Bitcoin despite $24B in unrealized losses",
-        "published_at_taipei": "2026-12-07 21:29",
-        "url": "https://cointelegraph.com/news/strategy-buy-500-bitcoin-unrealized-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-3458b7fe51",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:08:13Z",
-      "published_at_taipei": "2026-12-14 21:08",
-      "published_at_taipei_iso": "2026-12-14T21:08:13+08:00",
-      "first_seen_at_utc": "2026-12-14T13:38:26Z",
-      "first_seen_at_taipei": "2026-12-14 21:38",
-      "month": "2026-12",
-      "title": "US Stock Market Today: S&P 500 Futures Rise As Bond Yield Relief Builds",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-today-p-130813531.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-today-p-130813531.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "總經",
-      "markets": [
-        "美股",
-        "總經"
-      ],
-      "symbols": [
-        "SP500"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（yield）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261209-432f9931fa",
-        "issue": "2026-12-09-PM",
-        "title": "US Stock Market Today: S&P 500 Futures Slip As Traders Brace For Fed Hike",
-        "published_at_taipei": "2026-12-09 21:13",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-market-today-p-131335723.html?.tsrc=rss"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：easing",
-      "sentiment_targets": [
-        "SP500"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-6803d306cd",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:08:05Z",
-      "published_at_taipei": "2026-12-14 21:08",
-      "published_at_taipei_iso": "2026-12-14T21:08:05+08:00",
-      "first_seen_at_utc": "2026-12-14T13:08:25Z",
-      "first_seen_at_taipei": "2026-12-14 21:08",
-      "month": "2026-12",
-      "title": "‘Dots don’t panic’: Michael Saylor’s Strategy acquires another 500 bitcoin for $24 million as BTC ends nine-week losing streak",
-      "url": "https://www.theblock.co/news/business/2026-12-14-dots-dont-panic-michael-saylor-strategy-bitcoin-ends-nine-week-losing-streak-455132",
-      "canonical_url": "https://theblock.co/news/business/2026-12-14-dots-dont-panic-michael-saylor-strategy-bitcoin-ends-nine-week-losing-streak-455132",
-      "source": "The Block",
-      "source_id": "theblock",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261207-42cb8a5854",
-        "issue": "2026-12-07-PM",
-        "title": "Michael Saylor’s Strategy buys another 500 BTC despite $24 billion in unrealized bitcoin losses amid AI fears",
-        "published_at_taipei": "2026-12-07 21:09",
-        "url": "https://www.theblock.co/news/business/2026-12-07-michael-saylor-strategy-buys-more-bitcoin-despite-billions-in-unrealized-losses-ai-fears-450894"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-d4c59dbab4",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:07:16Z",
-      "published_at_taipei": "2026-12-14 21:07",
-      "published_at_taipei_iso": "2026-12-14T21:07:16+08:00",
-      "first_seen_at_utc": "2026-12-14T13:23:16Z",
-      "first_seen_at_taipei": "2026-12-14 21:23",
-      "month": "2026-12",
-      "title": "Stock Market Today: Dow Rises But Anthropic Tumbles Ahead Of Firm's IPO Lockup Expiration (Live Coverage)",
-      "url": "https://finance.yahoo.com/m/32c1ddf2-7aa5-3449-a8c2-a2e159308967/stock-market-today%3A-dow-rises.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/m/32c1ddf2-7aa5-3449-a8c2-a2e159308967/stock-market-today%3A-dow-rises.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261209-1a7a19b848",
-        "issue": "2026-12-08-PM",
-        "title": "Stock Market Today: Dow Edges Higher, Anthropic Slips Below Entry; Ulta Rebounds (Live Coverage)",
-        "published_at_taipei": "2026-12-09 01:05",
-        "url": "https://finance.yahoo.com/m/4a1379b3-e7f8-35d3-adc5-36b9612f58da/stock-market-today%3A-dow-edges.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-29bf32d427",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:07:11Z",
-      "published_at_taipei": "2026-12-14 21:07",
-      "published_at_taipei_iso": "2026-12-14T21:07:11+08:00",
-      "first_seen_at_utc": "2026-12-14T13:38:26Z",
-      "first_seen_at_taipei": "2026-12-14 21:38",
-      "month": "2026-12",
-      "title": "CoreWeave (CRWV) Set To Leave The Nasdaq 100 In 2026",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-crwv-set-leave-nasdaq-130711759.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-crwv-set-leave-nasdaq-130711759.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "NAS100"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261211-db6c7ad7f3",
-        "issue": "2026-12-11-AM",
-        "title": "2 Unstoppable AI Stocks to Buy After the Nasdaq Correction",
-        "published_at_taipei": "2026-12-11 17:15",
-        "url": "https://www.fool.com/investing/2026/12/11/2-unstoppable-ai-stocks-buy-after-nasdaq-correction/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-e569fea78a",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:03:37Z",
-      "published_at_taipei": "2026-12-14 21:03",
-      "published_at_taipei_iso": "2026-12-14T21:03:37+08:00",
-      "first_seen_at_utc": "2026-12-14T13:08:25Z",
-      "first_seen_at_taipei": "2026-12-14 21:08",
-      "month": "2026-12",
-      "title": "黃仁勳風波也擋不住！小摩：散戶大跌不接了 唯獨輝達照買",
-      "url": "https://news.cnyes.com/news/id/6693173",
-      "canonical_url": "https://news.cnyes.com/news/id/6693173",
-      "source": "鉅亨網（美股）",
-      "source_id": "cnyes_us_stock",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "NAS100"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：重挫",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-77b28882e2",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:03:34Z",
-      "published_at_taipei": "2026-12-14 21:03",
-      "published_at_taipei_iso": "2026-12-14T21:03:34+08:00",
-      "first_seen_at_utc": "2026-12-14T13:08:25Z",
-      "first_seen_at_taipei": "2026-12-14 21:08",
-      "month": "2026-12",
-      "title": "公股4金2銀前11月賺1518億創高 兆豐稱雙冠王 華南彰銀躍3百億及2百億俱樂部",
-      "url": "https://news.cnyes.com/news/id/6693224",
-      "canonical_url": "https://news.cnyes.com/news/id/6693224",
-      "source": "鉅亨網（台股）",
-      "source_id": "cnyes_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -1,
-      "sentiment_reason": "命中：重挫",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261214-1b98601204",
-      "issue": "2026-12-14-PM",
-      "published_at_utc": "2026-12-14T13:03:28Z",
-      "published_at_taipei": "2026-12-14 21:03",
-      "published_at_taipei_iso": "2026-12-14T21:03:28+08:00",
-      "first_seen_at_utc": "2026-12-14T13:08:25Z",
-      "first_seen_at_taipei": "2026-12-14 21:08",
-      "month": "2026-12",
-      "title": "Morning Minute: Washington Turns AI on the Hackers",
-      "url": "https://decrypt.co/385046/morning-minute-washington-turns-ai-on-the-hackers",
-      "canonical_url": "https://decrypt.co/385046/morning-minute-washington-turns-ai-on-the-hackers",
-      "source": "Decrypt",
-      "source_id": "decrypt",
-      "category": "安全事件",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "分類規則（安全事件）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261209-84d0fa1971",
-        "issue": "2026-12-09-PM",
-        "title": "Morning Minute: Labor Department Opens the 401(k) Door to Crypto",
-        "published_at_taipei": "2026-12-09 21:02",
-        "url": "https://decrypt.co/384863/morning-minute-labor-department-opens-the-401k-door-to-crypto"
-      },
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -3,
-      "sentiment_reason": "安全事件一律偏空（駭客／漏洞風險）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -171615,8 +171250,8 @@
       "month": "2026-12",
       "date": "2026-12-21",
       "half": "PM",
-      "updated_at_taipei": "2026-12-21 21:02",
-      "count": 62,
+      "updated_at_taipei": "2026-12-21 21:17",
+      "count": 64,
       "star3_count": 3,
       "failed_sources": [
         {
@@ -171633,6 +171268,11 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "mempool_space",
+          "name": "mempool.space",
+          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
