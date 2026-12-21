@@ -4676,3 +4676,119 @@ tr.ta-detail-row > td.ta-detail-cell {
   color: #fbbf24;
 }
 
+/* 策略專區：帶單交易員卡片總覽 */
+.strategy-zone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.strategy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  color: inherit;
+  text-decoration: none;
+  min-height: 280px;
+}
+
+.strategy-card:hover {
+  border-color: var(--accent);
+}
+
+.strategy-back-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.strategy-back-link:hover {
+  text-decoration: underline;
+}
+
+.strategy-card h2 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.strategy-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.strategy-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill-accent {
+  background: rgba(88, 166, 255, 0.16);
+  color: #79c0ff;
+  border: 1px solid rgba(88, 166, 255, 0.35);
+}
+
+.strategy-spark-wrap {
+  background: #0f141b;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.strategy-spark {
+  width: 100%;
+  height: 48px;
+  display: block;
+}
+
+.strategy-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.strategy-metrics span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.strategy-metrics strong {
+  font-size: 0.98rem;
+}
+
+.strategy-card-foot {
+  margin-top: auto;
+  font-size: 0.82rem;
+}
+
+.strategy-rules {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.strategy-rules li {
+  margin-bottom: 8px;
+}
+
+.strategy-backtest {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .strategy-zone-grid {
+    grid-template-columns: 1fr;
+  }
+  .strategy-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+

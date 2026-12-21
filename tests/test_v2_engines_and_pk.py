@@ -624,9 +624,9 @@ def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
         assert required_in_account in acc_ov
 
     # 4. Cache-busting version bumped for modified assets
-    assert "./assets/style.css?v=20261221v6" in index_html
-    assert "./assets/app.js?v=20261221v6" in index_html
-    assert "./assets/v2.js?v=20261221v6" in index_html
+    assert "./assets/style.css?v=20261221v8" in index_html
+    assert "./assets/app.js?v=20261221v7" in index_html
+    assert "./assets/v2.js?v=20261221v7" in index_html
 
     # 5. JS hooks for today summary, PnL hero, closed positions, V1 archive, momentum board, MA50 board, and PK chart
     assert "window.__SIGNAL_DESK_V2__" in app_js

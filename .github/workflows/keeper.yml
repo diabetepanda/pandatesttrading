@@ -38,6 +38,10 @@ jobs:
             if [ "$hm" -ge 0015 ] && [ "$hm" -lt 0030 ]; then
               gh workflow run daily.yml || echo "daily dispatch failed"
             fi
+            # 美股收盤後更新全天候雙引擎（22:20 UTC 前後由 keeper 補觸發）
+            if [ "$hm" -ge 2220 ] && [ "$hm" -lt 2235 ]; then
+              gh workflow run us_allweather.yml || echo "us_allweather dispatch failed"
+            fi
             sleep 900
           done
       - name: Hand off to next keeper run

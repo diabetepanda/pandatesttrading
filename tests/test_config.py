@@ -536,12 +536,25 @@ def test_no_legacy_strategy_ab_references() -> None:
             if p.is_file() and "__pycache__" not in p.parts:
                 targets.append(p)
 
+    # 策略專區新納入的「5 檔全天候雙引擎」本身使用 RSI(2) 與跨資產動能輪動用語，
+    # 僅排除舊 V1 Strategy A/B 掃描，不阻擋新策略的真實規則描述。
+    allow_new_strategy_terms = {
+        "RSI(2)",
+        "跨資產動能輪動",
+    }
     offenders: list[str] = []
     for path in targets:
+        rel = str(path.relative_to(root))
         text = path.read_text(encoding="utf-8", errors="ignore")
         for needle in forbidden:
-            if needle in text:
-                offenders.append(f"{path.relative_to(root)}: {needle!r}")
+            if needle not in text:
+                continue
+            if needle in allow_new_strategy_terms and (
+                rel.startswith("src/strategy_desk/")
+                or rel in {"assets/strategies.js", "assets/strategies_registry.json", "config/us_allweather.yaml"}
+            ):
+                continue
+            offenders.append(f"{rel}: {needle!r}")
     assert not offenders, "Legacy Strategy A/B or Round-1 strategy references remain:\n" + "\n".join(offenders)
 
 
@@ -1225,10 +1238,10 @@ def test_navigation_restructure_routes_and_subtabs() -> None:
     macro_nav = macro_html.split('<nav class="main-nav"', 1)[1].split("</nav>", 1)[0]
     idx_links = re.findall(r'<a\s[^>]*class="nav-link[^"]*"[^>]*>(.*?)</a>', idx_nav)
     macro_links = re.findall(r'<a\s[^>]*class="nav-link[^"]*"[^>]*>(.*?)</a>', macro_nav)
-    expected_labels = ["訊號與報單", "主動 vs 理財 PK", "市場與資料", "深度研究", "消息面", "宏觀數據"]
+    expected_labels = ["訊號與報單", "策略專區", "主動 vs 理財 PK", "市場與資料", "深度研究", "消息面", "宏觀數據"]
     assert idx_links == expected_labels, f"Unexpected index.html nav items: {idx_links}"
     assert macro_links == expected_labels, f"Unexpected macro.html nav items: {macro_links}"
-    for target in ("./index.html#/wall", "./index.html#/account", "./index.html#/data", "./index.html#/research", "./index.html#/news", "./macro.html"):
+    for target in ("./index.html#/wall", "./index.html#/strategies", "./index.html#/account", "./index.html#/data", "./index.html#/research", "./index.html#/news", "./macro.html"):
         assert target in macro_nav
 
     # 2. Merged #view-wall and #view-account 4 subpanels
