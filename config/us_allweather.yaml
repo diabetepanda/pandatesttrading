@@ -1,0 +1,46 @@
+# 5 檔全天候雙引擎（美股跨資產防禦）— 可調參數
+# 內部研究代號僅供對照，畫面主標題一律使用大白話名稱。
+strategy_id: us-allweather-dual
+name_zh: 5 檔全天候雙引擎
+subtitle_zh: 美股跨資產防禦
+style_badge_zh: 美股跨資產防禦
+initial_capital_usd: 50000.0
+start_date: "2026-12-21"
+cost_bps: 3.0
+engine_split: 0.5
+
+engine_a:
+  universe: [GLD, DBC, SPY, EWT, TLT]
+  park_symbol: BIL
+  momentum_lookback: 20
+  vol_lookback: 20
+  trend_ma: 60
+  smooth_step: 0.2
+  deadband: 0.02
+  bil_lookback: 60
+  bil_min_return: 0.0025
+
+engine_b:
+  universe: [SPY, QQQ, IWM, EWT]
+  park_symbol: BIL
+  rsi_period: 2
+  rsi_entry: 10.0
+  trend_ma: 200
+  exit_ma: 5
+  max_positions: 2
+  slot_weight: 0.5
+  bil_lookback: 60
+  bil_min_return: 0.0025
+
+# Round 3 嚴格 17 年無偏差回測參考（僅供規則摘要展示，非模擬實盤績效）
+backtest_reference:
+  label_zh: Round 3 嚴格 8/8 過關｜17 年無偏差回測參考
+  is_period: "2010–2020"
+  is_cagr_pct: 5.75
+  is_mdd_pct: -12.0
+  is_sharpe: 0.788
+  oos_period: "2021–2026"
+  oos_cagr_pct: 13.59
+  oos_mdd_pct: -11.4
+  oos_sharpe: 1.46
+  full_mdd_pct: -12.0

@@ -5565,6 +5565,16 @@
       document.getElementById("view-news")?.classList.remove("hidden");
       document.querySelector('.nav-link[data-route="news"]')?.classList.add("active");
       renderNewsView();
+    } else if (route === "strategies") {
+      document.querySelector('.nav-link[data-route="strategies"]')?.classList.add("active");
+      if (parts[1]) {
+        document.getElementById("view-strategy-detail")?.classList.remove("hidden");
+      } else {
+        document.getElementById("view-strategies")?.classList.remove("hidden");
+      }
+      if (window.__SIGNAL_DESK_STRATEGIES__ && typeof window.__SIGNAL_DESK_STRATEGIES__.refreshStrategies === "function") {
+        window.__SIGNAL_DESK_STRATEGIES__.refreshStrategies();
+      }
     } else {
       document.getElementById("view-wall")?.classList.remove("hidden");
       document.querySelector('.nav-link[data-route="wall"]')?.classList.add("active");

@@ -20,7 +20,7 @@ WORKFLOW_DIR = Path(__file__).resolve().parent.parent / ".github" / "workflows"
 
 
 def test_data_writer_workflows_have_distinct_concurrency_groups() -> None:
-    targets = ["v2_engines.yml", "scan.yml", "daily.yml", "weekly.yml", "news.yml"]
+    targets = ["v2_engines.yml", "scan.yml", "daily.yml", "weekly.yml", "news.yml", "us_allweather.yml"]
     groups: list[str] = []
     for name in targets:
         wf = yaml.safe_load((WORKFLOW_DIR / name).read_text(encoding="utf-8"))
@@ -139,5 +139,6 @@ def test_keeper_workflow_triggers_news() -> None:
     keeper_text = (WORKFLOW_DIR / "keeper.yml").read_text(encoding="utf-8")
     assert 'gh workflow run news.yml || echo "news dispatch failed"' in keeper_text
     assert 'gh workflow run v2_engines.yml || echo "v2_engines dispatch failed"' in keeper_text
+    assert 'gh workflow run us_allweather.yml || echo "us_allweather dispatch failed"' in keeper_text
     assert "News Digest" in keeper_text
     assert "scan.yml" not in keeper_text
