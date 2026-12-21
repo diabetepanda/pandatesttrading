@@ -1,17 +1,21 @@
 {
   "version": 1,
-  "updated_at_utc": "2026-12-20T04:52:41Z",
-  "updated_at_taipei": "2026-12-20 12:52",
-  "status": "ok",
-  "updating_indicators": [],
+  "updated_at_utc": "2026-12-21T05:27:27Z",
+  "updated_at_taipei": "2026-12-21 13:27",
+  "status": "partial",
+  "updating_indicators": [
+    "PCE",
+    "CORE_PCE",
+    "GDP"
+  ],
   "fetch_report": {
-    "total_elapsed_sec": 25.681,
+    "total_elapsed_sec": 25.373,
     "fred_aborted": true,
     "fred_abort_reason": "HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=8)",
     "sources": {
       "FRED": {
         "status": "failed",
-        "elapsed_sec": 16.159,
+        "elapsed_sec": 16.127,
         "attempts": 1,
         "aborted": true,
         "series_ok": [],
@@ -48,7 +52,7 @@
       },
       "US_TREASURY": {
         "status": "ok",
-        "elapsed_sec": 4.566,
+        "elapsed_sec": 2.17,
         "series_ok": [
           "DGS2",
           "DGS10"
@@ -58,7 +62,7 @@
       },
       "BLS_API_V1": {
         "status": "ok",
-        "elapsed_sec": 0.346,
+        "elapsed_sec": 0.131,
         "series_ok": [
           "CPI",
           "CORE_CPI",
@@ -72,19 +76,19 @@
         "error": null
       },
       "DBNOMICS_BEA": {
-        "status": "ok",
-        "elapsed_sec": 2.129,
-        "series_ok": [
+        "status": "failed",
+        "elapsed_sec": 4.47,
+        "series_ok": [],
+        "series_failed": [
           "PCE",
           "CORE_PCE",
           "GDP"
         ],
-        "series_failed": [],
-        "error": null
+        "error": "PCE: DBnomics HTTP 500 for BEA/NIPA-T20804/DPCERG-M; CORE_PCE: DBnomics HTTP 500 for BEA/NIPA-T20804/DPCCRG-M; GDP: DBnomics HTTP 500 for BEA/NIPA-T10101/A191RL-Q"
       },
       "CENSUS_MRTS": {
         "status": "ok",
-        "elapsed_sec": 0.134,
+        "elapsed_sec": 0.077,
         "series_ok": [
           "RETAIL_SALES"
         ],
@@ -93,7 +97,7 @@
       },
       "DOL_TE_ICSA": {
         "status": "ok",
-        "elapsed_sec": 0.228,
+        "elapsed_sec": 0.257,
         "series_ok": [
           "ICSA"
         ],
@@ -102,7 +106,7 @@
       },
       "TE_ISM": {
         "status": "ok",
-        "elapsed_sec": 0.765,
+        "elapsed_sec": 0.455,
         "series_ok": [
           "ISM_MFG",
           "ISM_SVC"
@@ -113,7 +117,7 @@
       "YFINANCE_FEDWATCH": {
         "status": "ok",
         "source_used": "yfinance (CBOT ZQ)",
-        "elapsed_sec": 0.323,
+        "elapsed_sec": 0.401,
         "contracts": [
           "ZQG27.CBT",
           "ZQH27.CBT"
@@ -122,7 +126,7 @@
       },
       "YFINANCE_SNAPSHOT": {
         "status": "ok",
-        "elapsed_sec": 0.439,
+        "elapsed_sec": 0.705,
         "series_ok": [
           "DXY",
           "USDTWD",
@@ -164,12 +168,14 @@
       "PCE": {
         "source_used": "DBnomics BEA（備用）",
         "fallback_used": true,
-        "status": "ok"
+        "status": "failed",
+        "error": "FRED: FRED skipped after fast-fail (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=8)); 備用: DBnomics HTTP 500 for BEA/NIPA-T20804/DPCERG-M"
       },
       "CORE_PCE": {
         "source_used": "DBnomics BEA（備用）",
         "fallback_used": true,
-        "status": "ok"
+        "status": "failed",
+        "error": "FRED: FRED skipped after fast-fail (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=8)); 備用: DBnomics HTTP 500 for BEA/NIPA-T20804/DPCCRG-M"
       },
       "PPI": {
         "source_used": "BLS（備用）",
@@ -204,7 +210,8 @@
       "GDP": {
         "source_used": "DBnomics BEA（備用）",
         "fallback_used": true,
-        "status": "ok"
+        "status": "failed",
+        "error": "FRED: FRED skipped after fast-fail (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=8)); 備用: DBnomics HTTP 500 for BEA/NIPA-T10101/A191RL-Q"
       },
       "ISM_MFG": {
         "source_used": "TradingEconomics ＋ ISM",
@@ -225,7 +232,7 @@
     "fedwatch": {
       "status": "ok",
       "source_used": "yfinance (CBOT ZQ)",
-      "elapsed_sec": 0.323,
+      "elapsed_sec": 0.401,
       "contracts": [
         "ZQG27.CBT",
         "ZQH27.CBT"
@@ -234,7 +241,7 @@
     },
     "market_snapshot": {
       "status": "ok",
-      "elapsed_sec": 0.439,
+      "elapsed_sec": 0.705,
       "series_ok": [
         "DXY",
         "USDTWD",
@@ -278,42 +285,42 @@
         "sub": "加權指數 · 電子權值股",
         "cls": "bear",
         "tag": "偏空",
-        "note": "美元／台幣現報 33.07（近 20 日 +0.35%），美元指數近 20 日 +2.30%，10Y 殖利率 4.98%，外資匯出與權值股調節壓力偏高。"
+        "note": "美元／台幣現報 33.04（近 20 日 +0.27%），美元指數近 20 日 +2.41%，10Y 殖利率 4.98%，外資匯出與權值股調節壓力偏高。"
       },
       {
         "asset": "加密貨幣",
         "sub": "BTC · 主流幣",
         "cls": "bear",
         "tag": "偏空",
-        "note": "美元指數近 20 日 +2.30%（現報 106.29）、基準利率 3.75%–4.00%、市場押注 1/28 會議：升 2 碼以上 90%｜升 1 碼 10%；美元流動性偏緊易放大短線回檔。"
+        "note": "美元指數近 20 日 +2.41%（現報 106.31）、基準利率 3.75%–4.00%、市場押注 1/28 會議：升 2 碼以上 90%｜升 1 碼 10%；美元流動性偏緊易放大短線回檔。"
       },
       {
         "asset": "美債",
         "sub": "2Y / 10Y 美債殖利率（債價視角）",
         "cls": "neut",
         "tag": "中性",
-        "note": "2Y 4.81% / 10Y 4.98%、10Y 近 20 日 -0.06 個百分點、CPI -0.08%；高息收買盤與政策利率預期拉鋸。"
+        "note": "2Y 4.81% / 10Y 4.98%、10Y 近 20 日 -0.07 個百分點、CPI -0.08%；高息收買盤與政策利率預期拉鋸。"
       },
       {
         "asset": "黃金",
         "sub": "COMEX 黃金期貨",
-        "cls": "bear",
-        "tag": "偏空",
-        "note": "黃金現報 3,677.9 美元（近 20 日 -0.21%、一年區間 9%）、美元指數近 20 日 +2.30%、10Y 殖利率 4.98%；強美元或高利率壓抑無息資產表現。"
+        "cls": "neut",
+        "tag": "中性",
+        "note": "黃金現報 3,680.0 美元（近 20 日 +4.68%、一年區間 9%）、美元指數近 20 日 +2.41%、10Y 殖利率 4.98%；高名目殖利率壓抑與避險需求彼此拉鋸。"
       },
       {
         "asset": "原油",
         "sub": "WTI 西德州原油",
-        "cls": "neut",
-        "tag": "中性",
-        "note": "WTI 原油現報 81.25 美元（近 20 日 -2.36%、一年區間 44%）、ISM 製造業 PMI 55.4；供需與景氣訊號交錯，油價維持區間震盪。"
+        "cls": "bear",
+        "tag": "偏空",
+        "note": "WTI 原油現報 81.28 美元（近 20 日 -3.22%、一年區間 44%）、ISM 製造業 PMI 55.4；供給寬鬆或高利率壓抑能源需求預期。"
       },
       {
         "asset": "美元／台幣",
         "sub": "USD/TWD 匯率（台幣升貶視角）",
         "cls": "bear",
         "tag": "偏空",
-        "note": "美元／台幣現報 33.07（近 20 日 +0.35%）、美元指數近 20 日 +2.30%；台幣偏貶反映外資匯出與美元強勢壓力。"
+        "note": "美元／台幣現報 33.04（近 20 日 +0.27%）、美元指數近 20 日 +2.41%；台幣偏貶反映外資匯出與美元強勢壓力。"
       }
     ]
   },
@@ -339,7 +346,7 @@
         },
         "summary_text": "市場押注 1/28 會議：升 2 碼以上 90%｜升 1 碼 10%",
         "source_used": "yfinance (CBOT ZQ)",
-        "as_of_taipei": "2026-12-20 12:52"
+        "as_of_taipei": "2026-12-21 13:27"
       },
       {
         "period": "2027-03",
@@ -361,37 +368,36 @@
         },
         "summary_text": "市場押注 3/18 會議：升 2 碼以上 100%",
         "source_used": "yfinance (CBOT ZQ)",
-        "as_of_taipei": "2026-12-20 12:52"
+        "as_of_taipei": "2026-12-21 13:27"
       }
     ],
     "current_range": "3.75%–4.00%",
     "current_mid": 3.875,
     "source_used": "yfinance (CBOT ZQ)",
-    "as_of_taipei": "2026-12-20 12:52",
+    "as_of_taipei": "2026-12-21 13:27",
     "data_status": "ok",
     "updating": false,
     "disclaimer": "機率由聯邦基金期貨價格推算，方法同 CME FedWatch；僅代表市場押注，不是預測。"
   },
   "market_snapshot": {
-    "as_of_taipei": "2026-12-20 12:52",
-    "hhmm_taipei": "12:52",
+    "as_of_taipei": "2026-12-21 13:27",
+    "hhmm_taipei": "13:27",
     "items": [
       {
         "id": "DXY",
         "symbol": "DX-Y.NYB",
         "name_zh": "美元指數",
         "unit": "",
-        "last": 106.29,
-        "last_str": "106.29",
-        "chg_1d_pct": 0.23,
-        "chg_20d_pct": 2.3,
+        "last": 106.31,
+        "last_str": "106.31",
+        "chg_1d_pct": 0.02,
+        "chg_20d_pct": 2.41,
         "chg_1d_pp": null,
         "chg_20d_pp": null,
-        "range_1y_pos_pct": 96.8,
+        "range_1y_pos_pct": 97.1,
         "range_1y_low": 96.22,
         "range_1y_high": 106.62,
         "closes_90d": [
-          99.96,
           99.67,
           99.64,
           99.65,
@@ -480,15 +486,16 @@
           105.72,
           106.62,
           106.05,
-          106.29
+          106.29,
+          106.31
         ],
         "verdict": "bear",
         "verdict_tag": "🔴 偏空（美元轉強）",
-        "verdict_reason": "美元指數近 20 日上漲 +2.30%（超過 +1.5% 門檻），美元轉強易對台股外資與加密貨幣流動性構成壓力。",
+        "verdict_reason": "美元指數近 20 日上漲 +2.41%（超過 +1.5% 門檻），美元轉強易對台股外資與加密貨幣流動性構成壓力。",
         "what_is": "美元指數衡量美元對六大貨幣強弱；美元走強通常不利新興市場股市與台幣、對黃金與比特幣偏壓力；走弱相反。",
         "rule_rationale": "近 20 日美元指數上漲超過 1.5% 代表美元轉強，抽離新興市場與風險資產流動性，對台股與加密貨幣偏空；下跌超過 1.5% 代表美元轉弱，有利資金回流，標偏多。",
-        "as_of_date": "2026-12-18",
-        "as_of_taipei": "2026-12-20 12:52",
+        "as_of_date": "2026-12-21",
+        "as_of_taipei": "2026-12-21 13:27",
         "source_used": "yfinance (DX-Y.NYB)",
         "data_status": "ok",
         "updating": false
@@ -498,13 +505,13 @@
         "symbol": "TWD=X",
         "name_zh": "美元／台幣",
         "unit": "",
-        "last": 33.07,
-        "last_str": "33.07",
-        "chg_1d_pct": -0.08,
-        "chg_20d_pct": 0.35,
+        "last": 33.04,
+        "last_str": "33.04",
+        "chg_1d_pct": -0.17,
+        "chg_20d_pct": 0.27,
         "chg_1d_pp": null,
         "chg_20d_pp": null,
-        "range_1y_pos_pct": 94.3,
+        "range_1y_pos_pct": 93.0,
         "range_1y_low": 31.11,
         "range_1y_high": 33.19,
         "closes_90d": [
@@ -597,15 +604,15 @@
           33.1,
           33.07,
           33.1,
-          33.07
+          33.04
         ],
         "verdict": "neut",
         "verdict_tag": "🟡 中性",
-        "verdict_reason": "美元／台幣近 20 日變動 +0.35%，匯率維持於 ±1.0% 區間整理。",
+        "verdict_reason": "美元／台幣近 20 日變動 +0.27%，匯率維持於 ±1.0% 區間整理。",
         "what_is": "台幣升值（數字變小）通常代表外資匯入，對台股偏多；台幣貶值代表外資匯出，偏空。",
         "rule_rationale": "近 20 日美元／台幣下跌超過 1.0%（台幣升值）反映外資匯入動能，對台股偏多；上漲超過 1.0%（台幣貶值）反映外資匯出壓力，偏空。",
-        "as_of_date": "2026-12-19",
-        "as_of_taipei": "2026-12-20 12:52",
+        "as_of_date": "2026-12-21",
+        "as_of_taipei": "2026-12-21 13:27",
         "source_used": "yfinance (TWD=X)",
         "data_status": "ok",
         "updating": false
@@ -615,17 +622,16 @@
         "symbol": "^HSI",
         "name_zh": "恒生指數",
         "unit": "點",
-        "last": 22006.6,
-        "last_str": "22,006.6",
-        "chg_1d_pct": 0.61,
-        "chg_20d_pct": -1.8,
+        "last": 22148.6,
+        "last_str": "22,148.6",
+        "chg_1d_pct": 0.64,
+        "chg_20d_pct": -1.05,
         "chg_1d_pp": null,
         "chg_20d_pp": null,
-        "range_1y_pos_pct": 2.2,
+        "range_1y_pos_pct": 4.5,
         "range_1y_low": 21872.7,
         "range_1y_high": 27968.1,
         "closes_90d": [
-          25396.5,
           25116.8,
           25453.2,
           25471.2,
@@ -714,15 +720,16 @@
           22126.4,
           21956.8,
           21872.7,
-          22006.6
+          22006.6,
+          22148.6
         ],
         "verdict": "neut",
         "verdict_tag": "🟡 中性",
-        "verdict_reason": "恒生指數近 20 日變動 -1.80%，處於 ±3.0% 中性區間。",
+        "verdict_reason": "恒生指數近 20 日變動 -1.05%，處於 ±3.0% 中性區間。",
         "what_is": "恒生指數是香港股市主要指數，成分股以大型陸資與香港企業為主，可以看出中國經濟與亞洲資金的情緒；恒生走強通常代表亞洲風險偏好回升，對台股偏正面。",
         "rule_rationale": "以對台股、亞洲風險情緒為視角：近 20 日恒生指數上漲超過 3.0% 標「偏多（亞股轉強）」，下跌超過 3.0% 標「偏空（亞股轉弱）」，其餘介於 ±3.0% 間標「中性」。",
-        "as_of_date": "2026-12-18",
-        "as_of_taipei": "2026-12-20 12:52",
+        "as_of_date": "2026-12-21",
+        "as_of_taipei": "2026-12-21 13:27",
         "source_used": "yfinance (^HSI)",
         "data_status": "ok",
         "updating": false
@@ -732,17 +739,16 @@
         "symbol": "GC=F",
         "name_zh": "黃金",
         "unit": "美元",
-        "last": 3677.9,
-        "last_str": "3,677.9",
-        "chg_1d_pct": -1.52,
-        "chg_20d_pct": -0.21,
+        "last": 3680.0,
+        "last_str": "3,680.0",
+        "chg_1d_pct": 0.06,
+        "chg_20d_pct": 4.68,
         "chg_1d_pp": null,
         "chg_20d_pp": null,
-        "range_1y_pos_pct": 9.0,
+        "range_1y_pos_pct": 9.1,
         "range_1y_low": 3515.4,
         "range_1y_high": 5318.4,
         "closes_90d": [
-          4420.4,
           4437.3,
           4473.7,
           4420.6,
@@ -831,15 +837,16 @@
           3738.1,
           3638.8,
           3734.6,
-          3677.9
+          3677.9,
+          3680.0
         ],
-        "verdict": "neut",
-        "verdict_tag": "🟡 中性",
-        "verdict_reason": "黃金近 20 日變動 -0.21%，位於一年區間 9% 位置，走勢偏震盪。",
+        "verdict": "bull",
+        "verdict_tag": "🟢 偏多（避險／抗通膨）",
+        "verdict_reason": "黃金近 20 日上漲 +4.68%（超過 +3.0%），反映寬鬆預期或避險買盤（對非美／抗通膨題材偏多，亦留意避險情緒）。",
         "what_is": "黃金為無息避險與抗通膨資產；美元走弱或實質利率下降時通常走強，急漲時亦反映市場避險需求升溫。",
         "rule_rationale": "近 20 日金價上漲超過 3.0% 反映實質利率下行預期或避險買盤（與無主權資產題材共振，對風險資產偏多但須留意避險升溫）；下跌超過 3.0% 通常伴隨強美元或高利率壓抑，偏空。",
-        "as_of_date": "2026-12-18",
-        "as_of_taipei": "2026-12-20 12:52",
+        "as_of_date": "2026-12-21",
+        "as_of_taipei": "2026-12-21 13:27",
         "source_used": "yfinance (GC=F)",
         "data_status": "ok",
         "updating": false
@@ -849,17 +856,16 @@
         "symbol": "CL=F",
         "name_zh": "原油 (WTI)",
         "unit": "美元",
-        "last": 81.25,
-        "last_str": "81.25",
-        "chg_1d_pct": -0.32,
-        "chg_20d_pct": -2.36,
+        "last": 81.28,
+        "last_str": "81.28",
+        "chg_1d_pct": 0.04,
+        "chg_20d_pct": -3.22,
         "chg_1d_pp": null,
         "chg_20d_pp": null,
-        "range_1y_pos_pct": 44.3,
+        "range_1y_pos_pct": 44.4,
         "range_1y_low": 55.99,
         "range_1y_high": 112.95,
         "closes_90d": [
-          81.25,
           82.4,
           84.5,
           84.94,
@@ -948,15 +954,16 @@
           76.08,
           78.34,
           81.51,
-          81.25
+          81.25,
+          81.28
         ],
         "verdict": "neut",
         "verdict_tag": "🟡 中性",
-        "verdict_reason": "WTI 原油近 20 日變動 -2.36%，位於一年區間 44% 位置，通膨邊際影響溫和。",
+        "verdict_reason": "WTI 原油近 20 日變動 -3.22%，位於一年區間 44% 位置，通膨邊際影響溫和。",
         "what_is": "西德州原油期貨反映全球景氣需求與能源通膨壓力；油價急漲易推升通膨預期並壓抑聯準會降息空間。",
         "rule_rationale": "近 20 日油價上漲超過 5.0% 易引發能源通膨回溫與鷹派利率定價，對股市與加密貨幣偏空；下跌超過 5.0% 有助舒緩通膨壓力，偏多。",
-        "as_of_date": "2026-12-18",
-        "as_of_taipei": "2026-12-20 12:52",
+        "as_of_date": "2026-12-21",
+        "as_of_taipei": "2026-12-21 13:27",
         "source_used": "yfinance (CL=F)",
         "data_status": "ok",
         "updating": false
@@ -968,47 +975,45 @@
         "unit": "%",
         "last": 4.98,
         "last_str": "4.98%",
-        "chg_1d_pct": -0.2,
-        "chg_20d_pct": -1.19,
-        "chg_1d_pp": -0.01,
-        "chg_20d_pp": -0.06,
+        "chg_1d_pct": 0.16,
+        "chg_20d_pct": -1.44,
+        "chg_1d_pp": 0.01,
+        "chg_20d_pp": -0.07,
         "range_1y_pos_pct": 75.4,
-        "range_1y_low": 3.97,
+        "range_1y_low": 3.96,
         "range_1y_high": 5.31,
         "closes_90d": [
+          4.64,
           4.7,
-          4.68,
-          4.63,
-          4.68,
           4.72,
           4.71,
           4.65,
-          4.69,
+          4.7,
           4.74,
           4.7,
           4.64,
           4.66,
           4.67,
-          4.73,
-          4.75,
-          4.79,
-          4.79,
-          4.77,
-          4.78,
+          4.72,
+          4.76,
           4.8,
-          4.83,
-          4.95,
-          4.96,
+          4.8,
+          4.76,
+          4.78,
+          4.81,
+          4.84,
+          4.94,
           4.97,
+          4.96,
           5.0,
           5.01,
-          4.94,
-          5.01,
+          4.95,
+          5.0,
           4.96,
-          4.96,
+          4.97,
           5.11,
+          5.16,
           5.18,
-          5.17,
           5.24,
           5.26,
           5.29,
@@ -1017,64 +1022,66 @@
           5.31,
           5.27,
           5.28,
-          5.22,
+          5.23,
           5.24,
-          5.21,
+          5.24,
+          5.22,
           5.19,
-          5.1,
           5.09,
-          5.15,
+          5.1,
+          5.14,
           5.12,
-          5.13,
-          4.96,
-          5.0,
-          5.0,
+          5.15,
+          4.95,
+          4.99,
+          4.99,
           4.99,
           5.05,
-          4.98,
-          4.94,
-          4.91,
+          4.99,
+          4.93,
+          4.89,
           4.95,
-          4.9,
+          4.89,
           4.84,
           4.86,
-          4.88,
+          4.86,
           4.98,
+          5.0,
           5.1,
           5.15,
           5.12,
           5.1,
           5.07,
-          5.04,
-          4.92,
-          4.92,
+          5.05,
           4.91,
+          4.92,
+          4.9,
           4.85,
           4.94,
-          4.93,
-          5.06,
-          5.07,
-          5.08,
-          5.01,
-          5.01,
-          5.01,
           4.92,
+          5.05,
+          5.08,
+          5.08,
+          5.02,
+          5.0,
+          5.0,
+          4.94,
           4.93,
           4.88,
           4.86,
           4.84,
-          4.9,
-          4.99,
+          4.89,
+          4.97,
           4.98
         ],
         "verdict": "neut",
         "verdict_tag": "🟡 中性",
-        "verdict_reason": "10 年期殖利率近 20 日變動 -0.06 個百分點（最新 4.98%），短期波動於 ±0.25 個百分點內。",
+        "verdict_reason": "10 年期殖利率近 20 日變動 -0.07 個百分點（最新 4.98%），短期波動於 ±0.25 個百分點內。",
         "what_is": "10 年期美債殖利率是全球風險資產的定價錨；殖利率走高壓縮科技股估值並推升資金成本，回落則相反。",
         "rule_rationale": "10 年期殖利率近 20 日上升超過 0.25 個百分點代表無風險資金成本急升，對股市與加密貨幣偏空；下降超過 0.25 個百分點則舒緩估值壓力，偏多。",
         "as_of_date": "2026-12-18",
-        "as_of_taipei": "2026-12-20 12:52",
-        "source_used": "沿用 DGS10（美國財政部（備用））",
+        "as_of_taipei": "2026-12-21 13:27",
+        "source_used": "yfinance (^TNX)",
         "data_status": "ok",
         "updating": false
       }
@@ -1094,7 +1101,7 @@
       "change_str": "0 bp（維持不變）",
       "change_dir": "flat",
       "release_date_taipei": "2026-10-29 02:00",
-      "sub_info": "FOMC 決議目標區間（截至 2026-12-19）｜維持 3.75%–4.00%（10–2，兩人主張升息）",
+      "sub_info": "FOMC 決議目標區間（截至 2026-12-21）｜維持 3.75%–4.00%（10–2，兩人主張升息）",
       "consensus_str": "不變約 93%",
       "consensus_source": "CME FedWatch",
       "surprise": "符合預期",
@@ -1881,27 +1888,6 @@
       "verdict": "bear",
       "verdict_text": "🔴 偏高承壓",
       "chart_values": [
-        4.22,
-        3.99,
-        3.89,
-        3.6,
-        3.89,
-        3.72,
-        3.94,
-        3.59,
-        3.6,
-        3.6,
-        3.47,
-        3.47,
-        3.52,
-        3.38,
-        3.79,
-        3.88,
-        3.98,
-        4.14,
-        4.28,
-        4.34,
-        4.88,
         4.56,
         4.74,
         4.81
@@ -2535,27 +2521,6 @@
       "verdict": "bear",
       "verdict_text": "🔴 偏高承壓",
       "chart_values": [
-        4.58,
-        4.24,
-        4.23,
-        4.17,
-        4.41,
-        4.24,
-        4.37,
-        4.23,
-        4.16,
-        4.11,
-        4.02,
-        4.18,
-        4.26,
-        3.97,
-        4.3,
-        4.4,
-        4.45,
-        4.44,
-        4.75,
-        4.75,
-        5.29,
         4.94,
         4.93,
         4.98
@@ -4733,8 +4698,8 @@
       "why": "聯準會官方設定 2% 長期目標的基準通膨指標，涵蓋更廣泛消費替代效應，直接牽動 FOMC 利率路徑。",
       "source": "DBnomics（BEA/NIPA-T20804/DPCERG-M，備用）",
       "source_used": "DBnomics BEA（備用）",
-      "data_status": "ok",
-      "updating": false,
+      "data_status": "資料更新中",
+      "updating": true,
       "modal_title": "PCE 物價指數",
       "modal_foot_extra": "歷史實際值以 DBnomics BEA（備用） 最新官方序列為基準；部分前期經官方修正之項目於備註標示公布當下初值與意外比較。",
       "history_rows": [
@@ -5425,7 +5390,8 @@
             }
           }
         ]
-      }
+      },
+      "updating_notice": "資料更新中（來源暫時無法取得：FRED: FRED skipped after fast-fail (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=8)); 備用: DBnomics HTTP 500 for BEA/NIPA-T20804/DPCERG-M，暫保留前次資料）"
     },
     {
       "id": "CORE_PCE",
@@ -5486,8 +5452,8 @@
       "why": "聯準會決策時最核心的通膨尺標；若環比長期高於 +0.2%（年率逾 2.4%），政策利率難以放鬆。",
       "source": "DBnomics（BEA/NIPA-T20804/DPCCRG-M，備用）",
       "source_used": "DBnomics BEA（備用）",
-      "data_status": "ok",
-      "updating": false,
+      "data_status": "資料更新中",
+      "updating": true,
       "modal_title": "核心 PCE",
       "modal_foot_extra": "歷史實際值以 DBnomics BEA（備用） 最新官方序列為基準；部分前期經官方修正之項目於備註標示公布當下初值與意外比較。",
       "history_rows": [
@@ -6178,7 +6144,8 @@
             }
           }
         ]
-      }
+      },
+      "updating_notice": "資料更新中（來源暫時無法取得：FRED: FRED skipped after fast-fail (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=8)); 備用: DBnomics HTTP 500 for BEA/NIPA-T20804/DPCCRG-M，暫保留前次資料）"
     },
     {
       "id": "PPI",
@@ -9219,10 +9186,10 @@
       ],
       "chart_label": "近 24 週初領人數（萬人）",
       "next_release": {
-        "period": "2026-12-19",
-        "period_zh": "12/19當週",
-        "release_taipei": "12/24（四）21:30",
-        "release_taipei_iso": "2026-12-24T21:30:00+08:00",
+        "period": "2026-12-26",
+        "period_zh": "12/26當週",
+        "release_taipei": "12/31（四）21:30",
+        "release_taipei_iso": "2026-12-31T21:30:00+08:00",
         "note": "每週例行",
         "consensus": null,
         "consensus_source": null
@@ -10058,8 +10025,8 @@
       "why": "美國整體經濟成長速度。強勁成長支撐企業獲利，但也讓聯準會更有底氣維持高利率；轉負則引發衰退避險。",
       "source": "DBnomics（BEA/NIPA-T10101/A191RL-Q，備用）",
       "source_used": "DBnomics BEA（備用）",
-      "data_status": "ok",
-      "updating": false,
+      "data_status": "資料更新中",
+      "updating": true,
       "modal_title": "GDP 成長率",
       "modal_foot_extra": "歷史實際值以 DBnomics BEA（備用） 最新官方序列為基準；部分前期經官方修正之項目於備註標示公布當下初值與意外比較。",
       "history_rows": [
@@ -10750,7 +10717,8 @@
             }
           }
         ]
-      }
+      },
+      "updating_notice": "資料更新中（來源暫時無法取得：FRED: FRED skipped after fast-fail (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=8)); 備用: DBnomics HTTP 500 for BEA/NIPA-T10101/A191RL-Q，暫保留前次資料）"
     },
     {
       "id": "ISM_MFG",
@@ -13047,22 +13015,6 @@
         "note": "第三季 GDP 第三次估計"
       },
       {
-        "id": "icsa-2026-12-19",
-        "title": "初領失業金人數（12/19當週）",
-        "indicator_id": "ICSA",
-        "period": "2026-12-19",
-        "period_zh": "12/19當週",
-        "stars": 2,
-        "time_utc": "2026-12-24T13:30:00Z",
-        "time_taipei": "2026-12-24 21:30",
-        "time_taipei_iso": "2026-12-24T21:30:00+08:00",
-        "date_taipei": "2026-12-24",
-        "short_taipei": "12/24（四）21:30",
-        "consensus_str": null,
-        "consensus_source": null,
-        "note": "每週例行"
-      },
-      {
         "id": "fomc-min-2026-12",
         "title": "FOMC 會議紀要（12 月會議）",
         "indicator_id": "FED_RATE",
@@ -13730,6 +13682,22 @@
         "time_taipei_iso": "2027-03-18T20:30:00+08:00",
         "date_taipei": "2027-03-18",
         "short_taipei": "03/18（四）20:30",
+        "consensus_str": null,
+        "consensus_source": null,
+        "note": "每週例行"
+      },
+      {
+        "id": "icsa-2027-03-20",
+        "title": "初領失業金人數（3/20當週）",
+        "indicator_id": "ICSA",
+        "period": "2027-03-20",
+        "period_zh": "3/20當週",
+        "stars": 2,
+        "time_utc": "2027-03-25T12:30:00Z",
+        "time_taipei": "2027-03-25 20:30",
+        "time_taipei_iso": "2027-03-25T20:30:00+08:00",
+        "date_taipei": "2027-03-25",
+        "short_taipei": "03/25（四）20:30",
         "consensus_str": null,
         "consensus_source": null,
         "note": "每週例行"
