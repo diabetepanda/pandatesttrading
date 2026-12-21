@@ -1,0 +1,307 @@
+{
+  "schema": "strategy_ledger_v1",
+  "id": "us-allweather-dual",
+  "name_zh": "5 檔全天候雙引擎",
+  "subtitle_zh": "美股跨資產防禦",
+  "style_badge_zh": "美股跨資產防禦",
+  "market_tags_zh": [
+    "美股 ETF",
+    "跨資產",
+    "零槓桿"
+  ],
+  "status_zh": "模擬實盤追蹤中",
+  "currency": "USD",
+  "started_date": "2026-12-21",
+  "initial_capital_usd": 50000.0,
+  "equity_usd": 49875.75,
+  "pnl_usd": -124.25,
+  "return_pct": -0.25,
+  "max_drawdown_pct": 0.25,
+  "n_positions": 2,
+  "cash_usd": 0.0,
+  "updated_at_utc": "2026-12-21T22:32:44Z",
+  "updated_at_taipei": "2026/12/22 06:32",
+  "last_bar_date": "2026-12-21",
+  "launch_fill_note_zh": "啟動日 2026-12-21 美股尚未收盤，改以最近已收盤交易日 2026-12-18 的真實收盤價寫入起始持倉；其後每個交易日收盤計算訊號，次日開盤執行。",
+  "sparkline": [
+    {
+      "t": "2026-12-18",
+      "equity": 49985.004499
+    },
+    {
+      "t": "2026-12-21",
+      "equity": 49875.746292
+    }
+  ],
+  "equity_curve": [
+    {
+      "ts_utc": "2026-12-21T08:02:49Z",
+      "date": "2026-12-18",
+      "equity_usd": 49985.004499,
+      "engine_a_equity_usd": 24992.502249,
+      "engine_b_equity_usd": 24992.502249,
+      "cash_usd": -0.0
+    },
+    {
+      "ts_utc": "2026-12-21T22:32:44Z",
+      "date": "2026-12-21",
+      "equity_usd": 49875.746292,
+      "engine_a_equity_usd": 24880.514126,
+      "engine_b_equity_usd": 24995.232165,
+      "cash_usd": 0.0
+    }
+  ],
+  "positions": [
+    {
+      "engine": "engine_a",
+      "engine_zh": "引擎 A",
+      "symbol": "TLT",
+      "name_zh": "長天期美債 TLT",
+      "side": "LONG",
+      "side_zh": "做多",
+      "qty": 311.084185,
+      "avg_px": 80.34,
+      "last_px": 79.98,
+      "market_value_usd": 24880.51,
+      "weight_pct": 49.88,
+      "engine_weight_pct": 100.0,
+      "unrealized_pnl_usd": -111.99,
+      "unrealized_ret_pct": -0.45,
+      "entry_date": "2026-12-18"
+    },
+    {
+      "engine": "engine_b",
+      "engine_zh": "引擎 B",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "LONG",
+      "side_zh": "做多",
+      "qty": 272.933301,
+      "avg_px": 91.57,
+      "last_px": 91.58,
+      "market_value_usd": 24995.23,
+      "weight_pct": 50.12,
+      "engine_weight_pct": 100.0,
+      "unrealized_pnl_usd": 2.73,
+      "unrealized_ret_pct": 0.01,
+      "entry_date": "2026-12-18"
+    }
+  ],
+  "engines": [
+    {
+      "id": "engine_a",
+      "name_zh": "引擎 A｜5 檔跨資產動能輪動",
+      "allocation_pct": 50,
+      "equity_usd": 24880.51,
+      "cash_usd": 0.0,
+      "unrealized_pnl_usd": -111.99,
+      "realized_pnl_usd": 0.0,
+      "weights": {
+        "TLT": 1.0
+      },
+      "target_weights": {
+        "BIL": 1.0
+      },
+      "signal": {
+        "asof_date": "2026-12-21",
+        "candidates": [
+          {
+            "symbol": "GLD",
+            "name_zh": "黃金 GLD",
+            "close": 331.29,
+            "ma60": 358.92,
+            "ret_20": 0.026079,
+            "momentum_score": 1.446069,
+            "eligible": false
+          },
+          {
+            "symbol": "DBC",
+            "name_zh": "大宗商品 DBC",
+            "close": 28.46,
+            "ma60": 31.2875,
+            "ret_20": -0.029332,
+            "momentum_score": -2.476244,
+            "eligible": false
+          },
+          {
+            "symbol": "SPY",
+            "name_zh": "美股 SPY",
+            "close": 731.48,
+            "ma60": 743.6969,
+            "ret_20": 0.063865,
+            "momentum_score": 3.801395,
+            "eligible": false
+          },
+          {
+            "symbol": "EWT",
+            "name_zh": "台灣 EWT",
+            "close": 79.14,
+            "ma60": 88.9299,
+            "ret_20": 0.16632,
+            "momentum_score": 3.015275,
+            "eligible": false
+          },
+          {
+            "symbol": "TLT",
+            "name_zh": "長天期美債 TLT",
+            "close": 79.98,
+            "ma60": 79.565,
+            "ret_20": -0.010112,
+            "momentum_score": -1.392177,
+            "eligible": false
+          }
+        ],
+        "eligible_symbols": [],
+        "pick": "BIL",
+        "target_weights": {
+          "BIL": 1.0
+        },
+        "bil_60d_return": 0.009088,
+        "bil_park_ok": true,
+        "reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.91% > 0.25%，停泊超短債"
+      }
+    },
+    {
+      "id": "engine_b",
+      "name_zh": "引擎 B｜多指數短期超跌反彈",
+      "allocation_pct": 50,
+      "equity_usd": 24995.23,
+      "cash_usd": 0.0,
+      "unrealized_pnl_usd": 2.73,
+      "realized_pnl_usd": 0.0,
+      "weights": {
+        "BIL": 1.0
+      },
+      "target_weights": {
+        "BIL": 1.0
+      },
+      "signal": {
+        "asof_date": "2026-12-21",
+        "candidates": [
+          {
+            "symbol": "SPY",
+            "name_zh": "美股 SPY",
+            "close": 731.48,
+            "ma200": 731.8802,
+            "ma5": 711.1786,
+            "rsi2": 94.2904,
+            "held": false,
+            "exit_signal": false,
+            "entry_signal": false
+          },
+          {
+            "symbol": "QQQ",
+            "name_zh": "那斯達克 QQQ",
+            "close": 677.99,
+            "ma200": 686.7522,
+            "ma5": 657.75,
+            "rsi2": 94.7326,
+            "held": false,
+            "exit_signal": false,
+            "entry_signal": false
+          },
+          {
+            "symbol": "IWM",
+            "name_zh": "小型股 IWM",
+            "close": 267.59,
+            "ma200": 278.3616,
+            "ma5": 262.886,
+            "rsi2": 90.7692,
+            "held": false,
+            "exit_signal": false,
+            "entry_signal": false
+          },
+          {
+            "symbol": "EWT",
+            "name_zh": "台灣 EWT",
+            "close": 79.14,
+            "ma200": 87.5324,
+            "ma5": 76.858,
+            "rsi2": 68.2132,
+            "held": false,
+            "exit_signal": false,
+            "entry_signal": false
+          }
+        ],
+        "exit_symbols": [],
+        "entry_symbols": [],
+        "next_holdings": [],
+        "target_weights": {
+          "BIL": 1.0
+        },
+        "park": "BIL",
+        "bil_60d_return": 0.009088,
+        "bil_park_ok": true,
+        "reason_zh": "目前無超跌反彈持倉；空手資金停泊 BIL（60 日報酬 0.91%）"
+      }
+    }
+  ],
+  "pending": {
+    "signal_date": "2026-12-21",
+    "engine_a_weights": {
+      "BIL": 0.2,
+      "TLT": 0.8
+    },
+    "engine_b_weights": {
+      "BIL": 1.0
+    },
+    "engine_a_reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.91% > 0.25%，停泊超短債",
+    "engine_b_reason_zh": "目前無超跌反彈持倉；空手資金停泊 BIL（60 日報酬 0.91%）",
+    "month_rebalance": false
+  },
+  "trades": [
+    {
+      "ts_utc": "2026-12-21T08:02:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_b",
+      "engine_zh": "引擎 B",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 272.93330056,
+      "price": 91.57,
+      "notional_usd": 24992.5022,
+      "cost_usd": 7.497751,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依最新收盤訊號建立引擎 B 目標配置"
+    },
+    {
+      "ts_utc": "2026-12-21T08:02:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_a",
+      "engine_zh": "引擎 A",
+      "symbol": "TLT",
+      "name_zh": "長天期美債 TLT",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 311.08418457,
+      "price": 80.339996,
+      "notional_usd": 24992.5022,
+      "cost_usd": 7.497751,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依最新收盤訊號建立引擎 A 目標配置"
+    }
+  ],
+  "rules": {
+    "summary_zh": "全美股 ETF、零槓桿。資金一半做 5 檔跨資產動能輪動，一半做多指數短期超跌反彈；每月第一個美股交易日把兩邊資金拉回 50/50。單邊交易成本 3 bps。",
+    "allocation_zh": "50% 引擎 A ＋ 50% 引擎 B；每月第一個美股交易日執行跨引擎再平衡。",
+    "engine_a_zh": "標的池：黃金 GLD、大宗商品 DBC、美股 SPY、台灣 EWT、長天期美債 TLT，外加超短債 BIL。每日收盤計算 20 日波動調整動能（20 日報酬 ÷ 20 日已實現波動率），須同時站上 60 日均線且動能為正才合格，只取最強 1 檔。若無合格標的，BIL 近 60 日報酬大於 0.25% 則停泊 BIL，否則留現金。每日以 1/5 平滑調倉，權重變動小於 2% 不交易，次日開盤執行。",
+    "engine_b_zh": "標的池：SPY、QQQ、IWM、EWT，外加超短債 BIL。收盤站上 200 日均線且 RSI(2) < 10，次日開盤進場；最多同時 2 檔，每檔佔引擎 B 一半資金，RSI 較低者優先。收盤站上 5 日均線則次日開盤出場。空手資金同樣依 BIL 60 日報酬規則停泊或留現金。",
+    "execution_zh": "訊號只用已收盤日線，避免未來函數；成交價取次一美股交易日開盤價，並扣除單邊 3 bps 成本。啟動日若美股尚未收盤，先以最近已收盤價寫入初始持倉。",
+    "backtest_reference": {
+      "label_zh": "Round 3 嚴格 8/8 過關｜17 年無偏差回測參考",
+      "is_period": "2010–2020",
+      "is_cagr_pct": 5.75,
+      "is_mdd_pct": -12.0,
+      "is_sharpe": 0.788,
+      "oos_period": "2021–2026",
+      "oos_cagr_pct": 13.59,
+      "oos_mdd_pct": -11.4,
+      "oos_sharpe": 1.46,
+      "full_mdd_pct": -12.0,
+      "note_zh": "以上為歷史嚴格回測參考，不是本模擬實盤帳本的績效。"
+    }
+  },
+  "accounting_ok": true
+}
