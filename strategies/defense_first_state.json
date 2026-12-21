@@ -1,0 +1,417 @@
+{
+  "version": "1.0",
+  "strategy_id": "defense-first-levered-backup",
+  "created_at_utc": "2026-12-21T14:45:49Z",
+  "started_date": "2026-12-21",
+  "initial_capital_usd": 50000.0,
+  "cash_usd": 0.0,
+  "equity_usd": 49547.46415623164,
+  "peak_equity_usd": 50000.0,
+  "max_drawdown_pct": 0.9050716875367216,
+  "engine_main": {
+    "name_zh": "防禦優先主帳",
+    "cash_usd": 0.0,
+    "equity_usd": 49547.46415623164,
+    "positions": {
+      "BTAL": {
+        "symbol": "BTAL",
+        "qty": 405.4253256318685,
+        "avg_px": 12.920000076293945,
+        "last_px": 12.890000343322754,
+        "entry_date": "2026-12-18"
+      },
+      "DBC": {
+        "symbol": "DBC",
+        "qty": 326.4932978711025,
+        "avg_px": 29.170000076293945,
+        "last_px": 28.459999084472656,
+        "entry_date": "2026-12-18"
+      },
+      "QLD": {
+        "symbol": "QLD",
+        "qty": 67.93897978938904,
+        "avg_px": 77.0999984741211,
+        "last_px": 77.41999816894531,
+        "entry_date": "2026-12-18"
+      },
+      "UUP": {
+        "symbol": "UUP",
+        "qty": 441.2063316944923,
+        "avg_px": 30.489999771118164,
+        "last_px": 29.690000534057617,
+        "entry_date": "2026-12-18"
+      },
+      "XLE": {
+        "symbol": "XLE",
+        "qty": 275.31430068805327,
+        "avg_px": 60.04999923706055,
+        "last_px": 60.54999923706055,
+        "entry_date": "2026-12-18"
+      }
+    },
+    "weights": {
+      "BTAL": 0.10547326034907183,
+      "DBC": 0.18753732641490534,
+      "QLD": 0.10615751543427832,
+      "UUP": 0.26438116353108154,
+      "XLE": 0.33645073427066285
+    },
+    "target_weights": {
+      "BTAL": 0.10476190476190479,
+      "DBC": 0.19047619047619052,
+      "XLE": 0.3309523809523809,
+      "QLD": 0.10476190476190479,
+      "UUP": 0.26904761904761904
+    },
+    "last_signal": {
+      "asof_date": "2026-12-21",
+      "candidates": [
+        {
+          "symbol": "TLT",
+          "name_zh": "長天期美債 TLT",
+          "close": 79.98,
+          "momentum_score": -0.023672,
+          "eligible": false
+        },
+        {
+          "symbol": "GLD",
+          "name_zh": "黃金 GLD",
+          "close": 331.29,
+          "momentum_score": -0.11858,
+          "eligible": false
+        },
+        {
+          "symbol": "DBC",
+          "name_zh": "大宗商品 DBC",
+          "close": 28.46,
+          "momentum_score": 0.046018,
+          "eligible": true
+        },
+        {
+          "symbol": "UUP",
+          "name_zh": "美元指數 UUP",
+          "close": 29.69,
+          "momentum_score": 0.046363,
+          "eligible": true
+        },
+        {
+          "symbol": "XLE",
+          "name_zh": "能源 XLE",
+          "close": 60.55,
+          "momentum_score": 0.126036,
+          "eligible": true
+        },
+        {
+          "symbol": "QLD",
+          "name_zh": "那斯達克兩倍 QLD",
+          "close": 77.42,
+          "momentum_score": -0.038145,
+          "eligible": false
+        },
+        {
+          "symbol": "BTAL",
+          "name_zh": "低 Beta 避險 BTAL",
+          "close": 12.89,
+          "momentum_score": 0.017451,
+          "eligible": true
+        },
+        {
+          "symbol": "BIL",
+          "name_zh": "超短債 BIL",
+          "close": 91.58,
+          "momentum_score": 0.01714,
+          "eligible": true
+        }
+      ],
+      "rank_order": [
+        "XLE",
+        "UUP",
+        "DBC",
+        "TLT",
+        "GLD"
+      ],
+      "bil_momentum": 0.01714,
+      "qld_momentum": -0.038145,
+      "btal_momentum": 0.017451,
+      "btal_beats_bil": true,
+      "raw_target_weights": {
+        "XLE": 0.35,
+        "UUP": 0.25,
+        "DBC": 0.2,
+        "QLD": 0.1,
+        "BTAL": 0.1
+      },
+      "target_weights": {
+        "BTAL": 0.10476190476190479,
+        "DBC": 0.19047619047619052,
+        "XLE": 0.3309523809523809,
+        "QLD": 0.10476190476190479,
+        "UUP": 0.26904761904761904
+      },
+      "reason_zh": "第 1 強 能源 XLE 配 35%；第 2 強 美元指數 UUP 配 25%；第 3 強 大宗商品 DBC 配 20%；長天期美債 TLT 動能低於 BIL，一半改 QLD、一半改 BTAL；黃金 GLD 動能低於 BIL，一半改 QLD、一半改 BTAL"
+    },
+    "realized_pnl_usd": 0.0,
+    "cost_usd": 14.995501349595122
+  },
+  "rolling_batches": [
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "UUP": 0.35,
+      "XLE": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "UUP": 0.35,
+      "XLE": 0.25,
+      "QLD": 0.2,
+      "BTAL": 0.2
+    },
+    {
+      "UUP": 0.35,
+      "XLE": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "UUP": 0.35,
+      "XLE": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    },
+    {
+      "XLE": 0.35,
+      "UUP": 0.25,
+      "DBC": 0.2,
+      "QLD": 0.1,
+      "BTAL": 0.1
+    }
+  ],
+  "last_bar_date": "2026-12-21",
+  "pending": {
+    "signal_date": "2026-12-21",
+    "weights": {
+      "BTAL": 0.10476190476190479,
+      "DBC": 0.19047619047619052,
+      "XLE": 0.3309523809523809,
+      "QLD": 0.10476190476190479,
+      "UUP": 0.26904761904761904
+    },
+    "reason_zh": "第 1 強 能源 XLE 配 35%；第 2 強 美元指數 UUP 配 25%；第 3 強 大宗商品 DBC 配 20%；長天期美債 TLT 動能低於 BIL，一半改 QLD、一半改 BTAL；黃金 GLD 動能低於 BIL，一半改 QLD、一半改 BTAL；21 批每日滾動平滑後次日開盤換倉"
+  },
+  "trades": [
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_main",
+      "engine_zh": "防禦優先主帳",
+      "symbol": "BTAL",
+      "name_zh": "低 Beta 避險 BTAL",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 405.42532563,
+      "price": 12.92,
+      "notional_usd": 5238.0952,
+      "cost_usd": 1.571429,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依 21 批滾動平滑目標寫入起始持倉"
+    },
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_main",
+      "engine_zh": "防禦優先主帳",
+      "symbol": "DBC",
+      "name_zh": "大宗商品 DBC",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 326.49329787,
+      "price": 29.17,
+      "notional_usd": 9523.8095,
+      "cost_usd": 2.857143,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依 21 批滾動平滑目標寫入起始持倉"
+    },
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_main",
+      "engine_zh": "防禦優先主帳",
+      "symbol": "QLD",
+      "name_zh": "那斯達克兩倍 QLD",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 67.93897979,
+      "price": 77.099998,
+      "notional_usd": 5238.0952,
+      "cost_usd": 1.571429,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依 21 批滾動平滑目標寫入起始持倉"
+    },
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_main",
+      "engine_zh": "防禦優先主帳",
+      "symbol": "UUP",
+      "name_zh": "美元指數 UUP",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 441.20633169,
+      "price": 30.49,
+      "notional_usd": 13452.381,
+      "cost_usd": 4.035714,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依 21 批滾動平滑目標寫入起始持倉"
+    },
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_main",
+      "engine_zh": "防禦優先主帳",
+      "symbol": "XLE",
+      "name_zh": "能源 XLE",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 275.31430069,
+      "price": 60.049999,
+      "notional_usd": 16532.6235,
+      "cost_usd": 4.959787,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依 21 批滾動平滑目標寫入起始持倉"
+    }
+  ],
+  "dividends": [],
+  "equity_points": [
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "equity_usd": 49985.004499,
+      "cash_usd": 0.0,
+      "engine_main_equity_usd": 49985.004499
+    },
+    {
+      "ts_utc": "2026-12-21T22:47:50Z",
+      "date": "2026-12-21",
+      "equity_usd": 49547.464156,
+      "cash_usd": 0.0,
+      "engine_main_equity_usd": 49547.464156
+    }
+  ],
+  "initialized": true,
+  "launch_fill_note_zh": "啟動日 2026-12-21 美股尚未收盤，改以最近已收盤交易日 2026-12-18 的真實收盤價寫入起始持倉；其後每個交易日收盤計算訊號，次日開盤執行。"
+}

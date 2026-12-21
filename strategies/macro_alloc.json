@@ -1,0 +1,299 @@
+{
+  "schema": "strategy_ledger_v1",
+  "id": "us-macro-dynamic",
+  "name_zh": "純美股零槓桿・動態宏觀配置",
+  "subtitle_zh": "七檔宏觀池 Top 2 逆波動率，跌破均線改停泊短債",
+  "style_badge_zh": "宏觀配置",
+  "market_tags_zh": [
+    "美股 ETF",
+    "宏觀配置",
+    "零槓桿"
+  ],
+  "status_zh": "模擬實盤追蹤中",
+  "currency": "USD",
+  "started_date": "2026-12-21",
+  "initial_capital_usd": 50000.0,
+  "equity_usd": 49943.68,
+  "pnl_usd": -56.32,
+  "return_pct": -0.11,
+  "max_drawdown_pct": 0.11,
+  "n_positions": 3,
+  "cash_usd": 0.0,
+  "updated_at_utc": "2026-12-21T22:47:50Z",
+  "updated_at_taipei": "2026/12/22 06:47",
+  "last_bar_date": "2026-12-21",
+  "launch_fill_note_zh": "啟動日 2026-12-21 美股尚未收盤，改以最近已收盤交易日 2026-12-18 的真實收盤價寫入起始持倉；其後每個交易日收盤計算訊號，次日開盤執行。",
+  "sparkline": [
+    {
+      "t": "2026-12-18",
+      "equity": 49985.004499
+    },
+    {
+      "t": "2026-12-21",
+      "equity": 49943.680515
+    }
+  ],
+  "equity_curve": [
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "equity_usd": 49985.004499,
+      "cash_usd": 0.0,
+      "engine_main_equity_usd": 49985.004499
+    },
+    {
+      "ts_utc": "2026-12-21T22:47:50Z",
+      "date": "2026-12-21",
+      "equity_usd": 49943.680515,
+      "cash_usd": 0.0,
+      "engine_main_equity_usd": 49943.680515
+    }
+  ],
+  "positions": [
+    {
+      "engine": "engine_main",
+      "engine_zh": "動態宏觀配置主帳",
+      "symbol": "SHY",
+      "name_zh": "短天期美債 SHY",
+      "side": "LONG",
+      "side_zh": "做多",
+      "qty": 366.881586,
+      "avg_px": 81.11,
+      "last_px": 81.05,
+      "market_value_usd": 29735.75,
+      "weight_pct": 59.54,
+      "engine_weight_pct": 59.54,
+      "unrealized_pnl_usd": -22.01,
+      "unrealized_ret_pct": -0.07,
+      "entry_date": "2026-12-18"
+    },
+    {
+      "engine": "engine_main",
+      "engine_zh": "動態宏觀配置主帳",
+      "symbol": "VCSH",
+      "name_zh": "短期公司債 VCSH",
+      "side": "LONG",
+      "side_zh": "做多",
+      "qty": 243.387195,
+      "avg_px": 77.11,
+      "last_px": 77.03,
+      "market_value_usd": 18748.12,
+      "weight_pct": 37.54,
+      "engine_weight_pct": 37.54,
+      "unrealized_pnl_usd": -19.47,
+      "unrealized_ret_pct": -0.1,
+      "entry_date": "2026-12-18"
+    },
+    {
+      "engine": "engine_main",
+      "engine_zh": "動態宏觀配置主帳",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "LONG",
+      "side_zh": "做多",
+      "qty": 15.940287,
+      "avg_px": 91.57,
+      "last_px": 91.58,
+      "market_value_usd": 1459.81,
+      "weight_pct": 2.92,
+      "engine_weight_pct": 2.92,
+      "unrealized_pnl_usd": 0.16,
+      "unrealized_ret_pct": 0.01,
+      "entry_date": "2026-12-18"
+    }
+  ],
+  "engines": [
+    {
+      "id": "engine_main",
+      "name_zh": "動態宏觀配置主帳",
+      "allocation_pct": 100,
+      "equity_usd": 49943.68,
+      "cash_usd": 0.0,
+      "unrealized_pnl_usd": -41.32,
+      "realized_pnl_usd": 0.0,
+      "weights": {
+        "BIL": 0.0292,
+        "SHY": 0.5954,
+        "VCSH": 0.3754
+      },
+      "target_weights": {
+        "SHY": 0.6155573032289827,
+        "VCSH": 0.3535350829889582,
+        "BIL": 0.030907613782059133
+      },
+      "signal": {
+        "asof_date": "2026-12-21",
+        "candidates": [
+          {
+            "symbol": "MGK",
+            "name_zh": "大型成長 MGK",
+            "close": 84.94,
+            "momentum_score": 0.02017,
+            "vol_20": 0.023721,
+            "ma126": 87.685,
+            "above_ma126": false,
+            "eligible": true
+          },
+          {
+            "symbol": "DBC",
+            "name_zh": "大宗商品 DBC",
+            "close": 28.46,
+            "momentum_score": -0.021714,
+            "vol_20": 0.011845,
+            "ma126": 30.6373,
+            "above_ma126": false,
+            "eligible": true
+          },
+          {
+            "symbol": "GLD",
+            "name_zh": "黃金 GLD",
+            "close": 331.29,
+            "momentum_score": -0.121393,
+            "vol_20": 0.018034,
+            "ma126": 375.1373,
+            "above_ma126": false,
+            "eligible": true
+          },
+          {
+            "symbol": "AGG",
+            "name_zh": "綜合債券 AGG",
+            "close": 95.33,
+            "momentum_score": -0.000899,
+            "vol_20": 0.00269,
+            "ma126": 95.2324,
+            "above_ma126": true,
+            "eligible": true
+          },
+          {
+            "symbol": "TLT",
+            "name_zh": "長天期美債 TLT",
+            "close": 79.98,
+            "momentum_score": -0.021291,
+            "vol_20": 0.007263,
+            "ma126": 80.4684,
+            "above_ma126": false,
+            "eligible": true
+          },
+          {
+            "symbol": "SHY",
+            "name_zh": "短天期美債 SHY",
+            "close": 81.05,
+            "momentum_score": 0.008794,
+            "vol_20": 0.000886,
+            "ma126": 80.6287,
+            "above_ma126": true,
+            "eligible": true
+          },
+          {
+            "symbol": "VCSH",
+            "name_zh": "短期公司債 VCSH",
+            "close": 77.03,
+            "momentum_score": 0.002019,
+            "vol_20": 0.001594,
+            "ma126": 77.1109,
+            "above_ma126": false,
+            "eligible": true
+          }
+        ],
+        "picks": [
+          "MGK",
+          "SHY"
+        ],
+        "raw_target_weights": {
+          "BIL": 0.03600601454870565,
+          "SHY": 0.9639939854512943
+        },
+        "target_weights": {
+          "SHY": 0.6155573032289827,
+          "VCSH": 0.3535350829889582,
+          "BIL": 0.030907613782059133
+        },
+        "reason_zh": "大型成長 MGK 入選但收盤低於 126 日均線，該份額改放 BIL；短天期美債 SHY 入選且站上 126 日均線，權重 96.4%"
+      }
+    }
+  ],
+  "target_weights": {
+    "SHY": 0.6155573032289827,
+    "VCSH": 0.3535350829889582,
+    "BIL": 0.030907613782059133
+  },
+  "pending": {
+    "signal_date": "2026-12-21",
+    "weights": {
+      "SHY": 0.6155573032289827,
+      "VCSH": 0.3535350829889582,
+      "BIL": 0.030907613782059133
+    },
+    "reason_zh": "大型成長 MGK 入選但收盤低於 126 日均線，該份額改放 BIL；短天期美債 SHY 入選且站上 126 日均線，權重 96.4%；21 批每日滾動平滑後次日開盤換倉"
+  },
+  "trades": [
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_main",
+      "engine_zh": "動態宏觀配置主帳",
+      "symbol": "VCSH",
+      "name_zh": "短期公司債 VCSH",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 243.38719504,
+      "price": 77.110001,
+      "notional_usd": 18767.5868,
+      "cost_usd": 5.630276,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依 21 批滾動平滑目標寫入起始持倉"
+    },
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_main",
+      "engine_zh": "動態宏觀配置主帳",
+      "symbol": "SHY",
+      "name_zh": "短天期美債 SHY",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 366.88158591,
+      "price": 81.110001,
+      "notional_usd": 29757.7657,
+      "cost_usd": 8.92733,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依 21 批滾動平滑目標寫入起始持倉"
+    },
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_main",
+      "engine_zh": "動態宏觀配置主帳",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 15.94028708,
+      "price": 91.57,
+      "notional_usd": 1459.6521,
+      "cost_usd": 0.437896,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依 21 批滾動平滑目標寫入起始持倉"
+    }
+  ],
+  "rules": {
+    "summary_zh": "純美股 ETF、零槓桿。從七檔宏觀池取動能最強兩檔，用 20 日逆波動率平價分配；若入選標的跌破自身 126 日均線，該份額改放 BIL。",
+    "allocation_zh": "單一主帳 $50,000。21 批每日滾動平滑，收盤算訊號、次日開盤換倉。",
+    "engine_a_zh": "標的池：MGK、DBC、GLD、AGG、TLT、SHY、VCSH，外加短債 BIL。動能取 21/63/126/189 日等權平均。",
+    "engine_b_zh": null,
+    "execution_zh": "訊號只用已收盤日線，避免未來函數；成交價取次一美股交易日開盤價，並扣除單邊 3 bps 成本。",
+    "backtest_reference": {
+      "label_zh": "已通過 7 道嚴格回測硬門檻｜歷史驗證參考",
+      "summary_zh": "2011–2026（16 年真實 ETF，OOS 2019–2026）｜OOS 1x 年化 17.46%｜2x 成本 17.19%｜夏普 1.33｜全期最大回撤 -14.64%",
+      "period": "2011–2026",
+      "oos_period": "2019–2026",
+      "oos_cagr_pct": 17.46,
+      "oos_cagr_2x_cost_pct": 17.19,
+      "oos_sharpe": 1.33,
+      "full_mdd_pct": -14.64,
+      "note_zh": "以上為歷史嚴格回測參考，不是本模擬實盤帳本的績效。"
+    }
+  },
+  "backtest_summary_zh": "2011–2026（16 年真實 ETF，OOS 2019–2026）｜OOS 1x 年化 17.46%｜2x 成本 17.19%｜夏普 1.33｜全期最大回撤 -14.64%",
+  "accounting_ok": true
+}
