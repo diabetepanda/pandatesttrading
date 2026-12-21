@@ -215,6 +215,15 @@ def merge_conflicted_content(rel_path: str, remote_text: str, local_text: str) -
             merged_pts.sort(key=lambda x: str(x.get("ts_utc", "")) if isinstance(x, dict) else "")
             return json.dumps({**remote_obj, **local_obj, "points": merged_pts[-5000:]}, ensure_ascii=False, indent=2) + "\n"
 
+        if norm == "strategies/index.json" and isinstance(remote_obj, dict) and isinstance(local_obj, dict):
+            merged_cards = _merge_list_by_id(
+                remote_obj.get("strategies") or [],
+                local_obj.get("strategies") or [],
+                ("id",),
+            )
+            winner_ts = local_obj if str(local_obj.get("updated_at_utc") or "") >= str(remote_obj.get("updated_at_utc") or "") else remote_obj
+            return json.dumps({**winner_ts, "strategies": merged_cards}, ensure_ascii=False, indent=2) + "\n"
+
         if norm in ("v2_state.json", "v2_dashboard.json", "v2_pk_twd.json") and isinstance(remote_obj, dict) and isinstance(local_obj, dict):
             r_ts = str(remote_obj.get("updated_at_utc") or remote_obj.get("created_at_utc") or "")
             l_ts = str(local_obj.get("updated_at_utc") or local_obj.get("created_at_utc") or "")

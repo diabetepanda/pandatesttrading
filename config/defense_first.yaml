@@ -1,0 +1,26 @@
+# 美股防禦優先＋2x 科技／低 Beta 備援
+strategy_id: defense-first-levered-backup
+name_zh: 美股防禦優先＋2x 科技／低 Beta 備援
+subtitle_zh: 防禦五檔排序配重，弱勢份額轉入 QLD／BTAL
+style_badge_zh: 防禦優先
+market_tags_zh: ["美股 ETF", "防禦資產", "含 2 倍 ETF"]
+engine_name_zh: 防禦優先主帳
+initial_capital_usd: 50000.0
+start_date: "2026-12-21"
+cost_bps: 3.0
+defensive_universe: [TLT, GLD, DBC, UUP, XLE]
+backup_universe: [QLD, BTAL]
+park_symbol: BIL
+momentum_lookbacks: [21, 63, 126, 252]
+rank_weights: [0.35, 0.25, 0.20, 0.12, 0.08]
+rolling_batches: 21
+
+backtest_reference:
+  label_zh: 已通過 7 道嚴格回測硬門檻｜歷史驗證參考
+  summary_zh: 2012–2026（15 年真實 ETF，OOS 2019–2026）｜OOS 1x 年化 20.94%｜2x 成本 20.80%｜夏普 1.40｜全期最大回撤 -15.27%
+  period: "2012–2026"
+  oos_period: "2019–2026"
+  oos_cagr_pct: 20.94
+  oos_cagr_2x_cost_pct: 20.80
+  oos_sharpe: 1.40
+  full_mdd_pct: -15.27

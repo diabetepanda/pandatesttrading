@@ -91,18 +91,13 @@ def run_update(
     write_json_atomic(strat_dir / "us_allweather_dual.json", ledger)
 
     dash = _load_json(out_dir / "v2_dashboard.json")
-    cards: list[dict[str, Any]] = []
     if dash:
         crypto = build_crypto_v2_ledger(dash)
         write_json_atomic(strat_dir / "crypto_v2_dual.json", crypto)
-        cards.append(_card_from_ledger(crypto))
-    cards.append(_card_from_ledger(ledger))
-    index = {
-        "schema": "strategy_index_v1",
-        "updated_at_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "strategies": cards,
-    }
-    write_json_atomic(strat_dir / "index.json", index)
+    from src.strategy_desk.new_books_runner import rebuild_strategy_index
+
+    # Keep the original two books, and never drop the four newer ledgers from the index.
+    index = rebuild_strategy_index(out_dir, now)
 
     if write_seed:
         SEED_DIR.mkdir(parents=True, exist_ok=True)
@@ -111,6 +106,8 @@ def run_update(
         write_json_atomic(SEED_DIR / "index.json", index)
         if dash:
             write_json_atomic(SEED_DIR / "crypto_v2_dual.json", build_crypto_v2_ledger(dash))
+            rebuild_strategy_index(out_dir, now)
+            write_json_atomic(SEED_DIR / "index.json", _load_json(strat_dir / "index.json") or index)
 
     return {
         "action": action,

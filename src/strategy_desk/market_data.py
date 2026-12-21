@@ -97,6 +97,7 @@ def fetch_yahoo_daily_ohlcv(
     period: str = "2y",
     timeout_sec: int = 15,
     now_utc: datetime | None = None,
+    drop_incomplete_us_session: bool = True,
 ) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     try:
@@ -144,7 +145,9 @@ def fetch_yahoo_daily_ohlcv(
     for r in rows:
         dedup[str(r["date"])] = r
     ordered = [dedup[k] for k in sorted(dedup.keys())]
-    return _drop_incomplete_session(ordered, now_utc=now_utc)
+    if drop_incomplete_us_session:
+        return _drop_incomplete_session(ordered, now_utc=now_utc)
+    return ordered
 
 
 def fetch_universe_history(
@@ -152,14 +155,114 @@ def fetch_universe_history(
     period: str = "2y",
     timeout_sec: int = 15,
     now_utc: datetime | None = None,
+    min_bars: int = 60,
 ) -> dict[str, list[dict[str, Any]]]:
     out: dict[str, list[dict[str, Any]]] = {}
     missing: list[str] = []
     for sym in symbols:
         rows = fetch_yahoo_daily_ohlcv(sym, period=period, timeout_sec=timeout_sec, now_utc=now_utc)
-        if len(rows) < 60:
+        if len(rows) < min_bars:
             missing.append(sym)
         out[sym] = rows
     if missing:
         raise RuntimeError(f"Yahoo Finance 日線不足或失敗：{', '.join(missing)}")
+    return out
+
+
+def _drop_incomplete_utc_day(rows: list[dict[str, Any]], now_utc: datetime | None = None) -> list[dict[str, Any]]:
+    """Crypto UTC daily bars are final only after 00:00 UTC next day."""
+    if not rows:
+        return rows
+    now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    today = now.strftime("%Y-%m-%d")
+    if str(rows[-1]["date"]) == today:
+        return rows[:-1]
+    return rows
+
+
+def _fetch_binance_vision_daily(pair: str, limit: int = 800, timeout_sec: int = 15) -> list[dict[str, Any]]:
+    """Public Binance Vision klines (US-friendly). Never calls api.binance.com."""
+    url = "https://data-api.binance.vision/api/v3/klines"
+    resp = requests.get(
+        url,
+        params={"symbol": pair, "interval": "1d", "limit": limit},
+        headers={"User-Agent": "Mozilla/5.0"},
+        timeout=timeout_sec,
+    )
+    resp.raise_for_status()
+    raw = resp.json()
+    if not isinstance(raw, list):
+        return []
+    rows: list[dict[str, Any]] = []
+    for item in raw:
+        try:
+            open_ms = int(item[0])
+            op = float(item[1])
+            hi = float(item[2])
+            lo = float(item[3])
+            cl = float(item[4])
+        except Exception:
+            continue
+        if op <= 0 or cl <= 0 or math.isnan(op) or math.isnan(cl):
+            continue
+        d_str = datetime.fromtimestamp(open_ms / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d")
+        rows.append(
+            {
+                "date": d_str,
+                "open": op,
+                "high": hi,
+                "low": lo,
+                "close": cl,
+                "adj_close": cl,
+                "dividend": 0.0,
+            }
+        )
+    dedup: dict[str, dict[str, Any]] = {str(r["date"]): r for r in rows}
+    return [dedup[k] for k in sorted(dedup.keys())]
+
+
+def fetch_crypto_daily_ohlcv(
+    book_symbol: str,
+    period: str = "5y",
+    timeout_sec: int = 15,
+    now_utc: datetime | None = None,
+) -> list[dict[str, Any]]:
+    """Fetch crypto spot daily bars via yfinance, then Yahoo chart, then Binance Vision."""
+    from src.strategy_desk.symbols import CRYPTO_BINANCE, CRYPTO_YF
+
+    yf_ticker = CRYPTO_YF[book_symbol]
+    rows: list[dict[str, Any]] = []
+    try:
+        rows = fetch_yahoo_daily_ohlcv(
+            yf_ticker,
+            period=period,
+            timeout_sec=timeout_sec,
+            now_utc=now_utc,
+            drop_incomplete_us_session=False,
+        )
+    except Exception:
+        rows = []
+    if len(rows) < 60:
+        try:
+            rows = _fetch_yahoo_chart_ohlcv(yf_ticker, range_str="5y", timeout_sec=timeout_sec)
+        except Exception:
+            rows = []
+    if len(rows) < 60:
+        pair = CRYPTO_BINANCE[book_symbol]
+        rows = _fetch_binance_vision_daily(pair, timeout_sec=timeout_sec)
+    rows = _drop_incomplete_utc_day(rows, now_utc=now_utc)
+    if len(rows) < 60:
+        raise RuntimeError(f"加密現貨日線不足或失敗：{book_symbol}")
+    return rows
+
+
+def fetch_crypto_universe(
+    book_symbols: list[str],
+    period: str = "5y",
+    timeout_sec: int = 15,
+    now_utc: datetime | None = None,
+) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = {}
+    for sym in book_symbols:
+        out[sym] = fetch_crypto_daily_ohlcv(sym, period=period, timeout_sec=timeout_sec, now_utc=now_utc)
     return out

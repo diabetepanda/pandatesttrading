@@ -355,6 +355,7 @@
           <div><span>最大回撤</span><strong>${fmtPct(c.max_drawdown_pct, false)}</strong></div>
           <div><span>目前持倉</span><strong>${Number.isFinite(Number(c.n_positions)) ? `${c.n_positions} 檔` : "--"}</strong></div>
         </div>
+        ${c.backtest_summary_zh || ((c.rules || {}).backtest_reference || {}).summary_zh ? `<p class="strategy-card-backtest muted">${escHtml(c.backtest_summary_zh || c.rules.backtest_reference.summary_zh)}</p>` : ""}
         <div class="strategy-card-foot muted">點進去看持倉、訊號與換倉紀錄 →</div>
       </a>`;
     }).join("");
@@ -398,8 +399,11 @@
           const bits = [];
           if (c.momentum_score != null) bits.push(`動能 ${Number(c.momentum_score).toFixed(3)}`);
           if (c.rsi2 != null) bits.push(`RSI(2) ${Number(c.rsi2).toFixed(2)}`);
+          if (c.ma50 != null) bits.push(`50MA ${fmtPrice(c.ma50)}`);
           if (c.ma60 != null) bits.push(`60MA ${fmtPrice(c.ma60)}`);
+          if (c.ma126 != null) bits.push(`126MA ${fmtPrice(c.ma126)}`);
           if (c.ma200 != null) bits.push(`200MA ${fmtPrice(c.ma200)}`);
+          if (c.vol_20 != null) bits.push(`20日波動 ${Number(c.vol_20).toFixed(3)}`);
           const st = c.eligible ? "合格" : (c.entry_signal ? "可進場" : (c.exit_signal ? "可出場" : (c.held ? "持有中" : "觀望")));
           return `<tr>
             <td data-label="標的">${escHtml(c.name_zh || c.symbol)}</td>
@@ -408,6 +412,11 @@
             <td data-label="狀態">${escHtml(st)}</td>
           </tr>`;
         }).join("")}</tbody></table></div>`;
+      }
+      const tw = eng.target_weights || {};
+      const twKeys = Object.keys(tw);
+      if (twKeys.length) {
+        extra += `<p>即時目標部位：${twKeys.map((k) => `${escHtml(k)} ${(Number(tw[k]) * 100).toFixed(1)}%`).join("、")}</p>`;
       }
       return `<section class="card">
         <div class="section-header">
@@ -434,15 +443,23 @@
 
     const rules = ledger.rules || {};
     const bt = rules.backtest_reference || {};
-    const btHtml = bt.label_zh
-      ? `<div class="strategy-backtest">
+    let btHtml = "";
+    if (bt.summary_zh) {
+      btHtml = `<div class="strategy-backtest">
+          <h3>驗證回測摘要</h3>
+          <p>${escHtml(bt.label_zh || "")}</p>
+          <p>${escHtml(bt.summary_zh)}</p>
+          <p class="muted">${escHtml(bt.note_zh || "以上為歷史回測參考，不是本模擬帳本績效。")}</p>
+        </div>`;
+    } else if (bt.label_zh) {
+      btHtml = `<div class="strategy-backtest">
           <h3>${escHtml(bt.label_zh)}</h3>
           <p>樣本內 ${escHtml(bt.is_period || "")}：年化 ${fmtPct(bt.is_cagr_pct)}、最大回撤 ${fmtPct(bt.is_mdd_pct)}、Sharpe ${bt.is_sharpe}</p>
           <p>樣本外 ${escHtml(bt.oos_period || "")}：年化 ${fmtPct(bt.oos_cagr_pct)}、最大回撤 ${fmtPct(bt.oos_mdd_pct)}、Sharpe ${bt.oos_sharpe}</p>
           <p>17 年全期最大回撤 ${fmtPct(bt.full_mdd_pct)}</p>
           <p class="muted">${escHtml(bt.note_zh || "以上為歷史回測參考，不是本模擬帳本績效。")}</p>
-        </div>`
-      : "";
+        </div>`;
+    }
 
     root.innerHTML = `
       <section class="card">

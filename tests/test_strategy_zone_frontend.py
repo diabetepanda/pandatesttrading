@@ -11,13 +11,41 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_registry_has_two_plain_language_strategies() -> None:
     reg = json.loads((ROOT / "assets" / "strategies_registry.json").read_text(encoding="utf-8"))
     ids = [s["id"] for s in reg["strategies"]]
-    assert ids == ["crypto-v2-dual", "us-allweather-dual"]
+    assert ids[:2] == ["crypto-v2-dual", "us-allweather-dual"]
     names = [s["name_zh"] for s in reg["strategies"]]
-    assert names == ["加密 V2 雙引擎", "5 檔全天候雙引擎"]
+    assert names[:2] == ["加密 V2 雙引擎", "5 檔全天候雙引擎"]
     blob = json.dumps(reg, ensure_ascii=False)
     assert "A_DBC_M20S60_Top1_SmBIL_SmEMA" not in blob
     assert reg["strategies"][0]["adapter"] == "crypto_v2_dashboard"
     assert reg["strategies"][1]["source_file"] == "strategies/us_allweather_dual.json"
+
+
+def test_registry_adds_four_plain_language_strategies() -> None:
+    reg = json.loads((ROOT / "assets" / "strategies_registry.json").read_text(encoding="utf-8"))
+    ids = [s["id"] for s in reg["strategies"]]
+    names = [s["name_zh"] for s in reg["strategies"]]
+    assert ids == [
+        "crypto-v2-dual",
+        "us-allweather-dual",
+        "us-allweather-v2",
+        "cross-market-momentum",
+        "defense-first-levered-backup",
+        "us-macro-dynamic",
+    ]
+    assert names[2:] == [
+        "純美股零槓桿・8 檔全天候 V2（資金複用版）",
+        "跨市場統一動能（美股＋黃金＋加密現貨）",
+        "美股防禦優先＋2x 科技／低 Beta 備援",
+        "純美股零槓桿・動態宏觀配置",
+    ]
+    blob = json.dumps(reg, ensure_ascii=False)
+    for banned in ("X6", "D6", "V2_E"):
+        assert banned not in blob
+    assert "M3" not in blob
+    for s in reg["strategies"][2:]:
+        assert s["adapter"] == "standard_ledger"
+        assert float(s["initial_capital_usd"]) == 50000.0
+        assert s["name_zh"] not in {"X6", "D6", "M3", "V2_E"}
 
 
 def test_index_nav_and_routes_include_strategy_zone() -> None:

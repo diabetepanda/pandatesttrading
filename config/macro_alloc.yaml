@@ -1,0 +1,27 @@
+# 純美股零槓桿・動態宏觀配置
+strategy_id: us-macro-dynamic
+name_zh: 純美股零槓桿・動態宏觀配置
+subtitle_zh: 七檔宏觀池 Top 2 逆波動率，跌破均線改停泊短債
+style_badge_zh: 宏觀配置
+market_tags_zh: ["美股 ETF", "宏觀配置", "零槓桿"]
+engine_name_zh: 動態宏觀配置主帳
+initial_capital_usd: 50000.0
+start_date: "2026-12-21"
+cost_bps: 3.0
+universe: [MGK, DBC, GLD, AGG, TLT, SHY, VCSH]
+park_symbol: BIL
+momentum_lookbacks: [21, 63, 126, 189]
+vol_lookback: 20
+trend_ma: 126
+top_n: 2
+rolling_batches: 21
+
+backtest_reference:
+  label_zh: 已通過 7 道嚴格回測硬門檻｜歷史驗證參考
+  summary_zh: 2011–2026（16 年真實 ETF，OOS 2019–2026）｜OOS 1x 年化 17.46%｜2x 成本 17.19%｜夏普 1.33｜全期最大回撤 -14.64%
+  period: "2011–2026"
+  oos_period: "2019–2026"
+  oos_cagr_pct: 17.46
+  oos_cagr_2x_cost_pct: 17.19
+  oos_sharpe: 1.33
+  full_mdd_pct: -14.64
