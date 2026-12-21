@@ -152,37 +152,50 @@ def test_engine1_filters_weighting_rebalance_and_short_only_35pct_sl() -> None:
     assert max(lw.values()) <= 0.30 + 1e-9
     assert max(sw.values()) <= 0.30 + 1e-9
 
-    # Run initial rebalance
+    # Run initial daily 1/7 smooth rebalance (04:05 UTC)
     st = create_initial_engine1_state(51200.0, t0.strftime("%Y-%m-%dT%H:%M:%SZ"))
     res = step_engine1(st, snap, now_utc=t0, force_initial_rebalance=True)
     assert res["did_rebalance"] is True
     assert abs(res["accounting_error_usd"]) < 1e-6
-    # Long notional == Short notional (equal dollar legs)
+    # Long notional == Short notional (equal dollar legs), ~1/7 of target on day 1 from empty
     assert abs(res["long_notional_usd"] - res["short_notional_usd"]) < 1e-6
+    assert abs(res["eff_leverage"] - (1.0 / 7.0)) < 0.01
 
-    # Mid-week (Wednesday): must NOT open new positions
-    t_wed = datetime(2026, 12, 23, 8, 5, 0, tzinfo=timezone.utc)
-    assert should_rebalance_engine1(st, t_wed, force_initial=False) is False
+    # Same day later (08:05 UTC): must NOT rebalance twice on the same UTC date
+    t0_later = datetime(2026, 12, 21, 8, 5, 0, tzinfo=timezone.utc)
+    assert should_rebalance_engine1(st, t0_later, force_initial=False) is False
 
-    # Trigger SHORT -35% hard stop-loss on one short, and -45% drop on one long (LONG must NOT stop out!)
+    # Next day BEFORE 04:00 UTC (00:05 UTC): must NOT rebalance yet
+    t_tue_early = datetime(2026, 12, 22, 0, 5, 0, tzinfo=timezone.utc)
+    assert should_rebalance_engine1(st, t_tue_early, force_initial=False) is False
+
+    # Next day >= 04:00 UTC (04:05 UTC): MUST trigger daily 1/7 smooth rebalance!
+    t_tue_rebal = datetime(2026, 12, 22, 4, 5, 0, tzinfo=timezone.utc)
+    assert should_rebalance_engine1(st, t_tue_rebal, force_initial=False) is True
+
+    # Trigger SHORT -35% hard stop-loss on one short at 00:05 UTC (4h patrol before daily rebalance),
+    # and -45% drop on one long (LONG must NOT stop out!)
     short_sym = next(s for s, p in st["positions"].items() if p["side"] == "SHORT")
     long_sym = next(s for s, p in st["positions"].items() if p["side"] == "LONG")
     short_entry = st["positions"][short_sym]["entry_px"]
     long_entry = st["positions"][long_sym]["entry_px"]
 
-    snap_wed = _make_snapshot(t_wed, n_coins=24)
+    snap_patrol = _make_snapshot(t_tue_early, n_coins=24)
     # Copy prices so only test coins move sharply
     for s, pos in st["positions"].items():
-        if s in snap_wed["bundles"]:
-            snap_wed["bundles"][s].perp_price = pos["last_mark"]
-    snap_wed["bundles"][short_sym].perp_price = short_entry * 1.40  # breaches +35% short SL
-    snap_wed["bundles"][long_sym].perp_price = long_entry * 0.55    # -45% on long -> NO hard SL!
+        if s in snap_patrol["bundles"]:
+            snap_patrol["bundles"][s].perp_price = pos["last_mark"]
+    snap_patrol["bundles"][short_sym].perp_price = short_entry * 1.40  # breaches +35% short SL
+    snap_patrol["bundles"][long_sym].perp_price = long_entry * 0.55    # -45% on long -> NO hard SL!
 
-    res_wed = step_engine1(st, snap_wed, now_utc=t_wed, force_initial_rebalance=False)
-    assert res_wed["did_rebalance"] is False
+    res_patrol = step_engine1(st, snap_patrol, now_utc=t_tue_early, force_initial_rebalance=False)
+    assert res_patrol["did_rebalance"] is False
     assert short_sym not in st["positions"]          # Short stopped out at -35%
     assert long_sym in st["positions"]               # Long has NO hard stop-loss
     assert len(st["stop_events"]) == 1
+    assert len(st["closed_positions"]) == 1
+    assert st["closed_positions"][0]["symbol"] == short_sym
+    assert st["closed_positions"][0]["close_reason"] == "STOP_LOSS_S35"
     ev = st["stop_events"][0]
     assert ev["symbol"] == short_sym
     # Verify stop-loss cost includes extra 50 bps slip (total 59.5 bps one-way)
@@ -190,6 +203,14 @@ def test_engine1_filters_weighting_rebalance_and_short_only_35pct_sl() -> None:
     expected_fee = ev["turnover_usd"] * FEE_RATE
     assert abs(ev["slip_usd"] - expected_slip) < 1e-6
     assert abs(ev["fee_usd"] - expected_fee) < 1e-6
+    assert abs(verify_engine1_accounting(st)) < 1e-6
+
+    # Run Day 2 daily 1/7 smooth rebalance at 04:05 UTC -> exposure smoothly steps up toward target
+    snap_tue = _make_snapshot(t_tue_rebal, n_coins=24)
+    res_tue = step_engine1(st, snap_tue, now_utc=t_tue_rebal, force_initial_rebalance=False)
+    assert res_tue["did_rebalance"] is True
+    assert res_tue["eff_leverage"] > res["eff_leverage"]
+    assert res_tue["eff_leverage"] <= 1.0 + 1e-6
     assert abs(verify_engine1_accounting(st)) < 1e-6
 
 
@@ -248,6 +269,8 @@ def test_engine2_spot_priority_carry_scaledown_and_180d_cb() -> None:
     step_engine2(st2, snap3, now_utc=t3, force_initial=False)
     assert "BTCUSDT" not in st2["carry_positions"]
     assert any(ev["action"] == "CARRY_CLOSE_CB_NEG_FUND" for ev in st2["cb_events"])
+    assert any(c["engine"] == "engine2_carry" and c["close_reason"] == "CARRY_CLOSE_CB_NEG_FUND" for c in st2["closed_positions"])
+    assert any(c["engine"] == "engine2_spot" and c["close_reason"] == "SPOT_MA50_EXIT" for c in st2["closed_positions"])
     assert abs(verify_engine2_accounting(st2)) < 1e-6
 
 
@@ -399,7 +422,13 @@ def test_v1_archive_settle_and_full_v2_bootstrap_continuity(tmp_path: Path) -> N
     assert pts[0]["total_equity_usd"] == 100000.0
     assert dash["equity_curve"]["transition_marker"]["label"] == "V1 → V2 策略改版分界線"
 
-    # 4. New structured V2 dashboard fields for #/wall
+    # 4. New structured V2 dashboard fields for #/wall (including PnL split & closed_positions)
+    s_out = dash["summary"]
+    assert abs((s_out["v2_realized_pnl_usd"] + s_out["v2_unrealized_pnl_usd"]) - s_out["v2_net_pnl_usd"]) < 1e-6
+    assert abs((s_out["since_day1_realized_pnl_usd"] + s_out["since_day1_unrealized_pnl_usd"]) - s_out["since_day1_net_pnl_usd"]) < 1e-6
+    assert isinstance(dash["closed_positions"], list)
+    assert "total_count" in dash["closed_positions_summary"]
+
     ts = dash["today_summary"]
     assert ts["date_taipei"] == "2026-12-19"
     assert isinstance(ts["headline_zh"], str) and ts["headline_zh"]
@@ -497,16 +526,18 @@ def test_frontend_v2_traditional_chinese_and_no_internal_codenames() -> None:
 
     # Plain Traditional Chinese full strategy names required
     for expected in (
-        "加密每週強弱配對合約",
+        "加密強弱配對合約（每日 1/7 平滑）",
         "加密現貨 50 日均線＋閒錢套利",
         "主動交易 vs 被動理財：每月 NT$10,000 定期定額 PK",
         "V1 → V2 策略改版分界線",
+        "歷史已平倉倉位紀錄",
+        "查看 V1 封存歷史已平倉紀錄（33 筆結算明細）",
         "./assets/v2.js",
     ):
         assert expected in index_html or expected in v2_js
 
     # Internal research codenames strictly forbidden in UI files
-    for forbidden in ("B3_VT20_B1", "P8_2", "P8_1B", "A_SL_S35"):
+    for forbidden in ("B3_VT20_B1", "P8_2", "P8_1B", "A_SL_S35", "Daily_A_Smooth"):
         assert forbidden not in index_html
         assert forbidden not in v2_js
 
@@ -543,7 +574,7 @@ def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
     topbar = index_html.split('<header class="topbar">', 1)[1].split("</header>", 1)[0]
     assert "短線池" not in topbar
     assert "長線池" not in topbar
-    assert "引擎一｜加密每週強弱配對合約" in topbar
+    assert "引擎一｜加密強弱配對合約（每日 1/7 平滑）" in topbar
     assert "引擎二｜加密現貨 50 日均線＋閒錢套利" in topbar
     assert 'href="#/account" class="nav-link" data-route="account">主動 vs 理財 PK</a>' in topbar
     assert 'id="sched-light" class="light light-ok">系統正常</span>' in topbar
@@ -551,20 +582,25 @@ def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
     assert 'id="data-light" class="light light-neutral hidden"' in topbar
     assert 'id="live-light" class="light light-neutral hidden"' in topbar
 
-    # 2. #/wall focuses purely on $100k main account + today summary + Engine 1 & 2 + boards (NO TWD PK board!)
+    # 2. #/wall focuses purely on $100k main account + today summary + Engine 1 & 2 + boards + closed history (NO TWD PK board!)
     wall_html = index_html.split('<section id="view-wall"', 1)[1].split('<!-- 單張報單頁 -->', 1)[0]
     assert "v2-today-summary-card" in wall_html
     assert "v2-upper-main-card" in wall_html
+    assert "v2-pnl-hero" in wall_html
     assert "v2-engine1-section" in wall_html
     assert "v2-engine2-section" in wall_html
+    assert "v2-closed-history-section" in wall_html
+    assert "v1-closed-history-fold" in wall_html
     assert "v2-pk-twd-card" not in wall_html
     assert "每月 NT$10,000 四選手定期定額 PK" not in wall_html
     # Strict top-to-bottom order on #/wall
     assert (
         wall_html.index("v2-today-summary-card")
         < wall_html.index("v2-upper-main-card")
+        < wall_html.index("v2-pnl-hero")
         < wall_html.index("v2-engine1-section")
         < wall_html.index("v2-engine2-section")
+        < wall_html.index("v2-closed-history-section")
     )
 
     # 3. #/account overview panel focuses PURELY on Monthly NT$10,000 Active vs Passive PK (NO duplicated $100k main account/holdings!)
@@ -588,13 +624,16 @@ def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
         assert required_in_account in acc_ov
 
     # 4. Cache-busting version bumped for modified assets
-    assert "./assets/style.css?v=20261220v5" in index_html
-    assert "./assets/app.js?v=20261220v5" in index_html
-    assert "./assets/v2.js?v=20261220v5" in index_html
+    assert "./assets/style.css?v=20261221v6" in index_html
+    assert "./assets/app.js?v=20261221v6" in index_html
+    assert "./assets/v2.js?v=20261221v6" in index_html
 
-    # 5. JS hooks for today summary, momentum board, MA50 board, and PK chart
+    # 5. JS hooks for today summary, PnL hero, closed positions, V1 archive, momentum board, MA50 board, and PK chart
     assert "window.__SIGNAL_DESK_V2__" in app_js
     assert "renderTodaySummary" in v2_js
+    assert "renderPnlHero" in v2_js
+    assert "renderV2ClosedPositions" in v2_js
+    assert "archive/v1/v1_settlement_report.json" in v2_js
     assert "engine1_momentum_board" in v2_js
     assert "engine2_ma50_board" in v2_js
     assert "renderPkBoard" in v2_js

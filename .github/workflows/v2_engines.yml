@@ -1,9 +1,9 @@
-name: Signal Desk V2 Dual Engines (4h / Daily 12:00 TPE / Weekly Mon 12:00 TPE)
+name: Signal Desk V2 Dual Engines (4h Patrol / Daily 12:00 TPE Dual Rebalance)
 
 on:
   schedule:
     # Every 4 hours (00:05, 04:05, 08:05, 12:05, 16:05, 20:05 UTC = 08:05, 12:05, 16:05, 20:05, 00:05, 04:05 Taipei)
-    # 04:05 UTC (12:05 TPE) triggers daily Engine 2 Spot MA50 + TWD PK update; Monday 04:05 UTC triggers Engine 1 weekly rebalance.
+    # 04:05 UTC (12:05 TPE) triggers daily Engine 1 (1/7 smooth rebalance) + Engine 2 Spot MA50 + TWD PK update.
     - cron: "5 */4 * * *"
   workflow_dispatch:
 

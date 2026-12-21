@@ -8,10 +8,15 @@
 
   let cachedDash = null;
   let cachedPk = null;
+  let cachedV1Report = null;
+  let cachedV1Trades = null;
+  let v1ArchiveLoaded = false;
   let v2EquityChart = null;
   let v2PkChart = null;
   let equityChartMode = "total"; // "total" | "engines"
   let pkChartMode = "value";     // "value" | "return"
+  let closedEngFilter = "all";   // "all" | "engine1" | "engine2"
+  let v1ClosedMode = "settled";  // "settled" | "all"
   let momentumBoardExpanded = false;
 
   function escHtml(s) {
@@ -97,8 +102,12 @@
     const map = {
       OPEN_LONG: "建立多單",
       OPEN_SHORT: "建立空單",
-      CLOSE: "換倉平倉",
-      REBALANCE: "每週調倉",
+      CLOSE: "跌出榜平滑清倉",
+      SMOOTH_ADD_LONG: "每日 1/7 平滑加碼（多）",
+      SMOOTH_ADD_SHORT: "每日 1/7 平滑加碼（空）",
+      SMOOTH_TRIM: "每日 1/7 平滑減碼",
+      SMOOTH_FLIP: "多空反手平倉",
+      REBALANCE: "平滑調倉",
       STOP_LOSS_S35: "空單 -35% 硬停損",
       SPOT_MA50_ENTRY: "站上 50 日均線買進",
       SPOT_MA50_EXIT: "跌破 50 日均線賣出",
@@ -115,8 +124,30 @@
       CARRY_CLOSE_NEG_FUNDING: "費率轉負平倉",
       CARRY_CLOSE_LOW_AVG_FUNDING: "費率轉弱平倉",
       CARRY_CLOSE_IDLE_CASH_CLOSE: "騰出現金給現貨（全平套利）",
+      strategy_retired: "V1 改版市價結清",
+      stop_loss: "觸發停損",
+      trailing_exit: "移動停利出場",
+      time_exit: "持有期滿出場",
+      ma_exit: "跌破均線出場",
+      rebalance_exit: "換倉出場",
+      instrument_disabled: "標的停用平倉",
     };
     return map[action] || String(action || "--");
+  }
+
+  function fmtHoldDays(days) {
+    const n = Number(days);
+    if (!Number.isFinite(n) || n < 0) return "--";
+    if (n < 0.05) return "< 0.1 天";
+    return `${n.toFixed(1)} 天`;
+  }
+
+  function calcHoldingDays(entryIso, exitIso) {
+    if (!entryIso || !exitIso) return null;
+    const t0 = new Date(entryIso).getTime();
+    const t1 = new Date(exitIso).getTime();
+    if (!Number.isFinite(t0) || !Number.isFinite(t1) || t1 < t0) return null;
+    return (t1 - t0) / 86400000;
   }
 
   function filterEquityGlitches(pts) {
@@ -187,7 +218,7 @@
     if (shortEl) {
       shortEl.textContent = fmtUsd(s.engine1_equity_usd);
       const lbl = shortEl.parentElement?.querySelector(".metric-label");
-      if (lbl) lbl.textContent = "引擎一｜加密每週強弱配對合約";
+      if (lbl) lbl.textContent = "引擎一｜加密強弱配對合約（每日 1/7 平滑）";
     }
     if (longEl) {
       longEl.textContent = fmtUsd(s.engine2_equity_usd);
@@ -366,7 +397,7 @@
       }
     } else {
       const v2Only = cleanPts.filter((p) => p.phase === "v2" && p.engine1_equity_usd != null);
-      const s1 = chart.addLineSeries({ color: "#38bdf8", lineWidth: 2, title: "引擎一｜加密每週強弱配對合約" });
+      const s1 = chart.addLineSeries({ color: "#38bdf8", lineWidth: 2, title: "引擎一｜加密強弱配對合約（每日 1/7 平滑）" });
       const s2 = chart.addLineSeries({ color: "#34d399", lineWidth: 2, title: "引擎二｜加密現貨 50 日均線＋閒錢套利" });
       const initPt = marker && marker.ts_utc ? Math.floor(new Date(marker.ts_utc).getTime() / 1000) : null;
       const halfStart = marker ? Number(marker.v1_final_equity_usd) / 2.0 : null;
@@ -524,10 +555,10 @@
 
     root.innerHTML = `
       <div class="v2-logic-card">
-        <div class="v2-logic-title">策略邏輯</div>
+        <div class="v2-logic-title">策略邏輯（6 年回測勝出：每日 1/7 平滑調倉）</div>
         <p class="v2-logic-text">
-          固定<strong>每週一 12:00（台北時間）換倉</strong>：從前 40 大 USDT 永續合約中，依 <strong>14 / 28 / 60 日波動調整綜合動能</strong>挑選最強 8 檔做多、最弱 8 檔放空（自動排除軋空異常幣與極端負費率放空）；
-          採 28 日波動倒數加權（單幣上限總名目 15%），<strong>空單設 -35% 硬停損、多單無硬停損、不設止盈</strong>，週中每 4 小時巡邏停損與資金費率，絕不於週中亂開新單。
+          <strong>每日 12:00（台北時間）自動調倉與開新單</strong>：從前 40 大 USDT 永續合約中，依 <strong>14 / 28 / 60 日波動調整綜合動能</strong>選出目標前 8 強做多、後 8 弱放空（自動排除 1h 高頻結算、極端費率軋空幣與負費率放空）；
+          採 28 日波動倒數加權（單幣上限總名目 15%），每日將目前持倉往最新目標平滑移動 <strong>1/7</strong>（新進榜當日開倉、續留榜上微調、跌出榜逐步減碼清倉），<strong>僅空單設 -35% 硬停損、多單無硬停損、不設止盈</strong>，每 4 小時巡邏停損與資金費率。
         </p>
       </div>
 
@@ -536,11 +567,11 @@
         <div class="v2-kv"><span>多單 / 空單名目</span><strong>${fmtUsd(e1.long_notional_usd)} / ${fmtUsd(e1.short_notional_usd)}（${e1.n_long} 多 / ${e1.n_short} 空）</strong></div>
         <div class="v2-kv"><span>累計資費損益</span><strong class="${pnlClass(e1.cum_funding_pnl_usd)}">${fmtSignedUsd(e1.cum_funding_pnl_usd, 4)}</strong></div>
         <div class="v2-kv"><span>累計手續費 / 滑價</span><strong>${fmtUsd(e1.cum_fee_usd, 2)} / ${fmtUsd(e1.cum_slip_usd, 2)}</strong></div>
-        <div class="v2-kv"><span>上次換倉（台北時間）</span><strong>${escHtml(e1.last_rebal_taipei)}</strong></div>
+        <div class="v2-kv"><span>上次每日平滑調倉（台北）</span><strong>${escHtml(e1.last_rebal_taipei)}</strong></div>
         <div class="v2-kv"><span>最大回撤（MDD）</span><strong>${e1.max_drawdown_pct.toFixed(2)}%</strong></div>
       </div>
 
-      <h3 class="v2-subhead">目前 8 多 / 8 空完整持倉表（共 ${e1.n_long + e1.n_short} 檔）</h3>
+      <h3 class="v2-subhead">目前多空平滑持倉表（${e1.n_long} 多 / ${e1.n_short} 空，共 ${e1.n_long + e1.n_short} 檔）</h3>
       <div class="table-wrap">
         <table class="data-table mobile-cards">
           <thead>
@@ -548,7 +579,7 @@
               <th>幣種</th>
               <th>方向</th>
               <th>金額（佔淨值）</th>
-              <th>進場價</th>
+              <th>進場均價</th>
               <th>現價</th>
               <th>浮動盈虧</th>
               <th>空單 -35% 停損價（距離）</th>
@@ -561,7 +592,7 @@
       <div class="v2-chart-header" style="margin-top:20px;">
         <div>
           <h3 class="v2-subhead" style="margin:0;">前 40 大 USDT 永續合約漲跌幅與選幣排行榜</h3>
-          <p class="muted" style="margin:3px 0 0;font-size:0.82rem;">依 14d / 28d / 60d 綜合波動調整動能由強到弱排序；每 4 小時更新即時排行（實際換倉於週一 12:00 台北時間執行）。</p>
+          <p class="muted" style="margin:3px 0 0;font-size:0.82rem;">依 14d / 28d / 60d 綜合波動調整動能由強到弱排序；每 4 小時更新即時排行，並於每日 12:00（台北時間）執行 1/7 平滑開倉與調倉。</p>
         </div>
         ${toggleBtnHtml}
       </div>
@@ -782,9 +813,249 @@
     `;
   }
 
+  function renderPnlHero(dash) {
+    const s = dash?.summary;
+    const h = dash?.v1_handoff;
+    if (!s) return;
+
+    const e1Unreal = (dash.engine1?.positions || []).reduce((acc, p) => acc + (Number(p.unrealized_pnl_usd) || 0), 0);
+    const e2SpotUnreal = (dash.engine2?.spot_positions || []).reduce((acc, p) => acc + (Number(p.unrealized_pnl_usd) || 0), 0);
+    const e2CarryUnreal = (dash.engine2?.carry_positions || []).reduce((acc, p) => acc + (Number(p.basis_pnl_usd) || 0), 0);
+    const fallbackUnreal = Math.round((e1Unreal + e2SpotUnreal + e2CarryUnreal) * 100) / 100;
+
+    const v2Net = Number(s.v2_net_pnl_usd ?? 0);
+    const v2Ret = Number(s.v2_return_pct ?? 0);
+    const v2Unreal = s.v2_unrealized_pnl_usd != null ? Number(s.v2_unrealized_pnl_usd) : fallbackUnreal;
+    const v2Real = s.v2_realized_pnl_usd != null ? Number(s.v2_realized_pnl_usd) : Math.round((v2Net - v2Unreal) * 100) / 100;
+
+    const v1Init = Number(s.v1_initial_capital_usd ?? h?.v1_initial_capital_usd ?? 100000);
+    const d1Net = s.since_day1_net_pnl_usd != null ? Number(s.since_day1_net_pnl_usd) : Math.round((Number(s.total_equity_usd || 0) - v1Init) * 100) / 100;
+    const d1Ret = Number(s.since_day1_return_pct ?? 0);
+    const d1Unreal = s.since_day1_unrealized_pnl_usd != null ? Number(s.since_day1_unrealized_pnl_usd) : v2Unreal;
+    const d1Real = s.since_day1_realized_pnl_usd != null ? Number(s.since_day1_realized_pnl_usd) : Math.round((d1Net - d1Unreal) * 100) / 100;
+
+    const v2BaseEl = document.getElementById("v2-pnl-v2-base");
+    if (v2BaseEl) v2BaseEl.textContent = `12/19 起算（基準 ${fmtUsd(s.v2_start_equity_usd)}）`;
+    const d1BaseEl = document.getElementById("v2-pnl-day1-base");
+    if (d1BaseEl) d1BaseEl.textContent = `11/16 Day 1 起算（原始 ${fmtUsd(v1Init)}）`;
+
+    const setSigned = (id, text, val, extraCls = "") => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.textContent = text;
+      el.className = `${extraCls} ${pnlClass(val)}`.trim();
+    };
+
+    setSigned("v2-pnl-v2-total", `${fmtSignedUsd(v2Net)} (${fmtPct(v2Ret)})`, v2Net, "v2-pnl-hero-val");
+    setSigned("v2-pnl-v2-realized", fmtSignedUsd(v2Real), v2Real, "v2-pnl-split-val");
+    setSigned("v2-pnl-v2-unrealized", fmtSignedUsd(v2Unreal), v2Unreal, "v2-pnl-split-val");
+
+    setSigned("v2-pnl-day1-total", `${fmtSignedUsd(d1Net)} (${fmtPct(d1Ret)})`, d1Net, "v2-pnl-hero-val");
+    setSigned("v2-pnl-day1-realized", fmtSignedUsd(d1Real), d1Real, "v2-pnl-split-val");
+    setSigned("v2-pnl-day1-unrealized", fmtSignedUsd(d1Unreal), d1Unreal, "v2-pnl-split-val");
+  }
+
+  function renderV2ClosedPositions(dash) {
+    const tbody = document.getElementById("v2-closed-positions-tbody");
+    const badgeEl = document.getElementById("v2-closed-count-badge");
+    const summaryBar = document.getElementById("v2-closed-summary-bar");
+    if (!tbody) return;
+
+    const allRows = Array.isArray(dash?.closed_positions) ? dash.closed_positions : [];
+    const filtered = allRows.filter((r) => {
+      if (closedEngFilter === "engine1") return r.engine === "engine1";
+      if (closedEngFilter === "engine2") return String(r.engine || "").startsWith("engine2");
+      return true;
+    });
+
+    if (badgeEl) {
+      badgeEl.textContent = `V2 已平倉 ${allRows.length} 筆`;
+      badgeEl.className = allRows.length > 0 ? "pill pill-ok" : "pill pill-neutral";
+    }
+
+    if (summaryBar) {
+      if (allRows.length === 0) {
+        summaryBar.innerHTML = "V2 自 <strong>2026/12/19</strong> 啟動，目前尚無已平倉倉位；首次平滑清倉、空單 -35% 停損、跌破 50MA 或套利平倉後將自動紀錄於此。";
+      } else {
+        const wins = filtered.filter((r) => Number(r.realized_pnl_usd) > 0).length;
+        const losses = filtered.filter((r) => Number(r.realized_pnl_usd) < 0).length;
+        const netPnl = filtered.reduce((acc, r) => acc + (Number(r.realized_pnl_usd) || 0), 0);
+        summaryBar.innerHTML =
+          `顯示 <strong>${filtered.length}</strong> 筆（獲利 ${wins} 筆 / 虧損 ${losses} 筆）｜` +
+          `已平倉淨損益：<strong class="${pnlClass(netPnl)}">${fmtSignedUsd(netPnl)}</strong>`;
+      }
+    }
+
+    if (!filtered.length) {
+      const msg = allRows.length === 0
+        ? "V2 自 12/19 啟動，首次換倉或觸發平倉後將自動列於此。"
+        : "此篩選條件下尚無已平倉倉位。";
+      tbody.innerHTML = `<tr><td colspan="8" class="muted center">${msg}</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map((r) => {
+      const dirCls = r.side === "LONG" ? "pill-ok" : r.side === "SHORT" ? "pill-fail" : "pill-neutral";
+      const engCls = r.engine === "engine1" ? "pill-ok" : "pill-neutral";
+      return `
+        <tr>
+          <td><strong>${escHtml(r.symbol)}</strong></td>
+          <td><span class="pill ${engCls}">${escHtml(r.engine_zh || r.engine)}</span></td>
+          <td><span class="pill ${dirCls}">${escHtml(r.side_zh || r.side)}</span></td>
+          <td>
+            <div>${escHtml(r.entry_taipei || fmtTaipei(r.entry_utc))}</div>
+            <div class="muted" style="font-size:12px;">${fmtPrice(r.entry_px)}</div>
+          </td>
+          <td>
+            <div>${escHtml(r.exit_taipei || fmtTaipei(r.exit_utc))}</div>
+            <div class="muted" style="font-size:12px;">${fmtPrice(r.exit_px)}</div>
+          </td>
+          <td>${fmtHoldDays(r.holding_days)}</td>
+          <td>${escHtml(r.close_reason_zh || actionZh(r.close_reason))}</td>
+          <td class="${pnlClass(r.realized_pnl_usd)}"><strong>${fmtSignedUsd(r.realized_pnl_usd)}</strong> (${fmtPct(r.realized_ret_pct)})</td>
+        </tr>`;
+    }).join("");
+  }
+
+  function renderV1ArchivedClosedPositions() {
+    const tbody = document.getElementById("v1-closed-positions-tbody");
+    const summaryBar = document.getElementById("v1-closed-summary-bar");
+    const foldSummary = document.getElementById("v1-closed-history-summary");
+    if (!tbody) return;
+
+    const report = cachedV1Report;
+    const allTrades = Array.isArray(cachedV1Trades) ? cachedV1Trades : [];
+    const bySig = new Map();
+    for (const tr of allTrades) {
+      if (tr && tr.signal_id) bySig.set(tr.signal_id, tr);
+    }
+
+    const settledList = Array.isArray(report?.settled_trades) ? report.settled_trades : [];
+    const settledCnt = settledList.length || Number(cachedDash?.v1_handoff?.v1_settled_positions_count || 33);
+    if (foldSummary) {
+      foldSummary.textContent = `查看 V1 封存歷史已平倉紀錄（${settledCnt} 筆結算明細）`;
+    }
+
+    if (!report && !allTrades.length) {
+      tbody.innerHTML = '<tr><td colspan="8" class="muted center">暫時無法讀取 archive/v1/ 封存檔案，請稍後重新整理。</td></tr>';
+      return;
+    }
+
+    let rows = [];
+    if (v1ClosedMode === "settled" && settledList.length) {
+      rows = settledList.map((st) => {
+        const orig = bySig.get(st.signal_id) || {};
+        const entryUtc = orig.entered_at_utc || orig.published_at_utc || null;
+        const exitUtc = st.closed_at_utc || report?.settled_at_utc || null;
+        const entryPx = Number(st.avg_entry_price || orig.avg_entry_price || 0);
+        const exitPx = Number(st.exec_exit_price || st.market_price || orig.exit_price || 0);
+        const qty = Number(st.qty || orig.initial_filled_qty || 0);
+        const pnl = Number(st.total_trade_realized_pnl_usd ?? orig.realized_pnl_usd ?? 0);
+        const notl = Number(orig.planned_notional_usd || (qty * entryPx));
+        const retPct = notl > 1e-9 ? (pnl / notl * 100.0) : null;
+        return {
+          strategy: st.strategy || orig.strategy || "--",
+          symbol: st.symbol || orig.symbol || "--",
+          direction: String(st.direction || orig.direction || "").toLowerCase(),
+          entryUtc,
+          entryPx,
+          exitUtc,
+          exitPx,
+          holdDays: calcHoldingDays(entryUtc, exitUtc),
+          reason: st.exit_reason || orig.exit_reason || "strategy_retired",
+          pnl,
+          retPct,
+        };
+      });
+    } else {
+      rows = allTrades
+        .filter((tr) => tr && String(tr.state || "").toLowerCase() === "closed")
+        .map((tr) => {
+          const entryUtc = tr.entered_at_utc || tr.published_at_utc || null;
+          const exitUtc = tr.closed_at_utc || null;
+          const entryPx = Number(tr.avg_entry_price || tr.entry_price || 0);
+          const exitPx = Number(tr.exit_price || 0);
+          const qty = Number(tr.initial_filled_qty || 0);
+          const pnl = Number(tr.realized_pnl_usd ?? 0);
+          const notl = Number(tr.planned_notional_usd || (qty * entryPx));
+          const retPct = notl > 1e-9 ? (pnl / notl * 100.0) : null;
+          return {
+            strategy: tr.strategy || "--",
+            symbol: tr.symbol || "--",
+            direction: String(tr.direction || "").toLowerCase(),
+            entryUtc,
+            entryPx,
+            exitUtc,
+            exitPx,
+            holdDays: calcHoldingDays(entryUtc, exitUtc),
+            reason: tr.exit_reason || "closed",
+            pnl,
+            retPct,
+          };
+        })
+        .sort((a, b) => String(b.exitUtc || "").localeCompare(String(a.exitUtc || "")));
+    }
+
+    if (summaryBar) {
+      const sumPnl = rows.reduce((acc, r) => acc + (Number(r.pnl) || 0), 0);
+      const wins = rows.filter((r) => Number(r.pnl) > 0).length;
+      const losses = rows.filter((r) => Number(r.pnl) < 0).length;
+      const v1Tot = report ? `｜V1 全期結算淨值 ${fmtUsd(report.final_settled_equity_usd)}（${fmtSignedUsd(report.v1_total_realized_pnl_usd)} / ${fmtPct(report.v1_total_return_pct)}）` : "";
+      summaryBar.innerHTML =
+        `顯示 <strong>${rows.length}</strong> 筆（獲利 ${wins} / 虧損 ${losses}，本表合計 <strong class="${pnlClass(sumPnl)}">${fmtSignedUsd(sumPnl)}</strong>）${v1Tot}`;
+    }
+
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="8" class="muted center">archive/v1/ 中尚無可顯示的已平倉紀錄。</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = rows.map((r) => {
+      const isLong = r.direction === "long";
+      const dirPill = isLong ? '<span class="pill pill-ok">做多</span>' : '<span class="pill pill-fail">做空</span>';
+      return `
+        <tr>
+          <td><span class="pill pill-neutral">${escHtml(r.strategy)}</span></td>
+          <td><strong>${escHtml(r.symbol)}</strong></td>
+          <td>${dirPill}</td>
+          <td>
+            <div>${escHtml(fmtTaipei(r.entryUtc))}</div>
+            <div class="muted" style="font-size:12px;">${fmtPrice(r.entryPx)}</div>
+          </td>
+          <td>
+            <div>${escHtml(fmtTaipei(r.exitUtc))}</div>
+            <div class="muted" style="font-size:12px;">${fmtPrice(r.exitPx)}</div>
+          </td>
+          <td>${r.holdDays != null ? fmtHoldDays(r.holdDays) : "--"}</td>
+          <td>${escHtml(actionZh(r.reason))}</td>
+          <td class="${pnlClass(r.pnl)}"><strong>${fmtSignedUsd(r.pnl)}</strong>${r.retPct != null ? ` (${fmtPct(r.retPct)})` : ""}</td>
+        </tr>`;
+    }).join("");
+  }
+
+  async function loadV1ArchiveIfNeeded() {
+    if (v1ArchiveLoaded) {
+      renderV1ArchivedClosedPositions();
+      return;
+    }
+    const tbody = document.getElementById("v1-closed-positions-tbody");
+    if (tbody) {
+      tbody.innerHTML = '<tr><td colspan="8" class="muted center">正在讀取 archive/v1/ 封存歷史已平倉紀錄...</td></tr>';
+    }
+    const [report, trades] = await Promise.all([
+      fetchJsonWithFallback("archive/v1/v1_settlement_report.json"),
+      fetchJsonWithFallback("archive/v1/trades.json"),
+    ]);
+    cachedV1Report = report;
+    cachedV1Trades = trades;
+    v1ArchiveLoaded = Boolean(report || trades);
+    renderV1ArchivedClosedPositions();
+  }
+
   function renderUpperDashboard(dash) {
     if (!dash) return;
     renderTodaySummary(dash);
+    renderPnlHero(dash);
 
     const s = dash.summary;
     const e1 = dash.engine1;
@@ -793,7 +1064,7 @@
 
     const elMap = {
       "v2-total-eq": fmtUsd(s.total_equity_usd),
-      "v2-total-ret": `${fmtSignedUsd(s.v2_net_pnl_usd)} (${fmtPct(s.v2_return_pct)})｜Day 1 起 ${fmtPct(s.since_day1_return_pct)}`,
+      "v2-total-ret": `V2 起 ${fmtSignedUsd(s.v2_net_pnl_usd)} (${fmtPct(s.v2_return_pct)})｜Day 1 起 ${fmtPct(s.since_day1_return_pct)}`,
       "v2-e1-eq": fmtUsd(e1.equity_usd),
       "v2-e1-sub": `初始 ${fmtUsd(e1.initial_equity_usd)}｜損益 ${fmtSignedUsd(e1.net_pnl_usd)} (${fmtPct(e1.return_pct)})｜MDD ${e1.max_drawdown_pct.toFixed(2)}%`,
       "v2-e2-eq": fmtUsd(e2.equity_usd),
@@ -814,6 +1085,10 @@
       v1SummaryEl.innerHTML =
         `V1 舊策略（S2、S3、L1～L4）已於 <strong>${escHtml(h.v1_settled_taipei)}</strong> 依真實市價一次平倉結清全部 ${h.v1_settled_positions_count} 筆部位，` +
         `32 天歷史資料完整封存於 <code>${escHtml(h.archive_path)}</code>，並以真實結算淨值 <strong>${fmtUsd(h.v1_final_equity_usd)}</strong> 延續啟動 V2 雙引擎（各 50%：${fmtUsd(e1.initial_equity_usd)}）。`;
+      const foldSummary = document.getElementById("v1-closed-history-summary");
+      if (foldSummary && h.v1_settled_positions_count) {
+        foldSummary.textContent = `查看 V1 封存歷史已平倉紀錄（${h.v1_settled_positions_count} 筆結算明細）`;
+      }
     }
 
     const wallBox = document.getElementById("v2-equity-chart-box");
@@ -822,6 +1097,7 @@
     }
     renderEngine1Panel(e1, dash.engine1_momentum_board);
     renderEngine2Panel(e2, dash.engine2_ma50_board);
+    renderV2ClosedPositions(dash);
   }
 
   function renderPkChart(pk) {
@@ -1009,8 +1285,38 @@
       if (cachedPk) renderPkChart(cachedPk);
     });
 
+    document.getElementById("v2-closed-filter-tabs")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn || !btn.dataset.closedEng) return;
+      closedEngFilter = btn.dataset.closedEng;
+      document.querySelectorAll("#v2-closed-filter-tabs .tab").forEach((b) =>
+        b.classList.toggle("active", b.dataset.closedEng === closedEngFilter)
+      );
+      if (cachedDash) renderV2ClosedPositions(cachedDash);
+    });
+
+    document.getElementById("v1-closed-history-fold")?.addEventListener("toggle", (e) => {
+      if (e.currentTarget.open) {
+        loadV1ArchiveIfNeeded();
+      }
+    });
+
+    document.getElementById("v1-closed-mode-tabs")?.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn || !btn.dataset.v1Mode) return;
+      v1ClosedMode = btn.dataset.v1Mode;
+      document.querySelectorAll("#v1-closed-mode-tabs .tab").forEach((b) =>
+        b.classList.toggle("active", b.dataset.v1Mode === v1ClosedMode)
+      );
+      renderV1ArchivedClosedPositions();
+    });
+
     document.getElementById("refresh-btn")?.addEventListener("click", () => {
       refreshV2();
+      if (document.getElementById("v1-closed-history-fold")?.open) {
+        v1ArchiveLoaded = false;
+        loadV1ArchiveIfNeeded();
+      }
     });
 
     window.addEventListener("hashchange", () => {
@@ -1035,6 +1341,9 @@
   window.__SIGNAL_DESK_V2__ = {
     refreshV2,
     renderTodaySummary,
+    renderPnlHero,
+    renderV2ClosedPositions,
+    loadV1ArchiveIfNeeded,
     renderUpperDashboard,
     renderPkBoard,
     filterEquityGlitches,

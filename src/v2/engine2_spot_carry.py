@@ -294,6 +294,7 @@ def create_initial_engine2_state(initial_equity_usd: float, start_ts_utc: str) -
         "last_spot_meta": {},
         "last_carry_meta": {},
         "trades": [],
+        "closed_positions": [],
         "funding_events": [],
         "cb_events": [],
         "daily_history": [],
@@ -411,6 +412,28 @@ def _charge_carry_cost(
     }
 
 
+_CARRY_CLOSE_REASON_ZH = {
+    "CB_1H_SETTLE": "熔斷平倉（1 小時結算）",
+    "CB_EXTREME_RATE": "熔斷平倉（極端費率）",
+    "CB_NEG_FUND": "熔斷平倉（費率轉負）",
+    "DEMON_EXIT": "極端幣風控出場",
+    "NEG_FUNDING": "費率轉負平倉",
+    "LOW_AVG_FUNDING": "費率轉弱平倉",
+    "IDLE_CASH_CLOSE": "全平套利騰出現金",
+}
+
+
+def _calc_holding_days_iso(entry_utc: str | None, exit_utc: str | None) -> float:
+    if not entry_utc or not exit_utc:
+        return 0.0
+    try:
+        t0 = datetime.strptime(str(entry_utc), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        t1 = datetime.strptime(str(exit_utc), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        return max(0.0, round((t1 - t0).total_seconds() / 86400.0, 2))
+    except Exception:
+        return 0.0
+
+
 def _close_carry_position(
     state: dict[str, Any],
     sym: str,
@@ -426,6 +449,9 @@ def _close_carry_position(
     basis_pnl = float(pos.get("acc_spot_pnl_usd", 0.0)) + float(pos.get("acc_perp_pnl_usd", 0.0))
     tot_cost = float(pos.get("entry_cost_usd", 0.0)) + float(pos.get("rebal_cost_usd", 0.0)) + c["cost_tot"]
     net_pnl = basis_pnl + float(pos.get("acc_funding_usd", 0.0)) - tot_cost
+    entry_spot_px = float(pos.get("entry_spot_px") or s_px)
+    entry_notl = float(pos["qty"]) * entry_spot_px
+    ret_pct = (net_pnl / entry_notl * 100.0) if entry_notl > 1e-9 else 0.0
 
     rec = {
         "ts_utc": now_iso,
@@ -445,6 +471,29 @@ def _close_carry_position(
         "net_pnl_usd": net_pnl,
     }
     state["trades"].append(rec)
+    state.setdefault("closed_positions", []).append(
+        {
+            "engine": "engine2_carry",
+            "engine_zh": "引擎二（期現套利）",
+            "symbol": sym,
+            "side": "CARRY",
+            "side_zh": "期現套利",
+            "qty": round(float(pos["qty"]), 8),
+            "entry_utc": pos.get("entry_utc"),
+            "entry_px": round(entry_spot_px, 8),
+            "exit_utc": now_iso,
+            "exit_px": round(s_px, 8),
+            "holding_days": _calc_holding_days_iso(pos.get("entry_utc"), now_iso),
+            "close_reason": f"CARRY_CLOSE_{reason}",
+            "close_reason_zh": _CARRY_CLOSE_REASON_ZH.get(reason, f"套利平倉（{reason}）"),
+            "price_pnl_usd": round(basis_pnl, 4),
+            "funding_pnl_usd": round(float(pos.get("acc_funding_usd", 0.0)), 4),
+            "total_cost_usd": round(tot_cost, 4),
+            "realized_pnl_usd": round(net_pnl, 4),
+            "realized_ret_pct": round(ret_pct, 2),
+            "entry_notional_usd": round(entry_notl, 2),
+        }
+    )
     if is_cb:
         state["cb_events"].append({**rec, "cb_meta": cb_meta or {}})
     del state["carry_positions"][sym]
@@ -729,6 +778,37 @@ def step_engine2(
 
             if new_q <= 1e-15:
                 action = "SPOT_MA50_EXIT"
+                old_pos = state["spot_positions"][sym]
+                entry_px = float(old_pos.get("entry_px") or px)
+                entry_notl = old_q * entry_px
+                price_pnl = old_q * (px - entry_px)
+                entry_cost = float(old_pos.get("entry_cost_usd", 0.0))
+                total_cost = entry_cost + cost
+                net_pnl = price_pnl - total_cost
+                ret_pct = (net_pnl / entry_notl * 100.0) if entry_notl > 1e-9 else 0.0
+                state.setdefault("closed_positions", []).append(
+                    {
+                        "engine": "engine2_spot",
+                        "engine_zh": "引擎二（現貨 50MA）",
+                        "symbol": str(old_pos.get("spot_symbol") or sym),
+                        "side": "LONG",
+                        "side_zh": "現貨買進",
+                        "qty": round(old_q, 8),
+                        "entry_utc": old_pos.get("entry_utc"),
+                        "entry_px": round(entry_px, 8),
+                        "exit_utc": now_iso,
+                        "exit_px": round(px, 8),
+                        "holding_days": _calc_holding_days_iso(old_pos.get("entry_utc"), now_iso),
+                        "close_reason": "SPOT_MA50_EXIT",
+                        "close_reason_zh": "跌破 50 日均線賣出",
+                        "price_pnl_usd": round(price_pnl, 4),
+                        "funding_pnl_usd": 0.0,
+                        "total_cost_usd": round(total_cost, 4),
+                        "realized_pnl_usd": round(net_pnl, 4),
+                        "realized_ret_pct": round(ret_pct, 2),
+                        "entry_notional_usd": round(entry_notl, 2),
+                    }
+                )
                 del state["spot_positions"][sym]
             elif old_q <= 1e-15:
                 action = "SPOT_MA50_ENTRY"
@@ -739,12 +819,21 @@ def step_engine2(
                     "entry_px": px,
                     "last_px": px,
                     "entry_utc": now_iso,
+                    "entry_cost_usd": cost,
                     "acc_pnl_usd": 0.0,
                 }
             else:
                 action = "SPOT_WEIGHT_ADJ"
-                state["spot_positions"][sym]["qty"] = new_q
-                state["spot_positions"][sym]["last_px"] = px
+                old_pos = state["spot_positions"][sym]
+                if new_q > old_q:
+                    add_q = new_q - old_q
+                    old_pos["entry_px"] = (old_q * float(old_pos["entry_px"]) + add_q * px) / new_q
+                    old_pos["entry_cost_usd"] = float(old_pos.get("entry_cost_usd", 0.0)) + cost
+                else:
+                    keep_ratio = new_q / max(1e-15, old_q)
+                    old_pos["entry_cost_usd"] = float(old_pos.get("entry_cost_usd", 0.0)) * keep_ratio
+                old_pos["qty"] = new_q
+                old_pos["last_px"] = px
 
             state["trades"].append(
                 {
@@ -955,6 +1044,7 @@ def step_engine2(
         )
 
     state["trades"] = state["trades"][-500:]
+    state["closed_positions"] = state.setdefault("closed_positions", [])[-500:]
     state["funding_events"] = state["funding_events"][-1000:]
     state["cb_events"] = state["cb_events"][-200:]
     state["latest_ma50_board"] = build_engine2_ma50_board(

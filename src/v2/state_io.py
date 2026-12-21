@@ -76,8 +76,12 @@ def verify_all_v2_accounting(v2_state: dict[str, Any], tol: float = 1e-6) -> dic
 ACTION_ZH_MAP = {
     "OPEN_LONG": "建立多單",
     "OPEN_SHORT": "建立空單",
-    "CLOSE": "換倉平倉",
-    "REBALANCE": "每週調倉",
+    "CLOSE": "跌出榜平滑清倉",
+    "SMOOTH_ADD_LONG": "每日 1/7 平滑加碼（多）",
+    "SMOOTH_ADD_SHORT": "每日 1/7 平滑加碼（空）",
+    "SMOOTH_TRIM": "每日 1/7 平滑減碼",
+    "SMOOTH_FLIP": "多空反手平倉",
+    "REBALANCE": "平滑調倉",
     "STOP_LOSS_S35": "空單 -35% 硬停損",
     "SPOT_MA50_ENTRY": "站上 50 日均線買進",
     "SPOT_MA50_EXIT": "跌破 50 日均線賣出",
@@ -208,14 +212,30 @@ def build_today_summary(v2_state: dict[str, Any], now_utc: datetime) -> dict[str
 
     actions.sort(key=lambda a: str(a.get("ts_utc") or ""), reverse=True)
 
-    # Engine 1 plain-language status
+    # Engine 1 plain-language status (Daily 12:00 Taipei 1/7 smooth rebalance)
+    e1_new_opens = [t for t in e1_today_trades if t.get("action") in ("OPEN_LONG", "OPEN_SHORT")]
+    e1_closes = [t for t in e1_today_trades if t.get("action") in ("CLOSE", "SMOOTH_FLIP")]
     if e1_rebal_today:
-        e1_status_zh = f"今日已執行每週換倉，目前持有 {e1_n_long} 多 / {e1_n_short} 空（共調整 {len(e1_today_trades)} 筆）。"
+        parts = [f"今日 12:00 已執行每日 1/7 平滑調倉（共調整 {len(e1_today_trades)} 筆"]
+        detail_segs = []
+        if e1_new_opens:
+            detail_segs.append(f"新開倉 {len(e1_new_opens)} 檔")
+        if e1_closes:
+            detail_segs.append(f"清倉 {len(e1_closes)} 檔")
+        if detail_segs:
+            parts[0] += "：" + "、".join(detail_segs) + "）"
+        else:
+            parts[0] += "）"
+        if e1_stops_today:
+            stop_syms = "、".join(str(t.get("symbol", "")) for t in e1_stops_today)
+            parts.append(f"另觸發空單 -35% 停損：{stop_syms}")
+        parts.append(f"目前持有 {e1_n_long} 多 / {e1_n_short} 空")
+        e1_status_zh = "，".join(parts) + "。"
     elif e1_stops_today:
         stop_syms = "、".join(str(t.get("symbol", "")) for t in e1_stops_today)
-        e1_status_zh = f"今日觸發空單 -35% 停損：{stop_syms}；目前維持 {e1_n_long} 多 / {e1_n_short} 空，下次換倉為週一 12:00（台北時間）。"
+        e1_status_zh = f"今日觸發空單 -35% 停損：{stop_syms}；目前維持 {e1_n_long} 多 / {e1_n_short} 空，每日 12:00（台北時間）將依最新榜單執行 1/7 平滑調倉。"
     else:
-        e1_status_zh = f"今日無換倉、無停損，維持週中 {e1_n_long} 多 / {e1_n_short} 空持倉（固定每週一 12:00 台北時間換倉）。"
+        e1_status_zh = f"等待今日 12:00（台北時間）依最新前 40 大強弱榜執行 1/7 平滑調倉與新進榜開倉（目前維持 {e1_n_long} 多 / {e1_n_short} 空，每 4 小時巡邏停損與資費）。"
 
     # Engine 2 plain-language status
     e2_spot_checked_today = _taipei_date_str(e2.get("last_spot_rebal_utc")) == today_tp
@@ -277,6 +297,126 @@ def _compute_combined_mdd_pct(v2_points: list[dict[str, Any]], v2_start_eq: floa
     return mdd
 
 
+def _collect_v2_closed_positions(v2_state: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Collect, format, and summarize all V2 closed positions across Engine 1 & Engine 2 (newest first)."""
+    e1 = v2_state["engine1"]
+    e2 = v2_state["engine2"]
+    rows: list[dict[str, Any]] = []
+    seen_keys: set[tuple[str, str, str]] = set()
+
+    def _push(raw: dict[str, Any]) -> None:
+        eng = str(raw.get("engine") or "")
+        sym = str(raw.get("symbol") or "")
+        exit_u = str(raw.get("exit_utc") or raw.get("ts_utc") or "")
+        key = (eng, sym, exit_u)
+        if key in seen_keys:
+            return
+        seen_keys.add(key)
+        entry_u = raw.get("entry_utc")
+        rows.append(
+            {
+                "engine": eng,
+                "engine_zh": str(raw.get("engine_zh") or ("引擎一（強弱配對）" if eng == "engine1" else "引擎二（現貨＋套利）")),
+                "symbol": sym,
+                "side": str(raw.get("side") or ""),
+                "side_zh": str(raw.get("side_zh") or raw.get("side") or "--"),
+                "qty": raw.get("qty"),
+                "entry_utc": entry_u,
+                "entry_taipei": fmt_taipei(entry_u),
+                "entry_px": raw.get("entry_px"),
+                "exit_utc": exit_u,
+                "exit_taipei": fmt_taipei(exit_u),
+                "exit_px": raw.get("exit_px"),
+                "holding_days": float(raw.get("holding_days") or 0.0),
+                "close_reason": str(raw.get("close_reason") or ""),
+                "close_reason_zh": str(raw.get("close_reason_zh") or ACTION_ZH_MAP.get(str(raw.get("close_reason") or ""), str(raw.get("close_reason") or "--"))),
+                "realized_pnl_usd": round(float(raw.get("realized_pnl_usd") or 0.0), 2),
+                "realized_ret_pct": round(float(raw.get("realized_ret_pct") or 0.0), 2),
+                "funding_pnl_usd": round(float(raw.get("funding_pnl_usd") or 0.0), 4),
+                "total_cost_usd": round(float(raw.get("total_cost_usd") or 0.0), 4),
+                "entry_notional_usd": round(float(raw.get("entry_notional_usd") or 0.0), 2),
+            }
+        )
+
+    for rec in e1.get("closed_positions", []):
+        _push(rec)
+    for rec in e2.get("closed_positions", []):
+        _push(rec)
+
+    # Fallback for any pre-upgrade stop-loss or carry close events not yet in closed_positions
+    for ev in e1.get("stop_events", []):
+        entry_px = float(ev.get("entry_px") or 0.0)
+        qty = float(ev.get("qty") or 0.0)
+        entry_notl = abs(qty) * entry_px
+        net_p = float(ev.get("net_pnl_usd") or 0.0)
+        _push(
+            {
+                "engine": "engine1",
+                "engine_zh": "引擎一（強弱配對）",
+                "symbol": ev.get("symbol"),
+                "side": "SHORT",
+                "side_zh": "做空",
+                "qty": qty,
+                "entry_utc": None,
+                "entry_px": entry_px,
+                "exit_utc": ev.get("ts_utc"),
+                "exit_px": ev.get("fill_px"),
+                "holding_days": 0.0,
+                "close_reason": "STOP_LOSS_S35",
+                "close_reason_zh": "空單 -35% 硬停損",
+                "realized_pnl_usd": net_p,
+                "realized_ret_pct": (net_p / entry_notl * 100.0) if entry_notl > 1e-9 else 0.0,
+                "funding_pnl_usd": float(ev.get("funding_pnl_usd") or 0.0),
+                "total_cost_usd": float(ev.get("fee_usd") or 0.0) + float(ev.get("slip_usd") or 0.0),
+                "entry_notional_usd": entry_notl,
+            }
+        )
+
+    for tr in e2.get("trades", []):
+        act = str(tr.get("action") or "")
+        if act.startswith("CARRY_CLOSE_"):
+            net_p = float(tr.get("net_pnl_usd") or 0.0)
+            s_px = float(tr.get("spot_px") or 0.0)
+            qty = float(tr.get("qty") or 0.0)
+            notl = qty * s_px
+            _push(
+                {
+                    "engine": "engine2_carry",
+                    "engine_zh": "引擎二（期現套利）",
+                    "symbol": tr.get("symbol"),
+                    "side": "CARRY",
+                    "side_zh": "期現套利",
+                    "qty": qty,
+                    "entry_utc": None,
+                    "entry_px": s_px,
+                    "exit_utc": tr.get("ts_utc"),
+                    "exit_px": s_px,
+                    "holding_days": 0.0,
+                    "close_reason": act,
+                    "close_reason_zh": ACTION_ZH_MAP.get(act, act),
+                    "realized_pnl_usd": net_p,
+                    "realized_ret_pct": (net_p / notl * 100.0) if notl > 1e-9 else 0.0,
+                    "funding_pnl_usd": float(tr.get("funding_pnl_usd") or 0.0),
+                    "total_cost_usd": float(tr.get("fee_usd") or 0.0) + float(tr.get("slip_usd") or 0.0),
+                    "entry_notional_usd": notl,
+                }
+            )
+
+    rows.sort(key=lambda r: str(r.get("exit_utc") or ""), reverse=True)
+    wins = sum(1 for r in rows if float(r["realized_pnl_usd"]) > 0)
+    losses = sum(1 for r in rows if float(r["realized_pnl_usd"]) < 0)
+    tot_pnl = round(sum(float(r["realized_pnl_usd"]) for r in rows), 2)
+    summary = {
+        "total_count": len(rows),
+        "engine1_count": sum(1 for r in rows if r["engine"] == "engine1"),
+        "engine2_count": sum(1 for r in rows if r["engine"].startswith("engine2")),
+        "win_count": wins,
+        "loss_count": losses,
+        "total_realized_pnl_usd": tot_pnl,
+    }
+    return rows, summary
+
+
 def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> dict[str, Any]:
     """Build clean Traditional Chinese (Taiwan) frontend payload for Upper Main Account (Dual Engines)."""
     now = now_utc.astimezone(timezone.utc)
@@ -310,6 +450,7 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
     e1_positions_out: list[dict[str, Any]] = []
     e1_long_notl = 0.0
     e1_short_notl = 0.0
+    e1_unreal_pnl = 0.0
     for sym, p in sorted(e1["positions"].items(), key=lambda kv: (0 if kv[1]["side"] == "LONG" else 1, -abs(kv[1]["qty"] * kv[1]["last_mark"]))):
         qty = float(p["qty"])
         mark = float(p["last_mark"])
@@ -320,6 +461,7 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
         else:
             e1_short_notl += notl
         unreal_pnl = qty * (mark - entry)
+        e1_unreal_pnl += unreal_pnl
         ret_pct = ((mark / entry - 1.0) * 100.0 if qty > 0 else (1.0 - mark / entry) * 100.0) if entry > 0 else 0.0
         stop_px = p.get("stop_px")
         dist_to_sl_pct = ((float(stop_px) / mark - 1.0) * 100.0) if (stop_px and mark > 0) else None
@@ -360,6 +502,7 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
 
     e2_spot_out: list[dict[str, Any]] = []
     e2_spot_notl = 0.0
+    e2_spot_unreal_pnl = 0.0
     for sym, p in sorted(e2["spot_positions"].items(), key=lambda kv: -(kv[1]["qty"] * kv[1]["last_px"])):
         qty = float(p["qty"])
         entry = float(p["entry_px"])
@@ -367,6 +510,7 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
         notl = qty * mark
         e2_spot_notl += notl
         unreal_pnl = qty * (mark - entry)
+        e2_spot_unreal_pnl += unreal_pnl
         ret_pct = ((mark / entry - 1.0) * 100.0) if entry > 0 else 0.0
         ma_info = ma_by_sym.get(sym, {})
         e2_spot_out.append(
@@ -389,6 +533,7 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
     e2_carry_out: list[dict[str, Any]] = []
     e2_carry_spot_notl = 0.0
     e2_carry_perp_notl = 0.0
+    e2_carry_unreal_pnl = 0.0
     for sym, p in sorted(e2["carry_positions"].items(), key=lambda kv: -(kv[1]["qty"] * kv[1]["last_spot_px"])):
         qty = float(p["qty"])
         s_px = float(p["last_spot_px"])
@@ -399,6 +544,8 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
         e2_carry_perp_notl += p_notl
         basis_pct = ((p_px - s_px) / s_px * 100.0) if s_px > 0 else 0.0
         basis_pnl = float(p.get("acc_spot_pnl_usd", 0.0)) + float(p.get("acc_perp_pnl_usd", 0.0))
+        open_carry_unreal = qty * (s_px - float(p["entry_spot_px"])) - qty * (p_px - float(p["entry_perp_px"]))
+        e2_carry_unreal_pnl += open_carry_unreal
         diag = carry_diag_by_sym.get(sym, {})
         e2_carry_out.append(
             {
@@ -425,6 +572,23 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
     e2_free_cash = max(0.0, e2_eq - e2_spot_notl - e2_carry_spot_notl)
     e2_util_pct = ((e2_spot_notl + e2_carry_spot_notl) / e2_eq * 100.0) if e2_eq > 0 else 0.0
 
+    # Exact Realized + Unrealized PnL decomposition (both V2-start and Day-1-start, cent-exact identity)
+    e1_pnl_r = round(e1_pnl, 2)
+    e1_unreal_r = round(e1_unreal_pnl, 2)
+    e1_real_r = round(e1_pnl_r - e1_unreal_r, 2)
+
+    e2_pnl_r = round(e2_pnl, 2)
+    e2_unreal_r = round(e2_spot_unreal_pnl + e2_carry_unreal_pnl, 2)
+    e2_real_r = round(e2_pnl_r - e2_unreal_r, 2)
+
+    v2_pnl_r = round(v2_pnl, 2)
+    v2_unreal_r = round(e1_unreal_pnl + e2_spot_unreal_pnl + e2_carry_unreal_pnl, 2)
+    v2_real_r = round(v2_pnl_r - v2_unreal_r, 2)
+
+    since_day1_pnl = total_eq - v1_init
+    since_day1_pnl_r = round(since_day1_pnl, 2)
+    since_day1_real_r = round(since_day1_pnl_r - v2_unreal_r, 2)
+
     # Continuous Day-1 -> V1 Settlement -> V2 Equity Curve (glitch-filtered)
     v1_pts = filter_equity_glitches(v2_state.get("v1_equity_points", []))
     v2_pts = v2_state.get("v2_equity_points", [])
@@ -434,6 +598,7 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
     today_summary = build_today_summary(v2_state, now)
     e1_momentum_board = list(e1.get("latest_momentum_board") or [])
     e2_ma50_board = list(e2.get("latest_ma50_board") or [])
+    closed_positions, closed_summary = _collect_v2_closed_positions(v2_state)
 
     return {
         "version": "2.0",
@@ -444,6 +609,8 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
         "today_summary": today_summary,
         "engine1_momentum_board": e1_momentum_board,
         "engine2_ma50_board": e2_ma50_board,
+        "closed_positions": closed_positions,
+        "closed_positions_summary": closed_summary,
         "v1_handoff": {
             "v1_start_ts_utc": handoff.get("v1_start_ts_utc"),
             "v1_start_taipei": fmt_taipei(handoff.get("v1_start_ts_utc")),
@@ -459,10 +626,16 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
         },
         "summary": {
             "total_equity_usd": round(total_eq, 2),
+            "v1_initial_capital_usd": round(v1_init, 2),
             "v2_start_equity_usd": round(v2_start_eq, 2),
-            "v2_net_pnl_usd": round(v2_pnl, 2),
+            "v2_net_pnl_usd": v2_pnl_r,
             "v2_return_pct": round(v2_ret_pct, 2),
+            "v2_realized_pnl_usd": v2_real_r,
+            "v2_unrealized_pnl_usd": v2_unreal_r,
+            "since_day1_net_pnl_usd": since_day1_pnl_r,
             "since_day1_return_pct": round(since_day1_ret_pct, 2),
+            "since_day1_realized_pnl_usd": since_day1_real_r,
+            "since_day1_unrealized_pnl_usd": v2_unreal_r,
             "v2_max_drawdown_pct": round(v2_mdd_pct, 2),
             "engine1_equity_usd": round(e1_eq, 2),
             "engine2_equity_usd": round(e2_eq, 2),
@@ -481,11 +654,14 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
             "points": all_curve_pts,
         },
         "engine1": {
-            "name_zh": "加密每週強弱配對合約",
-            "subtitle_zh": "50% 本金｜幣安永續前 40 大、多 8 強空 8 弱、每週一 12:00（台北時間）換倉、空單 -35% 硬停損",
+            "name_zh": "加密強弱配對合約（每日 1/7 平滑）",
+            "rebalance_mode": "daily_smooth_1_7",
+            "subtitle_zh": "50% 本金｜幣安永續前 40 大、多 8 強空 8 弱目標、每日 12:00（台北時間）1/7 平滑開倉與調倉、空單 -35% 硬停損",
             "initial_equity_usd": round(e1_init, 2),
             "equity_usd": round(e1_eq, 2),
-            "net_pnl_usd": round(e1_pnl, 2),
+            "net_pnl_usd": e1_pnl_r,
+            "realized_pnl_usd": e1_real_r,
+            "unrealized_pnl_usd": e1_unreal_r,
             "return_pct": round(e1_ret_pct, 2),
             "max_drawdown_pct": round(float(e1["max_drawdown_pct"]), 2),
             "week_leverage": round(float(e1["current_week_leverage"]), 3),
@@ -514,7 +690,9 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
             "subtitle_zh": "50% 本金｜前 10 大真實現貨每日 12:00（台北時間）站上 50 日均線持有、空手閒錢自動投入 180 天老幣期現套利",
             "initial_equity_usd": round(e2_init, 2),
             "equity_usd": round(e2_eq, 2),
-            "net_pnl_usd": round(e2_pnl, 2),
+            "net_pnl_usd": e2_pnl_r,
+            "realized_pnl_usd": e2_real_r,
+            "unrealized_pnl_usd": e2_unreal_r,
             "return_pct": round(e2_ret_pct, 2),
             "max_drawdown_pct": round(float(e2["max_drawdown_pct"]), 2),
             "vt_scale": round(float(e2["current_vt_scale"]), 3),

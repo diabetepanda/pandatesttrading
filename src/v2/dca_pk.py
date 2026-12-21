@@ -17,8 +17,8 @@ CONTESTANT_META = {
     "p1_weekly_ls": {
         "id": "p1_weekly_ls",
         "rank_label": "選手 1",
-        "name_zh": "加密每週強弱配對合約",
-        "short_name_zh": "加密每週強弱配對",
+        "name_zh": "加密強弱配對合約（每日 1/7 平滑）",
+        "short_name_zh": "加密強弱配對（每日）",
         "is_reference": False,
         "description_zh": "依上層引擎一每日真實 USD 報酬率，結合每日真實 USD/TWD 匯率等比例滾動。",
         "color": "#38bdf8",

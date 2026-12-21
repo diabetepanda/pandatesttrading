@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Signal Desk V2｜真實模擬雙引擎與主動 vs 理財 PK</title>
-  <link rel="stylesheet" href="./assets/style.css?v=20261220v5" />
+  <link rel="stylesheet" href="./assets/style.css?v=20261221v6" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
         <span id="total-equity" class="metric-value">--</span>
       </div>
       <div class="metric">
-        <span class="metric-label">引擎一｜加密每週強弱配對合約</span>
+        <span class="metric-label">引擎一｜加密強弱配對合約（每日 1/7 平滑）</span>
         <span id="short-equity" class="metric-value">--</span>
       </div>
       <div class="metric">
@@ -77,7 +77,7 @@
         </div>
         <div class="v2-today-engines">
           <div class="v2-today-engine-item">
-            <span class="v2-today-engine-lbl">引擎一｜每週強弱配對合約</span>
+            <span class="v2-today-engine-lbl">引擎一｜強弱配對合約（每日 12:00 1/7 平滑）</span>
             <p id="v2-today-e1-status" class="v2-today-engine-txt">--</p>
           </div>
           <div class="v2-today-engine-item">
@@ -121,6 +121,47 @@
           正在讀取 V1 結算交接與 Day 1 連續淨值資料...
         </div>
 
+        <!-- 目前總損益（最醒目英雄列：V2 起算 vs Day 1 起算，並列拆解已實現＋未實現） -->
+        <div class="v2-pnl-hero-grid" id="v2-pnl-hero">
+          <div class="v2-pnl-hero-card v2-pnl-hero-primary">
+            <div class="v2-pnl-hero-head">
+              <span class="v2-pnl-hero-title">目前總損益（自 V2 起算）</span>
+              <span id="v2-pnl-v2-base" class="v2-pnl-hero-tag">12/19 啟動本金起算</span>
+            </div>
+            <div id="v2-pnl-v2-total" class="v2-pnl-hero-val">--</div>
+            <div class="v2-pnl-split">
+              <div class="v2-pnl-split-item">
+                <span class="v2-pnl-split-lbl">已實現損益（含資費與成本）</span>
+                <strong id="v2-pnl-v2-realized" class="v2-pnl-split-val">--</strong>
+              </div>
+              <span class="v2-pnl-split-op">＋</span>
+              <div class="v2-pnl-split-item">
+                <span class="v2-pnl-split-lbl">未實現損益（持倉浮盈虧）</span>
+                <strong id="v2-pnl-v2-unrealized" class="v2-pnl-split-val">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="v2-pnl-hero-card v2-pnl-hero-day1">
+            <div class="v2-pnl-hero-head">
+              <span class="v2-pnl-hero-title">累計總損益（自 Day 1 起算）</span>
+              <span id="v2-pnl-day1-base" class="v2-pnl-hero-tag">11/16 原始 $100,000 起算</span>
+            </div>
+            <div id="v2-pnl-day1-total" class="v2-pnl-hero-val">--</div>
+            <div class="v2-pnl-split">
+              <div class="v2-pnl-split-item">
+                <span class="v2-pnl-split-lbl">已實現損益（含 V1 結算＋V2 已實現）</span>
+                <strong id="v2-pnl-day1-realized" class="v2-pnl-split-val">--</strong>
+              </div>
+              <span class="v2-pnl-split-op">＋</span>
+              <div class="v2-pnl-split-item">
+                <span class="v2-pnl-split-lbl">未實現損益（目前持倉浮盈虧）</span>
+                <strong id="v2-pnl-day1-unrealized" class="v2-pnl-split-val">--</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="v2-summary-grid">
           <div class="v2-stat-card v2-stat-highlight">
             <span class="v2-card-label">全站真實總淨值（USD）</span>
@@ -128,7 +169,7 @@
             <span id="v2-total-ret" class="v2-card-sub">--</span>
           </div>
           <div class="v2-stat-card">
-            <span class="v2-card-label">引擎一｜加密每週強弱配對合約（50%）</span>
+            <span class="v2-card-label">引擎一｜加密強弱配對合約（每日 1/7 平滑，50%）</span>
             <span id="v2-e1-eq" class="v2-card-val">--</span>
             <span id="v2-e1-sub" class="v2-card-sub">--</span>
           </div>
@@ -140,7 +181,7 @@
           <div class="v2-stat-card">
             <span class="v2-card-label">雙引擎累計資金費率與交易成本</span>
             <span id="v2-cost-fund" class="v2-card-val" style="font-size:1.05rem;">--</span>
-            <span class="v2-card-sub">每 4 小時巡邏停損與套利｜每日 12:00 台北時間檢查現貨｜每週一 12:00 換倉</span>
+            <span class="v2-card-sub">每 4 小時巡邏停損與套利｜每日 12:00 台北時間雙引擎同步調倉</span>
           </div>
         </div>
 
@@ -155,15 +196,15 @@
         <p id="v2-equity-chart-note" class="muted" style="margin-top:8px;">載入中...</p>
       </section>
 
-      <!-- (3) 引擎一：每週強弱配對合約（策略邏輯 ＋ 8 多 / 8 空持倉 ＋ 前 40 大漲跌幅與選幣榜） -->
+      <!-- (3) 引擎一：加密強弱配對合約（每日 1/7 平滑調倉 ＋ 持倉 ＋ 前 40 大漲跌幅與選幣榜） -->
       <section class="card" id="v2-engine1-section">
         <div class="section-header">
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <h2>引擎一：加密每週強弱配對合約</h2>
-              <span class="v2-section-badge">50% 本金｜8 多 / 8 空</span>
+              <h2>引擎一：加密強弱配對合約（每日 1/7 平滑）</h2>
+              <span class="v2-section-badge">50% 本金｜每日 12:00 平滑開倉</span>
             </div>
-            <p class="subtitle">週頻多空配對，捕捉強弱分化並以空單硬停損防範軋空。</p>
+            <p class="subtitle">每日 12:00（台北時間）依前 40 大強弱榜往多 8 強／空 8 弱目標平滑移動 1/7，新進榜當日開倉、跌出榜逐步減碼，並以空單 -35% 硬停損防範軋空。</p>
           </div>
         </div>
         <div id="v2-engine1-detail">
@@ -185,6 +226,78 @@
         <div id="v2-engine2-detail">
           <div class="empty-state">載入引擎二持倉與前 10 大現貨 50 日均線狀態中...</div>
         </div>
+      </section>
+
+      <!-- (5) 歷史已平倉倉位紀錄（V2 預設展開 ＋ V1 封存 33 筆結算明細可展開折疊區） -->
+      <section class="card" id="v2-closed-history-section">
+        <div class="section-header">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2>歷史已平倉倉位紀錄</h2>
+              <span id="v2-closed-count-badge" class="pill pill-neutral">V2 已平倉 0 筆</span>
+            </div>
+            <p class="subtitle">完整呈現 V2 雙引擎所有已平倉交易（含換倉清倉、空單 -35% 停損、跌破 50MA 與套利平倉），下方可展開查閱 V1 封存歷史結算明細。</p>
+          </div>
+          <div class="filter-tabs" id="v2-closed-filter-tabs" style="margin:0;">
+            <button class="tab active" data-closed-eng="all" type="button">全部</button>
+            <button class="tab" data-closed-eng="engine1" type="button">引擎一</button>
+            <button class="tab" data-closed-eng="engine2" type="button">引擎二</button>
+          </div>
+        </div>
+
+        <div id="v2-closed-summary-bar" class="v2-closed-summary-bar muted">讀取 V2 已平倉紀錄中...</div>
+
+        <div class="table-wrap">
+          <table class="data-table mobile-cards" id="v2-closed-positions-table">
+            <thead>
+              <tr>
+                <th>幣種</th>
+                <th>引擎</th>
+                <th>方向</th>
+                <th>進場時間 / 進場價</th>
+                <th>平倉時間 / 平倉價</th>
+                <th>持有天數</th>
+                <th>平倉原因</th>
+                <th>已實現損益（USD / %）</th>
+              </tr>
+            </thead>
+            <tbody id="v2-closed-positions-tbody">
+              <tr><td colspan="8" class="muted center">V2 自 12/19 啟動，首次換倉或觸發平倉後將自動列於此。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="v2-holdings-fold v1-closed-fold" id="v1-closed-history-fold" style="margin-top:16px;">
+          <summary id="v1-closed-history-summary">查看 V1 封存歷史已平倉紀錄（33 筆結算明細）</summary>
+          <div class="v1-closed-fold-body" id="v1-closed-history-body" style="margin-top:12px;">
+            <div class="v2-chart-header" style="margin-top:0;">
+              <div id="v1-closed-summary-bar" class="muted" style="font-size:0.86rem;">讀取 archive/v1/ 封存資料中...</div>
+              <div class="filter-tabs" id="v1-closed-mode-tabs" style="margin:0;">
+                <button class="tab active" data-v1-mode="settled" type="button">12/19 結算平倉（33 筆）</button>
+                <button class="tab" data-v1-mode="all" type="button">V1 全期間已平倉明細</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table mobile-cards" id="v1-closed-positions-table">
+                <thead>
+                  <tr>
+                    <th>策略</th>
+                    <th>幣種</th>
+                    <th>方向</th>
+                    <th>進場時間 / 進場價</th>
+                    <th>平倉時間 / 平倉價</th>
+                    <th>持有天數</th>
+                    <th>平倉原因</th>
+                    <th>已實現損益（USD / %）</th>
+                  </tr>
+                </thead>
+                <tbody id="v1-closed-positions-tbody">
+                  <tr><td colspan="8" class="muted center">點擊展開後自動載入 archive/v1/ 歷史平倉明細...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- ========== V1 歷史封存紀錄（預設收合，保留完整舊資料與 DOM 相容性） ========== -->
@@ -335,7 +448,7 @@
                 <h1>主動交易 vs 被動理財：每月 NT$10,000 定期定額 PK</h1>
                 <span class="v2-section-badge">統一新台幣 TWD 計價</span>
               </div>
-              <p class="subtitle">長期實戰對照：比較兩套加密主動策略（引擎一「每週強弱配對合約」、引擎二「現貨 50 日均線＋閒錢套利」及 50/50 雙引擎參考線）與台灣指數 ETF 定期定額（純 0050、0050/00631L 70/30）的真實長期績效差異。</p>
+              <p class="subtitle">長期實戰對照：比較兩套加密主動策略（引擎一「強弱配對合約（每日 1/7 平滑）」、引擎二「現貨 50 日均線＋閒錢套利」及 50/50 雙引擎參考線）與台灣指數 ETF 定期定額（純 0050、0050/00631L 70/30）的真實長期績效差異。</p>
             </div>
             <span class="badge badge-warn">模擬驗證中，非投資建議</span>
           </div>
@@ -717,7 +830,7 @@
   <script src="./assets/config.js?v=20261127c"></script>
   <script src="./assets/glossary.js?v=20261127c"></script>
   <script src="./assets/flow_tw.js?v=20261127c"></script>
-  <script src="./assets/app.js?v=20261220v5"></script>
-  <script src="./assets/v2.js?v=20261220v5"></script>
+  <script src="./assets/app.js?v=20261221v6"></script>
+  <script src="./assets/v2.js?v=20261221v6"></script>
 </body>
 </html>

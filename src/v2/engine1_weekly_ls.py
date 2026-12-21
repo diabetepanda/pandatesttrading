@@ -1,4 +1,4 @@
-"""Engine 1: Crypto Weekly Long/Short Strength Pairs (Aligned 100% with Phase 4 + Phase 11 A_SL_S35)."""
+"""Engine 1: Crypto Daily 1/7 Smooth Long/Short Strength Pairs (Phase 4 + Phase 11 A_SL_S35 + Phase 12 Daily_A_Smooth)."""
 
 from __future__ import annotations
 
@@ -11,9 +11,11 @@ import numpy as np
 from src.v2.market_data import DAY_MS, FOUR_H_MS, WEEK_MS, SymbolMarketBundle
 
 
-# Exact Phase 4 / Phase 11 A_SL_S35 parameters
+# Exact Phase 4 / Phase 11 A_SL_S35 / Phase 12 Daily_A_Smooth parameters
 POOL_SIZE = 40
 K_PER_LEG = 8
+SMOOTH_STEP_ALPHA = 1.0 / 7.0   # Daily 1/7 smooth move toward target weights (Phase 12 winner)
+DUST_CLOSE_WEIGHT_FRAC = 0.005  # Close residual position (< 0.5% of target gross) once out of target list
 INV_VOL_CAP_GROSS = 0.15        # 15% of total gross => 30% of each leg
 SHORT_STOP_LOSS_PCT = 0.35      # -35% hard stop-loss on SHORT positions only
 VOL_TARGET_ANN = 0.20           # 20% annualized volatility target
@@ -452,7 +454,8 @@ def create_initial_engine1_state(initial_equity_usd: float, start_ts_utc: str) -
     """Initialize Engine 1 standalone account state + parallel 1.0x unscaled reference book."""
     eq = float(initial_equity_usd)
     return {
-        "name_zh": "加密每週強弱配對合約",
+        "name_zh": "加密強弱配對合約（每日 1/7 平滑）",
+        "rebalance_mode": "daily_smooth_1_7",
         "started_at_utc": start_ts_utc,
         "initial_equity_usd": eq,
         "equity_usd": eq,
@@ -467,11 +470,13 @@ def create_initial_engine1_state(initial_equity_usd: float, start_ts_utc: str) -
         "cum_turnover_usd": 0.0,
         "positions": {},
         "last_rebal_week": None,
+        "last_rebal_date": None,
         "last_rebal_utc": None,
         "last_step_utc": start_ts_utc,
         "last_daily_date": None,
         "last_selection_meta": {},
         "trades": [],
+        "closed_positions": [],
         "funding_events": [],
         "stop_events": [],
         "daily_history": [],
@@ -503,6 +508,54 @@ def verify_engine1_accounting(state: dict[str, Any], tol: float = 1e-6) -> float
     return err
 
 
+def _holding_days(entry_ts_ms: int | None, exit_ts_ms: int) -> float:
+    if not entry_ts_ms or entry_ts_ms <= 0 or exit_ts_ms <= entry_ts_ms:
+        return 0.0
+    return round((exit_ts_ms - int(entry_ts_ms)) / float(DAY_MS), 2)
+
+
+def _make_e1_closed_record(
+    pos: dict[str, Any],
+    exit_px: float,
+    exit_ts_ms: int,
+    exit_utc: str,
+    exit_fee_usd: float,
+    exit_slip_usd: float,
+    close_reason: str,
+    close_reason_zh: str,
+) -> dict[str, Any]:
+    qty = float(pos["qty"])
+    entry_px = float(pos["entry_px"])
+    entry_notl = abs(qty) * entry_px
+    price_pnl = qty * (exit_px - entry_px)
+    funding_pnl = float(pos.get("acc_funding_usd", 0.0))
+    entry_cost = float(pos.get("entry_cost_usd", 0.0))
+    total_cost = entry_cost + exit_fee_usd + exit_slip_usd
+    net_pnl = price_pnl + funding_pnl - total_cost
+    ret_pct = (net_pnl / entry_notl * 100.0) if entry_notl > 1e-9 else 0.0
+    return {
+        "engine": "engine1",
+        "engine_zh": "引擎一（強弱配對）",
+        "symbol": str(pos.get("symbol", "")),
+        "side": str(pos.get("side", "LONG" if qty > 0 else "SHORT")),
+        "side_zh": "做多" if qty > 0 else "做空",
+        "qty": round(qty, 8),
+        "entry_utc": pos.get("entry_utc"),
+        "entry_px": round(entry_px, 8),
+        "exit_utc": exit_utc,
+        "exit_px": round(exit_px, 8),
+        "holding_days": _holding_days(pos.get("entry_ts_ms"), exit_ts_ms),
+        "close_reason": close_reason,
+        "close_reason_zh": close_reason_zh,
+        "price_pnl_usd": round(price_pnl, 4),
+        "funding_pnl_usd": round(funding_pnl, 4),
+        "total_cost_usd": round(total_cost, 4),
+        "realized_pnl_usd": round(net_pnl, 4),
+        "realized_ret_pct": round(ret_pct, 2),
+        "entry_notional_usd": round(entry_notl, 2),
+    }
+
+
 def _settle_funding_and_stops_on_book(
     book: dict[str, Any],
     bundles: dict[str, SymbolMarketBundle],
@@ -512,6 +565,7 @@ def _settle_funding_and_stops_on_book(
     trade_log_target: list[dict[str, Any]] | None = None,
     funding_log_target: list[dict[str, Any]] | None = None,
     stop_log_target: list[dict[str, Any]] | None = None,
+    closed_log_target: list[dict[str, Any]] | None = None,
 ) -> None:
     """Settle real funding, patrol SHORT -35% hard stop-loss on 4h bars, and mark remaining positions."""
     positions: dict[str, dict[str, Any]] = book["positions"]
@@ -606,6 +660,19 @@ def _settle_funding_and_stops_on_book(
                         stop_log_target.append(ev)
                     if trade_log_target is not None:
                         trade_log_target.append(ev)
+                    if closed_log_target is not None:
+                        closed_log_target.append(
+                            _make_e1_closed_record(
+                                pos=pos,
+                                exit_px=fill_px,
+                                exit_ts_ms=now_ms,
+                                exit_utc=trig_utc,
+                                exit_fee_usd=fee,
+                                exit_slip_usd=slip,
+                                close_reason="STOP_LOSS_S35",
+                                close_reason_zh="空單 -35% 硬停損",
+                            )
+                        )
                 del positions[sym]
                 continue
 
@@ -629,21 +696,70 @@ def _execute_rebalance_on_book(
     latest_closed_bar_ts: int,
     record_logs: bool,
     trade_log_target: list[dict[str, Any]] | None = None,
+    closed_log_target: list[dict[str, Any]] | None = None,
+    smooth_alpha: float = SMOOTH_STEP_ALPHA,
 ) -> list[dict[str, Any]]:
-    """Execute turnover-only weekly rebalance on a book (main or unscaled_1x)."""
+    """
+    Execute Phase 12 Daily_A_Smooth (1/7 smooth transition) rebalance on a book (main or unscaled_1x):
+      - w_new[s] = w_cur[s] + alpha * (w_tgt[s] - w_cur[s]), with alpha = 1/7
+      - Dust cleanup: close residual (< 0.5% of day_lev) once symbol drops out of target list
+      - Strict single-coin gross cap: |w_new[s]| <= 15% * day_lev
+      - Strict per-leg gross cap: sum(long) <= 0.5 * day_lev, sum(short) <= 0.5 * day_lev
+      - True weighted-average entry_px on additions; unchanged entry_px on trims (prevents SL drift)
+      - Records full closed positions & direction flips into closed_log_target
+    """
     positions: dict[str, dict[str, Any]] = book["positions"]
     eq_pre = float(book["equity_usd"])
     target_qty: dict[str, float] = {}
+
     if eq_pre > 0 and long_weights and short_weights:
-        leg_notional = 0.5 * week_lev * eq_pre
+        w_tgt: dict[str, float] = {}
         for s, w in long_weights.items():
-            px = float(bundles[s].perp_price)
-            if px > 0:
-                target_qty[s] = target_qty.get(s, 0.0) + (leg_notional * w / px)
+            w_tgt[s] = w_tgt.get(s, 0.0) + 0.5 * week_lev * float(w)
         for s, w in short_weights.items():
-            px = float(bundles[s].perp_price)
+            w_tgt[s] = w_tgt.get(s, 0.0) - 0.5 * week_lev * float(w)
+
+        cap_w = INV_VOL_CAP_GROSS * week_lev
+        dust_w = DUST_CLOSE_WEIGHT_FRAC * week_lev
+        w_new: dict[str, float] = {}
+        px_map: dict[str, float] = {}
+
+        for s in sorted(set(positions.keys()) | set(w_tgt.keys())):
+            b = bundles.get(s)
+            px = float(b.perp_price) if b is not None else float(positions[s]["last_mark"])
+            if px <= 0:
+                continue
+            px_map[s] = px
+            cur_notl = (float(positions[s]["qty"]) * px) if s in positions else 0.0
+            w_c = cur_notl / eq_pre
+            w_t = w_tgt.get(s, 0.0)
+            wn = w_c + smooth_alpha * (w_t - w_c)
+            if abs(w_t) < 1e-12 and abs(wn) < dust_w:
+                wn = 0.0
+            if wn > cap_w:
+                wn = cap_w
+            elif wn < -cap_w:
+                wn = -cap_w
+            if abs(wn) > 1e-12:
+                w_new[s] = wn
+
+        long_sum = sum(v for v in w_new.values() if v > 0)
+        short_sum = sum(-v for v in w_new.values() if v < 0)
+        if long_sum > 0.5 * week_lev and long_sum > 1e-12:
+            scale = (0.5 * week_lev) / long_sum
+            for s in list(w_new.keys()):
+                if w_new[s] > 0:
+                    w_new[s] *= scale
+        if short_sum > 0.5 * week_lev and short_sum > 1e-12:
+            scale = (0.5 * week_lev) / short_sum
+            for s in list(w_new.keys()):
+                if w_new[s] < 0:
+                    w_new[s] *= scale
+
+        for s, wn in w_new.items():
+            px = px_map.get(s, 0.0)
             if px > 0:
-                target_qty[s] = target_qty.get(s, 0.0) - (leg_notional * w / px)
+                target_qty[s] = (wn * eq_pre) / px
 
     all_touched = sorted(set(positions.keys()) | set(target_qty.keys()))
     new_positions: dict[str, dict[str, Any]] = {}
@@ -656,54 +772,117 @@ def _execute_rebalance_on_book(
         else:
             px_exec = float(b.perp_price)
 
-        old_q = float(positions[sym]["qty"]) if sym in positions else 0.0
+        old_pos = positions.get(sym)
+        old_q = float(old_pos["qty"]) if old_pos is not None else 0.0
         new_q = float(target_qty.get(sym, 0.0))
         delta_q = new_q - old_q
         turn = abs(delta_q) * px_exec
         fee = turn * FEE_RATE
         slip = turn * SLIP_RATE
+        cost = fee + slip
 
-        book["equity_usd"] = float(book["equity_usd"]) - (fee + slip)
+        book["equity_usd"] = float(book["equity_usd"]) - cost
         book["cum_fee_usd"] = float(book["cum_fee_usd"]) + fee
         book["cum_slip_usd"] = float(book["cum_slip_usd"]) + slip
         if "cum_turnover_usd" in book:
             book["cum_turnover_usd"] = float(book["cum_turnover_usd"]) + turn
 
+        # Record closed position on full close or side flip
+        is_full_close = (old_pos is not None) and (abs(old_q) > 1e-15) and (abs(new_q) <= 1e-15)
+        is_side_flip = (old_pos is not None) and (old_q * new_q < 0)
+        if record_logs and closed_log_target is not None and (is_full_close or is_side_flip):
+            close_frac = 1.0 if is_full_close else (abs(old_q) / max(1e-15, abs(delta_q)))
+            closed_log_target.append(
+                _make_e1_closed_record(
+                    pos=old_pos,
+                    exit_px=px_exec,
+                    exit_ts_ms=now_ms,
+                    exit_utc=now_iso,
+                    exit_fee_usd=fee * close_frac,
+                    exit_slip_usd=slip * close_frac,
+                    close_reason="SMOOTH_FLIP" if is_side_flip else "CLOSE",
+                    close_reason_zh="多空反手平倉" if is_side_flip else "跌出榜平滑清倉",
+                )
+            )
+
         if abs(new_q) > 1e-15:
             side = "LONG" if new_q > 0 else "SHORT"
-            stop_px = (px_exec * (1.0 + SHORT_STOP_LOSS_PCT)) if new_q < 0 else None
+            if old_pos is None or is_side_flip or abs(old_q) <= 1e-15:
+                open_frac = 1.0 if not is_side_flip else (abs(new_q) / max(1e-15, abs(delta_q)))
+                entry_px = px_exec
+                entry_ts_ms = now_ms
+                entry_utc = now_iso
+                last_f_ts = now_ms
+                last_chk_bar = latest_closed_bar_ts
+                acc_price_pnl = 0.0
+                acc_funding = 0.0
+                n_funding = 0
+                entry_cost = cost * open_frac
+            elif abs(new_q) > abs(old_q) + 1e-15:
+                # Same-side addition -> weighted-average entry_px
+                add_q = abs(new_q) - abs(old_q)
+                entry_px = (abs(old_q) * float(old_pos["entry_px"]) + add_q * px_exec) / abs(new_q)
+                entry_ts_ms = int(old_pos.get("entry_ts_ms") or now_ms)
+                entry_utc = str(old_pos.get("entry_utc") or now_iso)
+                last_f_ts = int(old_pos.get("last_funding_ts_ms") or now_ms)
+                last_chk_bar = int(old_pos.get("last_checked_bar_ts") or latest_closed_bar_ts)
+                acc_price_pnl = float(old_pos.get("acc_price_pnl_usd", 0.0))
+                acc_funding = float(old_pos.get("acc_funding_usd", 0.0))
+                n_funding = int(old_pos.get("n_funding", 0))
+                entry_cost = float(old_pos.get("entry_cost_usd", 0.0)) + cost
+            else:
+                # Same-side hold or trim -> preserve entry_px & scale remaining cost/funding pro-rata
+                keep_ratio = abs(new_q) / max(1e-15, abs(old_q))
+                entry_px = float(old_pos["entry_px"])
+                entry_ts_ms = int(old_pos.get("entry_ts_ms") or now_ms)
+                entry_utc = str(old_pos.get("entry_utc") or now_iso)
+                last_f_ts = int(old_pos.get("last_funding_ts_ms") or now_ms)
+                last_chk_bar = int(old_pos.get("last_checked_bar_ts") or latest_closed_bar_ts)
+                acc_price_pnl = float(old_pos.get("acc_price_pnl_usd", 0.0)) * keep_ratio
+                acc_funding = float(old_pos.get("acc_funding_usd", 0.0)) * keep_ratio
+                n_funding = int(old_pos.get("n_funding", 0))
+                entry_cost = float(old_pos.get("entry_cost_usd", 0.0)) * keep_ratio
+
+            stop_px = (entry_px * (1.0 + SHORT_STOP_LOSS_PCT)) if new_q < 0 else None
             new_positions[sym] = {
                 "symbol": sym,
                 "side": side,
                 "qty": new_q,
-                "entry_px": px_exec,
+                "entry_px": entry_px,
                 "last_mark": px_exec,
                 "stop_px": stop_px,
                 "weight_leg": float(long_weights.get(sym, short_weights.get(sym, 0.0))),
-                "entry_ts_ms": now_ms,
-                "entry_utc": now_iso,
-                "last_funding_ts_ms": now_ms,
-                "last_checked_bar_ts": latest_closed_bar_ts,
-                "acc_price_pnl_usd": 0.0,
-                "acc_funding_usd": 0.0,
-                "n_funding": 0,
-                "entry_cost_usd": fee + slip,
+                "entry_ts_ms": entry_ts_ms,
+                "entry_utc": entry_utc,
+                "last_funding_ts_ms": last_f_ts,
+                "last_checked_bar_ts": last_chk_bar,
+                "acc_price_pnl_usd": acc_price_pnl,
+                "acc_funding_usd": acc_funding,
+                "n_funding": n_funding,
+                "entry_cost_usd": entry_cost,
             }
 
         if record_logs and turn > 1e-6:
-            action = (
-                "OPEN_LONG" if (old_q == 0 and new_q > 0)
-                else "OPEN_SHORT" if (old_q == 0 and new_q < 0)
-                else "CLOSE" if abs(new_q) <= 1e-15
-                else "REBALANCE"
-            )
+            if abs(old_q) <= 1e-15 and new_q > 0:
+                action = "OPEN_LONG"
+            elif abs(old_q) <= 1e-15 and new_q < 0:
+                action = "OPEN_SHORT"
+            elif abs(new_q) <= 1e-15:
+                action = "CLOSE"
+            elif is_side_flip:
+                action = "OPEN_LONG" if new_q > 0 else "OPEN_SHORT"
+            elif abs(new_q) > abs(old_q):
+                action = "SMOOTH_ADD_LONG" if new_q > 0 else "SMOOTH_ADD_SHORT"
+            else:
+                action = "SMOOTH_TRIM"
+
             rec = {
                 "ts_utc": now_iso,
                 "symbol": sym,
                 "side": "LONG" if new_q > 0 else ("SHORT" if new_q < 0 else "CLOSED"),
                 "action": action,
                 "exec_px": px_exec,
-                "stop_px": (px_exec * (1.0 + SHORT_STOP_LOSS_PCT)) if new_q < 0 else None,
+                "stop_px": new_positions[sym]["stop_px"] if sym in new_positions else None,
                 "old_qty": old_q,
                 "new_qty": new_q,
                 "delta_qty": delta_q,
@@ -723,18 +902,18 @@ def _execute_rebalance_on_book(
 
 def should_rebalance_engine1(state: dict[str, Any], now_utc: datetime, force_initial: bool = False) -> bool:
     """
-    True only when:
+    Phase 12 Daily_A_Smooth trigger:
       1. First launch (`force_initial=True` and never rebalanced yet), OR
-      2. Monday >= 04:00 UTC (Taipei 12:00) and we have not yet rebalanced in this ISO week.
-    Never opens new positions mid-week.
+      2. Daily >= 04:00 UTC (Taipei 12:00) and we have not yet executed today's 1/7 smooth rebalance.
     """
-    if state.get("last_rebal_week") is None:
-        return bool(force_initial)
     dt = now_utc.astimezone(timezone.utc)
-    cur_week = _iso_week_key(dt)
-    if dt.weekday() == 0 and dt.hour >= 4 and state.get("last_rebal_week") != cur_week:
-        return True
-    return False
+    today_str = dt.strftime("%Y-%m-%d")
+    last_rebal_date = state.get("last_rebal_date")
+    if last_rebal_date is None and state.get("last_rebal_utc"):
+        last_rebal_date = str(state["last_rebal_utc"])[:10]
+    if last_rebal_date is None:
+        return bool(force_initial or dt.hour >= 4)
+    return dt.hour >= 4 and last_rebal_date != today_str
 
 
 def step_engine1(
@@ -754,6 +933,11 @@ def step_engine1(
     bundles: dict[str, SymbolMarketBundle] = snapshot["bundles"]
     latest_closed_bar_ts = int(snapshot["latest_closed_bar_ts"])
 
+    # Ensure backward compatibility with existing v2_state.json
+    state.setdefault("closed_positions", [])
+    state["rebalance_mode"] = "daily_smooth_1_7"
+    state["name_zh"] = "加密強弱配對合約（每日 1/7 平滑）"
+
     # 1. Settle real funding, check SHORT -35% hard stop-loss, and mark-to-market (both main & unscaled_1x)
     _settle_funding_and_stops_on_book(
         book=state,
@@ -764,6 +948,7 @@ def step_engine1(
         trade_log_target=state["trades"],
         funding_log_target=state["funding_events"],
         stop_log_target=state["stop_events"],
+        closed_log_target=state["closed_positions"],
     )
     ref_1x = state["unscaled_1x"]
     _settle_funding_and_stops_on_book(
@@ -783,7 +968,7 @@ def step_engine1(
             ref_1x["daily_returns"] = ref_1x["daily_returns"][-400:]
         ref_1x["prev_daily_equity_usd"] = cur_s_eq
 
-    # 3. Check Monday 04:00 UTC weekly rebalance (or initial launch build)
+    # 3. Check daily 04:00 UTC (Taipei 12:00) 1/7 smooth rebalance (or initial launch build)
     did_rebalance = False
     rebal_records: list[dict[str, Any]] = []
     if should_rebalance_engine1(state, now, force_initial=force_initial_rebalance):
@@ -806,6 +991,7 @@ def step_engine1(
                 latest_closed_bar_ts=latest_closed_bar_ts,
                 record_logs=True,
                 trade_log_target=state["trades"],
+                closed_log_target=state["closed_positions"],
             )
             _execute_rebalance_on_book(
                 book=ref_1x,
@@ -821,6 +1007,7 @@ def step_engine1(
             state["current_week_leverage"] = week_lev
             state["current_ref_vol_28d"] = ref_vol
             state["last_rebal_week"] = _iso_week_key(now)
+            state["last_rebal_date"] = today_str
             state["last_rebal_utc"] = now_iso
             state["last_selection_meta"] = sel_meta
             did_rebalance = True
@@ -865,6 +1052,7 @@ def step_engine1(
         )
 
     state["trades"] = state["trades"][-500:]
+    state["closed_positions"] = state["closed_positions"][-500:]
     state["funding_events"] = state["funding_events"][-1000:]
     state["stop_events"] = state["stop_events"][-200:]
     state["latest_momentum_board"] = build_engine1_momentum_board(

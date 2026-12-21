@@ -4569,3 +4569,110 @@ tr.ta-detail-row > td.ta-detail-cell {
   flex-direction: column;
   gap: 8px;
 }
+
+/* Prominent Total PnL Hero Grid (V2-start vs Day-1-start + Realized/Unrealized Split) */
+.v2-pnl-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.v2-pnl-hero-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.88));
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.v2-pnl-hero-primary {
+  border-color: rgba(56, 189, 248, 0.55);
+  border-width: 1.5px;
+}
+
+.v2-pnl-hero-day1 {
+  border-color: rgba(245, 158, 11, 0.42);
+}
+
+.v2-pnl-hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.v2-pnl-hero-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.v2-pnl-hero-tag {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.12);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.v2-pnl-hero-val {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.v2-pnl-split {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(148, 163, 184, 0.22);
+}
+
+.v2-pnl-split-item {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v2-pnl-split-lbl {
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+.v2-pnl-split-val {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.v2-pnl-split-op {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+/* Closed Positions History Section */
+.v2-closed-summary-bar {
+  font-size: 0.86rem;
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border);
+}
+
+.v1-closed-fold {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.v1-closed-fold > summary {
+  font-weight: 700;
+  color: #fbbf24;
+}
+

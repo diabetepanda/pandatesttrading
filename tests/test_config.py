@@ -176,7 +176,7 @@ def test_frontend_ui_optimizations_and_mobile_css() -> None:
     assert "liquidity_heatmap.json" not in app_js
     assert "短線池 (A)" not in index_html
     assert "長線池 (B)" not in index_html
-    assert "引擎一｜加密每週強弱配對合約" in index_html
+    assert "引擎一｜加密強弱配對合約（每日 1/7 平滑）" in index_html
     assert "引擎二｜加密現貨 50 日均線＋閒錢套利" in index_html
     assert "L4" in index_html
     assert "S1_RETIRED_NOTE" in app_js
