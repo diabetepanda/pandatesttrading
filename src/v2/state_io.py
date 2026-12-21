@@ -372,9 +372,75 @@ def _collect_v2_closed_positions(v2_state: dict[str, Any]) -> tuple[list[dict[st
             }
         )
 
+    # Fallback for any pre-upgrade Engine 2 Spot MA50 exits or Carry closes not yet in closed_positions
+    open_spot_tracker: dict[str, dict[str, Any]] = {}
     for tr in e2.get("trades", []):
         act = str(tr.get("action") or "")
-        if act.startswith("CARRY_CLOSE_"):
+        sym = str(tr.get("symbol") or "")
+        spot_sym = str(tr.get("spot_symbol") or sym)
+        ts_u = str(tr.get("ts_utc") or "")
+        tr_cost = float(tr.get("fee_usd") or 0.0) + float(tr.get("slip_usd") or 0.0)
+        if act == "SPOT_MA50_ENTRY":
+            open_spot_tracker[sym] = {
+                "symbol": spot_sym,
+                "entry_utc": ts_u,
+                "entry_px": float(tr.get("exec_px") or 0.0),
+                "qty": float(tr.get("new_qty") or 0.0),
+                "entry_cost_usd": tr_cost,
+            }
+        elif act == "SPOT_WEIGHT_ADJ" and sym in open_spot_tracker:
+            op = open_spot_tracker[sym]
+            old_q = float(op["qty"])
+            new_q = float(tr.get("new_qty") or old_q)
+            px = float(tr.get("exec_px") or op["entry_px"])
+            if new_q > old_q and new_q > 1e-15:
+                op["entry_px"] = (old_q * float(op["entry_px"]) + (new_q - old_q) * px) / new_q
+                op["entry_cost_usd"] = float(op["entry_cost_usd"]) + tr_cost
+            elif old_q > 1e-15:
+                op["entry_cost_usd"] = float(op["entry_cost_usd"]) * (new_q / old_q)
+            op["qty"] = new_q
+        elif act == "SPOT_MA50_EXIT":
+            op = open_spot_tracker.pop(sym, None)
+            exit_px = float(tr.get("exec_px") or 0.0)
+            old_q = float(tr.get("old_qty") or (op["qty"] if op else 0.0))
+            entry_px = float(op["entry_px"]) if (op and op.get("entry_px")) else exit_px
+            entry_u = op["entry_utc"] if op else None
+            entry_cost = float(op["entry_cost_usd"]) if op else 0.0
+            entry_notl = old_q * entry_px
+            price_pnl = old_q * (exit_px - entry_px)
+            tot_cost = entry_cost + tr_cost
+            net_p = price_pnl - tot_cost
+            hold_d = 0.0
+            if entry_u and ts_u:
+                try:
+                    t0 = datetime.strptime(entry_u, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                    t1 = datetime.strptime(ts_u, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+                    hold_d = max(0.0, round((t1 - t0).total_seconds() / 86400.0, 2))
+                except Exception:
+                    hold_d = 0.0
+            _push(
+                {
+                    "engine": "engine2_spot",
+                    "engine_zh": "引擎二（現貨 50MA）",
+                    "symbol": spot_sym,
+                    "side": "LONG",
+                    "side_zh": "現貨買進",
+                    "qty": round(old_q, 8),
+                    "entry_utc": entry_u,
+                    "entry_px": round(entry_px, 8),
+                    "exit_utc": ts_u,
+                    "exit_px": round(exit_px, 8),
+                    "holding_days": hold_d,
+                    "close_reason": "SPOT_MA50_EXIT",
+                    "close_reason_zh": "跌破 50 日均線賣出",
+                    "realized_pnl_usd": net_p,
+                    "realized_ret_pct": (net_p / entry_notl * 100.0) if entry_notl > 1e-9 else 0.0,
+                    "funding_pnl_usd": 0.0,
+                    "total_cost_usd": tot_cost,
+                    "entry_notional_usd": entry_notl,
+                }
+            )
+        elif act.startswith("CARRY_CLOSE_"):
             net_p = float(tr.get("net_pnl_usd") or 0.0)
             s_px = float(tr.get("spot_px") or 0.0)
             qty = float(tr.get("qty") or 0.0)
@@ -397,7 +463,7 @@ def _collect_v2_closed_positions(v2_state: dict[str, Any]) -> tuple[list[dict[st
                     "realized_pnl_usd": net_p,
                     "realized_ret_pct": (net_p / notl * 100.0) if notl > 1e-9 else 0.0,
                     "funding_pnl_usd": float(tr.get("funding_pnl_usd") or 0.0),
-                    "total_cost_usd": float(tr.get("fee_usd") or 0.0) + float(tr.get("slip_usd") or 0.0),
+                    "total_cost_usd": tr_cost,
                     "entry_notional_usd": notl,
                 }
             )

@@ -638,3 +638,52 @@ def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
     assert "engine2_ma50_board" in v2_js
     assert "renderPkBoard" in v2_js
     assert "filterEquityGlitches" in v2_js
+
+
+def test_collect_v2_closed_positions_reconstructs_pre_upgrade_spot_exits() -> None:
+    from src.v2.state_io import _collect_v2_closed_positions
+
+    state = {
+        "engine1": {"closed_positions": [], "stop_events": [], "trades": []},
+        "engine2": {
+            "closed_positions": [],
+            "trades": [
+                {
+                    "ts_utc": "2026-12-19T08:21:28Z",
+                    "module": "SPOT_MA50",
+                    "symbol": "LISTAUSDT",
+                    "spot_symbol": "LISTAUSDT",
+                    "action": "SPOT_MA50_ENTRY",
+                    "exec_px": 0.1052,
+                    "old_qty": 0.0,
+                    "new_qty": 28629.1727,
+                    "turnover_usd": 3011.789,
+                    "fee_usd": 1.5059,
+                    "slip_usd": 1.5059,
+                },
+                {
+                    "ts_utc": "2026-12-20T04:10:36Z",
+                    "module": "SPOT_MA50",
+                    "symbol": "LISTAUSDT",
+                    "spot_symbol": "LISTAUSDT",
+                    "action": "SPOT_MA50_EXIT",
+                    "exec_px": 0.0964,
+                    "old_qty": 28629.1727,
+                    "new_qty": 0.0,
+                    "turnover_usd": 2759.852,
+                    "fee_usd": 1.3799,
+                    "slip_usd": 1.3799,
+                },
+            ],
+        },
+    }
+    rows, summary = _collect_v2_closed_positions(state)
+    assert len(rows) == 1
+    assert summary["total_count"] == 1
+    assert summary["engine2_count"] == 1
+    r = rows[0]
+    assert r["symbol"] == "LISTAUSDT"
+    assert r["close_reason"] == "SPOT_MA50_EXIT"
+    assert abs(r["holding_days"] - 0.83) < 0.02
+    assert r["realized_pnl_usd"] < -250.0 and r["realized_pnl_usd"] > -265.0
+    assert r["realized_ret_pct"] < -8.0 and r["realized_ret_pct"] > -9.0
