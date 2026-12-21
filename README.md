@@ -16,7 +16,7 @@
 - `index.html`、`assets/`：靜態前端（直接讀取 `data` 分支 JSON）
 - `src/`：Python 3.11 資料擷取、品質檢查與排程程式
 - `tests/`：單元測試（每次推送由 `.github/workflows/ci.yml` 自動執行）
-- `.github/workflows/`：`ci.yml`、`scan.yml`、`daily.yml`、`weekly.yml`、`v2_engines.yml`、`us_allweather.yml`
+- `.github/workflows/`：`ci.yml`、`scan.yml`、`daily.yml`、`weekly.yml`、`v2_engines.yml`、`us_allweather.yml`、`us_close_strategies.yml`
 - `assets/strategies_registry.json`：策略專區可擴充清單；新增策略時補上 registry 與標準帳本即可出現在 `#/strategies`
 
 ## GitHub 網頁設定步驟（階段 1）

@@ -1,0 +1,36 @@
+# 跨市場統一動能（美股＋黃金＋加密現貨）
+# 內部研究對照僅供核對，畫面主標題一律使用大白話名稱。
+strategy_id: cross-market-momentum
+name_zh: 跨市場統一動能（美股＋黃金＋加密現貨）
+subtitle_zh: 信用與公用事業領先開關，搭配大池動能與加密保護
+style_badge_zh: 跨市場動能
+market_tags_zh: ["美股 ETF", "黃金", "加密現貨"]
+engine_name_zh: 跨市場統一動能主帳
+initial_capital_usd: 50000.0
+start_date: "2026-12-21"
+cost_bps: 3.0
+universe: [SPY, QQQ, IWM, EWT, XLE, TLT, DBC, GLD, BTC, ETH, SOL, BNB]
+defensive_universe: [GLD, TLT, DBC, BIL]
+leaders: [HYG, IEF, XLU]
+park_symbol: BIL
+momentum_lookbacks: [21, 63, 126]
+vol_lookback: 20
+top_n: 4
+crypto_ma: 50
+crypto_cap: 0.30
+credit_lookback: 63
+utilities_lookback: 21
+rolling_batches: 10
+rolling_label_zh: 雙週 10 批滾動平滑
+
+backtest_reference:
+  label_zh: 已通過 7 道嚴格回測硬門檻｜歷史驗證參考
+  summary_zh: 2020-05–2026-12（OOS 2024–2026）｜OOS 1x 年化 25.00%｜2x 成本 24.17%｜夏普 1.42｜全期最大回撤 -13.99%｜2022 -0.40%｜2026 +21.87%
+  period: "2020-05–2026-12"
+  oos_period: "2024–2026"
+  oos_cagr_pct: 25.00
+  oos_cagr_2x_cost_pct: 24.17
+  oos_sharpe: 1.42
+  full_mdd_pct: -13.99
+  year_2022_pct: -0.40
+  year_2026_pct: 21.87

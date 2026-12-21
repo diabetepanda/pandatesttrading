@@ -1,0 +1,41 @@
+# 純美股零槓桿・8 檔全天候 V2（資金複用版）
+# 與既有「5 檔全天候雙引擎」並列對照，不改寫 V1 帳本。
+strategy_id: us-allweather-v2
+name_zh: 純美股零槓桿・8 檔全天候 V2（資金複用版）
+subtitle_zh: 70% 八檔趨勢＋30% 急跌抄底，與 5 檔全天候 V1 並列對照
+style_badge_zh: 美股全天候 V2
+market_tags_zh: ["美股 ETF", "跨資產", "零槓桿"]
+initial_capital_usd: 50000.0
+start_date: "2026-12-21"
+cost_bps: 3.0
+trend_split: 0.70
+park_symbol: BIL
+
+trend:
+  universe: [GLD, DBC, SPY, QQQ, EWT, XLE, TLT, IWM]
+  momentum_lookback: 20
+  vol_lookback: 20
+  trend_ma: 60
+  top_n: 2
+  smooth_step: 0.2
+  deadband: 0.02
+
+crash:
+  universe: [SPY, QQQ, IWM, EWT]
+  rsi_period: 2
+  rsi_entry: 10.0
+  trend_ma: 200
+  exit_ma: 5
+  max_positions: 2
+  slot_weight: 0.5
+
+backtest_reference:
+  label_zh: 已通過 7 道嚴格回測硬門檻｜歷史驗證參考
+  summary_zh: 2009–2026（18 年真實 ETF，OOS 2019–2026）｜OOS 1x 年化 17.94%｜2x 成本 16.10%｜夏普 1.32｜全期最大回撤 -17.86%｜2022 +4.71%
+  period: "2009–2026"
+  oos_period: "2019–2026"
+  oos_cagr_pct: 17.94
+  oos_cagr_2x_cost_pct: 16.10
+  oos_sharpe: 1.32
+  full_mdd_pct: -17.86
+  year_2022_pct: 4.71

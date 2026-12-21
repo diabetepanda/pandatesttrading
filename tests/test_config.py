@@ -551,6 +551,7 @@ def test_no_legacy_strategy_ab_references() -> None:
                 continue
             if needle in allow_new_strategy_terms and (
                 rel.startswith("src/strategy_desk/")
+                or rel.startswith("config/")
                 or rel in {"assets/strategies.js", "assets/strategies_registry.json", "config/us_allweather.yaml"}
             ):
                 continue

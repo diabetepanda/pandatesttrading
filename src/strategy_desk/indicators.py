@@ -49,6 +49,34 @@ def vol_adjusted_momentum(values: Sequence[float], lookback: int = 20) -> float 
     return ret / vol
 
 
+def equal_weight_momentum(values: Sequence[float], lookbacks: Sequence[int]) -> float | None:
+    """Average of simple returns across the given lookbacks. None if any window is missing."""
+    scores: list[float] = []
+    for n in lookbacks:
+        ret = simple_return(values, int(n))
+        if ret is None:
+            return None
+        scores.append(ret)
+    if not scores:
+        return None
+    return float(sum(scores) / len(scores))
+
+
+def inverse_vol_weights(vols: dict[str, float]) -> dict[str, float]:
+    inv: dict[str, float] = {}
+    for sym, vol in vols.items():
+        if vol is None or vol <= 1e-12:
+            continue
+        inv[sym] = 1.0 / float(vol)
+    total = sum(inv.values())
+    if total <= 0:
+        n = len(vols)
+        if n <= 0:
+            return {}
+        return {sym: 1.0 / n for sym in vols}
+    return {sym: inv[sym] / total for sym in inv}
+
+
 def rsi_wilder(values: Sequence[float], period: int = 2) -> float | None:
     """Wilder RSI. RSI(2) needs period+1 closes at minimum; uses full history for smoothing."""
     if period <= 0 or len(values) < period + 1:
