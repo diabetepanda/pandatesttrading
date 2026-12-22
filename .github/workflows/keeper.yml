@@ -42,7 +42,7 @@ jobs:
             if [ "$hm" -ge 2220 ] && [ "$hm" -lt 2235 ]; then
               gh workflow run us_allweather.yml || echo "us_allweather dispatch failed"
             fi
-            # 四套新策略錯開 15 分鐘，避免與全天候 V1 同時寫入 data 分支
+            # 策略專區其餘模擬盤錯開 15 分鐘，避免與全天候 V1 同時寫入 data 分支
             if [ "$hm" -ge 2235 ] && [ "$hm" -lt 2250 ]; then
               gh workflow run us_close_strategies.yml || echo "us_close_strategies dispatch failed"
             fi

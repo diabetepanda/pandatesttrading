@@ -31,21 +31,28 @@ def test_registry_adds_four_plain_language_strategies() -> None:
         "cross-market-momentum",
         "defense-first-levered-backup",
         "us-macro-dynamic",
+        "us-inflation-gate-lowcorr",
     ]
     assert names[2:] == [
         "純美股零槓桿・8 檔全天候 V2（資金複用版）",
         "跨市場統一動能（美股＋黃金＋加密現貨）",
         "美股防禦優先＋2x 科技／低 Beta 備援",
         "純美股零槓桿・動態宏觀配置",
+        "純美股零槓桿・抗通膨閘門低相關三檔",
     ]
     blob = json.dumps(reg, ensure_ascii=False)
     for banned in ("X6", "D6", "V2_E"):
         assert banned not in blob
     assert "M3" not in blob
+    assert "G4" not in blob
+    assert "HAA" not in blob
     for s in reg["strategies"][2:]:
         assert s["adapter"] == "standard_ledger"
         assert float(s["initial_capital_usd"]) == 50000.0
-        assert s["name_zh"] not in {"X6", "D6", "M3", "V2_E"}
+        assert s["name_zh"] not in {"X6", "D6", "M3", "V2_E", "G4", "HAA"}
+    seventh = reg["strategies"][6]
+    assert seventh["source_file"] == "strategies/inflation_gate_lowcorr.json"
+    assert "60 日逆波動率" in seventh["subtitle_zh"]
 
 
 def test_index_nav_and_routes_include_strategy_zone() -> None:
@@ -69,6 +76,22 @@ def test_index_nav_and_routes_include_strategy_zone() -> None:
     assert "strategies_registry.json" in js
     assert "crypto_v2_dashboard" in js
     assert "#/strategies/" in js
+    assert "60日波動" in js
+
+
+def test_seventh_strategy_seed_ledger_exists() -> None:
+    ledger = json.loads((ROOT / "data" / "strategies" / "inflation_gate_lowcorr.json").read_text(encoding="utf-8"))
+    assert ledger["id"] == "us-inflation-gate-lowcorr"
+    assert ledger["name_zh"] == "純美股零槓桿・抗通膨閘門低相關三檔"
+    assert float(ledger["initial_capital_usd"]) == 50000.0
+    assert ledger["rules"]["backtest_reference"]["summary_zh"]
+    assert "15.72%" in ledger["backtest_summary_zh"]
+    weights = ledger.get("target_weights") or {}
+    assert abs(sum(float(v) for v in weights.values()) - 1.0) < 1e-6
+    index = json.loads((ROOT / "data" / "strategies" / "index.json").read_text(encoding="utf-8"))
+    ids = [s["id"] for s in index["strategies"]]
+    assert "us-inflation-gate-lowcorr" in ids
+    assert len(ids) == 7
 
 
 def test_macro_nav_links_strategy_zone() -> None:

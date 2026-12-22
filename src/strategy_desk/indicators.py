@@ -62,6 +62,58 @@ def equal_weight_momentum(values: Sequence[float], lookbacks: Sequence[int]) -> 
     return float(sum(scores) / len(scores))
 
 
+def daily_simple_returns(values: Sequence[float], n: int) -> list[float] | None:
+    """Last n daily simple returns. Needs n+1 prices."""
+    if n <= 0 or len(values) < n + 1:
+        return None
+    rets: list[float] = []
+    start = len(values) - n
+    for i in range(start, len(values)):
+        prev = float(values[i - 1])
+        cur = float(values[i])
+        if prev <= 0 or cur <= 0:
+            return None
+        rets.append(cur / prev - 1.0)
+    return rets
+
+
+def pearson_corr(xs: Sequence[float], ys: Sequence[float]) -> float | None:
+    n = min(len(xs), len(ys))
+    if n < 2:
+        return None
+    mx = sum(float(xs[i]) for i in range(n)) / n
+    my = sum(float(ys[i]) for i in range(n)) / n
+    num = 0.0
+    dx = 0.0
+    dy = 0.0
+    for i in range(n):
+        a = float(xs[i]) - mx
+        b = float(ys[i]) - my
+        num += a * b
+        dx += a * a
+        dy += b * b
+    if dx <= 1e-18 or dy <= 1e-18:
+        return None
+    return num / ((dx ** 0.5) * (dy ** 0.5))
+
+
+def pairwise_avg_corr(series: dict[str, Sequence[float]]) -> float | None:
+    """Average of all unique pairwise Pearson correlations."""
+    keys = list(series.keys())
+    if len(keys) < 2:
+        return None
+    vals: list[float] = []
+    for i in range(len(keys)):
+        for j in range(i + 1, len(keys)):
+            corr = pearson_corr(series[keys[i]], series[keys[j]])
+            if corr is None:
+                return None
+            vals.append(corr)
+    if not vals:
+        return None
+    return float(sum(vals) / len(vals))
+
+
 def inverse_vol_weights(vols: dict[str, float]) -> dict[str, float]:
     inv: dict[str, float] = {}
     for sym, vol in vols.items():

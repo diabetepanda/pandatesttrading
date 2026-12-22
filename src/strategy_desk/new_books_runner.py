@@ -1,4 +1,4 @@
-"""CLI runner: initialize / daily-update the four new Strategy Zone paper books."""
+"""CLI runner: initialize / daily-update the Strategy Zone paper books after US close."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
-from src.strategy_desk import allweather_v2, cross_market, defense_first, macro_alloc
+from src.strategy_desk import allweather_v2, cross_market, defense_first, inflation_gate_lowcorr, macro_alloc
 from src.strategy_desk.ledger import build_generic_strategy_ledger
 from src.strategy_desk.market_data import fetch_crypto_universe, fetch_universe_history
 from src.strategy_desk.paper_book import assert_weights_sum_to_one, verify_book_accounting
@@ -58,6 +58,16 @@ BOOKS: list[dict[str, Any]] = [
         "needs_crypto": False,
         "min_bars": 220,
         "universe": lambda cfg: list(cfg["trend"]["universe"]) + list(cfg["crash"]["universe"]) + [cfg["park_symbol"], "SPY"],
+    },
+    {
+        "cfg_loader": inflation_gate_lowcorr.load_config,
+        "initialize": inflation_gate_lowcorr.initialize_live_book,
+        "step": inflation_gate_lowcorr.step_to_latest,
+        "state_file": "inflation_gate_lowcorr_state.json",
+        "ledger_file": "inflation_gate_lowcorr.json",
+        "needs_crypto": False,
+        "min_bars": 280,
+        "universe": lambda cfg: list(cfg["universe"]) + [cfg["gate_symbol"]] + list(cfg["hedge_symbols"]) + [cfg["park_symbol"], "SPY"],
     },
 ]
 
@@ -111,6 +121,7 @@ INDEX_LEDGER_FILES = [
     "cross_market_momentum.json",
     "defense_first.json",
     "macro_alloc.json",
+    "inflation_gate_lowcorr.json",
 ]
 
 
@@ -234,7 +245,7 @@ def run_update(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Update four new Signal Desk strategy paper books")
+    parser = argparse.ArgumentParser(description="Update Signal Desk strategy paper books after US close")
     parser.add_argument("--out-dir", type=Path, required=True, help="data branch directory")
     parser.add_argument("--write-seed", action="store_true")
     parser.add_argument("--only", type=str, default=None)

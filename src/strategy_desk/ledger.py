@@ -447,6 +447,12 @@ RULES_TEXT = {
         "rules_allocation_zh": "單一主帳 $50,000。21 批每日滾動平滑，收盤算訊號、次日開盤換倉。",
         "rules_engine_zh": "標的池：MGK、DBC、GLD、AGG、TLT、SHY、VCSH，外加短債 BIL。動能取 21/63/126/189 日等權平均。",
     },
+    "us-inflation-gate-lowcorr": {
+        "rules_summary_zh": "純美股 ETF、零槓桿。先看抗通膨債 TIP 動能是否為正：若不為正，整批轉入 IEF 與 BIL 中動能較高者；若為正，從 10 檔主池挑動能勝過 BIL 的標的，最多取前 5 名，再選出過去 252 日平均相關最低的 3 檔。",
+        "rules_allocation_zh": "單一主帳 $50,000。入選標的依 60 日逆波動率平價配重；不足 3 檔的份額先留給 BIL。21 批每日滾動平滑，收盤算訊號、次日開盤換倉。",
+        "rules_engine_zh": "閘門：TIP。避險池：IEF、BIL。主風險池：SPY、QQQ、IWM、VNQ、IEF、TLT、EFA、EEM、DBC、GLD。動能取 21/63/126/252 日報酬等權平均。",
+        "rules_execution_zh": "訊號只用已收盤日線，避免未來函數；成交價取次一美股交易日開盤價，並扣除單邊 3 bps 成本。啟動日若美股尚未收盤，先以最近已收盤價寫入初始持倉。",
+    },
     "us-allweather-v2": {
         "rules_summary_zh": "純美股 ETF、零槓桿。70% 做 8 檔趨勢 Top 2 風險平價，30% 做急跌抄底；與既有「5 檔全天候雙引擎」並列，方便對照。每月第一個交易日把兩邊拉回 70/30。",
         "rules_allocation_zh": "70% 趨勢引擎＋30% 急跌抄底引擎。趨勢引擎每日以 1/5 平滑調倉。",

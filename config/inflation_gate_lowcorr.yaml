@@ -1,0 +1,30 @@
+# 純美股零槓桿・抗通膨閘門低相關三檔
+strategy_id: us-inflation-gate-lowcorr
+name_zh: 純美股零槓桿・抗通膨閘門低相關三檔
+subtitle_zh: 抗通膨債動能閘門，合格池取低相關三檔再做 60 日逆波動率平價
+style_badge_zh: 抗通膨閘門
+market_tags_zh: ["美股 ETF", "抗通膨", "零槓桿"]
+engine_name_zh: 抗通膨閘門低相關三檔主帳
+initial_capital_usd: 50000.0
+start_date: "2026-12-22"
+cost_bps: 3.0
+universe: [SPY, QQQ, IWM, VNQ, IEF, TLT, EFA, EEM, DBC, GLD]
+gate_symbol: TIP
+hedge_symbols: [IEF, BIL]
+park_symbol: BIL
+momentum_lookbacks: [21, 63, 126, 252]
+corr_lookback: 252
+vol_lookback: 60
+top_n: 5
+hold_n: 3
+rolling_batches: 21
+
+backtest_reference:
+  label_zh: 已通過 7 道嚴格回測硬門檻｜歷史驗證參考
+  summary_zh: 2008-06–2026-12（18.5 年真實 ETF 歷史，涵蓋 2008 金融海嘯、2020 COVID、2022 股債雙殺；OOS 2019–2026）｜OOS 1x 年化 15.72%｜2x 成本 15.44%｜夏普 1.43｜18.5 年全期最大回撤 -14.15%
+  period: "2008-06–2026-12"
+  oos_period: "2019–2026"
+  oos_cagr_pct: 15.72
+  oos_cagr_2x_cost_pct: 15.44
+  oos_sharpe: 1.43
+  full_mdd_pct: -14.15

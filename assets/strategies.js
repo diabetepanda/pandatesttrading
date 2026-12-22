@@ -404,6 +404,7 @@
           if (c.ma126 != null) bits.push(`126MA ${fmtPrice(c.ma126)}`);
           if (c.ma200 != null) bits.push(`200MA ${fmtPrice(c.ma200)}`);
           if (c.vol_20 != null) bits.push(`20日波動 ${Number(c.vol_20).toFixed(3)}`);
+          if (c.vol_60 != null) bits.push(`60日波動 ${Number(c.vol_60).toFixed(3)}`);
           const st = c.eligible ? "合格" : (c.entry_signal ? "可進場" : (c.exit_signal ? "可出場" : (c.held ? "持有中" : "觀望")));
           return `<tr>
             <td data-label="標的">${escHtml(c.name_zh || c.symbol)}</td>
