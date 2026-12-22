@@ -77,6 +77,11 @@ def test_index_nav_and_routes_include_strategy_zone() -> None:
     assert "crypto_v2_dashboard" in js
     assert "#/strategies/" in js
     assert "60日波動" in js
+    assert "目前持倉" in js
+    assert "歷史倉位／已結算" in js
+    assert "全部成交明細" in js
+    assert "部分平倉" in js
+    assert "全部平倉" in js
 
 
 def test_seventh_strategy_seed_ledger_exists() -> None:

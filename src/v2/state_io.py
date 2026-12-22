@@ -11,6 +11,7 @@ from src.v2.archive_settle_v1 import filter_equity_glitches
 from src.v2.dca_pk import CONTESTANT_META, verify_pk_accounting
 from src.v2.engine1_weekly_ls import verify_engine1_accounting
 from src.v2.engine2_spot_carry import verify_engine2_accounting
+from src.v2.settlement import enrich_closed_record, reconstruct_engine1_settlements, reconstruct_engine2_partials
 
 
 TAIPEI_TZ = timezone(timedelta(hours=8))
@@ -330,11 +331,28 @@ def _collect_v2_closed_positions(v2_state: dict[str, Any]) -> tuple[list[dict[st
                 "holding_days": float(raw.get("holding_days") or 0.0),
                 "close_reason": str(raw.get("close_reason") or ""),
                 "close_reason_zh": str(raw.get("close_reason_zh") or ACTION_ZH_MAP.get(str(raw.get("close_reason") or ""), str(raw.get("close_reason") or "--"))),
-                "realized_pnl_usd": round(float(raw.get("realized_pnl_usd") or 0.0), 2),
-                "realized_ret_pct": round(float(raw.get("realized_ret_pct") or 0.0), 2),
+                "realized_pnl_usd": (
+                    None
+                    if ("realized_pnl_usd" in raw and raw.get("realized_pnl_usd") is None)
+                    else round(float(raw.get("realized_pnl_usd") or 0.0), 2)
+                ),
+                "realized_ret_pct": (
+                    None
+                    if ("realized_ret_pct" in raw and raw.get("realized_ret_pct") is None)
+                    else round(float(raw.get("realized_ret_pct") or 0.0), 2)
+                ),
                 "funding_pnl_usd": round(float(raw.get("funding_pnl_usd") or 0.0), 4),
                 "total_cost_usd": round(float(raw.get("total_cost_usd") or 0.0), 4),
-                "entry_notional_usd": round(float(raw.get("entry_notional_usd") or 0.0), 2),
+                "entry_notional_usd": (
+                    None
+                    if raw.get("entry_notional_usd") is None
+                    else round(float(raw.get("entry_notional_usd") or 0.0), 2)
+                ),
+                "close_type": raw.get("close_type") or "FULL",
+                "closed_qty": raw.get("closed_qty") if raw.get("closed_qty") is not None else raw.get("qty"),
+                "closed_notional_usd": raw.get("closed_notional_usd"),
+                "fee_usd": raw.get("fee_usd"),
+                "slip_usd": raw.get("slip_usd"),
             }
         )
 
@@ -403,13 +421,19 @@ def _collect_v2_closed_positions(v2_state: dict[str, Any]) -> tuple[list[dict[st
             op = open_spot_tracker.pop(sym, None)
             exit_px = float(tr.get("exec_px") or 0.0)
             old_q = float(tr.get("old_qty") or (op["qty"] if op else 0.0))
-            entry_px = float(op["entry_px"]) if (op and op.get("entry_px")) else exit_px
+            entry_px = float(op["entry_px"]) if (op and op.get("entry_px")) else None
             entry_u = op["entry_utc"] if op else None
             entry_cost = float(op["entry_cost_usd"]) if op else 0.0
-            entry_notl = old_q * entry_px
-            price_pnl = old_q * (exit_px - entry_px)
             tot_cost = entry_cost + tr_cost
-            net_p = price_pnl - tot_cost
+            if entry_px is None:
+                entry_notl = None
+                net_p = None
+                ret_p = None
+            else:
+                entry_notl = old_q * entry_px
+                price_pnl = old_q * (exit_px - entry_px)
+                net_p = price_pnl - tot_cost
+                ret_p = (net_p / entry_notl * 100.0) if entry_notl > 1e-9 else 0.0
             hold_d = 0.0
             if entry_u and ts_u:
                 try:
@@ -427,17 +451,22 @@ def _collect_v2_closed_positions(v2_state: dict[str, Any]) -> tuple[list[dict[st
                     "side_zh": "現貨買進",
                     "qty": round(old_q, 8),
                     "entry_utc": entry_u,
-                    "entry_px": round(entry_px, 8),
+                    "entry_px": None if entry_px is None else round(entry_px, 8),
                     "exit_utc": ts_u,
                     "exit_px": round(exit_px, 8),
                     "holding_days": hold_d,
                     "close_reason": "SPOT_MA50_EXIT",
                     "close_reason_zh": "跌破 50 日均線賣出",
+                    "close_type": "FULL",
                     "realized_pnl_usd": net_p,
-                    "realized_ret_pct": (net_p / entry_notl * 100.0) if entry_notl > 1e-9 else 0.0,
+                    "realized_ret_pct": ret_p,
                     "funding_pnl_usd": 0.0,
                     "total_cost_usd": tot_cost,
                     "entry_notional_usd": entry_notl,
+                    "fee_usd": tr.get("fee_usd"),
+                    "slip_usd": tr.get("slip_usd"),
+                    "closed_qty": old_q,
+                    "closed_notional_usd": old_q * exit_px,
                 }
             )
         elif act.startswith("CARRY_CLOSE_"):
@@ -454,9 +483,9 @@ def _collect_v2_closed_positions(v2_state: dict[str, Any]) -> tuple[list[dict[st
                     "side_zh": "期現套利",
                     "qty": qty,
                     "entry_utc": None,
-                    "entry_px": s_px,
+                    "entry_px": tr.get("entry_px"),
                     "exit_utc": tr.get("ts_utc"),
-                    "exit_px": s_px,
+                    "exit_px": tr.get("exit_px") if tr.get("exit_px") is not None else s_px,
                     "holding_days": 0.0,
                     "close_reason": act,
                     "close_reason_zh": ACTION_ZH_MAP.get(act, act),
@@ -468,10 +497,14 @@ def _collect_v2_closed_positions(v2_state: dict[str, Any]) -> tuple[list[dict[st
                 }
             )
 
+    for rec in reconstruct_engine1_settlements(e1) + reconstruct_engine2_partials(e2):
+        _push(enrich_closed_record(rec, close_type=rec.get("close_type")))
+
     rows.sort(key=lambda r: str(r.get("exit_utc") or ""), reverse=True)
-    wins = sum(1 for r in rows if float(r["realized_pnl_usd"]) > 0)
-    losses = sum(1 for r in rows if float(r["realized_pnl_usd"]) < 0)
-    tot_pnl = round(sum(float(r["realized_pnl_usd"]) for r in rows), 2)
+    known = [r for r in rows if r.get("realized_pnl_usd") is not None]
+    wins = sum(1 for r in known if float(r["realized_pnl_usd"]) > 0)
+    losses = sum(1 for r in known if float(r["realized_pnl_usd"]) < 0)
+    tot_pnl = round(sum(float(r["realized_pnl_usd"]) for r in known), 2)
     summary = {
         "total_count": len(rows),
         "engine1_count": sum(1 for r in rows if r["engine"] == "engine1"),
@@ -747,7 +780,9 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
             "last_rebal_taipei": fmt_taipei(e1.get("last_rebal_utc")),
             "positions": e1_positions_out,
             "recent_trades": list(reversed(e1.get("trades", [])[-40:])),
+            "trade_history": list(reversed(e1.get("trades", [])[-500:])),
             "recent_funding": list(reversed(e1.get("funding_events", [])[-40:])),
+            "funding_history": list(reversed(e1.get("funding_events", [])[-1000:])),
             "stop_events": list(reversed(e1.get("stop_events", [])[-20:])),
             "selection_meta": e1.get("last_selection_meta", {}),
         },
@@ -785,7 +820,9 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
             "spot_checks": e2.get("last_spot_meta", {}).get("coin_checks", []),
             "carry_candidates": e2.get("last_carry_meta", {}).get("candidates", []),
             "recent_trades": list(reversed(e2.get("trades", [])[-40:])),
+            "trade_history": list(reversed(e2.get("trades", [])[-500:])),
             "recent_funding": list(reversed(e2.get("funding_events", [])[-40:])),
+            "funding_history": list(reversed(e2.get("funding_events", [])[-1000:])),
             "cb_events": list(reversed(e2.get("cb_events", [])[-20:])),
         },
     }

@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from typing import Any
 
+from src.strategy_desk.settlement import us_close_fields
 from src.strategy_desk.symbols import SYMBOL_ZH
 
 IDENTITY_TOL = 1e-6
@@ -194,25 +195,27 @@ def record_trade(
     cost: float,
     reason_zh: str,
     realized: float = 0.0,
+    extra: dict[str, Any] | None = None,
 ) -> None:
-    state["trades"].append(
-        {
-            "ts_utc": ts_utc,
-            "date": date,
-            "engine": engine,
-            "engine_zh": engine_zh,
-            "symbol": symbol,
-            "name_zh": SYMBOL_ZH.get(symbol, symbol),
-            "side": side,
-            "side_zh": "買進" if side == "BUY" else "賣出",
-            "qty": round(qty, 8),
-            "price": round(px, 6),
-            "notional_usd": round(qty * px, 4),
-            "cost_usd": round(cost, 6),
-            "realized_pnl_usd": round(realized, 4),
-            "reason_zh": reason_zh,
-        }
-    )
+    rec = {
+        "ts_utc": ts_utc,
+        "date": date,
+        "engine": engine,
+        "engine_zh": engine_zh,
+        "symbol": symbol,
+        "name_zh": SYMBOL_ZH.get(symbol, symbol),
+        "side": side,
+        "side_zh": "買進" if side == "BUY" else "賣出",
+        "qty": round(qty, 8),
+        "price": round(px, 6),
+        "notional_usd": round(qty * px, 4),
+        "cost_usd": round(cost, 6),
+        "realized_pnl_usd": round(realized, 4),
+        "reason_zh": reason_zh,
+    }
+    if extra:
+        rec.update(extra)
+    state["trades"].append(rec)
 
 
 def sell(
@@ -243,6 +246,7 @@ def sell(
     remain = float(pos["qty"]) - qty
     if remain <= 1e-10:
         engine["positions"].pop(symbol, None)
+        remain = 0.0
     else:
         pos["qty"] = remain
     record_trade(
@@ -258,6 +262,14 @@ def sell(
         cost=cost,
         reason_zh=reason_zh,
         realized=realized,
+        extra=us_close_fields(
+            avg_px=avg,
+            exit_px=px,
+            closed_qty=qty,
+            remain_qty=remain,
+            cost_usd=cost,
+            realized_pnl_usd=realized,
+        ),
     )
 
 

@@ -4798,3 +4798,110 @@ tr.ta-detail-row > td.ta-detail-cell {
   }
 }
 
+/* 策略詳情：交易所風格持倉／結算 */
+.ex-pos-card { padding-bottom: 8px; }
+.ex-pos-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.ex-pos-tabs button {
+  border: 1px solid var(--border);
+  background: #0f141b;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 12px;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+.ex-pos-tabs button.active {
+  border-color: #58a6ff;
+  background: rgba(88, 166, 255, 0.16);
+  color: #79c0ff;
+}
+.ex-sum-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ex-sum-bar .ex-sum-item {
+  background: #0f141b;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.ex-sum-bar span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.ex-sum-bar strong { font-size: 0.95rem; }
+.ex-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.ex-filter-row select {
+  background: #0f141b;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+.ex-quote-src { font-size: 0.8rem; margin: 0 0 10px; }
+.ex-side {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.ex-side-long { background: rgba(63, 185, 80, 0.2); color: #3fb950; }
+.ex-side-short { background: rgba(248, 81, 73, 0.2); color: #f85149; }
+.ex-side-spot { background: rgba(88, 166, 255, 0.2); color: #79c0ff; }
+.ex-side-carry { background: rgba(163, 113, 247, 0.22); color: #d2a8ff; }
+.ex-close-full { background: rgba(88, 166, 255, 0.16); color: #79c0ff; }
+.ex-close-partial { background: rgba(210, 153, 34, 0.18); color: #e3b341; }
+.ex-close-stop { background: rgba(248, 81, 73, 0.2); color: #f85149; }
+.ex-pnl-stack { display: flex; flex-direction: column; line-height: 1.25; }
+.ex-pnl-stack strong { font-size: 0.98rem; }
+.ex-table-wrap { overflow-x: auto; }
+.ex-table { width: 100%; min-width: 0; font-size: 0.82rem; }
+.ex-table th, .ex-table td { vertical-align: top; white-space: normal; padding: 8px; }
+.ex-table th:last-child, .ex-table td:last-child { min-width: 9.5rem; }
+.ex-pos-cards { display: none; }
+.ex-mcard {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #0f141b;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.ex-mcard-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.ex-mcard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+.ex-mcard-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.ex-mcard-grid strong { font-size: 0.88rem; }
+@media (max-width: 860px) {
+  .ex-table-wrap { display: none; }
+  .ex-pos-cards { display: block; }
+}
+
