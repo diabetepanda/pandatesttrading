@@ -13,15 +13,15 @@
   "currency": "USD",
   "started_date": "2026-12-21",
   "initial_capital_usd": 50000.0,
-  "equity_usd": 49875.78,
-  "pnl_usd": -124.22,
-  "return_pct": -0.25,
-  "max_drawdown_pct": 0.25,
+  "equity_usd": 49762.73,
+  "pnl_usd": -237.27,
+  "return_pct": -0.47,
+  "max_drawdown_pct": 0.47,
   "n_positions": 2,
   "cash_usd": 0.0,
-  "updated_at_utc": "2026-12-22T03:30:01Z",
-  "updated_at_taipei": "2026/12/22 11:30",
-  "last_bar_date": "2026-12-21",
+  "updated_at_utc": "2026-12-22T22:37:22Z",
+  "updated_at_taipei": "2026/12/23 06:37",
+  "last_bar_date": "2026-12-22",
   "launch_fill_note_zh": "啟動日 2026-12-21 美股尚未收盤，改以最近已收盤交易日 2026-12-18 的真實收盤價寫入起始持倉；其後每個交易日收盤計算訊號，次日開盤執行。",
   "sparkline": [
     {
@@ -31,6 +31,10 @@
     {
       "t": "2026-12-21",
       "equity": 49875.780707
+    },
+    {
+      "t": "2026-12-22",
+      "equity": 49762.730456
     }
   ],
   "equity_curve": [
@@ -47,6 +51,13 @@
       "equity_usd": 49875.780707,
       "cash_usd": 0.0,
       "engine_main_equity_usd": 49875.780707
+    },
+    {
+      "ts_utc": "2026-12-22T22:37:22Z",
+      "date": "2026-12-22",
+      "equity_usd": 49762.730456,
+      "cash_usd": 0.0,
+      "engine_main_equity_usd": 49762.730456
     }
   ],
   "positions": [
@@ -57,14 +68,14 @@
       "name_zh": "超短債 BIL",
       "side": "LONG",
       "side_zh": "做多",
-      "qty": 273.015181,
+      "qty": 272.736445,
       "avg_px": 91.57,
-      "last_px": 91.58,
-      "market_value_usd": 25002.73,
-      "weight_pct": 50.13,
-      "engine_weight_pct": 50.13,
-      "unrealized_pnl_usd": 2.73,
-      "unrealized_ret_pct": 0.01,
+      "last_px": 91.28,
+      "market_value_usd": 24895.38,
+      "weight_pct": 50.03,
+      "engine_weight_pct": 50.03,
+      "unrealized_pnl_usd": -79.09,
+      "unrealized_ret_pct": -0.32,
       "entry_date": "2026-12-18",
       "entry_utc": "2026-12-18"
     },
@@ -75,14 +86,14 @@
       "name_zh": "長天期美債 TLT",
       "side": "LONG",
       "side_zh": "做多",
-      "qty": 310.990859,
-      "avg_px": 80.34,
-      "last_px": 79.98,
-      "market_value_usd": 24873.05,
-      "weight_pct": 49.87,
-      "engine_weight_pct": 49.87,
-      "unrealized_pnl_usd": -111.95,
-      "unrealized_ret_pct": -0.45,
+      "qty": 311.308825,
+      "avg_px": 80.3396,
+      "last_px": 79.88,
+      "market_value_usd": 24867.35,
+      "weight_pct": 49.97,
+      "engine_weight_pct": 49.97,
+      "unrealized_pnl_usd": -143.08,
+      "unrealized_ret_pct": -0.57,
       "entry_date": "2026-12-18",
       "entry_utc": "2026-12-18"
     }
@@ -92,32 +103,32 @@
       "id": "engine_main",
       "name_zh": "跨市場統一動能主帳",
       "allocation_pct": 100,
-      "equity_usd": 49875.78,
+      "equity_usd": 49762.73,
       "cash_usd": 0.0,
-      "unrealized_pnl_usd": -109.22,
-      "realized_pnl_usd": 0.0,
+      "unrealized_pnl_usd": -222.18,
+      "realized_pnl_usd": -0.09,
       "weights": {
-        "BIL": 0.5013,
-        "TLT": 0.4987
+        "BIL": 0.5003,
+        "TLT": 0.4997
       },
       "target_weights": {
         "TLT": 0.5,
         "BIL": 0.5
       },
       "signal": {
-        "asof_date": "2026-12-21",
+        "asof_date": "2026-12-22",
         "risk_on": false,
-        "credit_hyg_ief_return": -0.020884,
-        "utilities_xlu_spy_return": -0.028376,
+        "credit_hyg_ief_return": -0.025174,
+        "utilities_xlu_spy_return": -0.039783,
         "credit_on": false,
         "utilities_warning": false,
         "candidates": [
           {
             "symbol": "SPY",
             "name_zh": "美股 SPY",
-            "close": 731.47998,
-            "momentum_score": -0.007695,
-            "vol_20": 0.0168,
+            "close": 728.700012,
+            "momentum_score": 0.003835,
+            "vol_20": 0.013298,
             "ma50": null,
             "eligible": false,
             "crypto_ma_ok": null
@@ -125,9 +136,9 @@
           {
             "symbol": "QQQ",
             "name_zh": "那斯達克 QQQ",
-            "close": 677.98999,
-            "momentum_score": -0.030279,
-            "vol_20": 0.024169,
+            "close": 669.190002,
+            "momentum_score": -0.016506,
+            "vol_20": 0.019152,
             "ma50": null,
             "eligible": false,
             "crypto_ma_ok": null
@@ -135,9 +146,9 @@
           {
             "symbol": "IWM",
             "name_zh": "小型股 IWM",
-            "close": 267.589996,
-            "momentum_score": -0.045173,
-            "vol_20": 0.014266,
+            "close": 265.579987,
+            "momentum_score": -0.037955,
+            "vol_20": 0.012077,
             "ma50": null,
             "eligible": false,
             "crypto_ma_ok": null
@@ -145,9 +156,9 @@
           {
             "symbol": "EWT",
             "name_zh": "台灣 EWT",
-            "close": 79.139999,
-            "momentum_score": -0.12504,
-            "vol_20": 0.055159,
+            "close": 75.910004,
+            "momentum_score": -0.112998,
+            "vol_20": 0.038893,
             "ma50": null,
             "eligible": false,
             "crypto_ma_ok": null
@@ -155,9 +166,9 @@
           {
             "symbol": "XLE",
             "name_zh": "能源 XLE",
-            "close": 60.549999,
-            "momentum_score": 0.03098,
-            "vol_20": 0.016984,
+            "close": 61.450001,
+            "momentum_score": 0.058583,
+            "vol_20": 0.017296,
             "ma50": null,
             "eligible": false,
             "crypto_ma_ok": null
@@ -165,9 +176,9 @@
           {
             "symbol": "TLT",
             "name_zh": "長天期美債 TLT",
-            "close": 79.980003,
-            "momentum_score": -0.016056,
-            "vol_20": 0.007263,
+            "close": 79.879997,
+            "momentum_score": -0.020779,
+            "vol_20": 0.00722,
             "ma50": null,
             "eligible": false,
             "crypto_ma_ok": null
@@ -175,9 +186,9 @@
           {
             "symbol": "DBC",
             "name_zh": "大宗商品 DBC",
-            "close": 28.459999,
-            "momentum_score": -0.03748,
-            "vol_20": 0.011845,
+            "close": 28.65,
+            "momentum_score": -0.022775,
+            "vol_20": 0.011896,
             "ma50": null,
             "eligible": false,
             "crypto_ma_ok": null
@@ -185,9 +196,9 @@
           {
             "symbol": "GLD",
             "name_zh": "黃金 GLD",
-            "close": 331.290009,
-            "momentum_score": -0.101839,
-            "vol_20": 0.018034,
+            "close": 329.679993,
+            "momentum_score": -0.079603,
+            "vol_20": 0.016628,
             "ma50": null,
             "eligible": false,
             "crypto_ma_ok": null
@@ -195,40 +206,40 @@
           {
             "symbol": "BTC",
             "name_zh": "比特幣現貨",
-            "close": 46406.328125,
-            "momentum_score": -0.307165,
-            "vol_20": 0.052034,
-            "ma50": 59596.780937,
+            "close": 44984.320312,
+            "momentum_score": -0.332493,
+            "vol_20": 0.052124,
+            "ma50": 58931.498281,
             "eligible": false,
             "crypto_ma_ok": false
           },
           {
             "symbol": "ETH",
             "name_zh": "以太幣現貨",
-            "close": 1540.157471,
-            "momentum_score": -0.202637,
-            "vol_20": 0.046716,
-            "ma50": 1737.682708,
+            "close": 1485.67395,
+            "momentum_score": -0.237312,
+            "vol_20": 0.047276,
+            "ma50": 1721.935142,
             "eligible": false,
             "crypto_ma_ok": false
           },
           {
             "symbol": "SOL",
             "name_zh": "Solana 現貨",
-            "close": 59.442879,
-            "momentum_score": -0.265967,
-            "vol_20": 0.050157,
-            "ma50": 71.068549,
+            "close": 58.006687,
+            "momentum_score": -0.29431,
+            "vol_20": 0.050238,
+            "ma50": 70.339591,
             "eligible": false,
             "crypto_ma_ok": false
           },
           {
             "symbol": "BNB",
             "name_zh": "BNB 現貨",
-            "close": 450.839691,
-            "momentum_score": -0.271495,
-            "vol_20": 0.049223,
-            "ma50": 553.803695,
+            "close": 441.201538,
+            "momentum_score": -0.290321,
+            "vol_20": 0.048807,
+            "ma50": 548.390039,
             "eligible": false,
             "crypto_ma_ok": false
           }
@@ -252,7 +263,7 @@
     "BIL": 0.5
   },
   "pending": {
-    "signal_date": "2026-12-21",
+    "signal_date": "2026-12-22",
     "weights": {
       "TLT": 0.5,
       "BIL": 0.5
@@ -260,6 +271,47 @@
     "reason_zh": "沒有合格動能標的，停泊超短債 BIL；雙週 10 批滾動平滑後次日開盤換倉"
   },
   "trades": [
+    {
+      "ts_utc": "2026-12-22T22:37:22Z",
+      "date": "2026-12-22",
+      "engine": "engine_main",
+      "engine_zh": "跨市場統一動能主帳",
+      "symbol": "TLT",
+      "name_zh": "長天期美債 TLT",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 0.31796565,
+      "price": 79.970001,
+      "notional_usd": 25.4277,
+      "cost_usd": 0.007628,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "沒有合格動能標的，停泊超短債 BIL；雙週 10 批滾動平滑後次日開盤換倉"
+    },
+    {
+      "ts_utc": "2026-12-22T22:37:22Z",
+      "date": "2026-12-22",
+      "engine": "engine_main",
+      "engine_zh": "跨市場統一動能主帳",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "SELL",
+      "side_zh": "賣出",
+      "qty": 0.27873548,
+      "price": 91.279999,
+      "notional_usd": 25.443,
+      "cost_usd": 0.007633,
+      "realized_pnl_usd": -0.0885,
+      "reason_zh": "沒有合格動能標的，停泊超短債 BIL；雙週 10 批滾動平滑後次日開盤換倉",
+      "close_type": "PARTIAL",
+      "entry_px": 91.56999969,
+      "exit_px": 91.27999878,
+      "closed_qty": 0.27873548,
+      "closed_notional_usd": 25.443,
+      "fee_usd": 0.007633,
+      "slip_usd": null,
+      "realized_ret_pct": -0.3466,
+      "entry_notional_usd": 25.5238
+    },
     {
       "ts_utc": "2026-12-21T14:45:49Z",
       "date": "2026-12-18",
@@ -295,6 +347,47 @@
   ],
   "trade_history": [
     {
+      "ts_utc": "2026-12-22T22:37:22Z",
+      "date": "2026-12-22",
+      "engine": "engine_main",
+      "engine_zh": "跨市場統一動能主帳",
+      "symbol": "TLT",
+      "name_zh": "長天期美債 TLT",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 0.31796565,
+      "price": 79.970001,
+      "notional_usd": 25.4277,
+      "cost_usd": 0.007628,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "沒有合格動能標的，停泊超短債 BIL；雙週 10 批滾動平滑後次日開盤換倉"
+    },
+    {
+      "ts_utc": "2026-12-22T22:37:22Z",
+      "date": "2026-12-22",
+      "engine": "engine_main",
+      "engine_zh": "跨市場統一動能主帳",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "SELL",
+      "side_zh": "賣出",
+      "qty": 0.27873548,
+      "price": 91.279999,
+      "notional_usd": 25.443,
+      "cost_usd": 0.007633,
+      "realized_pnl_usd": -0.0885,
+      "reason_zh": "沒有合格動能標的，停泊超短債 BIL；雙週 10 批滾動平滑後次日開盤換倉",
+      "close_type": "PARTIAL",
+      "entry_px": 91.56999969,
+      "exit_px": 91.27999878,
+      "closed_qty": 0.27873548,
+      "closed_notional_usd": 25.443,
+      "fee_usd": 0.007633,
+      "slip_usd": null,
+      "realized_ret_pct": -0.3466,
+      "entry_notional_usd": 25.5238
+    },
+    {
       "ts_utc": "2026-12-21T14:45:49Z",
       "date": "2026-12-18",
       "engine": "engine_main",
@@ -327,7 +420,31 @@
       "reason_zh": "啟動日依滾動平滑後目標權重寫入起始持倉"
     }
   ],
-  "closed_positions": [],
+  "closed_positions": [
+    {
+      "engine": "engine_main",
+      "engine_zh": "跨市場統一動能主帳",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "LONG",
+      "side_zh": "做多",
+      "close_type": "PARTIAL",
+      "close_reason": "沒有合格動能標的，停泊超短債 BIL；雙週 10 批滾動平滑後次日開盤換倉",
+      "close_reason_zh": "沒有合格動能標的，停泊超短債 BIL；雙週 10 批滾動平滑後次日開盤換倉",
+      "qty": 0.27873548,
+      "closed_qty": 0.27873548,
+      "entry_px": 91.56999969,
+      "exit_px": 91.27999878,
+      "exit_utc": "2026-12-22T22:37:22Z",
+      "exit_taipei": "2026-12-22",
+      "closed_notional_usd": 25.443,
+      "fee_usd": 0.007633,
+      "slip_usd": null,
+      "realized_pnl_usd": -0.0885,
+      "realized_ret_pct": -0.3466,
+      "entry_notional_usd": 25.5238
+    }
+  ],
   "rules": {
     "summary_zh": "同一套動能規則同時看美股 ETF、黃金與加密現貨。先用信用利差與公用事業判斷風險偏好，再從合格標的取前 4 名做逆波動率平價；加密須站上 50 日均線，且合計不超過 30%。",
     "allocation_zh": "單一主帳 $50,000。雙週 10 批滾動平滑：每天把最新目標寫入其中一批，實際下單權重取 10 批平均。",
