@@ -5724,6 +5724,8 @@ tr.ta-detail-row > td.ta-detail-cell {
   border-radius: 5px;
   font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .ct-side-long { color: #00c896; background: rgba(0, 200, 150, 0.15); }
@@ -6010,6 +6012,8 @@ tr.ta-detail-row > td.ta-detail-cell {
   border-radius: 5px;
   font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .ct-close-partial { color: #fbbf24; background: rgba(251, 191, 36, 0.14); }
@@ -6134,4 +6138,284 @@ tr.ta-detail-row > td.ta-detail-cell {
   .ct-h-px { grid-column: 1 / 2; grid-row: 3; }
   .ct-h-time { grid-column: 2 / 3; grid-row: 3; }
   .ct-adv-fold { padding: 12px 14px; }
+}
+
+/* ==================== 首頁 #/wall：交易所跟單風格（與策略專區統一） ==================== */
+.wl-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wl-section-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.wl-main-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #f3f6fa;
+}
+
+.wl-sec-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #f3f6fa;
+}
+
+.wl-today-sub {
+  margin: 6px 0 14px;
+  font-size: 0.83rem;
+  color: #94a3b8;
+}
+
+.wl-today-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.wl-action-card {
+  background: #0b0f16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 11px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.wl-action-card.ac-long { border-top: 2px solid #00c896; }
+.wl-action-card.ac-short { border-top: 2px solid #ff5263; }
+.wl-action-card.ac-add { border-top: 2px solid #38bdf8; }
+.wl-action-card.ac-trim { border-top: 2px solid #f5b942; }
+.wl-action-card.ac-empty { grid-column: 1 / -1; align-items: center; text-align: center; padding: 20px; }
+
+.wl-ac-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wl-ac-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.wl-ac-cnt {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #cbd5e1;
+}
+
+.wl-ac-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wl-ac-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.wl-ac-row-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.wl-ac-sym {
+  font-weight: 700;
+  color: #f3f6fa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wl-ac-px {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wl-ac-note {
+  margin: 0;
+  font-size: 0.77rem;
+  color: #8b949e;
+  line-height: 1.5;
+}
+
+.wl-today-fold {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.wl-today-fold > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.wl-today-fold > summary::-webkit-details-marker { display: none; }
+.wl-today-fold > summary:hover { color: #f3f6fa; }
+
+.wl-today-eng-notes {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #0b0f16;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+/* 雙起算點並列績效列 */
+.wl-dual-perf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wl-perf-box {
+  background: #0b0f16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 11px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wl-perf-box-day1 {
+  border-color: rgba(56, 189, 248, 0.22);
+}
+
+.wl-perf-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wl-perf-box-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.wl-perf-box-base {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.wl-perf-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+
+.wl-pstat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wl-pstat span {
+  font-size: 0.7rem;
+  color: #8b949e;
+}
+
+.wl-pstat strong {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #f3f6fa;
+  white-space: nowrap;
+}
+
+.wl-pstat-big {
+  font-size: 1.18rem !important;
+}
+
+.wl-perf-split {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.75rem;
+  color: #8b949e;
+}
+
+.wl-split-sep { color: #334155; }
+
+.wl-chart-wrap {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.wl-chart-box {
+  width: 100%;
+  min-height: 245px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #0b0f16;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.wl-hist-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 1040px) {
+  .wl-today-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wl-dual-perf-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .wl-today-grid { grid-template-columns: 1fr; }
+  .wl-perf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 10px; }
+  .wl-pstat strong { font-size: 0.94rem; }
+  .wl-pstat-big { font-size: 1.16rem !important; }
+  .wl-chart-box { min-height: 210px; }
 }
