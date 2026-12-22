@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from src.strategy_desk.paper_book import engine_keys, unrealized_pnl as book_unrealized, verify_book_accounting
+from src.strategy_desk.settlement import collect_us_closed_positions
 from src.strategy_desk.symbols import SYMBOL_ZH as EXTRA_SYMBOL_ZH
 from src.strategy_desk.us_allweather import SYMBOL_ZH, unrealized_pnl, verify_accounting
 from src.v2.state_io import ACTION_ZH_MAP
@@ -63,6 +64,8 @@ def _position_rows(engine_key: str, engine: dict[str, Any], engine_eq: float, to
                 "unrealized_pnl_usd": round(upnl, 2),
                 "unrealized_ret_pct": round(((last / avg) - 1.0) * 100.0, 2) if avg > 0 else 0.0,
                 "entry_date": p.get("entry_date"),
+                "entry_utc": p.get("entry_utc") or p.get("entry_date"),
+                "exit_rule_zh": p.get("exit_rule_zh"),
             }
         )
     cash = float(engine.get("cash_usd") or 0.0)
@@ -193,6 +196,8 @@ def build_us_allweather_ledger(state: dict[str, Any], cfg: dict[str, Any], now_u
         ],
         "pending": pending,
         "trades": trades,
+        "trade_history": list(reversed(state.get("trades") or []))[:500],
+        "closed_positions": collect_us_closed_positions(state.get("trades") or []),
         "rules": rules,
         "accounting_ok": True,
     }
@@ -228,6 +233,16 @@ def build_crypto_v2_ledger(dashboard: dict[str, Any]) -> dict[str, Any]:
                 "weight_pct": round((float(p.get("notional_usd") or 0.0) / equity * 100.0) if equity else 0.0, 2),
                 "unrealized_pnl_usd": p.get("unrealized_pnl_usd"),
                 "unrealized_ret_pct": p.get("unrealized_ret_pct"),
+                "stop_px": p.get("stop_px"),
+                "dist_to_sl_pct": p.get("dist_to_sl_pct"),
+                "acc_funding_usd": p.get("acc_funding_usd"),
+                "entry_utc": p.get("entry_utc"),
+                "entry_taipei": p.get("entry_taipei"),
+                "exit_rule_zh": (
+                    f"空單硬停損價 {p.get('stop_px')}（距離 {p.get('dist_to_sl_pct')}%）"
+                    if p.get("side") == "SHORT" and p.get("stop_px") is not None
+                    else "多單無硬停損；跌出強弱榜後每日 1/7 平滑清倉"
+                ),
             }
         )
     for p in e2.get("spot_positions") or []:
@@ -246,6 +261,10 @@ def build_crypto_v2_ledger(dashboard: dict[str, Any]) -> dict[str, Any]:
                 "weight_pct": round((float(p.get("notional_usd") or 0.0) / equity * 100.0) if equity else 0.0, 2),
                 "unrealized_pnl_usd": p.get("unrealized_pnl_usd"),
                 "unrealized_ret_pct": p.get("unrealized_ret_pct"),
+                "ma50": p.get("ma50"),
+                "entry_utc": p.get("entry_utc"),
+                "entry_taipei": p.get("entry_taipei"),
+                "exit_rule_zh": "收盤跌破 50 日均線則賣出",
             }
         )
     for p in e2.get("carry_positions") or []:
@@ -264,6 +283,10 @@ def build_crypto_v2_ledger(dashboard: dict[str, Any]) -> dict[str, Any]:
                 "weight_pct": p.get("weight_of_equity_pct"),
                 "unrealized_pnl_usd": p.get("basis_pnl_usd"),
                 "unrealized_ret_pct": p.get("basis_pct"),
+                "acc_funding_usd": p.get("acc_funding_usd"),
+                "entry_utc": p.get("entry_utc"),
+                "entry_taipei": p.get("entry_taipei"),
+                "exit_rule_zh": "費率轉負、極端費率或熔斷條件觸發時平倉",
             }
         )
 
@@ -348,7 +371,9 @@ def build_crypto_v2_ledger(dashboard: dict[str, Any]) -> dict[str, Any]:
             },
         ],
         "trades": trades[:80],
+        "trade_history": trades[:500],
         "closed_positions": dashboard.get("closed_positions") or [],
+        "cash_usd": (e2.get("free_cash_usd") if e2.get("free_cash_usd") is not None else None),
         "today_summary": dashboard.get("today_summary") or {},
         "v1_handoff": dashboard.get("v1_handoff") or {},
         "rules": {
@@ -390,6 +415,7 @@ def _generic_position_rows(engine_key: str, engine: dict[str, Any], engine_eq: f
                 "unrealized_pnl_usd": round(upnl, 2),
                 "unrealized_ret_pct": round(((last / avg) - 1.0) * 100.0, 2) if avg > 0 else 0.0,
                 "entry_date": p.get("entry_date"),
+                "entry_utc": p.get("entry_utc") or p.get("entry_date"),
             }
         )
     cash = float(engine.get("cash_usd") or 0.0)
@@ -533,6 +559,8 @@ def build_generic_strategy_ledger(state: dict[str, Any], cfg: dict[str, Any], no
         "target_weights": target,
         "pending": state.get("pending"),
         "trades": list(reversed(state.get("trades") or []))[:80],
+        "trade_history": list(reversed(state.get("trades") or []))[:500],
+        "closed_positions": collect_us_closed_positions(state.get("trades") or []),
         "rules": rules,
         "backtest_summary_zh": (cfg.get("backtest_reference") or {}).get("summary_zh"),
         "accounting_ok": True,

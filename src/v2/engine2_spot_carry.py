@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 
 from src.v2.market_data import DAY_MS, FOUR_H_MS, WEEK_MS, SymbolMarketBundle
+from src.v2.settlement import enrich_closed_record
 
 
 # Exact Phase 8 / Phase 10 parameters
@@ -492,6 +493,22 @@ def _close_carry_position(
             "realized_pnl_usd": round(net_pnl, 4),
             "realized_ret_pct": round(ret_pct, 2),
             "entry_notional_usd": round(entry_notl, 2),
+            "close_type": "FULL",
+            "closed_qty": round(float(pos["qty"]), 8),
+            "closed_notional_usd": round(float(pos["qty"]) * s_px, 4),
+            "fee_usd": round(c["fee_tot"], 6),
+            "slip_usd": round(c["slip_tot"], 6),
+        }
+    )
+    rec.update(
+        {
+            "close_type": "FULL",
+            "entry_px": round(entry_spot_px, 8),
+            "exit_px": round(s_px, 8),
+            "closed_qty": round(float(pos["qty"]), 8),
+            "closed_notional_usd": round(float(pos["qty"]) * s_px, 4),
+            "realized_pnl_usd": round(net_pnl, 4),
+            "realized_ret_pct": round(ret_pct, 2),
         }
     )
     if is_cb:
@@ -721,22 +738,64 @@ def step_engine2(
                 pos["qty"] = new_q
                 pos["rebal_cost_usd"] = float(pos.get("rebal_cost_usd", 0.0)) + c["cost_tot"]
                 pos["n_rebals"] = int(pos.get("n_rebals", 0)) + 1
-                state["trades"].append(
-                    {
-                        "ts_utc": now_iso,
-                        "module": "CARRY",
-                        "symbol": sym,
-                        "spot_symbol": pos.get("spot_symbol"),
-                        "action": f"CARRY_{r_lbl}",
-                        "spot_px": s_px,
-                        "perp_px": p_px,
-                        "old_qty": old_q,
-                        "new_qty": new_q,
-                        "turnover_usd": c["pair_turn"],
-                        "fee_usd": c["fee_tot"],
-                        "slip_usd": c["slip_tot"],
-                    }
-                )
+                trade_rec = {
+                    "ts_utc": now_iso,
+                    "module": "CARRY",
+                    "symbol": sym,
+                    "spot_symbol": pos.get("spot_symbol"),
+                    "action": f"CARRY_{r_lbl}",
+                    "spot_px": s_px,
+                    "perp_px": p_px,
+                    "old_qty": old_q,
+                    "new_qty": new_q,
+                    "turnover_usd": c["pair_turn"],
+                    "fee_usd": c["fee_tot"],
+                    "slip_usd": c["slip_tot"],
+                }
+                if new_q + 1e-12 < old_q:
+                    closed_qty = old_q - new_q
+                    entry_spot_px = float(pos.get("entry_spot_px") or 0.0) or None
+                    closed_rec = enrich_closed_record(
+                        {
+                            "engine": "engine2_carry",
+                            "engine_zh": "引擎二（期現套利）",
+                            "symbol": sym,
+                            "side": "CARRY",
+                            "side_zh": "期現套利",
+                            "qty": round(closed_qty, 8),
+                            "entry_utc": pos.get("entry_utc"),
+                            "entry_px": None if entry_spot_px is None else round(entry_spot_px, 8),
+                            "exit_utc": now_iso,
+                            "exit_px": round(s_px, 8),
+                            "holding_days": _calc_holding_days_iso(pos.get("entry_utc"), now_iso),
+                            "close_reason": f"CARRY_{r_lbl}",
+                            "close_reason_zh": "縮減套利部位",
+                            "close_type": "PARTIAL",
+                            "fee_usd": round(c["fee_tot"], 6),
+                            "slip_usd": round(c["slip_tot"], 6),
+                            "closed_qty": round(closed_qty, 8),
+                            "closed_notional_usd": round(closed_qty * s_px, 4),
+                            # Engine does not book a separate realized line on carry scale-down.
+                            "realized_pnl_usd": None,
+                            "realized_ret_pct": None,
+                        },
+                        close_type="PARTIAL",
+                    )
+                    state.setdefault("closed_positions", []).append(closed_rec)
+                    trade_rec.update(
+                        {
+                            "close_type": "PARTIAL",
+                            "entry_px": closed_rec.get("entry_px"),
+                            "exit_px": closed_rec.get("exit_px"),
+                            "closed_qty": closed_rec.get("closed_qty"),
+                            "closed_notional_usd": closed_rec.get("closed_notional_usd"),
+                            "fee_usd": closed_rec.get("fee_usd"),
+                            "slip_usd": closed_rec.get("slip_usd"),
+                            "realized_pnl_usd": None,
+                            "realized_ret_pct": None,
+                        }
+                    )
+                state["trades"].append(trade_rec)
 
     # 4B. Execute Daily Spot MA50 Orders (only when changed >= $1)
     if target_spot_w is not None:
@@ -776,6 +835,7 @@ def step_engine2(
             state["cum_spot_cost_usd"] = float(state["cum_spot_cost_usd"]) + cost
             state["cum_turnover_usd"] = float(state["cum_turnover_usd"]) + turn
 
+            closed_rec = None
             if new_q <= 1e-15:
                 action = "SPOT_MA50_EXIT"
                 old_pos = state["spot_positions"][sym]
@@ -786,29 +846,33 @@ def step_engine2(
                 total_cost = entry_cost + cost
                 net_pnl = price_pnl - total_cost
                 ret_pct = (net_pnl / entry_notl * 100.0) if entry_notl > 1e-9 else 0.0
-                state.setdefault("closed_positions", []).append(
-                    {
-                        "engine": "engine2_spot",
-                        "engine_zh": "引擎二（現貨 50MA）",
-                        "symbol": str(old_pos.get("spot_symbol") or sym),
-                        "side": "LONG",
-                        "side_zh": "現貨買進",
-                        "qty": round(old_q, 8),
-                        "entry_utc": old_pos.get("entry_utc"),
-                        "entry_px": round(entry_px, 8),
-                        "exit_utc": now_iso,
-                        "exit_px": round(px, 8),
-                        "holding_days": _calc_holding_days_iso(old_pos.get("entry_utc"), now_iso),
-                        "close_reason": "SPOT_MA50_EXIT",
-                        "close_reason_zh": "跌破 50 日均線賣出",
-                        "price_pnl_usd": round(price_pnl, 4),
-                        "funding_pnl_usd": 0.0,
-                        "total_cost_usd": round(total_cost, 4),
-                        "realized_pnl_usd": round(net_pnl, 4),
-                        "realized_ret_pct": round(ret_pct, 2),
-                        "entry_notional_usd": round(entry_notl, 2),
-                    }
-                )
+                closed_rec = {
+                    "engine": "engine2_spot",
+                    "engine_zh": "引擎二（現貨 50MA）",
+                    "symbol": str(old_pos.get("spot_symbol") or sym),
+                    "side": "LONG",
+                    "side_zh": "現貨買進",
+                    "qty": round(old_q, 8),
+                    "entry_utc": old_pos.get("entry_utc"),
+                    "entry_px": round(entry_px, 8),
+                    "exit_utc": now_iso,
+                    "exit_px": round(px, 8),
+                    "holding_days": _calc_holding_days_iso(old_pos.get("entry_utc"), now_iso),
+                    "close_reason": "SPOT_MA50_EXIT",
+                    "close_reason_zh": "跌破 50 日均線賣出",
+                    "close_type": "FULL",
+                    "price_pnl_usd": round(price_pnl, 4),
+                    "funding_pnl_usd": 0.0,
+                    "total_cost_usd": round(total_cost, 4),
+                    "fee_usd": round(fee, 6),
+                    "slip_usd": round(slip, 6),
+                    "realized_pnl_usd": round(net_pnl, 4),
+                    "realized_ret_pct": round(ret_pct, 2),
+                    "entry_notional_usd": round(entry_notl, 2),
+                    "closed_qty": round(old_q, 8),
+                    "closed_notional_usd": round(old_q * px, 4),
+                }
+                state.setdefault("closed_positions", []).append(closed_rec)
                 del state["spot_positions"][sym]
             elif old_q <= 1e-15:
                 action = "SPOT_MA50_ENTRY"
@@ -830,27 +894,74 @@ def step_engine2(
                     old_pos["entry_px"] = (old_q * float(old_pos["entry_px"]) + add_q * px) / new_q
                     old_pos["entry_cost_usd"] = float(old_pos.get("entry_cost_usd", 0.0)) + cost
                 else:
+                    closed_qty = old_q - new_q
+                    entry_px = float(old_pos.get("entry_px") or px)
+                    close_frac = closed_qty / max(1e-15, old_q)
+                    entry_cost = float(old_pos.get("entry_cost_usd", 0.0)) * close_frac
+                    price_pnl = closed_qty * (px - entry_px)
+                    total_cost = entry_cost + cost
+                    net_pnl = price_pnl - total_cost
+                    entry_notl = closed_qty * entry_px
+                    ret_pct = (net_pnl / entry_notl * 100.0) if entry_notl > 1e-9 else 0.0
+                    closed_rec = {
+                        "engine": "engine2_spot",
+                        "engine_zh": "引擎二（現貨 50MA）",
+                        "symbol": str(old_pos.get("spot_symbol") or sym),
+                        "side": "LONG",
+                        "side_zh": "現貨買進",
+                        "qty": round(closed_qty, 8),
+                        "entry_utc": old_pos.get("entry_utc"),
+                        "entry_px": round(entry_px, 8),
+                        "exit_utc": now_iso,
+                        "exit_px": round(px, 8),
+                        "holding_days": _calc_holding_days_iso(old_pos.get("entry_utc"), now_iso),
+                        "close_reason": "SPOT_WEIGHT_ADJ",
+                        "close_reason_zh": "現貨權重微調減倉",
+                        "close_type": "PARTIAL",
+                        "price_pnl_usd": round(price_pnl, 4),
+                        "funding_pnl_usd": 0.0,
+                        "total_cost_usd": round(total_cost, 4),
+                        "fee_usd": round(fee, 6),
+                        "slip_usd": round(slip, 6),
+                        "realized_pnl_usd": round(net_pnl, 4),
+                        "realized_ret_pct": round(ret_pct, 2),
+                        "entry_notional_usd": round(entry_notl, 2),
+                        "closed_qty": round(closed_qty, 8),
+                        "closed_notional_usd": round(closed_qty * px, 4),
+                    }
+                    state.setdefault("closed_positions", []).append(closed_rec)
                     keep_ratio = new_q / max(1e-15, old_q)
                     old_pos["entry_cost_usd"] = float(old_pos.get("entry_cost_usd", 0.0)) * keep_ratio
                 old_pos["qty"] = new_q
                 old_pos["last_px"] = px
 
-            state["trades"].append(
-                {
-                    "ts_utc": now_iso,
-                    "module": "SPOT_MA50",
-                    "symbol": sym,
-                    "spot_symbol": b.spot_symbol if b else sym,
-                    "action": action,
-                    "exec_px": px,
-                    "old_qty": old_q,
-                    "new_qty": new_q,
-                    "desired_notional_usd": new_q * px,
-                    "turnover_usd": turn,
-                    "fee_usd": fee,
-                    "slip_usd": slip,
-                }
-            )
+            trade_rec = {
+                "ts_utc": now_iso,
+                "module": "SPOT_MA50",
+                "symbol": sym,
+                "spot_symbol": b.spot_symbol if b else sym,
+                "action": action,
+                "exec_px": px,
+                "old_qty": old_q,
+                "new_qty": new_q,
+                "desired_notional_usd": new_q * px,
+                "turnover_usd": turn,
+                "fee_usd": fee,
+                "slip_usd": slip,
+            }
+            if closed_rec is not None:
+                trade_rec.update(
+                    {
+                        "close_type": closed_rec.get("close_type"),
+                        "entry_px": closed_rec.get("entry_px"),
+                        "exit_px": closed_rec.get("exit_px"),
+                        "closed_qty": closed_rec.get("closed_qty"),
+                        "closed_notional_usd": closed_rec.get("closed_notional_usd"),
+                        "realized_pnl_usd": closed_rec.get("realized_pnl_usd"),
+                        "realized_ret_pct": closed_rec.get("realized_ret_pct"),
+                    }
+                )
+            state["trades"].append(trade_rec)
 
         # Mirror base 1.0x unscaled Spot portfolio in unscaled_spot_1x
         if base_1x_spot_w is not None:

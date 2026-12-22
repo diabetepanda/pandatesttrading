@@ -9,6 +9,7 @@ from typing import Any
 import numpy as np
 
 from src.v2.market_data import DAY_MS, FOUR_H_MS, WEEK_MS, SymbolMarketBundle
+from src.v2.settlement import make_partial_e1_record
 
 
 # Exact Phase 4 / Phase 11 A_SL_S35 / Phase 12 Daily_A_Smooth parameters
@@ -553,6 +554,11 @@ def _make_e1_closed_record(
         "realized_pnl_usd": round(net_pnl, 4),
         "realized_ret_pct": round(ret_pct, 2),
         "entry_notional_usd": round(entry_notl, 2),
+        "close_type": "FULL",
+        "closed_qty": round(abs(qty), 8),
+        "closed_notional_usd": round(abs(qty) * float(exit_px), 4),
+        "fee_usd": round(float(exit_fee_usd), 6),
+        "slip_usd": round(float(exit_slip_usd), 6),
     }
 
 
@@ -655,24 +661,33 @@ def _settle_funding_and_stops_on_book(
                     "funding_pnl_usd": float(pos.get("acc_funding_usd", 0.0)),
                     "net_pnl_usd": total_price_pnl + float(pos.get("acc_funding_usd", 0.0)) - fee - slip - float(pos.get("entry_cost_usd", 0.0)),
                 }
+                closed_rec = _make_e1_closed_record(
+                    pos=pos,
+                    exit_px=fill_px,
+                    exit_ts_ms=now_ms,
+                    exit_utc=trig_utc,
+                    exit_fee_usd=fee,
+                    exit_slip_usd=slip,
+                    close_reason="STOP_LOSS_S35",
+                    close_reason_zh="空單 -35% 硬停損",
+                )
+                ev.update(
+                    {
+                        "close_type": "FULL",
+                        "exit_px": closed_rec["exit_px"],
+                        "closed_qty": closed_rec["closed_qty"],
+                        "closed_notional_usd": closed_rec["closed_notional_usd"],
+                        "realized_pnl_usd": closed_rec["realized_pnl_usd"],
+                        "realized_ret_pct": closed_rec["realized_ret_pct"],
+                    }
+                )
                 if record_logs:
                     if stop_log_target is not None:
                         stop_log_target.append(ev)
                     if trade_log_target is not None:
                         trade_log_target.append(ev)
                     if closed_log_target is not None:
-                        closed_log_target.append(
-                            _make_e1_closed_record(
-                                pos=pos,
-                                exit_px=fill_px,
-                                exit_ts_ms=now_ms,
-                                exit_utc=trig_utc,
-                                exit_fee_usd=fee,
-                                exit_slip_usd=slip,
-                                close_reason="STOP_LOSS_S35",
-                                close_reason_zh="空單 -35% 硬停損",
-                            )
-                        )
+                        closed_log_target.append(closed_rec)
                 del positions[sym]
                 continue
 
@@ -787,23 +802,40 @@ def _execute_rebalance_on_book(
         if "cum_turnover_usd" in book:
             book["cum_turnover_usd"] = float(book["cum_turnover_usd"]) + turn
 
-        # Record closed position on full close or side flip
+        # Record closed position on full close, side flip, or same-side partial trim.
         is_full_close = (old_pos is not None) and (abs(old_q) > 1e-15) and (abs(new_q) <= 1e-15)
         is_side_flip = (old_pos is not None) and (old_q * new_q < 0)
+        is_partial_trim = (
+            old_pos is not None
+            and abs(old_q) > 1e-15
+            and abs(new_q) > 1e-15
+            and old_q * new_q > 0
+            and abs(new_q) + 1e-15 < abs(old_q)
+        )
+        closed_rec = None
         if record_logs and closed_log_target is not None and (is_full_close or is_side_flip):
             close_frac = 1.0 if is_full_close else (abs(old_q) / max(1e-15, abs(delta_q)))
-            closed_log_target.append(
-                _make_e1_closed_record(
-                    pos=old_pos,
-                    exit_px=px_exec,
-                    exit_ts_ms=now_ms,
-                    exit_utc=now_iso,
-                    exit_fee_usd=fee * close_frac,
-                    exit_slip_usd=slip * close_frac,
-                    close_reason="SMOOTH_FLIP" if is_side_flip else "CLOSE",
-                    close_reason_zh="多空反手平倉" if is_side_flip else "跌出榜平滑清倉",
-                )
+            closed_rec = _make_e1_closed_record(
+                pos=old_pos,
+                exit_px=px_exec,
+                exit_ts_ms=now_ms,
+                exit_utc=now_iso,
+                exit_fee_usd=fee * close_frac,
+                exit_slip_usd=slip * close_frac,
+                close_reason="SMOOTH_FLIP" if is_side_flip else "CLOSE",
+                close_reason_zh="多空反手平倉" if is_side_flip else "跌出榜平滑清倉",
             )
+            closed_log_target.append(closed_rec)
+        elif record_logs and closed_log_target is not None and is_partial_trim:
+            closed_rec = make_partial_e1_record(
+                old_pos,
+                closed_qty_signed=old_q - new_q,
+                exit_px=px_exec,
+                exit_utc=now_iso,
+                exit_fee_usd=fee,
+                exit_slip_usd=slip,
+            )
+            closed_log_target.append(closed_rec)
 
         if abs(new_q) > 1e-15:
             side = "LONG" if new_q > 0 else "SHORT"
@@ -892,6 +924,18 @@ def _execute_rebalance_on_book(
                 "slip_usd": slip,
                 "week_leverage": week_lev,
             }
+            if closed_rec is not None:
+                rec.update(
+                    {
+                        "close_type": closed_rec.get("close_type"),
+                        "entry_px": closed_rec.get("entry_px"),
+                        "exit_px": closed_rec.get("exit_px"),
+                        "closed_qty": closed_rec.get("closed_qty"),
+                        "closed_notional_usd": closed_rec.get("closed_notional_usd"),
+                        "realized_pnl_usd": closed_rec.get("realized_pnl_usd"),
+                        "realized_ret_pct": closed_rec.get("realized_ret_pct"),
+                    }
+                )
             exec_records.append(rec)
             if trade_log_target is not None:
                 trade_log_target.append(rec)
