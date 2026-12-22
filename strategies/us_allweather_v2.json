@@ -19,8 +19,8 @@
   "max_drawdown_pct": 0.34,
   "n_positions": 2,
   "cash_usd": 0.0,
-  "updated_at_utc": "2026-12-21T22:47:50Z",
-  "updated_at_taipei": "2026/12/22 06:47",
+  "updated_at_utc": "2026-12-22T03:30:01Z",
+  "updated_at_taipei": "2026/12/22 11:30",
   "last_bar_date": "2026-12-21",
   "launch_fill_note_zh": "啟動日 2026-12-21 美股尚未收盤，改以最近已收盤交易日 2026-12-18 的真實收盤價寫入起始持倉；其後每個交易日收盤計算訊號，次日開盤執行。",
   "sparkline": [
@@ -67,7 +67,8 @@
       "engine_weight_pct": 100.0,
       "unrealized_pnl_usd": -156.78,
       "unrealized_ret_pct": -0.45,
-      "entry_date": "2026-12-18"
+      "entry_date": "2026-12-18",
+      "entry_utc": "2026-12-18"
     },
     {
       "engine": "engine_crash",
@@ -84,7 +85,8 @@
       "engine_weight_pct": 100.0,
       "unrealized_pnl_usd": 1.64,
       "unrealized_ret_pct": 0.01,
-      "entry_date": "2026-12-18"
+      "entry_date": "2026-12-18",
+      "entry_utc": "2026-12-18"
     }
   ],
   "engines": [
@@ -300,6 +302,41 @@
       "reason_zh": "啟動日依最新收盤訊號建立趨勢引擎目標配置"
     }
   ],
+  "trade_history": [
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_crash",
+      "engine_zh": "急跌抄底引擎｜最多 2 檔",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 163.75998034,
+      "price": 91.57,
+      "notional_usd": 14995.5013,
+      "cost_usd": 4.49865,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依最新收盤訊號建立抄底引擎目標配置"
+    },
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_trend",
+      "engine_zh": "趨勢引擎｜8 檔 Top 2 風險平價",
+      "symbol": "TLT",
+      "name_zh": "長天期美債 TLT",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 435.5178584,
+      "price": 80.339996,
+      "notional_usd": 34989.5031,
+      "cost_usd": 10.496851,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依最新收盤訊號建立趨勢引擎目標配置"
+    }
+  ],
+  "closed_positions": [],
   "rules": {
     "summary_zh": "純美股 ETF、零槓桿。70% 做 8 檔趨勢 Top 2 風險平價，30% 做急跌抄底；與既有「5 檔全天候雙引擎」並列，方便對照。每月第一個交易日把兩邊拉回 70/30。",
     "allocation_zh": "70% 趨勢引擎＋30% 急跌抄底引擎。趨勢引擎每日以 1/5 平滑調倉。",

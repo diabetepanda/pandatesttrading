@@ -19,8 +19,8 @@
   "max_drawdown_pct": 0.25,
   "n_positions": 2,
   "cash_usd": 0.0,
-  "updated_at_utc": "2026-12-21T22:47:50Z",
-  "updated_at_taipei": "2026/12/22 06:47",
+  "updated_at_utc": "2026-12-22T03:30:01Z",
+  "updated_at_taipei": "2026/12/22 11:30",
   "last_bar_date": "2026-12-21",
   "launch_fill_note_zh": "啟動日 2026-12-21 美股尚未收盤，改以最近已收盤交易日 2026-12-18 的真實收盤價寫入起始持倉；其後每個交易日收盤計算訊號，次日開盤執行。",
   "sparkline": [
@@ -65,7 +65,8 @@
       "engine_weight_pct": 50.13,
       "unrealized_pnl_usd": 2.73,
       "unrealized_ret_pct": 0.01,
-      "entry_date": "2026-12-18"
+      "entry_date": "2026-12-18",
+      "entry_utc": "2026-12-18"
     },
     {
       "engine": "engine_main",
@@ -82,7 +83,8 @@
       "engine_weight_pct": 49.87,
       "unrealized_pnl_usd": -111.95,
       "unrealized_ret_pct": -0.45,
-      "entry_date": "2026-12-18"
+      "entry_date": "2026-12-18",
+      "entry_utc": "2026-12-18"
     }
   ],
   "engines": [
@@ -291,6 +293,41 @@
       "reason_zh": "啟動日依滾動平滑後目標權重寫入起始持倉"
     }
   ],
+  "trade_history": [
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_main",
+      "engine_zh": "跨市場統一動能主帳",
+      "symbol": "TLT",
+      "name_zh": "長天期美債 TLT",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 310.99085932,
+      "price": 80.339996,
+      "notional_usd": 24985.0045,
+      "cost_usd": 7.495501,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依滾動平滑後目標權重寫入起始持倉"
+    },
+    {
+      "ts_utc": "2026-12-21T14:45:49Z",
+      "date": "2026-12-18",
+      "engine": "engine_main",
+      "engine_zh": "跨市場統一動能主帳",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 273.01518055,
+      "price": 91.57,
+      "notional_usd": 25000.0,
+      "cost_usd": 7.5,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依滾動平滑後目標權重寫入起始持倉"
+    }
+  ],
+  "closed_positions": [],
   "rules": {
     "summary_zh": "同一套動能規則同時看美股 ETF、黃金與加密現貨。先用信用利差與公用事業判斷風險偏好，再從合格標的取前 4 名做逆波動率平價；加密須站上 50 日均線，且合計不超過 30%。",
     "allocation_zh": "單一主帳 $50,000。雙週 10 批滾動平滑：每天把最新目標寫入其中一批，實際下單權重取 10 批平均。",

@@ -1,0 +1,255 @@
+{
+  "schema": "strategy_ledger_v1",
+  "id": "us-inflation-gate-lowcorr",
+  "name_zh": "純美股零槓桿・抗通膨閘門低相關三檔",
+  "subtitle_zh": "抗通膨債動能閘門，合格池取低相關三檔再做 60 日逆波動率平價",
+  "style_badge_zh": "抗通膨閘門",
+  "market_tags_zh": [
+    "美股 ETF",
+    "抗通膨",
+    "零槓桿"
+  ],
+  "status_zh": "模擬實盤追蹤中",
+  "currency": "USD",
+  "started_date": "2026-12-22",
+  "initial_capital_usd": 50000.0,
+  "equity_usd": 49985.0,
+  "pnl_usd": -15.0,
+  "return_pct": -0.03,
+  "max_drawdown_pct": 0.03,
+  "n_positions": 1,
+  "cash_usd": 0.0,
+  "updated_at_utc": "2026-12-22T03:30:01Z",
+  "updated_at_taipei": "2026/12/22 11:30",
+  "last_bar_date": "2026-12-21",
+  "launch_fill_note_zh": "啟動日 2026-12-22 美股尚未收盤，改以最近已收盤交易日 2026-12-21 的真實收盤價寫入起始持倉；其後每個交易日收盤計算訊號，次日開盤執行。",
+  "sparkline": [
+    {
+      "t": "2026-12-21",
+      "equity": 49985.004499
+    }
+  ],
+  "equity_curve": [
+    {
+      "ts_utc": "2026-12-22T00:33:35Z",
+      "date": "2026-12-21",
+      "equity_usd": 49985.004499,
+      "cash_usd": 0.0,
+      "engine_main_equity_usd": 49985.004499
+    }
+  ],
+  "positions": [
+    {
+      "engine": "engine_main",
+      "engine_zh": "抗通膨閘門低相關三檔主帳",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "LONG",
+      "side_zh": "做多",
+      "qty": 545.806983,
+      "avg_px": 91.58,
+      "last_px": 91.58,
+      "market_value_usd": 49985.0,
+      "weight_pct": 100.0,
+      "engine_weight_pct": 100.0,
+      "unrealized_pnl_usd": 0.0,
+      "unrealized_ret_pct": 0.0,
+      "entry_date": "2026-12-21",
+      "entry_utc": "2026-12-21"
+    }
+  ],
+  "engines": [
+    {
+      "id": "engine_main",
+      "name_zh": "抗通膨閘門低相關三檔主帳",
+      "allocation_pct": 100,
+      "equity_usd": 49985.0,
+      "cash_usd": 0.0,
+      "unrealized_pnl_usd": 0.0,
+      "realized_pnl_usd": 0.0,
+      "weights": {
+        "BIL": 1.0
+      },
+      "target_weights": {
+        "BIL": 1.0
+      },
+      "signal": {
+        "asof_date": "2026-12-21",
+        "gate_open": false,
+        "tip_momentum": -0.010321,
+        "bil_momentum": 0.01714,
+        "candidates": [
+          {
+            "symbol": "TIP",
+            "name_zh": "抗通膨債 TIP",
+            "close": 104.08,
+            "momentum_score": -0.010321,
+            "vol_60": 0.002666,
+            "eligible": false
+          },
+          {
+            "symbol": "IEF",
+            "name_zh": "中期美債 IEF",
+            "close": 90.72,
+            "momentum_score": -0.004595,
+            "vol_60": 0.003872,
+            "eligible": false
+          },
+          {
+            "symbol": "BIL",
+            "name_zh": "超短債 BIL",
+            "close": 91.58,
+            "momentum_score": 0.01714,
+            "vol_60": 0.000123,
+            "eligible": false
+          },
+          {
+            "symbol": "SPY",
+            "name_zh": "美股 SPY",
+            "close": 731.48,
+            "momentum_score": 0.018366,
+            "vol_60": 0.014208,
+            "eligible": false
+          },
+          {
+            "symbol": "QQQ",
+            "name_zh": "那斯達克 QQQ",
+            "close": 677.99,
+            "momentum_score": 0.006869,
+            "vol_60": 0.021495,
+            "eligible": false
+          },
+          {
+            "symbol": "IWM",
+            "name_zh": "小型股 IWM",
+            "close": 267.59,
+            "momentum_score": -0.011979,
+            "vol_60": 0.014152,
+            "eligible": false
+          },
+          {
+            "symbol": "VNQ",
+            "name_zh": "美國 REITs VNQ",
+            "close": 95.44,
+            "momentum_score": 0.038889,
+            "vol_60": 0.010082,
+            "eligible": false
+          },
+          {
+            "symbol": "TLT",
+            "name_zh": "長天期美債 TLT",
+            "close": 79.98,
+            "momentum_score": -0.023672,
+            "vol_60": 0.007093,
+            "eligible": false
+          },
+          {
+            "symbol": "EFA",
+            "name_zh": "已開發國際 EFA",
+            "close": 98.63,
+            "momentum_score": -0.007925,
+            "vol_60": 0.011458,
+            "eligible": false
+          },
+          {
+            "symbol": "EEM",
+            "name_zh": "新興市場 EEM",
+            "close": 57.54,
+            "momentum_score": -0.039076,
+            "vol_60": 0.020994,
+            "eligible": false
+          },
+          {
+            "symbol": "DBC",
+            "name_zh": "大宗商品 DBC",
+            "close": 28.46,
+            "momentum_score": 0.046018,
+            "vol_60": 0.011529,
+            "eligible": false
+          },
+          {
+            "symbol": "GLD",
+            "name_zh": "黃金 GLD",
+            "close": 331.29,
+            "momentum_score": -0.11858,
+            "vol_60": 0.017328,
+            "eligible": false
+          }
+        ],
+        "eligible": [],
+        "picks": [
+          "BIL"
+        ],
+        "selected_avg_corr": null,
+        "raw_target_weights": {
+          "BIL": 1.0
+        },
+        "target_weights": {
+          "BIL": 1.0
+        },
+        "reason_zh": "抗通膨債 TIP 動能 -1.032% ≤ 0，閘門關閉，100% 轉入 超短債 BIL"
+      }
+    }
+  ],
+  "target_weights": {
+    "BIL": 1.0
+  },
+  "pending": null,
+  "trades": [
+    {
+      "ts_utc": "2026-12-22T00:33:35Z",
+      "date": "2026-12-21",
+      "engine": "engine_main",
+      "engine_zh": "抗通膨閘門低相關三檔主帳",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 545.80698296,
+      "price": 91.580002,
+      "notional_usd": 49985.0045,
+      "cost_usd": 14.995501,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依 21 批滾動平滑目標寫入起始持倉"
+    }
+  ],
+  "trade_history": [
+    {
+      "ts_utc": "2026-12-22T00:33:35Z",
+      "date": "2026-12-21",
+      "engine": "engine_main",
+      "engine_zh": "抗通膨閘門低相關三檔主帳",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 545.80698296,
+      "price": 91.580002,
+      "notional_usd": 49985.0045,
+      "cost_usd": 14.995501,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "啟動日依 21 批滾動平滑目標寫入起始持倉"
+    }
+  ],
+  "closed_positions": [],
+  "rules": {
+    "summary_zh": "純美股 ETF、零槓桿。先看抗通膨債 TIP 動能是否為正：若不為正，整批轉入 IEF 與 BIL 中動能較高者；若為正，從 10 檔主池挑動能勝過 BIL 的標的，最多取前 5 名，再選出過去 252 日平均相關最低的 3 檔。",
+    "allocation_zh": "單一主帳 $50,000。入選標的依 60 日逆波動率平價配重；不足 3 檔的份額先留給 BIL。21 批每日滾動平滑，收盤算訊號、次日開盤換倉。",
+    "engine_a_zh": "閘門：TIP。避險池：IEF、BIL。主風險池：SPY、QQQ、IWM、VNQ、IEF、TLT、EFA、EEM、DBC、GLD。動能取 21/63/126/252 日報酬等權平均。",
+    "engine_b_zh": null,
+    "execution_zh": "訊號只用已收盤日線，避免未來函數；成交價取次一美股交易日開盤價，並扣除單邊 3 bps 成本。啟動日若美股尚未收盤，先以最近已收盤價寫入初始持倉。",
+    "backtest_reference": {
+      "label_zh": "已通過 7 道嚴格回測硬門檻｜歷史驗證參考",
+      "summary_zh": "2008-06–2026-12（18.5 年真實 ETF 歷史，涵蓋 2008 金融海嘯、2020 COVID、2022 股債雙殺；OOS 2019–2026）｜OOS 1x 年化 15.72%｜2x 成本 15.44%｜夏普 1.43｜18.5 年全期最大回撤 -14.15%",
+      "period": "2008-06–2026-12",
+      "oos_period": "2019–2026",
+      "oos_cagr_pct": 15.72,
+      "oos_cagr_2x_cost_pct": 15.44,
+      "oos_sharpe": 1.43,
+      "full_mdd_pct": -14.15,
+      "note_zh": "以上為歷史嚴格回測參考，不是本模擬實盤帳本的績效。"
+    }
+  },
+  "backtest_summary_zh": "2008-06–2026-12（18.5 年真實 ETF 歷史，涵蓋 2008 金融海嘯、2020 COVID、2022 股債雙殺；OOS 2019–2026）｜OOS 1x 年化 15.72%｜2x 成本 15.44%｜夏普 1.43｜18.5 年全期最大回撤 -14.15%",
+  "accounting_ok": true
+}
