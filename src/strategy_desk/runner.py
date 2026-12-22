@@ -96,7 +96,7 @@ def run_update(
         write_json_atomic(strat_dir / "crypto_v2_dual.json", crypto)
     from src.strategy_desk.new_books_runner import rebuild_strategy_index
 
-    # Keep the original two books, and never drop the four newer ledgers from the index.
+    # Keep the original two books, and never drop the newer Strategy Zone ledgers from the index.
     index = rebuild_strategy_index(out_dir, now)
 
     if write_seed:

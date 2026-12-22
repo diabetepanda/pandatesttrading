@@ -1,4 +1,4 @@
-name: US Close Four Validated Strategies (after US cash close)
+name: US Close Validated Strategies (after US cash close)
 
 on:
   schedule:
@@ -47,7 +47,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r main_repo/requirements.txt
 
-      - name: Update four validated strategy paper books
+      - name: Update validated strategy paper books
         working-directory: main_repo
         run: python -m src.strategy_desk.new_books_runner --out-dir ../data_repo
 
@@ -58,7 +58,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No strategy ledger changes to commit."
           else
-            git commit -m "chore(data): four validated strategy books update $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+            git commit -m "chore(data): validated strategy books update $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
           fi
           if git rev-parse --verify origin/data >/dev/null 2>&1; then
             python3 ../main_repo/src/jobs/data_sync.py --repo-dir . --branch data --max-retries 3
