@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Signal Desk V2｜真實模擬雙引擎與主動 vs 理財 PK</title>
-  <link rel="stylesheet" href="./assets/style.css?v=20261222v2" />
+  <link rel="stylesheet" href="./assets/style.css?v=20261222v4" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -51,6 +51,7 @@
       <a href="#/research" class="nav-link" data-route="research">深度研究</a>
       <a href="#/news" class="nav-link" data-route="news">消息面</a>
       <a href="./macro.html" class="nav-link">宏觀數據</a>
+      <button id="open-sz-glossary-btn" class="ct-glossary-mini-btn" type="button" aria-haspopup="dialog" aria-controls="sz-glossary-modal">💡 名詞小抄</button>
       <button id="refresh-btn" class="btn btn-sm" type="button">重新整理</button>
     </nav>
     <div id="delay-banner" class="alert-banner hidden">
@@ -437,27 +438,36 @@
       <div id="signal-detail-root"></div>
     </section>
 
-    <!-- 策略專區：帶單交易員總覽 -->
+    <!-- 策略專區：交易所跟單交易員列表 -->
     <section id="view-strategies" class="route-view hidden">
-      <section class="card">
-        <div class="section-header">
-          <div>
-            <h1>策略專區</h1>
-            <p class="subtitle">像帶單交易員總覽一樣，先看每套策略的淨值、報酬與持倉；點進去才看完整明細。數字一律取自真實模擬帳本，非投資建議。</p>
+      <div class="ct-page-wrap">
+        <header class="ct-list-bar">
+          <div class="ct-list-bar-left">
+            <h1 class="ct-list-title">策略專區</h1>
+            <span class="ct-list-badge">模擬跟單追蹤</span>
+            <span id="strategy-zone-status" class="ct-list-updated tabular">載入中...</span>
           </div>
-          <span class="badge badge-warn">模擬驗證中，非投資建議</span>
+          <div class="ct-list-bar-right">
+            <div class="ct-sort-tabs" id="ct-overview-sort" role="group" aria-label="排序方式">
+              <button type="button" class="ct-sort-btn is-active" data-ct-sort="return">收益率</button>
+              <button type="button" class="ct-sort-btn" data-ct-sort="pnl">累計收益</button>
+              <button type="button" class="ct-sort-btn" data-ct-sort="mdd">最抗跌</button>
+              <button type="button" class="ct-sort-btn" data-ct-sort="default">預設</button>
+            </div>
+            <button type="button" class="ct-glossary-mini-btn" data-open-sz-glossary aria-haspopup="dialog" aria-controls="sz-glossary-modal">💡 名詞小抄</button>
+          </div>
+        </header>
+
+        <div id="strategy-cards" class="ct-trader-grid">
+          <div class="ct-empty-state">策略資料載入中...</div>
         </div>
-        <p id="strategy-zone-status" class="muted">策略資料載入中...</p>
-        <div id="strategy-cards" class="strategy-zone-grid">
-          <div class="empty-state">策略資料載入中...</div>
-        </div>
-      </section>
+      </div>
     </section>
 
     <!-- 策略詳情頁 #/strategies/<id> -->
     <section id="view-strategy-detail" class="route-view hidden">
-      <div id="strategy-detail-root">
-        <div class="card"><p class="muted">策略詳情載入中...</p></div>
+      <div id="strategy-detail-root" class="ct-page-wrap">
+        <div class="ct-surface"><p class="ct-muted">策略詳情載入中...</p></div>
       </div>
     </section>
 
@@ -852,11 +862,43 @@
     </span>
   </footer>
 
+  <!-- 小白白話名詞小抄彈窗 -->
+  <div class="sz-glossary-backdrop" id="sz-glossary-modal" role="dialog" aria-modal="true" aria-labelledby="sz-glossary-modal-title" hidden>
+    <div class="sz-glossary-dialog" role="document">
+      <div class="sz-glossary-dialog-head">
+        <div>
+          <h2 class="sz-glossary-dialog-title" id="sz-glossary-modal-title">💡 小白白話名詞小抄</h2>
+          <p class="sz-glossary-dialog-sub">不用懂量化公式，1 分鐘看懂策略專區裡每個名詞在說什麼</p>
+        </div>
+        <button type="button" class="sz-glossary-close-btn" id="close-sz-glossary-btn" aria-label="關閉白話小抄">✕</button>
+      </div>
+      <div class="sz-glossary-items" id="sz-glossary-items"></div>
+    </div>
+  </div>
+
+  <!-- 關鍵詞懸停／點擊白話浮動提示 -->
+  <div class="sz-term-popover" id="sz-term-popover" role="tooltip" hidden></div>
+
+  <!-- 手機版 K 線全螢幕抽屜 -->
+  <div class="ct-kline-drawer-backdrop" id="ct-kline-mobile-modal" role="dialog" aria-modal="true" aria-labelledby="ct-kline-mobile-title" hidden>
+    <div class="ct-kline-drawer-sheet" role="document">
+      <div class="ct-kline-drawer-head">
+        <div>
+          <h2 class="ct-kline-drawer-title" id="ct-kline-mobile-title">K 線圖</h2>
+          <div class="ct-kline-drawer-sub tabular" id="ct-kline-mobile-sub">載入中...</div>
+        </div>
+        <button type="button" class="ct-kline-close-btn" id="ct-kline-mobile-close" aria-label="關閉 K 線圖">✕</button>
+      </div>
+      <div class="ct-kline-chart-host" id="ct-kline-mobile-host"></div>
+      <div class="ct-kline-footer tabular" id="ct-kline-mobile-footer"></div>
+    </div>
+  </div>
+
   <script src="./assets/config.js?v=20261127c"></script>
   <script src="./assets/glossary.js?v=20261127c"></script>
   <script src="./assets/flow_tw.js?v=20261127c"></script>
   <script src="./assets/app.js?v=20261221v7"></script>
   <script src="./assets/v2.js?v=20261221v7"></script>
-  <script src="./assets/strategies.js?v=20261222v2"></script>
+  <script src="./assets/strategies.js?v=20261222v4"></script>
 </body>
 </html>

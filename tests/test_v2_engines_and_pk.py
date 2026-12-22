@@ -624,7 +624,7 @@ def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
         assert required_in_account in acc_ov
 
     # 4. Cache-busting version bumped for modified assets
-    assert "./assets/style.css?v=20261222v2" in index_html
+    assert "./assets/style.css?v=20261222v4" in index_html
     assert "./assets/app.js?v=20261221v7" in index_html
     assert "./assets/v2.js?v=20261221v7" in index_html
 
