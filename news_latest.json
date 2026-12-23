@@ -2,51 +2,31 @@
   "version": 1,
   "latest_issue": "2026-12-23-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-23T18:56:37Z",
-  "updated_at_taipei": "2026-12-24 02:56",
-  "last_updated_utc": "2026-12-23T18:56:37Z",
-  "last_updated_taipei": "2026-12-24 02:56",
-  "next_update_hint": "約台北時間 03:02（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-23T19:12:23Z",
+  "updated_at_taipei": "2026-12-24 03:12",
+  "last_updated_utc": "2026-12-23T19:12:23Z",
+  "last_updated_taipei": "2026-12-24 03:12",
+  "next_update_hint": "約台北時間 03:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-    },
-    {
-      "id": "decrypt",
-      "name": "Decrypt",
-      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
-    },
-    {
-      "id": "binance_derivatives",
-      "name": "Binance 永續合約",
-      "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
-    },
-    {
-      "id": "bybit_derivatives",
-      "name": "Bybit 永續合約",
-      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
-    },
-    {
-      "id": "bybit_announcements",
-      "name": "Bybit 公告",
-      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 35.1,
-    "sources_ok": 21,
-    "sources_failed": 5,
-    "new_items_added": 9,
+    "total_elapsed_sec": 33.151,
+    "sources_ok": 25,
+    "sources_failed": 1,
+    "new_items_added": 15,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.091,
+        "elapsed_sec": 0.128,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -55,16 +35,16 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.188,
+        "elapsed_sec": 0.172,
         "raw_count": 30,
-        "items_kept": 14,
+        "items_kept": 13,
         "error": null
       },
       "cnbc_economy": {
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.241,
+        "elapsed_sec": 0.139,
         "raw_count": 30,
         "items_kept": 2,
         "error": null
@@ -73,9 +53,9 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.06,
+        "elapsed_sec": 0.08,
         "raw_count": 10,
-        "items_kept": 3,
+        "items_kept": 2,
         "error": null
       },
       "yahoo_finance_us": {
@@ -83,15 +63,15 @@
         "kind": "rss",
         "status": "ok",
         "elapsed_sec": 0.346,
-        "raw_count": 18,
-        "items_kept": 16,
+        "raw_count": 19,
+        "items_kept": 15,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.466,
+        "elapsed_sec": 0.378,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -100,7 +80,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.132,
+        "elapsed_sec": 0.158,
         "raw_count": 30,
         "items_kept": 21,
         "error": null
@@ -109,7 +89,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.117,
+        "elapsed_sec": 0.127,
         "raw_count": 19,
         "items_kept": 17,
         "error": null
@@ -117,17 +97,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "failed",
-        "elapsed_sec": 16.349,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
+        "status": "ok",
+        "elapsed_sec": 0.128,
+        "raw_count": 36,
+        "items_kept": 16,
+        "error": null
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.552,
+        "elapsed_sec": 0.574,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -136,7 +116,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.427,
+        "elapsed_sec": 0.586,
         "raw_count": 20,
         "items_kept": 10,
         "error": null
@@ -145,7 +125,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.386,
+        "elapsed_sec": 0.485,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -154,7 +134,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.566,
+        "elapsed_sec": 0.914,
         "raw_count": 15,
         "items_kept": 8,
         "error": null
@@ -163,7 +143,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.565,
+        "elapsed_sec": 0.632,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -172,7 +152,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.328,
+        "elapsed_sec": 0.453,
         "raw_count": 50,
         "items_kept": 24,
         "error": null
@@ -181,7 +161,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.14,
+        "elapsed_sec": 0.152,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -190,7 +170,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.801,
+        "elapsed_sec": 1.183,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -199,7 +179,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.085,
+        "elapsed_sec": 0.095,
         "raw_count": 1438,
         "items_kept": 2,
         "error": null
@@ -208,7 +188,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.595,
+        "elapsed_sec": 1.566,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -216,35 +196,35 @@
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
-        "status": "failed",
-        "elapsed_sec": 0.378,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+        "status": "ok",
+        "elapsed_sec": 1.48,
+        "raw_count": 6,
+        "items_kept": 1,
+        "error": null
       },
       "okx_derivatives": {
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.169,
+        "elapsed_sec": 1.608,
         "raw_count": 6,
-        "items_kept": 0,
+        "items_kept": 1,
         "error": null
       },
       "bybit_derivatives": {
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
-        "status": "failed",
-        "elapsed_sec": 0.327,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        "status": "ok",
+        "elapsed_sec": 1.952,
+        "raw_count": 6,
+        "items_kept": 1,
+        "error": null
       },
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.494,
+        "elapsed_sec": 0.933,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -253,7 +233,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.208,
+        "elapsed_sec": 0.325,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -262,26 +242,26 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.464,
+        "elapsed_sec": 0.57,
         "raw_count": 40,
-        "items_kept": 0,
+        "items_kept": 4,
         "error": null
       },
       "bybit_announcements": {
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
-        "status": "failed",
-        "elapsed_sec": 0.326,
-        "raw_count": 0,
-        "items_kept": 0,
-        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
+        "status": "ok",
+        "elapsed_sec": 0.622,
+        "raw_count": 20,
+        "items_kept": 9,
+        "error": null
       }
     }
   },
   "data_metrics_snapshot": {
     "stablecoins": {
       "total_usd_b": 280.92,
-      "change_1d_usd_m": -393.6,
+      "change_1d_usd_m": -391.1,
       "change_1d_pct": -0.14,
       "alert_key": "stablecoins_supply:down"
     },
@@ -316,21 +296,41 @@
       "net_flow_usd_m": -0.0,
       "alert_key": "btc_spot_etf:inflow"
     },
+    "binance_derivatives": {
+      "BTCUSDT": {
+        "funding_rate_pct": 0.01,
+        "oi_24h_pct": 5.6
+      },
+      "ETHUSDT": {
+        "funding_rate_pct": 0.01,
+        "oi_24h_pct": 2.74
+      }
+    },
     "okx_derivatives": {
       "BTCUSDT": {
         "funding_rate_pct": 0.0087,
         "oi_usd_b": 1.54
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0098,
+        "funding_rate_pct": 0.01,
         "oi_usd_b": 1.0
       }
     },
+    "bybit_derivatives": {
+      "BTCUSDT": {
+        "funding_rate_pct": 0.01,
+        "oi_24h_pct": -10.55
+      },
+      "ETHUSDT": {
+        "funding_rate_pct": 0.01,
+        "oi_24h_pct": -1.38
+      }
+    },
     "mempool": {
-      "fastest_fee_sat_vb": 3,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 41.3,
-      "tx_count": 91863,
+      "fastest_fee_sat_vb": 5,
+      "half_hour_fee_sat_vb": 4,
+      "mempool_vsize_mb": 42.4,
+      "tx_count": 94629,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -888,6 +888,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261223-421fc8010e",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T09:58:19Z",
+      "published_at_taipei": "2026-12-23 17:58",
+      "published_at_taipei_iso": "2026-12-23T17:58:19+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "[下架] Delisting of FLEXUSDT Perpetual Contract",
+      "url": "https://announcements.bybit.com/en-US/article/delisting-of-flexusdt-perpetual-contract--art9a2c0214bd41/",
+      "canonical_url": "https://announcements.bybit.com/en-US/article/delisting-of-flexusdt-perpetual-contract--art9a2c0214bd41",
+      "source": "Bybit 公告",
+      "source_id": "bybit_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261217-b916073d33",
+        "issue": "2026-12-18-AM",
+        "title": "[上幣] New listing: Listing of STRCUSDT on Bybit TradFi Perpetual on Dec 17, 2026, 11:00AM UTC",
+        "published_at_taipei": "2026-12-17 17:29",
+        "url": "https://announcements.bybit.com/en-US/article/new-listing-listing-of-strcusdt-on-bybit-tradfi-perpetual-on-dec-17-2026-11-00am-utc--artd9b773a5e400/"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "命中：交易所下架公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261222-efbf3c70ba",
       "issue": "2026-12-23-PM",
       "published_at_utc": "2026-12-22T00:00:00Z",
@@ -923,6 +963,372 @@
       "sentiment_reason": "安全事件一律偏空（駭客／漏洞風險）",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-6894c25644",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T19:12:23Z",
+      "published_at_taipei": "2026-12-24 03:12",
+      "published_at_taipei_iso": "2026-12-24T03:12:23+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "BTCUSDT 24h 未平倉量劇減 -10.55%（現為 $3.18B）｜Bybit",
+      "url": "https://www.bybit.com/en/announcement-info/fund-rate",
+      "canonical_url": "https://bybit.com/en/announcement-info/fund-rate",
+      "source": "Bybit",
+      "source_id": "bybit_derivatives",
+      "category": "衍生品",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": true,
+      "metrics": {
+        "symbol": "BTCUSDT",
+        "exchange": "Bybit",
+        "oi_24h_pct": -10.55,
+        "oi_usd": 3181925381.0,
+        "alert_key": "open_interest:BTCUSDT:down"
+      },
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "數據：未平倉量劇烈變動（方向中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-c974794400",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T19:02:37Z",
+      "published_at_taipei": "2026-12-24 03:02",
+      "published_at_taipei_iso": "2026-12-24T03:02:37+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "Robust Free Cash Flow and Growing Dividend Trajectory Lifted Plains GP Holdings, L.P. (PAGP) in Q3",
+      "url": "https://finance.yahoo.com/energy/articles/robust-free-cash-flow-growing-190237791.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/robust-free-cash-flow-growing-190237791.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-7a2b4a56b8",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:59:00Z",
+      "published_at_taipei": "2026-12-24 02:59",
+      "published_at_taipei_iso": "2026-12-24T02:59:00+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "Global LNG Demand and Petrobras 22-Year Supply Agreement Lifted Cheniere Energy (LNG)",
+      "url": "https://finance.yahoo.com/energy/articles/global-lng-demand-petrobras-22-185900196.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/global-lng-demand-petrobras-22-185900196.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-d999d70aef",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:57:27Z",
+      "published_at_taipei": "2026-12-24 02:57",
+      "published_at_taipei_iso": "2026-12-24T02:57:27+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "Rising Power Demand and Pipeline Expansion Fuel DT Midstream (DTM) Growth Outlook",
+      "url": "https://finance.yahoo.com/energy/articles/rising-power-demand-pipeline-expansion-185727834.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/rising-power-demand-pipeline-expansion-185727834.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-d6a90b04d6",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:55:49Z",
+      "published_at_taipei": "2026-12-24 02:55",
+      "published_at_taipei_iso": "2026-12-24T02:55:49+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "California Deals Alphabet's Waymo an Unexpected Blow",
+      "url": "https://finance.yahoo.com/technology/ai/articles/california-deals-alphabets-waymo-unexpected-185549342.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/california-deals-alphabets-waymo-unexpected-185549342.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261217-b24cf78906",
+        "issue": "2026-12-17-AM",
+        "title": "Singapore non-oil exports grow less than expected in Nov",
+        "published_at_taipei": "2026-12-17 12:54",
+        "url": "https://finance.yahoo.com/economy/articles/singapore-non-oil-exports-grow-045401744.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-03bbd8c95e",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:55:08Z",
+      "published_at_taipei": "2026-12-24 02:55",
+      "published_at_taipei_iso": "2026-12-24T02:55:08+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "INNIO N.V. (INIO): Position Divested Following Post-IPO Pullback",
+      "url": "https://finance.yahoo.com/energy/articles/innio-n-v-inio-position-185508170.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/innio-n-v-inio-position-185508170.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261223-4cbf436a23",
+        "issue": "2026-12-22-PM",
+        "title": "Did Verizon's Dividends Make Up For Its Lagging Stock?",
+        "published_at_taipei": "2026-12-23 04:30",
+        "url": "https://www.trefis.com/stock/vz/articles/637641/did-verizon-s-dividends-make-up-for-its-lagging-stock/2026-12-22?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-b2e1bdf8c9",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:53:00Z",
+      "published_at_taipei": "2026-12-24 02:53",
+      "published_at_taipei_iso": "2026-12-24T02:53:00+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "AHMAD FX Announces Its Gold-Market Analysis",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/ahmad-fx-announces-gold-market-185300646.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/ahmad-fx-announces-gold-market-185300646.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "XAUUSD"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261217-bdadf8af9e",
+        "issue": "2026-12-17-PM",
+        "title": "Benz Announces Balter Gold Project Acquisition",
+        "published_at_taipei": "2026-12-17 20:00",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/benz-announces-balter-gold-project-120000009.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "XAUUSD"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-7e0456d211",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:51:48Z",
+      "published_at_taipei": "2026-12-24 02:51",
+      "published_at_taipei_iso": "2026-12-24T02:51:48+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "The Williams Companies (WMB): Data Center Power Demand & LNG Export Expansion Anchor Maintained Position",
+      "url": "https://finance.yahoo.com/energy/articles/williams-companies-wmb-data-center-185148751.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/williams-companies-wmb-data-center-185148751.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-c0a4dcc34d",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:50:07Z",
+      "published_at_taipei": "2026-12-24 02:50",
+      "published_at_taipei_iso": "2026-12-24T02:50:07+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "Venture Global (VG) Gains Traction as Premier U.S. LNG Exporter",
+      "url": "https://finance.yahoo.com/energy/articles/venture-global-vg-gains-traction-185007736.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/venture-global-vg-gains-traction-185007736.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261222-f971fab2d3",
+        "issue": "2026-12-22-PM",
+        "title": "Natural Gas Is the Bright Spot in This Winter's Home Heating Budget",
+        "published_at_taipei": "2026-12-22 21:24",
+        "url": "https://finance.yahoo.com/energy/articles/natural-gas-bright-spot-winters-132400585.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
       ],
       "sentiment_method": "rule"
     },
@@ -7508,6 +7914,188 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261223-6ae03afe28",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T08:00:15Z",
+      "published_at_taipei": "2026-12-23 16:00",
+      "published_at_taipei_iso": "2026-12-23T16:00:15+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "[上幣] OKX completed PNUT crypto migration",
+      "url": "https://www.okx.com/help/okx-completed-pnut-crypto-migration",
+      "canonical_url": "https://okx.com/help/okx-completed-pnut-crypto-migration",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（上幣）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261218-ee8962264a",
+        "issue": "2026-12-17-PM",
+        "title": "Russia, Brazil move to close gaps in crypto regulation",
+        "published_at_taipei": "2026-12-18 02:45",
+        "url": "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261221-5cbd27c680",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-21T09:00:11Z",
+      "published_at_taipei": "2026-12-21 17:00",
+      "published_at_taipei_iso": "2026-12-21T17:00:11+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list Unified Tokenized Stocks xTENCENT, xJD and more for spot trading",
+      "url": "https://www.okx.com/help/okx-to-list-unified-tokenized-stocks-xtencent-xjd-and-more-for-spot-trading",
+      "canonical_url": "https://okx.com/help/okx-to-list-unified-tokenized-stocks-xtencent-xjd-and-more-for-spot-trading",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（上幣）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261221-869ccd6942",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-21T07:20:12Z",
+      "published_at_taipei": "2026-12-21 15:20",
+      "published_at_taipei_iso": "2026-12-21T15:20:12+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list TradFi perpetual futures for VT and CAT",
+      "url": "https://www.okx.com/help/okx-to-list-tradfi-perpetual-futures-for-vt-and-cat",
+      "canonical_url": "https://okx.com/help/okx-to-list-tradfi-perpetual-futures-for-vt-and-cat",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（perpetual）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261217-ea85491450",
+        "issue": "2026-12-18-AM",
+        "title": "[上幣] OKX to list XPTUSD, XPDUSD and XCUUSD Commodity X-Perps",
+        "published_at_taipei": "2026-12-17 15:15",
+        "url": "https://www.okx.com/help/okx-to-list-xptusd-xpdusd-and-xcuusd-commodity-x-perps"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261221-83eaa8b1d1",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-21T05:30:04Z",
+      "published_at_taipei": "2026-12-21 13:30",
+      "published_at_taipei_iso": "2026-12-21T13:30:04+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list Exchange OS spot trading pairs for xSKHY, xDRAM, xNVDA and xMETA",
+      "url": "https://www.okx.com/help/okx-to-list-exchange-os-spot-trading-pairs-for-xskhy-xdram-xnvda-and-xmeta",
+      "canonical_url": "https://okx.com/help/okx-to-list-exchange-os-spot-trading-pairs-for-xskhy-xdram-xnvda-and-xmeta",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（上幣）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-6021c4f1f9",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T19:00:13Z",
+      "published_at_taipei": "2026-12-24 03:00",
+      "published_at_taipei_iso": "2026-12-24T03:00:13+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
+      "url": "https://cointelegraph.com/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "canonical_url": "https://cointelegraph.com/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition",
+      "source": "Cointelegraph",
+      "source_id": "cointelegraph",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：acquisition",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261224-4ede11c97d",
       "issue": "2026-12-23-PM",
       "published_at_utc": "2026-12-23T18:39:51Z",
@@ -9415,6 +10003,406 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261224-6894c25644",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T19:12:23Z",
+      "published_at_taipei": "2026-12-24 03:12",
+      "published_at_taipei_iso": "2026-12-24T03:12:23+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "BTCUSDT 24h 未平倉量劇減 -10.55%（現為 $3.18B）｜Bybit",
+      "url": "https://www.bybit.com/en/announcement-info/fund-rate",
+      "canonical_url": "https://bybit.com/en/announcement-info/fund-rate",
+      "source": "Bybit",
+      "source_id": "bybit_derivatives",
+      "category": "衍生品",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": true,
+      "metrics": {
+        "symbol": "BTCUSDT",
+        "exchange": "Bybit",
+        "oi_24h_pct": -10.55,
+        "oi_usd": 3181925381.0,
+        "alert_key": "open_interest:BTCUSDT:down"
+      },
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "數據：未平倉量劇烈變動（方向中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-c974794400",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T19:02:37Z",
+      "published_at_taipei": "2026-12-24 03:02",
+      "published_at_taipei_iso": "2026-12-24T03:02:37+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "Robust Free Cash Flow and Growing Dividend Trajectory Lifted Plains GP Holdings, L.P. (PAGP) in Q3",
+      "url": "https://finance.yahoo.com/energy/articles/robust-free-cash-flow-growing-190237791.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/robust-free-cash-flow-growing-190237791.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-6021c4f1f9",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T19:00:13Z",
+      "published_at_taipei": "2026-12-24 03:00",
+      "published_at_taipei_iso": "2026-12-24T03:00:13+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "Crypto wallet tracker Cielo to shut down five months after trading bot acquisition",
+      "url": "https://cointelegraph.com/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "canonical_url": "https://cointelegraph.com/news/crypto-wallet-cielo-shut-down-months-after-trading-bot-acquisition",
+      "source": "Cointelegraph",
+      "source_id": "cointelegraph",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：acquisition",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-7a2b4a56b8",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:59:00Z",
+      "published_at_taipei": "2026-12-24 02:59",
+      "published_at_taipei_iso": "2026-12-24T02:59:00+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "Global LNG Demand and Petrobras 22-Year Supply Agreement Lifted Cheniere Energy (LNG)",
+      "url": "https://finance.yahoo.com/energy/articles/global-lng-demand-petrobras-22-185900196.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/global-lng-demand-petrobras-22-185900196.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-d999d70aef",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:57:27Z",
+      "published_at_taipei": "2026-12-24 02:57",
+      "published_at_taipei_iso": "2026-12-24T02:57:27+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "Rising Power Demand and Pipeline Expansion Fuel DT Midstream (DTM) Growth Outlook",
+      "url": "https://finance.yahoo.com/energy/articles/rising-power-demand-pipeline-expansion-185727834.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/rising-power-demand-pipeline-expansion-185727834.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-d6a90b04d6",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:55:49Z",
+      "published_at_taipei": "2026-12-24 02:55",
+      "published_at_taipei_iso": "2026-12-24T02:55:49+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "California Deals Alphabet's Waymo an Unexpected Blow",
+      "url": "https://finance.yahoo.com/technology/ai/articles/california-deals-alphabets-waymo-unexpected-185549342.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/technology/ai/articles/california-deals-alphabets-waymo-unexpected-185549342.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261217-b24cf78906",
+        "issue": "2026-12-17-AM",
+        "title": "Singapore non-oil exports grow less than expected in Nov",
+        "published_at_taipei": "2026-12-17 12:54",
+        "url": "https://finance.yahoo.com/economy/articles/singapore-non-oil-exports-grow-045401744.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-03bbd8c95e",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:55:08Z",
+      "published_at_taipei": "2026-12-24 02:55",
+      "published_at_taipei_iso": "2026-12-24T02:55:08+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "INNIO N.V. (INIO): Position Divested Following Post-IPO Pullback",
+      "url": "https://finance.yahoo.com/energy/articles/innio-n-v-inio-position-185508170.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/innio-n-v-inio-position-185508170.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261223-4cbf436a23",
+        "issue": "2026-12-22-PM",
+        "title": "Did Verizon's Dividends Make Up For Its Lagging Stock?",
+        "published_at_taipei": "2026-12-23 04:30",
+        "url": "https://www.trefis.com/stock/vz/articles/637641/did-verizon-s-dividends-make-up-for-its-lagging-stock/2026-12-22?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-b2e1bdf8c9",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:53:00Z",
+      "published_at_taipei": "2026-12-24 02:53",
+      "published_at_taipei_iso": "2026-12-24T02:53:00+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "AHMAD FX Announces Its Gold-Market Analysis",
+      "url": "https://finance.yahoo.com/markets/commodities/articles/ahmad-fx-announces-gold-market-185300646.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/commodities/articles/ahmad-fx-announces-gold-market-185300646.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "XAUUSD"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261217-bdadf8af9e",
+        "issue": "2026-12-17-PM",
+        "title": "Benz Announces Balter Gold Project Acquisition",
+        "published_at_taipei": "2026-12-17 20:00",
+        "url": "https://finance.yahoo.com/markets/commodities/articles/benz-announces-balter-gold-project-120000009.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "XAUUSD"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-7e0456d211",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:51:48Z",
+      "published_at_taipei": "2026-12-24 02:51",
+      "published_at_taipei_iso": "2026-12-24T02:51:48+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "The Williams Companies (WMB): Data Center Power Demand & LNG Export Expansion Anchor Maintained Position",
+      "url": "https://finance.yahoo.com/energy/articles/williams-companies-wmb-data-center-185148751.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/williams-companies-wmb-data-center-185148751.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261224-c0a4dcc34d",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T18:50:07Z",
+      "published_at_taipei": "2026-12-24 02:50",
+      "published_at_taipei_iso": "2026-12-24T02:50:07+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "Venture Global (VG) Gains Traction as Premier U.S. LNG Exporter",
+      "url": "https://finance.yahoo.com/energy/articles/venture-global-vg-gains-traction-185007736.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/venture-global-vg-gains-traction-185007736.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NATGAS",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261222-f971fab2d3",
+        "issue": "2026-12-22-PM",
+        "title": "Natural Gas Is the Bright Spot in This Winter's Home Heating Budget",
+        "published_at_taipei": "2026-12-22 21:24",
+        "url": "https://finance.yahoo.com/energy/articles/natural-gas-bright-spot-winters-132400585.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NATGAS",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261224-db664168af",
       "issue": "2026-12-23-PM",
@@ -20547,6 +21535,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261223-421fc8010e",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T09:58:19Z",
+      "published_at_taipei": "2026-12-23 17:58",
+      "published_at_taipei_iso": "2026-12-23T17:58:19+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "[下架] Delisting of FLEXUSDT Perpetual Contract",
+      "url": "https://announcements.bybit.com/en-US/article/delisting-of-flexusdt-perpetual-contract--art9a2c0214bd41/",
+      "canonical_url": "https://announcements.bybit.com/en-US/article/delisting-of-flexusdt-perpetual-contract--art9a2c0214bd41",
+      "source": "Bybit 公告",
+      "source_id": "bybit_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 3,
+      "importance_stars": "★★★",
+      "importance_reason": "數據門檻規則",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261217-b916073d33",
+        "issue": "2026-12-18-AM",
+        "title": "[上幣] New listing: Listing of STRCUSDT on Bybit TradFi Perpetual on Dec 17, 2026, 11:00AM UTC",
+        "published_at_taipei": "2026-12-17 17:29",
+        "url": "https://announcements.bybit.com/en-US/article/new-listing-listing-of-strcusdt-on-bybit-tradfi-perpetual-on-dec-17-2026-11-00am-utc--artd9b773a5e400/"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -3,
+      "sentiment_reason": "命中：交易所下架公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261223-512989cab2",
       "issue": "2026-12-23-AM",
       "published_at_utc": "2026-12-23T09:57:41Z",
@@ -22553,6 +23581,46 @@
       "sentiment_targets": [
         "TWII",
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261223-6ae03afe28",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-23T08:00:15Z",
+      "published_at_taipei": "2026-12-23 16:00",
+      "published_at_taipei_iso": "2026-12-23T16:00:15+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "[上幣] OKX completed PNUT crypto migration",
+      "url": "https://www.okx.com/help/okx-completed-pnut-crypto-migration",
+      "canonical_url": "https://okx.com/help/okx-completed-pnut-crypto-migration",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（上幣）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261218-ee8962264a",
+        "issue": "2026-12-17-PM",
+        "title": "Russia, Brazil move to close gaps in crypto regulation",
+        "published_at_taipei": "2026-12-18 02:45",
+        "url": "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -74880,6 +75948,40 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261221-5cbd27c680",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-21T09:00:11Z",
+      "published_at_taipei": "2026-12-21 17:00",
+      "published_at_taipei_iso": "2026-12-21T17:00:11+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list Unified Tokenized Stocks xTENCENT, xJD and more for spot trading",
+      "url": "https://www.okx.com/help/okx-to-list-unified-tokenized-stocks-xtencent-xjd-and-more-for-spot-trading",
+      "canonical_url": "https://okx.com/help/okx-to-list-unified-tokenized-stocks-xtencent-xjd-and-more-for-spot-trading",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（上幣）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261221-fd7e8fa9a2",
       "issue": "2026-12-21-AM",
       "published_at_utc": "2026-12-21T09:00:07Z",
@@ -76631,6 +77733,46 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "2317"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261221-869ccd6942",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-21T07:20:12Z",
+      "published_at_taipei": "2026-12-21 15:20",
+      "published_at_taipei_iso": "2026-12-21T15:20:12+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list TradFi perpetual futures for VT and CAT",
+      "url": "https://www.okx.com/help/okx-to-list-tradfi-perpetual-futures-for-vt-and-cat",
+      "canonical_url": "https://okx.com/help/okx-to-list-tradfi-perpetual-futures-for-vt-and-cat",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（perpetual）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261217-ea85491450",
+        "issue": "2026-12-18-AM",
+        "title": "[上幣] OKX to list XPTUSD, XPDUSD and XCUUSD Commodity X-Perps",
+        "published_at_taipei": "2026-12-17 15:15",
+        "url": "https://www.okx.com/help/okx-to-list-xptusd-xpdusd-and-xcuusd-commodity-x-perps"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -78432,6 +79574,40 @@
       "sentiment_reason": "命中：創新高",
       "sentiment_targets": [
         "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261221-83eaa8b1d1",
+      "issue": "2026-12-23-PM",
+      "published_at_utc": "2026-12-21T05:30:04Z",
+      "published_at_taipei": "2026-12-21 13:30",
+      "published_at_taipei_iso": "2026-12-21T13:30:04+08:00",
+      "first_seen_at_utc": "2026-12-23T19:12:23Z",
+      "first_seen_at_taipei": "2026-12-24 03:12",
+      "month": "2026-12",
+      "title": "[上幣] OKX to list Exchange OS spot trading pairs for xSKHY, xDRAM, xNVDA and xMETA",
+      "url": "https://www.okx.com/help/okx-to-list-exchange-os-spot-trading-pairs-for-xskhy-xdram-xnvda-and-xmeta",
+      "canonical_url": "https://okx.com/help/okx-to-list-exchange-os-spot-trading-pairs-for-xskhy-xdram-xnvda-and-xmeta",
+      "source": "OKX 公告",
+      "source_id": "okx_announcements",
+      "category": "交易所公告",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（上幣）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 2,
+      "sentiment_reason": "命中：交易所上幣公告",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -166988,292 +168164,6 @@
         "SNDK"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261217-477adf5ad8",
-      "issue": "2026-12-16-PM",
-      "published_at_utc": "2026-12-16T19:12:19Z",
-      "published_at_taipei": "2026-12-17 03:12",
-      "published_at_taipei_iso": "2026-12-17T03:12:19+08:00",
-      "first_seen_at_utc": "2026-12-16T19:39:27Z",
-      "first_seen_at_taipei": "2026-12-17 03:39",
-      "month": "2026-12",
-      "title": "Riot Platforms (RIOT) Stock May Be Fully Valued Following Its 32% Five Year Fall",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/riot-platforms-riot-stock-may-191219868.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/riot-platforms-riot-stock-may-191219868.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261210-7128154785",
-        "issue": "2026-12-10-AM",
-        "title": "Core Scientific (CORZ) Stock Looks Overvalued Following Its 32% Slide",
-        "published_at_taipei": "2026-12-10 10:12",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/core-scientific-corz-stock-looks-021215599.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261217-afbdb63957",
-      "issue": "2026-12-16-PM",
-      "published_at_utc": "2026-12-16T19:09:29Z",
-      "published_at_taipei": "2026-12-17 03:09",
-      "published_at_taipei_iso": "2026-12-17T03:09:29+08:00",
-      "first_seen_at_utc": "2026-12-16T19:23:03Z",
-      "first_seen_at_taipei": "2026-12-17 03:23",
-      "month": "2026-12",
-      "title": "Gold, Bitcoin Face First Triple Rate Hike on Record, and One Bank Could Still Spoil It",
-      "url": "https://beincrypto.com/triple-rate-hike-bitcoin-gold-silver/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-      "canonical_url": "https://beincrypto.com/triple-rate-hike-bitcoin-gold-silver?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 3,
-      "importance_stars": "★★★",
-      "importance_reason": "重大關鍵字（rate hike）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261215-6ecaadb454",
-        "issue": "2026-12-15-AM",
-        "title": "Buy Bitcoin After a Fed Rate Hike? History Says Look Beyond the Fed.",
-        "published_at_taipei": "2026-12-15 18:50",
-        "url": "https://www.fool.com/investing/2026/12/15/buy-bitcoin-after-a-fed-rate-hike-history-says-look-beyond-the-fed/?.tsrc=rss"
-      },
-      "sentiment": "bearish",
-      "sentiment_label": "利空",
-      "sentiment_score": -2,
-      "sentiment_reason": "命中：rate hike",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261217-217fd0e5d6",
-      "issue": "2026-12-16-PM",
-      "published_at_utc": "2026-12-16T19:05:00Z",
-      "published_at_taipei": "2026-12-17 03:05",
-      "published_at_taipei_iso": "2026-12-17T03:05:00+08:00",
-      "first_seen_at_utc": "2026-12-16T19:23:03Z",
-      "first_seen_at_taipei": "2026-12-17 03:23",
-      "month": "2026-12",
-      "title": "鴻海、廣達、緯穎、技嘉、英業達5大伺服器股獲利比一比 法人看好這2檔",
-      "url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7-%E5%BB%A3%E9%81%94-%E7%B7%AF%E7%A9%8E-%E6%8A%80%E5%98%89-%E8%8B%B1%E6%A5%AD%E9%81%945%E5%A4%A7%E4%BC%BA%E6%9C%8D%E5%99%A8%E8%82%A1%E7%8D%B2%E5%88%A9%E6%AF%94-190500196.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7-%E5%BB%A3%E9%81%94-%E7%B7%AF%E7%A9%8E-%E6%8A%80%E5%98%89-%E8%8B%B1%E6%A5%AD%E9%81%945%E5%A4%A7%E4%BC%BA%E6%9C%8D%E5%99%A8%E8%82%A1%E7%8D%B2%E5%88%A9%E6%AF%94-190500196.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII",
-        "2317",
-        "2382"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261216-dd02324a2f",
-        "issue": "2026-12-16-AM",
-        "title": "1表看》鴻海、廣達、緯穎、技嘉…5大伺服器股明年獲利誰最猛？法人5選2揭「大者恆大」趨勢",
-        "published_at_taipei": "2026-12-16 06:25",
-        "url": "https://tw.stock.yahoo.com/news/1%E8%A1%A8%E7%9C%8B-%E9%B4%BB%E6%B5%B7-%E5%BB%A3%E9%81%94-%E7%B7%AF%E7%A9%8E-%E6%8A%80%E5%98%89-222530313.html"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：大漲",
-      "sentiment_targets": [
-        "TWII",
-        "2317",
-        "2382"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261217-7967aeabd4",
-      "issue": "2026-12-16-PM",
-      "published_at_utc": "2026-12-16T19:00:59Z",
-      "published_at_taipei": "2026-12-17 03:00",
-      "published_at_taipei_iso": "2026-12-17T03:00:59+08:00",
-      "first_seen_at_utc": "2026-12-16T19:23:03Z",
-      "first_seen_at_taipei": "2026-12-17 03:23",
-      "month": "2026-12",
-      "title": "Tesla Applies For California Robotaxi Permit. The EV Giant Will Have To Do This.",
-      "url": "https://finance.yahoo.com/m/634d7e64-b065-3279-8882-4a01d71bc7b1/tesla-applies-for-california.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/m/634d7e64-b065-3279-8882-4a01d71bc7b1/tesla-applies-for-california.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261212-26a6a6fcaa",
-        "issue": "2026-12-12-AM",
-        "title": "Tesla Has “Relatively Flat Revenues, Declining Free Cash Flow,” per a Top VC. Optimus and Cybercab Have to Fix That",
-        "published_at_taipei": "2026-12-12 17:51",
-        "url": "https://www.tikr.com/blog/tesla-has-relatively-flat-revenues-declining-free-cash-flow-per-a-top-vc-optimus-and-cybercab-have-to-fix-that?ref=yahoofinance&tlnk=yf-261212-478f8pg2&.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261217-4adf1575ec",
-      "issue": "2026-12-16-PM",
-      "published_at_utc": "2026-12-16T19:00:03Z",
-      "published_at_taipei": "2026-12-17 03:00",
-      "published_at_taipei_iso": "2026-12-17T03:00:03+08:00",
-      "first_seen_at_utc": "2026-12-16T19:07:22Z",
-      "first_seen_at_taipei": "2026-12-17 03:07",
-      "month": "2026-12",
-      "title": "蘋果Vision Pro上市不到3年怎麼了？全美269家門市僅3家可預約取貨！",
-      "url": "https://news.cnyes.com/news/id/6695980",
-      "canonical_url": "https://news.cnyes.com/news/id/6695980",
-      "source": "鉅亨網（美股）",
-      "source_id": "cnyes_us_stock",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "AAPL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "AAPL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261217-cfbee95d49",
-      "issue": "2026-12-16-PM",
-      "published_at_utc": "2026-12-16T18:59:45Z",
-      "published_at_taipei": "2026-12-17 02:59",
-      "published_at_taipei_iso": "2026-12-17T02:59:45+08:00",
-      "first_seen_at_utc": "2026-12-16T19:23:03Z",
-      "first_seen_at_taipei": "2026-12-17 03:23",
-      "month": "2026-12",
-      "title": "Google agrees to pay FTC $1 billion, let schools turn off AI mode for students",
-      "url": "https://finance.yahoo.com/markets/stocks/article/google-agrees-to-pay-ftc-1-billion-let-schools-turn-off-ai-mode-for-students-185945130.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/article/google-agrees-to-pay-ftc-1-billion-let-schools-turn-off-ai-mode-for-students-185945130.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "GOOGL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261217-0fcfc01f01",
-      "issue": "2026-12-16-PM",
-      "published_at_utc": "2026-12-16T18:59:36Z",
-      "published_at_taipei": "2026-12-17 02:59",
-      "published_at_taipei_iso": "2026-12-17T02:59:36+08:00",
-      "first_seen_at_utc": "2026-12-16T19:23:03Z",
-      "first_seen_at_taipei": "2026-12-17 03:23",
-      "month": "2026-12",
-      "title": "Consumers Don’t Care About Advertisers’ Silos: Google’s Ravi Viswanathan",
-      "url": "https://www.beet.tv/2026/12/consumers-dont-care-about-advertisers-silos-googles-ravi-viswanathan.html?.tsrc=rss",
-      "canonical_url": "https://beet.tv/2026/12/consumers-dont-care-about-advertisers-silos-googles-ravi-viswanathan.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261210-b545214653",
-        "issue": "2026-12-10-PM",
-        "title": "Broadcom Rises 5% on 100% Growth Guide as Citi Says “Google Demand Is Increasing”",
-        "published_at_taipei": "2026-12-10 23:22",
-        "url": "https://www.tikr.com/blog/broadcom-rises-5-on-100-growth-guide-as-citi-says-google-demand-is-increasing?ref=yahoofinance&tlnk=yf-261210-79757p7w&.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "GOOGL"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -167282,34 +168172,14 @@
       "month": "2026-12",
       "date": "2026-12-23",
       "half": "PM",
-      "updated_at_taipei": "2026-12-24 02:56",
-      "count": 232,
-      "star3_count": 15,
+      "updated_at_taipei": "2026-12-24 03:12",
+      "count": 247,
+      "star3_count": 16,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-        },
-        {
-          "id": "decrypt",
-          "name": "Decrypt",
-          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
-        },
-        {
-          "id": "binance_derivatives",
-          "name": "Binance 永續合約",
-          "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
-        },
-        {
-          "id": "bybit_derivatives",
-          "name": "Bybit 永續合約",
-          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
-        },
-        {
-          "id": "bybit_announcements",
-          "name": "Bybit 公告",
-          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
         }
       ]
     },
