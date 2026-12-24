@@ -252,9 +252,11 @@
 
   function renderIndicatorCardHtml(c) {
     const chgCls = c.change_dir === "up" ? "chg-up" : c.change_dir === "down" ? "chg-down" : "muted";
-    const updHtml = c.updating
-      ? `<div class="macro-updating-pill" title="${escAttr(c.updating_notice || "")}">⚠ 資料更新中（保留前次資料）</div>`
-      : "";
+    const updHtml = c.data_status === "stale"
+      ? `<div class="macro-updating-pill" title="${escAttr(c.updating_notice || "")}">⚠ 資料已過期</div>`
+      : (c.updating
+        ? `<div class="macro-updating-pill" title="${escAttr(c.updating_notice || "")}">⚠ 資料更新中（保留前次資料）</div>`
+        : "");
     const consTxt = c.consensus_str ? escHtml(c.consensus_str) : '<span class="muted">無可靠預期值</span>';
     const surpTxt = c.surprise ? escHtml(c.surprise) : "—";
     const surpBasisNote = c.surprise_basis === "prev" ? "（依前值比較）" : c.consensus_source ? `（${escHtml(c.consensus_source)}）` : "";

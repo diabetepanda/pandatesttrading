@@ -2297,7 +2297,7 @@
           <div class="ct-pstat">
             <span class="ct-pstat-lbl">累計收益</span>
             <strong class="ct-pstat-val tabular ${ctPnlCls(ledger.id === "crypto-v2-dual" ? ledger.base_pnl_usd : ledger.pnl_usd)}" id="ct-pstat-pnl">${fmtSignedUsd(ledger.id === "crypto-v2-dual" ? ledger.base_pnl_usd : ledger.pnl_usd, 2)}</strong>
-            ${ledger.id === "crypto-v2-dual" ? `<small>自 11/16；資料檔 summary.since_day1_net_pnl_usd</small>` : ""}
+            ${ledger.id === "crypto-v2-dual" ? `<small>自 11/16</small>` : ""}
           </div>
           ${ledger.id === "crypto-v2-dual" ? cryptoPnlScopeHtml(ledger) : ""}
           <div class="ct-pstat">
