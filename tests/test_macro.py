@@ -320,7 +320,7 @@ def test_frontend_macro_html_nav_versions_and_calendar_defaults() -> None:
     assert "./assets/config.js?v=20261124a" in macro_html
     assert "./assets/glossary.js?v=20261124a" in macro_html
     assert "./assets/flow_tw.js?v=20261124a" in macro_html
-    assert "./assets/macro.js?v=20261124a" in macro_html
+    assert "./assets/macro.js?v=20261224fix1" in macro_html
     assert "./assets/glossary.js?v=20261127c" in index_html
     assert "./assets/flow_tw.js?v=20261127c" in index_html
     assert "./index.html#/wall" in macro_html
@@ -463,7 +463,7 @@ def test_frontend_macro_html_nav_versions_and_calendar_defaults() -> None:
 
 def test_real_data_macro_json_and_calendar_yaml() -> None:
     cal = load_macro_calendar()
-    assert len((cal.get("fomc") or {}).get("past_decisions") or []) == 24
+    assert len((cal.get("fomc") or {}).get("past_decisions") or []) == 25
     assert len((cal.get("fomc") or {}).get("upcoming") or []) >= 8
 
     macro_path = ROOT_DIR / "data" / "macro.json"

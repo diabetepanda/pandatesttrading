@@ -138,6 +138,70 @@
     return n > 0 ? "ct-pos" : "ct-neg";
   }
 
+  function taipeiDateStr(isoUtc) {
+    if (!isoUtc) return "";
+    const dt = new Date(isoUtc);
+    if (Number.isNaN(dt.getTime())) return "";
+    const tp = new Date(dt.getTime() + 8 * 3600 * 1000);
+    return tp.toISOString().slice(0, 10);
+  }
+
+  function taipeiHm(isoUtc) {
+    if (!isoUtc) return "--";
+    const dt = new Date(isoUtc);
+    if (Number.isNaN(dt.getTime())) return "--";
+    const tp = new Date(dt.getTime() + 8 * 3600 * 1000);
+    return `${String(tp.getUTCHours()).padStart(2, "0")}:${String(tp.getUTCMinutes()).padStart(2, "0")}`;
+  }
+
+  function rebuildTodayActionsFromState(state, todayTp) {
+    if (!state || !todayTp) return [];
+    const actions = [];
+    const e1Trades = ((state.engine1 || {}).trades || []).filter((t) => taipeiDateStr(t.ts_utc) === todayTp);
+    const e2Trades = ((state.engine2 || {}).trades || []).filter((t) => taipeiDateStr(t.ts_utc) === todayTp);
+    e1Trades.forEach((t) => {
+      const px = t.exec_px != null ? t.exec_px : t.fill_px;
+      const turn = Number(t.turnover_usd || 0);
+      actions.push({
+        ts_utc: t.ts_utc,
+        time_taipei: taipeiHm(t.ts_utc),
+        engine: "engine1",
+        engine_zh: "引擎一（強弱配對）",
+        symbol: String(t.symbol || ""),
+        action: String(t.action || ""),
+        action_zh: actionZh(t.action),
+        price: px,
+        turnover_usd: turn,
+        detail_zh: `成交價 ${px != null ? px : "--"}，成交額 $${turn.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      });
+    });
+    e2Trades.forEach((t) => {
+      const px = t.exec_px != null ? t.exec_px : t.spot_px;
+      const turn = Number(t.turnover_usd || 0);
+      actions.push({
+        ts_utc: t.ts_utc,
+        time_taipei: taipeiHm(t.ts_utc),
+        engine: "engine2",
+        engine_zh: "引擎二（現貨＋套利）",
+        symbol: String(t.spot_symbol || t.symbol || ""),
+        action: String(t.action || ""),
+        action_zh: actionZh(t.action),
+        price: px,
+        turnover_usd: turn,
+        detail_zh: `成交價 ${px != null ? px : "--"}，成交額 $${turn.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+      });
+    });
+    actions.sort((a, b) => String(b.ts_utc || "").localeCompare(String(a.ts_utc || "")));
+    return actions;
+  }
+
+  function fmtRawSignedUsd(val) {
+    const n = finiteOrNull(val);
+    if (n == null) return "--";
+    const sign = n > 0 ? "+" : n < 0 ? "-" : "";
+    return `${sign}$${Math.abs(n)}`;
+  }
+
   function actionZh(action) {
     const map = {
       OPEN_LONG: "建立多單",
@@ -1544,7 +1608,10 @@
       const wins = rows.filter((r) => Number(r.pnl) > 0).length;
       const losses = rows.filter((r) => Number(r.pnl) < 0).length;
       const v1Tot = report ? `｜V1 全期結算淨值 ${fmtUsd(report.final_settled_equity_usd)}（${fmtSignedUsd(report.v1_total_realized_pnl_usd)} / ${fmtPct(report.v1_total_return_pct)}）` : "";
-      summaryBar.innerHTML = `顯示 <strong>${rows.length}</strong> 筆（獲利 ${wins} / 虧損 ${losses}，合計 <strong class="${ctPnlCls(sumPnl)}">${fmtSignedUsd(sumPnl)}</strong>）${v1Tot}`;
+      const handoffPnl = cachedDash && cachedDash.v1_handoff ? cachedDash.v1_handoff.v1_realized_pnl_usd : null;
+      const archiveSum = (Array.isArray(allTrades) ? allTrades : []).reduce((acc, t) => acc + (Number(t && t.realized_pnl_usd) || 0), 0);
+      const dualNote = `｜頁面交接已實現 ${fmtRawSignedUsd(handoffPnl)}｜archive/v1/trades.json ${allTrades.length} 筆加總 ${fmtRawSignedUsd(archiveSum)}｜兩數並列，不改寫其中一個。帳本已實現欄位曾於 2026-12-18 22:36 UTC 被清成 0。`;
+      summaryBar.innerHTML = `顯示 <strong>${rows.length}</strong> 筆（獲利 ${wins} / 虧損 ${losses}，合計 <strong class="${ctPnlCls(sumPnl)}">${fmtSignedUsd(sumPnl)}</strong>）${v1Tot}${dualNote}`;
     }
 
     if (!rows.length) {
@@ -1615,7 +1682,8 @@
     if (v1SummaryEl && h) {
       v1SummaryEl.innerHTML =
         `V1 舊策略已於 <strong>${escHtml(h.v1_settled_taipei)}</strong> 依真實市價結清全部 ${h.v1_settled_positions_count} 筆部位，` +
-        `以真實結算淨值 <strong>${fmtUsd(h.v1_final_equity_usd)}</strong> 延續啟動 V2 雙引擎（各 50%：${fmtUsd(e1.initial_equity_usd)}）。`;
+        `以真實結算淨值 <strong>${fmtUsd(h.v1_final_equity_usd)}</strong> 延續啟動 V2 雙引擎（各 50%：${fmtUsd(e1.initial_equity_usd)}）。` +
+        ` 頁面交接已實現 <strong>${fmtRawSignedUsd(h.v1_realized_pnl_usd)}</strong>；archive/v1/trades.json 加總見下方封存區。兩數並列，不改寫其中一個。帳本已實現欄位曾於 2026-12-18 22:36 UTC 被清成 0。`;
       const foldSummary = document.getElementById("v1-closed-history-summary");
       if (foldSummary && h.v1_settled_positions_count) {
         foldSummary.textContent = `查看 V1 封存歷史已平倉紀錄（${h.v1_settled_positions_count} 筆結算明細）`;
@@ -1755,11 +1823,20 @@
 
   async function refreshV2(isBackground = false) {
     // 若使用者正在 #/wall 檢視 K 線且為背景排程刷新，不重繪整塊持倉以免打斷看圖
-    const [dash, pk] = await Promise.all([
+    const [dash, pk, state] = await Promise.all([
       fetchJsonWithFallback("v2_dashboard.json"),
       fetchJsonWithFallback("v2_pk_twd.json"),
+      fetchJsonWithFallback("v2_state.json"),
     ]);
     if (dash) {
+      const ts = dash.today_summary;
+      if (ts && Array.isArray(ts.actions) && Number(ts.actions_count) > ts.actions.length && state) {
+        const rebuilt = rebuildTodayActionsFromState(state, ts.date_taipei);
+        if (rebuilt.length >= Number(ts.actions_count)) ts.actions = rebuilt;
+      }
+      if (dash.engine1 && dash.engine1.subtitle_zh) {
+        dash.engine1.subtitle_zh = String(dash.engine1.subtitle_zh).replace(/幣安永續/g, "Gate.io 永續");
+      }
       cachedDash = dash;
       updateTopbarWithV2(dash);
       if (isBackground && wallSelectedPosKey) {
