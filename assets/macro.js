@@ -1076,6 +1076,12 @@
       fed.change_str = "資料過期後依 2026-12-09 決議更正顯示";
       fed.sub_info = `FOMC 決議目標區間已於 2026-12-09 升至 ${corrected}。原始資料檔仍寫 3.75%–4.00%、期間 2026年10月，該筆已過期。`;
       fed.prev_str = "3.75%–4.00%（前次決議，資料檔原值）";
+      fed.consensus_str = null;
+      fed.consensus_source = null;
+      fed.surprise = "高於前值";
+      fed.surprise_basis = "prev";
+      fed.release_date_taipei = "2026-12-10 03:00";
+      fed.updating_notice = "利率資料已過期，顯示已依 2026-12-09 決議更正";
     }
     if (fed && fed.next_release && fed.next_release.note) {
       fed.next_release.note = replaceAllText(fed.next_release.note, "升 2 碼以上 92%", "升降息機率已過期（基準利率已改，無法依新基準重算）");

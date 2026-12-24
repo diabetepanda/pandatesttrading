@@ -171,6 +171,7 @@
     if (!iso) return "--";
     const raw = String(iso);
     if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw.replace(/-/g, "/");
+    if (/^\d{4}\/\d{2}\/\d{2}/.test(raw)) return raw;
     const dt = new Date(raw);
     if (Number.isNaN(dt.getTime())) return raw;
     const parts = new Intl.DateTimeFormat("en-US", {
@@ -538,6 +539,7 @@
       pnl_usd: pnl,
       base_pnl_usd: pnl,
       return_pct: ret,
+      base_return_pct: ret,
       unrealized_pnl_usd: jsonUnrealized,
       base_unrealized_pnl_usd: jsonUnrealized,
       max_drawdown_pct: mddFromCurve(points),
@@ -2194,12 +2196,16 @@
   }
 
   function updateLiveMetricsInPlace(ledger) {
+    const pinFile = ledger && ledger.id === "crypto-v2-dual";
+    const retVal = pinFile ? ledger.base_return_pct : ledger.return_pct;
+    const pnlVal = pinFile ? ledger.base_pnl_usd : ledger.pnl_usd;
+    const eqVal = pinFile ? ledger.base_equity_usd : ledger.equity_usd;
     const elRet = document.getElementById("ct-pstat-ret");
-    if (elRet) { elRet.textContent = fmtPct(ledger.return_pct, true, 2); elRet.className = `ct-pstat-val is-big tabular ${ctPnlCls(ledger.return_pct)}`; }
+    if (elRet) { elRet.textContent = fmtPct(retVal, true, 2); elRet.className = `ct-pstat-val is-big tabular ${ctPnlCls(retVal)}`; }
     const elPnl = document.getElementById("ct-pstat-pnl");
-    if (elPnl) { elPnl.textContent = fmtSignedUsd(ledger.pnl_usd, 2); elPnl.className = `ct-pstat-val tabular ${ctPnlCls(ledger.pnl_usd)}`; }
+    if (elPnl) { elPnl.textContent = fmtSignedUsd(pnlVal, 2); elPnl.className = `ct-pstat-val tabular ${ctPnlCls(pnlVal)}`; }
     const elEq = document.getElementById("ct-pstat-eq");
-    if (elEq) elEq.textContent = fmtUsd(ledger.equity_usd, 2);
+    if (elEq) elEq.textContent = fmtUsd(eqVal, 2);
     const qNote = document.getElementById("ct-book-quote-note");
     if (qNote && ledger.id === "crypto-v2-dual") qNote.textContent = `即時報價：${liveQuoteShort}`;
 
@@ -2286,17 +2292,17 @@
         <div class="ct-profile-stats">
           <div class="ct-pstat">
             <span class="ct-pstat-lbl">累計收益率</span>
-            <strong class="ct-pstat-val is-big tabular ${ctPnlCls(ledger.return_pct)}" id="ct-pstat-ret">${fmtPct(ledger.return_pct, true, 2)}</strong>
+            <strong class="ct-pstat-val is-big tabular ${ctPnlCls(ledger.id === "crypto-v2-dual" ? ledger.base_return_pct : ledger.return_pct)}" id="ct-pstat-ret">${fmtPct(ledger.id === "crypto-v2-dual" ? ledger.base_return_pct : ledger.return_pct, true, 2)}</strong>
           </div>
           <div class="ct-pstat">
             <span class="ct-pstat-lbl">累計收益</span>
-            <strong class="ct-pstat-val tabular ${ctPnlCls(ledger.pnl_usd)}" id="ct-pstat-pnl">${fmtSignedUsd(ledger.pnl_usd, 2)}</strong>
-            ${ledger.id === "crypto-v2-dual" ? `<small>自 11/16</small>` : ""}
+            <strong class="ct-pstat-val tabular ${ctPnlCls(ledger.id === "crypto-v2-dual" ? ledger.base_pnl_usd : ledger.pnl_usd)}" id="ct-pstat-pnl">${fmtSignedUsd(ledger.id === "crypto-v2-dual" ? ledger.base_pnl_usd : ledger.pnl_usd, 2)}</strong>
+            ${ledger.id === "crypto-v2-dual" ? `<small>自 11/16；資料檔 summary.since_day1_net_pnl_usd</small>` : ""}
           </div>
           ${ledger.id === "crypto-v2-dual" ? cryptoPnlScopeHtml(ledger) : ""}
           <div class="ct-pstat">
             <span class="ct-pstat-lbl">帳戶總值</span>
-            <strong class="ct-pstat-val tabular" id="ct-pstat-eq">${fmtUsd(ledger.equity_usd, 2)}</strong>
+            <strong class="ct-pstat-val tabular" id="ct-pstat-eq">${fmtUsd(ledger.id === "crypto-v2-dual" ? ledger.base_equity_usd : ledger.equity_usd, 2)}</strong>
           </div>
           <div class="ct-pstat">
             <span class="ct-pstat-lbl"><button type="button" class="sz-term-tip" data-sz-glossary="max_dd">最大回撤</button></span>
