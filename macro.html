@@ -135,7 +135,7 @@
           <summary>判讀邏輯與資料來源說明</summary>
           <div style="margin-top:10px; font-size:0.86rem; color:#c9d1d9; line-height:1.65;">
             <p style="margin:0 0 8px;">本頁紅／綠顏色邏輯與 <code>pandatracing</code> 一致：對風險資產（美股、台股、加密貨幣）而言，<strong>🔴 代表偏熱／偏鷹（升息或高利率壓力，偏利空）</strong>、<strong>🟢 代表溫和降溫／偏鴿（偏利多）</strong>、🟡 代表中性；市場漲跌幅統計表則維持 <strong>綠漲、紅跌</strong>。</p>
-            <p style="margin:0 0 8px;">實際值由 GitHub Actions 每日更新（<code>daily.yml</code>），取自免 API Key 公開來源：FRED、BLS API v1、美國財政部、DBnomics BEA、美國普查局 Census、TradingEconomics 與 Yahoo Finance（<code>yfinance</code> CBOT ZQ 期貨與匯率商品快照）；歷史市場反應使用本站 <code>data</code> 分支 <code>history_1d.json.gz</code> 約 10 年日線計算。</p>
+            <p style="margin:0 0 8px;">實際值由每日排程更新，取自免 API Key 公開來源：FRED、BLS、美國財政部、DBnomics、美國普查局、TradingEconomics 與 Yahoo Finance 的利率期貨與匯率商品快照；歷史市場反應使用本站約 10 年日線計算。</p>
             <p style="margin:0;">預期值僅於具有可靠公開出處（TradingEconomics、Investing.com、WSJ、路透／道瓊調查、CME FedWatch）時顯示；無可靠來源者一律標示「無可靠預期值」，並改用「高於／低於前值」進行比較與統計。</p>
           </div>
         </details>
@@ -238,7 +238,7 @@
           <ul style="margin:6px 0 0; padding-left:18px;">
             <li><strong>美國夏令時（EDT，3 月第 2 個週日～11 月第 1 個週日）：</strong>美東 08:30 ＝ 台北 <strong>20:30</strong>；美東 10:00 ＝ 台北 <strong>22:00</strong>；FOMC 美東 14:00 ＝ 台北次日 <strong>02:00</strong>。</li>
             <li><strong>美國冬令時（EST，11 月第 1 個週日～次年 3 月第 2 個週日）：</strong>美東 08:30 ＝ 台北 <strong>21:30</strong>；美東 10:00 ＝ 台北 <strong>23:00</strong>；FOMC 美東 14:00 ＝ 台北次日 <strong>03:00</strong>。</li>
-            <li>本頁時程由 <code>config/macro_calendar.yaml</code> 依 BLS、BEA、聯準會 FOMC、普查局、勞工部與 ISM 官方時程自動轉換，完整處理冬令／夏令切換。</li>
+            <li>本頁時程依 BLS、BEA、聯準會 FOMC、普查局、勞工部與 ISM 官方時程自動轉換，完整處理冬令／夏令切換。</li>
           </ul>
         </div>
       </section>
@@ -257,7 +257,7 @@
   </div>
 
   <footer class="footer">
-    <span>本站為個人模擬驗證，非投資建議｜宏觀數據來自 FRED、BLS、美國財政部、DBnomics、Census、ISM 與 Yahoo Finance，歷史反應以本站 <code>history_1d.json.gz</code> 計算</span>
+    <span>本站為個人模擬驗證，非投資建議｜宏觀數據來自 FRED、BLS、美國財政部、DBnomics、Census、ISM 與 Yahoo Finance，歷史反應以本站日線計算</span>
     <span class="footer-actions">
       <button type="button" id="macro-glossary-open" class="footer-link-btn">名詞小辭典</button>
       <span class="muted">｜</span>
@@ -268,6 +268,6 @@
   <script src="./assets/config.js?v=20261124a"></script>
   <script src="./assets/glossary.js?v=20261124a"></script>
   <script src="./assets/flow_tw.js?v=20261124a"></script>
-  <script src="./assets/macro.js?v=20261224fix2"></script>
+  <script src="./assets/macro.js?v=20261224fix4"></script>
 </body>
 </html>

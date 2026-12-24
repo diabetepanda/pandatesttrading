@@ -320,7 +320,9 @@ def test_frontend_macro_html_nav_versions_and_calendar_defaults() -> None:
     assert "./assets/config.js?v=20261124a" in macro_html
     assert "./assets/glossary.js?v=20261124a" in macro_html
     assert "./assets/flow_tw.js?v=20261124a" in macro_html
-    assert "./assets/macro.js?v=20261224fix2" in macro_html
+    assert "./assets/macro.js?v=20261224fix4" in macro_html
+    assert "history_1d.json.gz" not in macro_html
+    assert "daily.yml" not in macro_html
     assert "./assets/glossary.js?v=20261127c" in index_html
     assert "./assets/flow_tw.js?v=20261127c" in index_html
     assert "./index.html#/wall" in macro_html
