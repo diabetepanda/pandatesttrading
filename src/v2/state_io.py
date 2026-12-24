@@ -281,7 +281,7 @@ def build_today_summary(v2_state: dict[str, Any], now_utc: datetime) -> dict[str
         "headline_zh": headline_zh,
         "engine1_status_zh": e1_status_zh,
         "engine2_status_zh": e2_status_zh,
-        "actions": actions[:30],
+        "actions": actions,
     }
 
 
@@ -755,7 +755,7 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
         "engine1": {
             "name_zh": "加密強弱配對合約（每日 1/7 平滑）",
             "rebalance_mode": "daily_smooth_1_7",
-            "subtitle_zh": "50% 本金｜幣安永續前 40 大、多 8 強空 8 弱目標、每日 12:00（台北時間）1/7 平滑開倉與調倉、空單 -35% 硬停損",
+            "subtitle_zh": "50% 本金｜Gate.io 永續前 40 大、多 8 強空 8 弱目標、每日 12:00（台北時間）1/7 平滑開倉與調倉、空單 -35% 硬停損",
             "initial_equity_usd": round(e1_init, 2),
             "equity_usd": round(e1_eq, 2),
             "net_pnl_usd": e1_pnl_r,

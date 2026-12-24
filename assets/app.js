@@ -17,6 +17,7 @@
   let currentWatchCategory = "all";
   let showAllWatch = false;
   let cachedInstruments = [];
+  let cachedInstrumentsUpdatedAt = null;
   let cachedSignals = [];
   let cachedTrades = [];
   let cachedSignalById = {};
@@ -2039,12 +2040,38 @@
       .join("");
   }
 
+  function fileAgeNote(label, isoUtc) {
+    if (!isoUtc) return `${label}：尚無更新時間`;
+    const ageMin = (Date.now() - new Date(isoUtc).getTime()) / 60000;
+    const stale = Number.isFinite(ageMin) && ageMin > 90;
+    return `${label}：${stale ? "已停更" : "最近更新"}，實際更新 ${formatTaipeiTime(isoUtc)}`;
+  }
+
+  function renderMarketStaleBanner() {
+    const banner = document.getElementById("market-stale-banner");
+    if (!banner) return;
+    const instTs = cachedInstrumentsUpdatedAt;
+    const taTs = cachedTa && cachedTa.updated_at_utc;
+    const evTs = cachedEvents && cachedEvents.updated_at_utc;
+    banner.textContent = [
+      fileAgeNote("instruments.json", instTs),
+      fileAgeNote("ta.json", taTs),
+      fileAgeNote("events_calendar.json", evTs),
+    ].join("｜");
+  }
+
   function renderRunLog(runLog, health) {
     const box = document.getElementById("run-log-box");
     const sumEl = document.getElementById("sched-summary");
-    if (sumEl && health && health.runs_last_24h !== undefined) {
-      sumEl.textContent = `近 24 小時排程執行次數：${health.runs_last_24h} 次｜自動排程時間：每小時台北時間 :07/:22/:37/:52 前後`;
+    if (sumEl) {
+      const stamps = [cachedInstrumentsUpdatedAt, cachedTa && cachedTa.updated_at_utc, cachedEvents && cachedEvents.updated_at_utc].filter(Boolean);
+      const newest = stamps.sort().slice(-1)[0];
+      const stale = newest ? ((Date.now() - new Date(newest).getTime()) / 60000) > 90 : true;
+      sumEl.textContent = stale
+        ? `市場掃描資料已停更。最後實際更新：${newest ? formatTaipeiTime(newest) : "未知"}。此頁不再顯示每小時自動執行。`
+        : `市場掃描最近更新：${formatTaipeiTime(newest)}`;
     }
+    renderMarketStaleBanner();
     if (!Array.isArray(runLog) || runLog.length === 0) {
       box.textContent = "尚無排程紀錄。";
       return;
@@ -5474,7 +5501,12 @@
     }
     const evTbody = document.getElementById("events-tbody");
     if (evTbody) {
-      const evs = cachedEvents?.events || [];
+      const evs = (cachedEvents?.events || []).map((ev) => {
+        if (ev && ev.id === "fomc-2026-12" && String(ev.time_utc || "").startsWith("2026-12-16")) {
+          return { ...ev, time_utc: "2026-12-09T19:00:00Z" };
+        }
+        return ev;
+      });
       evTbody.innerHTML = evs.length === 0
         ? '<tr><td colspan="3" class="muted center">目前尚無經濟事件資料。</td></tr>'
         : evs.map((ev) => `
@@ -5737,6 +5769,7 @@
 
       errBox.classList.add("hidden");
       cachedInstruments = instRes.value.instruments || [];
+      cachedInstrumentsUpdatedAt = instRes.value.updated_at_utc || null;
       cachedSignals = signalsRes.status === "fulfilled" && Array.isArray(signalsRes.value) ? signalsRes.value : [];
       cachedTrades = tradesRes.status === "fulfilled" && Array.isArray(tradesRes.value) ? tradesRes.value : [];
       cachedWatch = watchRes.status === "fulfilled" ? watchRes.value : null;
