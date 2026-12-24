@@ -21,6 +21,12 @@ def test_reconcile_assets_are_wired_and_pages_hide_internal_names() -> None:
     assert "兩數並列" not in v2_js
     assert "不改寫其中一個" not in strategies_js
     assert "不改寫其中一個" not in v2_js
+    assert "損益怎麼加總" not in strategies_js
+    assert "只修正顯示" not in strategies_js
+    assert "fmtRawSignedUsd" not in strategies_js
+    assert "fmtRawSignedUsd" not in v2_js
+    assert "不改寫原始資料" not in strategies_js
+    assert "fmtPrice(px)" in v2_js
     assert "instruments.json" not in index_html
     assert "control/control.json" not in index_html
     assert 'fileAgeNote("instruments.json"' not in app_js
