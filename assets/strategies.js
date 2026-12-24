@@ -1908,7 +1908,7 @@
       const s = dash.summary || {};
       const closed = Array.isArray(dash.closed_positions) ? dash.closed_positions : [];
       const closedSum = closed.reduce((acc, r) => acc + (Number(r.realized_pnl_usd) || 0), 0);
-      return `僅 V2 平倉與減碼｜closed_positions ${closed.length} 筆合計 ${fmtRawSignedUsd(closedSum)}｜V2 已實現 ${fmtRawSignedUsd(s.v2_realized_pnl_usd)}｜兩數並列，不改寫其中一個`;
+      return `僅 V2 平倉與減碼｜歷史倉位清單 ${closed.length} 筆合計 ${fmtRawSignedUsd(closedSum)}｜V2 已實現 ${fmtRawSignedUsd(s.v2_realized_pnl_usd)}｜兩數並列，不改寫其中一個`;
     }
     const tags = (ledger && ledger.market_tags_zh) || [];
     const isUs = tags.some((t) => String(t).includes("美股")) || String((ledger && ledger.id) || "").startsWith("us-");

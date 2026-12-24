@@ -1554,7 +1554,7 @@
     if (foldSummary) foldSummary.textContent = `查看 V1 封存歷史已平倉紀錄（${settledCnt} 筆結算明細）`;
 
     if (!report && !allTrades.length) {
-      tbody.innerHTML = '<tr><td colspan="8" class="ct-muted center">暫時無法讀取 archive/v1/ 封存檔案，請稍後重新整理。</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="ct-muted center">暫時無法讀取舊版封存檔案，請稍後重新整理。</td></tr>';
       return;
     }
 
@@ -1610,12 +1610,12 @@
       const v1Tot = report ? `｜V1 全期結算淨值 ${fmtUsd(report.final_settled_equity_usd)}（${fmtSignedUsd(report.v1_total_realized_pnl_usd)} / ${fmtPct(report.v1_total_return_pct)}）` : "";
       const handoffPnl = cachedDash && cachedDash.v1_handoff ? cachedDash.v1_handoff.v1_realized_pnl_usd : null;
       const archiveSum = (Array.isArray(allTrades) ? allTrades : []).reduce((acc, t) => acc + (Number(t && t.realized_pnl_usd) || 0), 0);
-      const dualNote = `｜頁面交接已實現 ${fmtRawSignedUsd(handoffPnl)}｜archive/v1/trades.json ${allTrades.length} 筆加總 ${fmtRawSignedUsd(archiveSum)}｜兩數並列，不改寫其中一個。帳本已實現欄位曾於 2026-12-18 22:36 UTC 被清成 0。`;
+      const dualNote = `｜頁面交接已實現 ${fmtRawSignedUsd(handoffPnl)}｜舊版封存成交 ${allTrades.length} 筆加總 ${fmtRawSignedUsd(archiveSum)}｜兩數並列，不改寫其中一個。帳本已實現欄位曾於 2026-12-18 22:36 UTC 被清成 0。`;
       summaryBar.innerHTML = `顯示 <strong>${rows.length}</strong> 筆（獲利 ${wins} / 虧損 ${losses}，合計 <strong class="${ctPnlCls(sumPnl)}">${fmtSignedUsd(sumPnl)}</strong>）${v1Tot}${dualNote}`;
     }
 
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="8" class="ct-muted center">archive/v1/ 中尚無可顯示的已平倉紀錄。</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" class="ct-muted center">舊版封存中尚無可顯示的已平倉紀錄。</td></tr>';
       return;
     }
 
@@ -1638,7 +1638,7 @@
   async function loadV1ArchiveIfNeeded() {
     if (v1ArchiveLoaded) { renderV1ArchivedClosedPositions(); return; }
     const tbody = document.getElementById("v1-closed-positions-tbody");
-    if (tbody) tbody.innerHTML = '<tr><td colspan="8" class="ct-muted center">正在讀取 archive/v1/ 封存歷史已平倉紀錄...</td></tr>';
+    if (tbody) tbody.innerHTML = '<tr><td colspan="8" class="ct-muted center">正在讀取舊版封存歷史已平倉紀錄...</td></tr>';
     const [report, trades] = await Promise.all([
       fetchJsonWithFallback("archive/v1/v1_settlement_report.json"),
       fetchJsonWithFallback("archive/v1/trades.json"),
@@ -1683,7 +1683,7 @@
       v1SummaryEl.innerHTML =
         `V1 舊策略已於 <strong>${escHtml(h.v1_settled_taipei)}</strong> 依真實市價結清全部 ${h.v1_settled_positions_count} 筆部位，` +
         `以真實結算淨值 <strong>${fmtUsd(h.v1_final_equity_usd)}</strong> 延續啟動 V2 雙引擎（各 50%：${fmtUsd(e1.initial_equity_usd)}）。` +
-        ` 頁面交接已實現 <strong>${fmtRawSignedUsd(h.v1_realized_pnl_usd)}</strong>；archive/v1/trades.json 加總見下方封存區。兩數並列，不改寫其中一個。帳本已實現欄位曾於 2026-12-18 22:36 UTC 被清成 0。`;
+        ` 頁面交接已實現 <strong>${fmtRawSignedUsd(h.v1_realized_pnl_usd)}</strong>；舊版封存成交加總見下方封存區。兩數並列，不改寫其中一個。帳本已實現欄位曾於 2026-12-18 22:36 UTC 被清成 0。`;
       const foldSummary = document.getElementById("v1-closed-history-summary");
       if (foldSummary && h.v1_settled_positions_count) {
         foldSummary.textContent = `查看 V1 封存歷史已平倉紀錄（${h.v1_settled_positions_count} 筆結算明細）`;
