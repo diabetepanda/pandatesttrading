@@ -1241,7 +1241,7 @@
     });
 
     if (tabCountEl) tabCountEl.textContent = String(allRows.length);
-    if (badgeEl) badgeEl.textContent = `V2 已平倉 ${allRows.length} 筆`;
+    if (badgeEl) badgeEl.textContent = `12/19 起已平倉 ${allRows.length} 筆`;
 
     if (summaryBar) {
       if (allRows.length === 0) {
@@ -1251,9 +1251,10 @@
         const losses = filtered.filter((r) => Number(r.realized_pnl_usd) < 0).length;
         const winRate = filtered.length ? ((wins / filtered.length) * 100).toFixed(1) : "0.0";
         const netPnl = filtered.reduce((acc, r) => acc + (Number(r.realized_pnl_usd) || 0), 0);
+        const day1Real = dash?.summary?.since_day1_realized_pnl_usd;
         summaryBar.innerHTML =
           `共 <strong>${filtered.length}</strong> 筆（獲利 ${wins} ／ 虧損 ${losses}，勝率 ${winRate}%）｜` +
-          `平倉清單合計：<strong class="${ctPnlCls(netPnl)}">${fmtSignedUsd(netPnl)}</strong>`;
+          `自 11/16 已實現收益：<strong class="${ctPnlCls(day1Real)}">${fmtSignedUsd(day1Real)}</strong>`;
       }
     }
 
@@ -1546,7 +1547,7 @@
 
     const settledList = Array.isArray(report?.settled_trades) ? report.settled_trades : [];
     const settledCnt = settledList.length || Number(cachedDash?.v1_handoff?.v1_settled_positions_count || 33);
-    if (foldSummary) foldSummary.textContent = `查看 V1 封存歷史已平倉紀錄（${settledCnt} 筆結算明細）`;
+    if (foldSummary) foldSummary.textContent = `查看 11/16 至 12/19 已平倉紀錄（${settledCnt} 筆結算明細）`;
 
     if (!report && !allTrades.length) {
       tbody.innerHTML = '<tr><td colspan="8" class="ct-muted center">暫時無法讀取舊版封存檔案，請稍後重新整理。</td></tr>';
@@ -1687,7 +1688,7 @@
           : "");
       const foldSummary = document.getElementById("v1-closed-history-summary");
       if (foldSummary && h.v1_settled_positions_count) {
-        foldSummary.textContent = `查看 V1 封存歷史已平倉紀錄（${h.v1_settled_positions_count} 筆結算明細）`;
+        foldSummary.textContent = `查看 11/16 至 12/19 已平倉紀錄（${h.v1_settled_positions_count} 筆結算明細）`;
       }
     }
 
@@ -1862,7 +1863,9 @@
           dash.summary.v2_realized_pnl_usd = comp.v2_realized_pnl_usd;
           dash.summary.v2_unrealized_pnl_usd = comp.v2_unrealized_pnl_usd;
           dash.summary.since_day1_unrealized_pnl_usd = comp.v2_unrealized_pnl_usd;
-          dash.summary.since_day1_realized_pnl_usd = comp.since_day1_net_pnl_usd - comp.v2_unrealized_pnl_usd;
+          if (dash.summary.since_day1_realized_pnl_usd == null) {
+            dash.summary.since_day1_realized_pnl_usd = comp.since_day1_net_pnl_usd - comp.v2_unrealized_pnl_usd;
+          }
         }
       }
       updateTopbarWithV2(dash);

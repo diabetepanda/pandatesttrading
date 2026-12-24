@@ -627,6 +627,7 @@
           fetchJsonWithFallback("archive/v1/trades.json"),
           fetchJsonWithFallback("archive/v1/v1_settlement_report.json"),
         ]);
+        ledger.v1_archive_trades = Array.isArray(trades) ? trades : [];
         ledger.v1_composition = window.SignalDeskReconcile
           ? window.SignalDeskReconcile.v1Composition(trades, report)
           : null;
@@ -1917,23 +1918,61 @@
     return `-${n.toFixed(2)}%`;
   }
 
-  function cryptoPnlScopeHtml(ledger) {
+  function cryptoAccountPnl(ledger) {
     const c = ledger.pnl_composition;
     const dash = ledger.raw_dashboard || {};
     const s = dash.summary || {};
-    const unreal = c ? c.v2_unrealized_pnl_usd : (s.since_day1_unrealized_pnl_usd != null ? s.since_day1_unrealized_pnl_usd : s.v2_unrealized_pnl_usd);
+    const net = finiteOrNull(ledger.base_pnl_usd != null ? ledger.base_pnl_usd : s.since_day1_net_pnl_usd);
+    const unreal = finiteOrNull(c ? c.v2_unrealized_pnl_usd : (s.since_day1_unrealized_pnl_usd != null ? s.since_day1_unrealized_pnl_usd : s.v2_unrealized_pnl_usd));
+    let realized = finiteOrNull(s.since_day1_realized_pnl_usd);
+    if (realized == null && net != null && unreal != null) realized = net - unreal;
+    return { net, unreal, realized };
+  }
+
+  function cryptoPnlScopeHtml(ledger) {
+    const a = cryptoAccountPnl(ledger);
     return `
       <div class="ct-pstat">
+        <span class="ct-pstat-lbl">已實現收益</span>
+        <strong class="ct-pstat-val tabular ${ctPnlCls(a.realized)}">${fmtSignedUsd(a.realized, 2)}</strong>
+        <small>自 11/16</small>
+      </div>
+      <div class="ct-pstat">
         <span class="ct-pstat-lbl">未實現損益</span>
-        <strong class="ct-pstat-val tabular ${ctPnlCls(unreal)}">${fmtSignedUsd(unreal, 2)}</strong>
+        <strong class="ct-pstat-val tabular ${ctPnlCls(a.unreal)}">${fmtSignedUsd(a.unreal, 2)}</strong>
         <small>目前持倉</small>
       </div>
     `;
   }
 
+  function earlierCryptoCloses(ledger) {
+    const rows = Array.isArray(ledger.v1_archive_trades) ? ledger.v1_archive_trades : [];
+    return rows.filter((r) => String(r.state || "").toLowerCase() === "closed").map((r) => {
+      const dir = String(r.direction || "").toLowerCase();
+      return {
+        symbol: r.symbol,
+        name_zh: r.symbol,
+        side: dir === "short" ? "SHORT" : "LONG",
+        side_zh: dir === "short" ? "做空" : "做多",
+        engine: "earlier",
+        engine_zh: "11/16 起",
+        entry_px: r.avg_entry_price != null ? r.avg_entry_price : r.entry_price,
+        exit_px: r.exit_price,
+        exit_utc: r.closed_at_utc,
+        exit_taipei: r.closed_at_utc,
+        realized_pnl_usd: r.realized_pnl_usd,
+        realized_ret_pct: null,
+        close_reason: r.exit_reason,
+        close_reason_zh: "",
+        close_type: "FULL",
+        earlier_period: true,
+      };
+    });
+  }
+
   function historyCostNote(ledger, settled, realizedSum) {
     if (ledger && ledger.id === "crypto-v2-dual") {
-      return "V2 平倉與減碼";
+      return "自 11/16";
     }
     const tags = (ledger && ledger.market_tags_zh) || [];
     const isUs = tags.some((t) => String(t).includes("美股")) || String((ledger && ledger.id) || "").startsWith("us-");
@@ -1944,6 +1983,11 @@
   }
 
   function renderHistoryTabHtml(ledger, settled) {
+    if (ledger && ledger.id === "crypto-v2-dual") {
+      const earlier = earlierCryptoCloses(ledger);
+      settled = earlier.concat(settled.map((r) => ({ ...r, engine_zh: String(r.engine_zh || "12/19 起").replace(/V2\s*/g, "").trim() || "12/19 起" })));
+      settled = settled.slice().sort((a, b) => String(b.exit_utc || b.exit_taipei || "").localeCompare(String(a.exit_utc || a.exit_taipei || "")));
+    }
     const known = settled.filter((r) => finiteOrNull(r.realized_pnl_usd) != null);
     const realizedSum = known.reduce((s, r) => s + Number(r.realized_pnl_usd), 0);
     const nFull = settled.filter((r) => closeTypeOf(r) === "FULL").length;
@@ -1964,8 +2008,8 @@
           <small>${known.length ? `獲利 ${wins} ／ 共 ${known.length} 筆` : "等待首筆平倉"}</small>
         </div>
         <div class="ct-hstat">
-          <span>${ledger.id === "crypto-v2-dual" ? "平倉清單合計" : "累計已實現收益"}</span>
-          <strong class="${ctPnlCls(known.length ? realizedSum : null)}">${known.length ? fmtSignedUsd(realizedSum, 2) : "$0.00"}</strong>
+          <span>${ledger.id === "crypto-v2-dual" ? "已實現收益" : "累計已實現收益"}</span>
+          <strong class="${ctPnlCls(ledger.id === "crypto-v2-dual" ? cryptoAccountPnl(ledger).realized : (known.length ? realizedSum : null))}">${ledger.id === "crypto-v2-dual" ? fmtSignedUsd(cryptoAccountPnl(ledger).realized, 2) : (known.length ? fmtSignedUsd(realizedSum, 2) : "$0.00")}</strong>
           <small>${historyCostNote(ledger, settled, realizedSum)}</small>
         </div>
       </div>
@@ -2286,6 +2330,7 @@
     };
     const opens = openPositions(ledger);
     const settled = collectSettled(ledger);
+    const historyCount = ledger.id === "crypto-v2-dual" ? settled.length + earlierCryptoCloses(ledger).length : settled.length;
     const mddAbs = Math.abs(finiteOrNull(ledger.max_drawdown_pct) || 0);
     const rules = ledger.rules || {};
     const tagHtml = (tm.tags || []).map((t) => `<span class="ct-mtag">${escHtml(t)}</span>`).join("");
@@ -2380,7 +2425,7 @@
               目前持倉 <span class="ct-tab-num tabular">${opens.length}</span>
             </button>
             <button type="button" class="ct-tab-btn${activeDetailTab === "history" ? " is-active" : ""}" data-ct-tab="history" role="tab" aria-selected="${activeDetailTab === "history" ? "true" : "false"}">
-              歷史倉位 <span class="ct-tab-num tabular">${settled.length}</span>
+              歷史倉位 <span class="ct-tab-num tabular">${historyCount}</span>
             </button>
           </div>
           <span class="ct-book-quote-note tabular" id="ct-book-quote-note">${escHtml(quoteText)}</span>
