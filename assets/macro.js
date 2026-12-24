@@ -65,6 +65,14 @@
     return escHtml(s).replace(/'/g, "&#39;");
   }
 
+  function publicSource(text) {
+    return String(text == null ? "" : text)
+      .replace(/（config\/macro_calendar\.yaml，備用）/g, "（備用）")
+      .replace(/本站 data 分支 history_1d\.json\.gz（約 10 年日線）/g, "本站約 10 年日線")
+      .replace(/yfinance \(CBOT ZQ\)/g, "芝加哥利率期貨")
+      .replace(/yfinance/g, "公開行情");
+  }
+
   function formatPctChip(label, val) {
     if (val === null || val === undefined || Number.isNaN(Number(val))) {
       return `<span class="macro-rchip na">${escHtml(label)} —</span>`;
@@ -293,7 +301,7 @@
           <span>📊 過去公布後市場怎麼走</span>
           <span aria-hidden="true">›</span>
         </button>
-        <div class="macro-ind-src" title="${escAttr(c.source || "")}">來源：${escHtml(c.source_used || c.source || "")}</div>
+        <div class="macro-ind-src" title="${escAttr(publicSource(c.source || ""))}">來源：${escHtml(publicSource(c.source_used || c.source || ""))}</div>
       </article>
     `;
   }
@@ -396,7 +404,7 @@
       </div>
       ${statsHtml}
       <div class="macro-hist-foot">
-        <strong>口徑說明（${escHtml(meth.source || "本站 history_1d.json.gz")}）：</strong><br/>
+        <strong>口徑說明（${escHtml(publicSource(meth.source || "本站日線"))}）：</strong><br/>
         • 那指 100（NAS100）／標普 500（SP500）：${escHtml(meth.NAS100_SP500 || "公布當日美股收盤對前一交易日收盤")}<br/>
         • 台股加權（TWII）：${escHtml(meth.TWII || "公布後第一個台股交易日收盤對前一日收盤")}<br/>
         • BTC（BTCUSDT）：${escHtml(meth.BTCUSDT || "公布前最後一根 UTC 日 K 收盤對公布後第一根 UTC 日 K 收盤")}<br/>
@@ -671,7 +679,7 @@
         <div><strong>是什麼：</strong>${escHtml(it.what_is || "—")}</div>
         <div><strong>判定理由（${it.id === "HSI" ? "對台股／亞洲風險情緒視角" : "對台股／加密貨幣視角"}）：</strong>${escHtml(it.verdict_reason || "—")}</div>
         ${it.rule_rationale ? `<div class="muted" style="font-size:0.8rem;"><strong>門檻說明：</strong>${escHtml(it.rule_rationale)}</div>` : ""}
-        <div class="muted" style="font-size:0.78rem;">來源：${escHtml(it.source_used || "資料更新中")}｜更新時間（台北）：${escHtml(it.as_of_taipei || "--")}</div>
+        <div class="muted" style="font-size:0.78rem;">來源：${escHtml(publicSource(it.source_used || "資料更新中"))}｜更新時間（台北）：${escHtml(it.as_of_taipei || "--")}</div>
       </div>
     `;
     backdrop.classList.remove("hidden");
@@ -779,7 +787,7 @@
         <div class="macro-fw-grid">${meetingCards}</div>
         <div class="macro-fw-foot">
           <span>${escHtml(fw.disclaimer || "機率由聯邦基金期貨價格推算，方法同 CME FedWatch；僅代表市場押注，不是預測。")}</span>
-          <span class="muted">資料時間（台北）：${escHtml(fw.as_of_taipei || "--")}｜來源：${escHtml(fw.source_used || "資料更新中")}</span>
+          <span class="muted">資料時間（台北）：${escHtml(fw.as_of_taipei || "--")}｜來源：${escHtml(publicSource(fw.source_used || "資料更新中"))}</span>
         </div>
       `;
     }
@@ -1076,8 +1084,8 @@
       fed.data_status = "stale";
       fed.updating = true;
       fed.change_str = "資料過期後依 2026-12-09 決議更正顯示";
-      fed.sub_info = `FOMC 決議目標區間已於 2026-12-09 升至 ${corrected}。原始資料檔仍寫 3.75%–4.00%、期間 2026年10月，該筆已過期。`;
-      fed.prev_str = "3.75%–4.00%（前次決議，資料檔原值）";
+      fed.sub_info = `FOMC 決議目標區間已於 2026-12-09 升至 ${corrected}。原始資料仍寫 3.75%–4.00%、期間 2026年10月，該筆已過期。`;
+      fed.prev_str = "3.75%–4.00%（前次決議，原始資料）";
       fed.consensus_str = null;
       fed.consensus_source = null;
       fed.surprise = "高於前值";
@@ -1132,7 +1140,7 @@
           consensus_str: null,
           surprise: "高於前值",
           reactions: {},
-          note: "顯示用更正：決議日為 2026-12-09。原始資料檔尚未寫入此筆。",
+          note: "顯示用更正：決議日為 2026-12-09。原始資料尚未寫入此筆。",
         });
         doc.calendar.past = past;
       }
@@ -1196,7 +1204,7 @@
     const banner = document.getElementById("macro-updating-banner");
     if (banner) {
       if (cachedMacro._display_fed_corrected || cachedMacro.status === "stale") {
-        banner.textContent = "聯邦基金利率原始資料已過期：資料檔仍為 3.75%–4.00%／2026年10月。顯示已改為 2026-12-09 決議後的 4.00%–4.25%。升降息機率無法依新基準重算，已標示過期，未另編新機率。";
+        banner.textContent = "聯邦基金利率原始資料已過期：仍為 3.75%–4.00%／2026年10月。顯示已改為 2026-12-09 決議後的 4.00%–4.25%。升降息機率無法依新基準重算，已標示過期，未另編新機率。";
         banner.classList.remove("hidden");
       } else if (updList.length > 0) {
         banner.textContent = `⚠️ 部分指標來源暫時無法連線（${updList.join("、")}），已保留前次更新資料並標示「資料更新中」。`;

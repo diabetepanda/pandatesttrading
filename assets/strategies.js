@@ -374,6 +374,15 @@
     throw lastErr || new Error(`無法讀取 ${filename}`);
   }
 
+  const US_STATE_FILES = {
+    "us-allweather-dual": "strategies/us_allweather_state.json",
+    "us-allweather-v2": "strategies/us_allweather_v2_state.json",
+    "cross-market-momentum": "strategies/cross_market_momentum_state.json",
+    "defense-first-levered-backup": "strategies/defense_first_state.json",
+    "us-macro-dynamic": "strategies/macro_alloc_state.json",
+    "us-inflation-gate-lowcorr": "strategies/inflation_gate_lowcorr_state.json",
+  };
+
   async function loadRegistry() {
     if (registry) return registry;
     registry = await fetchJson(`./assets/strategies_registry.json?t=${Date.now()}`);
@@ -570,8 +579,13 @@
       ],
       trades,
       trade_history: trades,
-      closed_positions: dash.closed_positions || [],
+      closed_positions: (window.SignalDeskReconcile && dash.v2_state)
+        ? window.SignalDeskReconcile.patchEngine2ClosedRows(dash.closed_positions || [], (dash.v2_state.engine2 || {}).trades || [])
+        : (dash.closed_positions || []),
       raw_dashboard: dash,
+      pnl_composition: (window.SignalDeskReconcile && dash.v2_state)
+        ? window.SignalDeskReconcile.cryptoComposition(dash.v2_state, dash)
+        : null,
       rules: {
         summary_zh: "一半資金做加密強弱配對合約（多強空弱、每日平滑調倉），一半資金做主流現貨 50 日均線趨勢與閒錢套利收息。",
         engine_a_zh: String(e1.subtitle_zh || "50% 本金｜Gate.io 永續前 40 大、多 8 強空 8 弱、每日 12:00（台北時間）平滑調倉、空單 -35% 硬停損。").replace(/幣安永續/g, "Gate.io 永續"),
@@ -595,7 +609,31 @@
           dash.engine2.trade_history = dash.engine2.trade_history || st.engine2.trades || dash.engine2.recent_trades;
         }
       } catch (_) {}
-      return adaptCryptoDashboard(dash, meta);
+      try {
+        dash.v2_state = await fetchJsonWithFallback("v2_state.json");
+      } catch (_) {}
+      const ledger = adaptCryptoDashboard(dash, meta);
+      if (ledger.pnl_composition) {
+        const c = ledger.pnl_composition;
+        ledger.equity_usd = c.total_equity_usd;
+        ledger.base_equity_usd = c.total_equity_usd;
+        ledger.pnl_usd = c.since_day1_net_pnl_usd;
+        ledger.base_pnl_usd = c.since_day1_net_pnl_usd;
+        ledger.return_pct = c.v1_initial_capital_usd > 0 ? (c.since_day1_net_pnl_usd / c.v1_initial_capital_usd) * 100 : ledger.return_pct;
+        ledger.base_return_pct = ledger.return_pct;
+        ledger.unrealized_pnl_usd = c.v2_unrealized_pnl_usd;
+        ledger.base_unrealized_pnl_usd = c.v2_unrealized_pnl_usd;
+      }
+      try {
+        const [trades, report] = await Promise.all([
+          fetchJsonWithFallback("archive/v1/trades.json"),
+          fetchJsonWithFallback("archive/v1/v1_settlement_report.json"),
+        ]);
+        ledger.v1_composition = window.SignalDeskReconcile
+          ? window.SignalDeskReconcile.v1Composition(trades, report)
+          : null;
+      } catch (_) {}
+      return ledger;
     }
     const ledger = await fetchJsonWithFallback(meta.source_file);
     ledger.style_badge_zh = ledger.style_badge_zh || meta.style_badge_zh;
@@ -611,6 +649,16 @@
     }));
     if (!ledger.closed_positions) ledger.closed_positions = [];
     if (!ledger.trade_history) ledger.trade_history = ledger.trades || [];
+    const stateFile = US_STATE_FILES[meta.id];
+    if (stateFile && window.SignalDeskReconcile) {
+      try {
+        const [state, divPack] = await Promise.all([
+          fetchJsonWithFallback(stateFile),
+          fetchJson(`./assets/us_dividend_events.json?t=${Date.now()}`),
+        ]);
+        window.SignalDeskReconcile.applyDividendsToLedger(ledger, state, (divPack && divPack.events) || []);
+      } catch (_) {}
+    }
     return ledger;
   }
 
@@ -1866,49 +1914,74 @@
   }
 
   function fmtRawSignedUsd(val) {
+    if (window.SignalDeskReconcile) return window.SignalDeskReconcile.rawSigned(val);
     const n = finiteOrNull(val);
     if (n == null) return "--";
     const sign = n > 0 ? "+" : n < 0 ? "-" : "";
     return `${sign}$${Math.abs(n)}`;
   }
 
+  function cryptoBridgeText(ledger) {
+    const c = ledger.pnl_composition;
+    const v1 = ledger.v1_composition;
+    if (!c) return "";
+    const lines = [];
+    if (v1) {
+      lines.push(`自 11/16 目前帳本累計 ${fmtRawSignedUsd(c.since_day1_net_pnl_usd)} ＝ 舊版已實現 ${fmtRawSignedUsd(v1.trade_sum_usd)} ＋ V2 淨損益 ${fmtRawSignedUsd(c.v2_net_pnl_usd)} − 清帳未回到結算淨值的 ${fmtRawSignedUsd(v1.uncleared_gap_usd)}。`);
+      lines.push(`舊版已實現以封存 ${v1.trade_count} 筆加總 ${fmtRawSignedUsd(v1.trade_sum_usd)} 為準。其中 ${v1.closed_count} 筆已平倉、${v1.trade_count - v1.closed_count} 筆取消。12/19 結算淨值 $${v1.final_settled_equity_usd} 只比起始資金多 ${fmtRawSignedUsd(v1.equity_realized_usd)}，少掉的就是 2026-12-18 22:36 UTC 清成 0 之後沒有回到結算淨值的已平倉損益。`);
+    } else {
+      lines.push(`自 11/16 目前帳本累計 ${fmtRawSignedUsd(c.since_day1_net_pnl_usd)}。`);
+    }
+    lines.push(`V2 已實現 ${fmtRawSignedUsd(c.v2_realized_pnl_usd)} ＝ 引擎一帳戶 ${fmtRawSignedUsd(c.engine1_realized_pnl_usd)} ＋ 引擎二帳戶 ${fmtRawSignedUsd(c.engine2_realized_pnl_usd)}。`);
+    lines.push(`歷史倉位 ${fmtRawSignedUsd(c.closed_sum_usd)} ＝ 引擎一逐筆 ${fmtRawSignedUsd(c.engine1_closed_sum_usd)} ＋ 引擎二已平倉 ${fmtRawSignedUsd(c.engine2_closed_sum_usd)}。引擎二帳戶已實現還要再扣仍持有進場成本 ${fmtRawSignedUsd(c.open_entry_cost_usd)}。引擎一逐筆與帳戶相差 ${fmtRawSignedUsd(c.engine1_realized_pnl_usd - c.engine1_closed_sum_usd)}。`);
+    return lines.join(" ");
+  }
+
   function cryptoPnlScopeHtml(ledger) {
+    const c = ledger.pnl_composition;
     const dash = ledger.raw_dashboard || {};
     const s = dash.summary || {};
-    const closed = Array.isArray(dash.closed_positions) ? dash.closed_positions : [];
-    const closedSum = closed.reduce((acc, r) => acc + (Number(r.realized_pnl_usd) || 0), 0);
-    const unreal = s.since_day1_unrealized_pnl_usd != null ? s.since_day1_unrealized_pnl_usd : s.v2_unrealized_pnl_usd;
+    const unreal = c ? c.v2_unrealized_pnl_usd : (s.since_day1_unrealized_pnl_usd != null ? s.since_day1_unrealized_pnl_usd : s.v2_unrealized_pnl_usd);
+    const v2Net = c ? c.v2_net_pnl_usd : s.v2_net_pnl_usd;
+    const v2Real = c ? c.v2_realized_pnl_usd : s.v2_realized_pnl_usd;
+    const closedSum = c ? c.closed_sum_usd : 0;
+    const closedN = c ? (c.patched_closed || []).length : 0;
     return `
       <div class="ct-pstat">
         <span class="ct-pstat-lbl">未實現總損益</span>
         <strong class="ct-pstat-val tabular ${ctPnlCls(unreal)}">${fmtRawSignedUsd(unreal)}</strong>
-        <small>自 11/16；資料檔未實現合計</small>
+        <small>目前持倉依帳本標記價格計算</small>
       </div>
       <div class="ct-pstat">
         <span class="ct-pstat-lbl">V2 淨損益</span>
-        <strong class="ct-pstat-val tabular ${ctPnlCls(s.v2_net_pnl_usd)}">${fmtRawSignedUsd(s.v2_net_pnl_usd)}</strong>
-        <small>僅 V2</small>
+        <strong class="ct-pstat-val tabular ${ctPnlCls(v2Net)}">${fmtRawSignedUsd(v2Net)}</strong>
+        <small>目前總淨值減去 12/19 啟動淨值</small>
       </div>
       <div class="ct-pstat">
         <span class="ct-pstat-lbl">V2 已實現</span>
-        <strong class="ct-pstat-val tabular ${ctPnlCls(s.v2_realized_pnl_usd)}">${fmtRawSignedUsd(s.v2_realized_pnl_usd)}</strong>
-        <small>僅 V2</small>
+        <strong class="ct-pstat-val tabular ${ctPnlCls(v2Real)}">${fmtRawSignedUsd(v2Real)}</strong>
+        <small>V2 淨損益減未實現</small>
       </div>
       <div class="ct-pstat">
         <span class="ct-pstat-lbl">歷史倉位合計</span>
         <strong class="ct-pstat-val tabular ${ctPnlCls(closedSum)}">${fmtRawSignedUsd(closedSum)}</strong>
-        <small>僅 V2 平倉與減碼｜${closed.length} 筆；與 V2 已實現 ${fmtRawSignedUsd(s.v2_realized_pnl_usd)} 並列，不改寫其中一個</small>
+        <small>${closedN} 筆平倉與減碼，已含進出場成本</small>
       </div>
+      ${c ? `<div class="ct-pstat" style="grid-column:1/-1;">
+        <span class="ct-pstat-lbl">損益怎麼加總</span>
+        <small>${cryptoBridgeText(ledger)}</small>
+      </div>` : ""}
     `;
   }
 
   function historyCostNote(ledger, settled, realizedSum) {
     if (ledger && ledger.id === "crypto-v2-dual") {
-      const dash = ledger.raw_dashboard || {};
-      const s = dash.summary || {};
-      const closed = Array.isArray(dash.closed_positions) ? dash.closed_positions : [];
-      const closedSum = closed.reduce((acc, r) => acc + (Number(r.realized_pnl_usd) || 0), 0);
-      return `僅 V2 平倉與減碼｜歷史倉位清單 ${closed.length} 筆合計 ${fmtRawSignedUsd(closedSum)}｜V2 已實現 ${fmtRawSignedUsd(s.v2_realized_pnl_usd)}｜兩數並列，不改寫其中一個`;
+      const c = ledger.pnl_composition;
+      if (!c) return "僅 V2 平倉與減碼，已含進出場成本";
+      return `歷史倉位 ${fmtRawSignedUsd(c.closed_sum_usd)} ＝ 引擎一逐筆 ${fmtRawSignedUsd(c.engine1_closed_sum_usd)} ＋ 引擎二已平倉 ${fmtRawSignedUsd(c.engine2_closed_sum_usd)}。引擎二已實現 ${fmtRawSignedUsd(c.engine2_realized_pnl_usd)} ＝ 已平倉 ${fmtRawSignedUsd(c.engine2_closed_sum_usd)} − 仍持有進場成本 ${fmtRawSignedUsd(c.open_entry_cost_usd)}。引擎一帳戶已實現 ${fmtRawSignedUsd(c.engine1_realized_pnl_usd)}，與逐筆加總相差 ${fmtRawSignedUsd(c.engine1_realized_pnl_usd - c.engine1_closed_sum_usd)}。V2 已實現 ${fmtRawSignedUsd(c.v2_realized_pnl_usd)} ＝ 引擎一帳戶已實現 ＋ 引擎二已實現。`;
+    }
+    if (ledger && Number(ledger.dividend_cash_usd) > 0) {
+      return `合計只含平倉與減碼的已實現損益。持有期間應入帳配息 ${fmtRawSignedUsd(ledger.dividend_cash_usd)} 已計入上方累計收益，沒有改動持倉。`;
     }
     const tags = (ledger && ledger.market_tags_zh) || [];
     const isUs = tags.some((t) => String(t).includes("美股")) || String((ledger && ledger.id) || "").startsWith("us-");
@@ -1940,7 +2013,7 @@
         </div>
         <div class="ct-hstat">
           <span>累計已實現收益</span>
-          <strong class="${ctPnlCls(known.length ? realizedSum : null)}">${known.length ? fmtSignedUsd(realizedSum, 2) : "$0.00"}</strong>
+          <strong class="${ctPnlCls(known.length ? realizedSum : null)}">${known.length ? (ledger.id === "crypto-v2-dual" ? fmtRawSignedUsd(realizedSum) : fmtSignedUsd(realizedSum, 2)) : "$0.00"}</strong>
           <small>${historyCostNote(ledger, settled, realizedSum)}</small>
         </div>
       </div>
@@ -2202,10 +2275,11 @@
     const eqVal = pinFile ? ledger.base_equity_usd : ledger.equity_usd;
     const elRet = document.getElementById("ct-pstat-ret");
     if (elRet) { elRet.textContent = fmtPct(retVal, true, 2); elRet.className = `ct-pstat-val is-big tabular ${ctPnlCls(retVal)}`; }
+    const showRaw = ledger && (ledger.id === "crypto-v2-dual" || Number(ledger.dividend_cash_usd) > 0);
     const elPnl = document.getElementById("ct-pstat-pnl");
-    if (elPnl) { elPnl.textContent = fmtSignedUsd(pnlVal, 2); elPnl.className = `ct-pstat-val tabular ${ctPnlCls(pnlVal)}`; }
+    if (elPnl) { elPnl.textContent = showRaw ? fmtRawSignedUsd(pnlVal) : fmtSignedUsd(pnlVal, 2); elPnl.className = `ct-pstat-val tabular ${ctPnlCls(pnlVal)}`; }
     const elEq = document.getElementById("ct-pstat-eq");
-    if (elEq) elEq.textContent = fmtUsd(eqVal, 2);
+    if (elEq) elEq.textContent = showRaw ? fmtRawSignedUsd(eqVal).replace(/^\+/, "") : fmtUsd(eqVal, 2);
     const qNote = document.getElementById("ct-book-quote-note");
     if (qNote && ledger.id === "crypto-v2-dual") qNote.textContent = `即時報價：${liveQuoteShort}`;
 
@@ -2296,17 +2370,19 @@
           </div>
           <div class="ct-pstat">
             <span class="ct-pstat-lbl">累計收益</span>
-            <strong class="ct-pstat-val tabular ${ctPnlCls(ledger.id === "crypto-v2-dual" ? ledger.base_pnl_usd : ledger.pnl_usd)}" id="ct-pstat-pnl">${fmtSignedUsd(ledger.id === "crypto-v2-dual" ? ledger.base_pnl_usd : ledger.pnl_usd, 2)}</strong>
-            ${ledger.id === "crypto-v2-dual" ? `<small>自 11/16</small>` : ""}
+            <strong class="ct-pstat-val tabular ${ctPnlCls(ledger.id === "crypto-v2-dual" ? ledger.base_pnl_usd : ledger.pnl_usd)}" id="ct-pstat-pnl">${ledger.id === "crypto-v2-dual" || Number(ledger.dividend_cash_usd) > 0 ? fmtRawSignedUsd(ledger.id === "crypto-v2-dual" ? ledger.base_pnl_usd : ledger.pnl_usd) : fmtSignedUsd(ledger.pnl_usd, 2)}</strong>
+            ${ledger.id === "crypto-v2-dual" ? `<small>自 11/16，依目前帳本淨值</small>` : ""}
+            ${Number(ledger.dividend_cash_usd) > 0 ? `<small>含應入帳配息 ${fmtRawSignedUsd(ledger.dividend_cash_usd)}</small>` : ""}
           </div>
           ${ledger.id === "crypto-v2-dual" ? cryptoPnlScopeHtml(ledger) : ""}
+          ${Number(ledger.dividend_cash_usd) > 0 ? `<div class="ct-pstat" style="grid-column:1/-1;"><span class="ct-pstat-lbl">持有期間配息</span><small>${(ledger.dividend_rows || []).map((r) => `${escHtml(r.symbol)} ${escHtml(r.ex_date)} 持有 ${r.qty} 股，每股 ${r.amount_usd}，合計 ${fmtRawSignedUsd(r.cash_usd)}`).join("；")}。帳本收盤淨值 ${fmtRawSignedUsd(ledger.book_equity_usd).replace("+", "")} 加上配息 ${fmtRawSignedUsd(ledger.dividend_cash_usd)} ＝ 帳戶總值 ${fmtRawSignedUsd(ledger.equity_usd).replace("+", "")}。配息只修正顯示，沒有改持倉、也沒有下單。</small></div>` : ""}
           <div class="ct-pstat">
             <span class="ct-pstat-lbl">帳戶總值</span>
-            <strong class="ct-pstat-val tabular" id="ct-pstat-eq">${fmtUsd(ledger.id === "crypto-v2-dual" ? ledger.base_equity_usd : ledger.equity_usd, 2)}</strong>
+            <strong class="ct-pstat-val tabular" id="ct-pstat-eq">${ledger.id === "crypto-v2-dual" || Number(ledger.dividend_cash_usd) > 0 ? fmtRawSignedUsd(ledger.id === "crypto-v2-dual" ? ledger.base_equity_usd : ledger.equity_usd).replace(/^\+/, "") : fmtUsd(ledger.equity_usd, 2)}</strong>
           </div>
           <div class="ct-pstat">
             <span class="ct-pstat-lbl"><button type="button" class="sz-term-tip" data-sz-glossary="max_dd">最大回撤</button></span>
-            <strong class="ct-pstat-val tabular">-${mddAbs.toFixed(2)}%</strong>
+            <strong class="ct-pstat-val tabular">${mddAbs < 0.005 ? "0.00%" : `-${mddAbs.toFixed(2)}%`}</strong>
           </div>
         </div>
 

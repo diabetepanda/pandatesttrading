@@ -2054,9 +2054,9 @@
     const taTs = cachedTa && cachedTa.updated_at_utc;
     const evTs = cachedEvents && cachedEvents.updated_at_utc;
     banner.textContent = [
-      fileAgeNote("instruments.json", instTs),
-      fileAgeNote("ta.json", taTs),
-      fileAgeNote("events_calendar.json", evTs),
+      fileAgeNote("商品清單", instTs),
+      fileAgeNote("技術指標", taTs),
+      fileAgeNote("事件日曆", evTs),
     ].join("｜");
   }
 
@@ -2285,7 +2285,7 @@
 
     if (!cachedPerf || !cachedPerf.overall) {
       noticeEl.classList.add("hidden");
-      metaEl.textContent = "目前尚無績效統計資料（等待排程產生 performance_stats.json）。";
+      metaEl.textContent = "目前尚無績效統計資料（等待排程產生）。";
       tbody.innerHTML = '<tr><td colspan="10" class="muted center">目前尚無績效統計資料。</td></tr>';
       return;
     }
@@ -2431,7 +2431,7 @@
       const isHiddenBox = chartBox.clientWidth === 0;
       if (pts.length === 0 || !window.LightweightCharts) {
         chartBox.innerHTML = "";
-        chartNote.textContent = pts.length === 0 ? "目前尚無淨值快照資料（等待排程產生 equity_curve.json）。" : "圖表函式庫載入失敗。";
+        chartNote.textContent = pts.length === 0 ? "目前尚無淨值快照資料（等待排程產生）。" : "圖表函式庫載入失敗。";
       } else if (isHiddenBox) {
         chartBox.innerHTML = "";
         chartNote.textContent = `共有 ${pts.length} 筆淨值快照。`;
@@ -2463,7 +2463,7 @@
     const posTbody = document.getElementById("account-positions-tbody");
     if (!posTbody) return;
     if (!risk && (!trades || trades.length === 0)) {
-      posTbody.innerHTML = '<tr><td colspan="6" class="muted center">目前尚無模擬持倉資料（等待排程產生 risk_status.json）。</td></tr>';
+      posTbody.innerHTML = '<tr><td colspan="6" class="muted center">目前尚無模擬持倉資料（等待排程產生）。</td></tr>';
       return;
     }
     posTbody.innerHTML = renderOpenPositionsHtml(positions);
@@ -2488,7 +2488,7 @@
     if (!metaEl || !metersGrid || !subTbody || !eventsBox) return;
 
     if (!cachedRisk || !cachedRisk.account) {
-      metaEl.textContent = "目前尚無風控狀態資料（等待排程產生 risk_status.json）。";
+      metaEl.textContent = "目前尚無風控狀態資料（等待排程產生）。";
       metersGrid.innerHTML = '<div class="empty-state">目前尚無策略子帳戶狀態資料。</div>';
       subTbody.innerHTML = '<tr><td colspan="6" class="muted center">目前尚無策略子帳戶狀態資料。</td></tr>';
       eventsBox.innerHTML = '<p class="muted">目前尚無風控事件。</p>';
@@ -4904,7 +4904,7 @@
       container.innerHTML = '<p class="muted">深度研究資料載入中...</p>';
       const data = await fetchResearch();
       if (!data) {
-        container.innerHTML = '<p class="muted">無法載入深度研究資料，請確認 <code>data/research.json</code> 存在。</p>';
+        container.innerHTML = '<p class="muted">無法載入深度研究資料。</p>';
         return;
       }
     }
@@ -5325,7 +5325,7 @@
             const monthRows = await fetchNewsMonthJsonl(targetMonth);
             issueItems = monthRows.filter((it) => it && it.issue === targetIssue);
           } catch (err) {
-            listEl.innerHTML = `<div class="empty-state">無法載入 ${escapeHtml(targetMonth)}.jsonl（${escapeHtml(err.message)}）</div>`;
+            listEl.innerHTML = `<div class="empty-state">無法載入 ${escapeHtml(targetMonth)} 消息（${escapeHtml(err.message)}）</div>`;
             newsLoadingMonth = false;
             return;
           }

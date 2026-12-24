@@ -7,6 +7,8 @@
   const REFRESH_MS = CFG.DATA_REFRESH_MS || 60000;
 
   let cachedDash = null;
+  let cachedState = null;
+  let cachedV1Composition = null;
   let cachedPk = null;
   let cachedV1Report = null;
   let cachedV1Trades = null;
@@ -196,6 +198,7 @@
   }
 
   function fmtRawSignedUsd(val) {
+    if (window.SignalDeskReconcile) return window.SignalDeskReconcile.rawSigned(val);
     const n = finiteOrNull(val);
     if (n == null) return "--";
     const sign = n > 0 ? "+" : n < 0 ? "-" : "";
@@ -611,6 +614,21 @@
     setText("v2-pnl-day1-mdd", `-${Math.abs(d1Mdd).toFixed(2)}%`);
     setText("v2-pnl-day1-realized", fmtSignedUsd(d1Real), ctPnlCls(d1Real));
     setText("v2-pnl-day1-unrealized", fmtSignedUsd(d1Unreal), ctPnlCls(d1Unreal));
+
+    const bridge = document.getElementById("v2-pnl-bridge");
+    if (bridge && window.SignalDeskReconcile && cachedState) {
+      const c = window.SignalDeskReconcile.cryptoComposition(cachedState, dash);
+      const v1 = cachedV1Composition;
+      if (c) {
+        const lines = [];
+        if (v1) {
+          lines.push(`自 11/16 目前帳本累計 ${fmtRawSignedUsd(c.since_day1_net_pnl_usd)} ＝ 舊版已實現 ${fmtRawSignedUsd(v1.trade_sum_usd)} ＋ V2 淨損益 ${fmtRawSignedUsd(c.v2_net_pnl_usd)} − 清帳未回到結算淨值的 ${fmtRawSignedUsd(v1.uncleared_gap_usd)}。`);
+          lines.push(`舊版已實現以封存 ${v1.trade_count} 筆加總 ${fmtRawSignedUsd(v1.trade_sum_usd)} 為準（${v1.closed_count} 筆已平倉、${v1.trade_count - v1.closed_count} 筆取消）。結算淨值 $${v1.final_settled_equity_usd} 只對應 ${fmtRawSignedUsd(v1.equity_realized_usd)}，少掉的 ${fmtRawSignedUsd(v1.uncleared_gap_usd)} 是 2026-12-18 22:36 UTC 清成 0 之後沒有回到結算淨值的已平倉損益。`);
+        }
+        lines.push(`V2 已實現 ${fmtRawSignedUsd(c.v2_realized_pnl_usd)} ＝ 引擎一帳戶 ${fmtRawSignedUsd(c.engine1_realized_pnl_usd)} ＋ 引擎二帳戶 ${fmtRawSignedUsd(c.engine2_realized_pnl_usd)}。引擎二帳戶已實現 ＝ 已平倉 ${fmtRawSignedUsd(c.engine2_closed_sum_usd)} − 仍持有進場成本 ${fmtRawSignedUsd(c.open_entry_cost_usd)}。`);
+        bridge.textContent = lines.join(" ");
+      }
+    }
   }
 
   function renderSingleLineEquityChart(boxId, dash, existingChartRef, mode = "total", markerLabelOverride = null) {
@@ -1238,7 +1256,10 @@
     const summaryBar = document.getElementById("v2-closed-summary-bar");
     if (!cardsBox && !tbody) return;
 
-    const allRows = Array.isArray(dash?.closed_positions) ? dash.closed_positions : [];
+    const rawRows = Array.isArray(dash?.closed_positions) ? dash.closed_positions : [];
+    const allRows = (window.SignalDeskReconcile && cachedState)
+      ? window.SignalDeskReconcile.patchEngine2ClosedRows(rawRows, (cachedState.engine2 || {}).trades || [])
+      : rawRows;
     const filtered = allRows.filter((r) => {
       if (closedEngFilter === "engine1") return r.engine === "engine1";
       if (closedEngFilter === "engine2") return String(r.engine || "").startsWith("engine2");
@@ -1256,9 +1277,15 @@
         const losses = filtered.filter((r) => Number(r.realized_pnl_usd) < 0).length;
         const winRate = filtered.length ? ((wins / filtered.length) * 100).toFixed(1) : "0.0";
         const netPnl = filtered.reduce((acc, r) => acc + (Number(r.realized_pnl_usd) || 0), 0);
+        const comp = (window.SignalDeskReconcile && cachedState)
+          ? window.SignalDeskReconcile.cryptoComposition(cachedState, dash)
+          : null;
+        const bridge = comp
+          ? `｜這是歷史倉位加總，不是 V2 已實現。V2 已實現 ${fmtRawSignedUsd(comp.v2_realized_pnl_usd)} ＝ 引擎一帳戶已實現 ${fmtRawSignedUsd(comp.engine1_realized_pnl_usd)} ＋ 引擎二已實現 ${fmtRawSignedUsd(comp.engine2_realized_pnl_usd)}；引擎二已實現還要從已平倉再扣仍持有進場成本 ${fmtRawSignedUsd(comp.open_entry_cost_usd)}。`
+          : "";
         summaryBar.innerHTML =
           `共 <strong>${filtered.length}</strong> 筆（獲利 ${wins} ／ 虧損 ${losses}，勝率 ${winRate}%）｜` +
-          `累計已實現收益：<strong class="${ctPnlCls(netPnl)}">${fmtSignedUsd(netPnl)}</strong>`;
+          `歷史倉位合計：<strong class="${ctPnlCls(netPnl)}">${fmtRawSignedUsd(netPnl)}</strong>${bridge}`;
       }
     }
 
@@ -1604,14 +1631,21 @@
     }
 
     if (summaryBar) {
-      const sumPnl = rows.reduce((acc, r) => acc + (Number(r.pnl) || 0), 0);
+      const sumPnl = window.SignalDeskReconcile
+        ? window.SignalDeskReconcile.decAdd("0", rows.reduce((acc, r) => window.SignalDeskReconcile.decAdd(acc, r.pnl || 0), "0"))
+        : rows.reduce((acc, r) => acc + (Number(r.pnl) || 0), 0);
       const wins = rows.filter((r) => Number(r.pnl) > 0).length;
       const losses = rows.filter((r) => Number(r.pnl) < 0).length;
-      const v1Tot = report ? `｜V1 全期結算淨值 ${fmtUsd(report.final_settled_equity_usd)}（${fmtSignedUsd(report.v1_total_realized_pnl_usd)} / ${fmtPct(report.v1_total_return_pct)}）` : "";
-      const handoffPnl = cachedDash && cachedDash.v1_handoff ? cachedDash.v1_handoff.v1_realized_pnl_usd : null;
-      const archiveSum = (Array.isArray(allTrades) ? allTrades : []).reduce((acc, t) => acc + (Number(t && t.realized_pnl_usd) || 0), 0);
-      const dualNote = `｜頁面交接已實現 ${fmtRawSignedUsd(handoffPnl)}｜舊版封存成交 ${allTrades.length} 筆加總 ${fmtRawSignedUsd(archiveSum)}｜兩數並列，不改寫其中一個。帳本已實現欄位曾於 2026-12-18 22:36 UTC 被清成 0。`;
-      summaryBar.innerHTML = `顯示 <strong>${rows.length}</strong> 筆（獲利 ${wins} / 虧損 ${losses}，合計 <strong class="${ctPnlCls(sumPnl)}">${fmtSignedUsd(sumPnl)}</strong>）${v1Tot}${dualNote}`;
+      const v1 = cachedV1Composition || (window.SignalDeskReconcile ? window.SignalDeskReconcile.v1Composition(allTrades, report) : null);
+      const v1Tot = v1
+        ? (v1ClosedMode === "all"
+          ? `｜舊版已實現 ${fmtRawSignedUsd(v1.trade_sum_usd)}。這 ${rows.length} 筆是已平倉；封存另有 ${v1.trade_count - v1.closed_count} 筆取消，${v1.trade_count} 筆加總相同。`
+          : `｜這 ${rows.length} 筆是 12/19 結算明細，合計不是舊版全期已實現。舊版已實現以封存 ${v1.trade_count} 筆加總 ${fmtRawSignedUsd(v1.trade_sum_usd)} 為準。`)
+        : "";
+      const dualNote = v1
+        ? `｜結算淨值 $${v1.final_settled_equity_usd} 對應 ${fmtRawSignedUsd(v1.equity_realized_usd)}，少 ${fmtRawSignedUsd(v1.uncleared_gap_usd)}，是 2026-12-18 22:36 UTC 清帳後沒有回到結算淨值的已平倉損益。`
+        : "";
+      summaryBar.innerHTML = `顯示 <strong>${rows.length}</strong> 筆（獲利 ${wins} / 虧損 ${losses}，合計 <strong class="${ctPnlCls(sumPnl)}">${fmtRawSignedUsd(sumPnl)}</strong>）${v1Tot}${dualNote}`;
     }
 
     if (!rows.length) {
@@ -1645,8 +1679,10 @@
     ]);
     cachedV1Report = report;
     cachedV1Trades = trades;
+    cachedV1Composition = window.SignalDeskReconcile ? window.SignalDeskReconcile.v1Composition(trades, report) : null;
     v1ArchiveLoaded = Boolean(report || trades);
     renderV1ArchivedClosedPositions();
+    if (cachedDash) renderPnlHero(cachedDash);
   }
 
   /* ==================== 主儀表板彙總渲染 ==================== */
@@ -1683,7 +1719,9 @@
       v1SummaryEl.innerHTML =
         `V1 舊策略已於 <strong>${escHtml(h.v1_settled_taipei)}</strong> 依真實市價結清全部 ${h.v1_settled_positions_count} 筆部位，` +
         `以真實結算淨值 <strong>${fmtUsd(h.v1_final_equity_usd)}</strong> 延續啟動 V2 雙引擎（各 50%：${fmtUsd(e1.initial_equity_usd)}）。` +
-        ` 頁面交接已實現 <strong>${fmtRawSignedUsd(h.v1_realized_pnl_usd)}</strong>；舊版封存成交加總見下方封存區。兩數並列，不改寫其中一個。帳本已實現欄位曾於 2026-12-18 22:36 UTC 被清成 0。`;
+        (cachedV1Composition
+          ? ` 舊版已實現以封存成交加總 <strong>${fmtRawSignedUsd(cachedV1Composition.trade_sum_usd)}</strong> 為準。結算淨值減起始資金為 ${fmtRawSignedUsd(cachedV1Composition.equity_realized_usd)}，少了 ${fmtRawSignedUsd(cachedV1Composition.uncleared_gap_usd)}，因為 2026-12-18 22:36 UTC 清帳後這筆已平倉損益沒有回到結算淨值。`
+          : ` 舊版已實現以封存成交加總為準，明細見下方封存區。`);
       const foldSummary = document.getElementById("v1-closed-history-summary");
       if (foldSummary && h.v1_settled_positions_count) {
         foldSummary.textContent = `查看 V1 封存歷史已平倉紀錄（${h.v1_settled_positions_count} 筆結算明細）`;
@@ -1838,6 +1876,33 @@
         dash.engine1.subtitle_zh = String(dash.engine1.subtitle_zh).replace(/幣安永續/g, "Gate.io 永續");
       }
       cachedDash = dash;
+      cachedState = state;
+      if (!cachedV1Composition) {
+        Promise.all([
+          fetchJsonWithFallback("archive/v1/trades.json"),
+          fetchJsonWithFallback("archive/v1/v1_settlement_report.json"),
+        ]).then(([trades, report]) => {
+          cachedV1Trades = trades;
+          cachedV1Report = report;
+          cachedV1Composition = window.SignalDeskReconcile ? window.SignalDeskReconcile.v1Composition(trades, report) : null;
+          v1ArchiveLoaded = Boolean(report || trades);
+          if (cachedDash) renderUpperDashboard(cachedDash);
+        }).catch(() => {});
+      }
+      if (window.SignalDeskReconcile && state) {
+        const comp = window.SignalDeskReconcile.cryptoComposition(state, dash);
+        if (comp) {
+          dash.closed_positions = comp.patched_closed;
+          dash.summary = dash.summary || {};
+          dash.summary.total_equity_usd = comp.total_equity_usd;
+          dash.summary.since_day1_net_pnl_usd = comp.since_day1_net_pnl_usd;
+          dash.summary.v2_net_pnl_usd = comp.v2_net_pnl_usd;
+          dash.summary.v2_realized_pnl_usd = comp.v2_realized_pnl_usd;
+          dash.summary.v2_unrealized_pnl_usd = comp.v2_unrealized_pnl_usd;
+          dash.summary.since_day1_unrealized_pnl_usd = comp.v2_unrealized_pnl_usd;
+          dash.summary.since_day1_realized_pnl_usd = comp.since_day1_net_pnl_usd - comp.v2_unrealized_pnl_usd;
+        }
+      }
       updateTopbarWithV2(dash);
       if (isBackground && wallSelectedPosKey) {
         renderTodaySummary(dash);

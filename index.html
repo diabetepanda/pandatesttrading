@@ -201,12 +201,13 @@
                 </div>
               </div>
               <div class="wl-perf-split tabular">
-                <span>已實現 <strong id="v2-pnl-day1-realized">--</strong></span>
+                <span>帳上已入帳 <strong id="v2-pnl-day1-realized">--</strong></span>
                 <span class="wl-split-sep">｜</span>
                 <span>未實現 <strong id="v2-pnl-day1-unrealized">--</strong></span>
               </div>
             </div>
           </div>
+          <p id="v2-pnl-bridge" class="ct-muted" style="font-size:0.82rem;margin:8px 0 0;"></p>
 
           <!-- 乾淨收益曲線（保留 Day 1 連續不斷線，V1→V2 縮成曲線標記） -->
           <div class="wl-chart-wrap">
@@ -660,7 +661,7 @@
           <div class="section-header">
             <div>
               <h1>風控中心（策略子帳戶狀態）</h1>
-              <p class="subtitle">實盤與 5 年回測共用同一套部位計算：每策略各自獨立子帳戶、每單風險 1.0%、總開放風險上限 10%、總名目上限 5 倍、最多同時 10 檔；暫停報單可透過 repo 內 <code>control/control.json</code> 手動切換。</p>
+              <p class="subtitle">實盤與 5 年回測共用同一套部位計算：每策略各自獨立子帳戶、每單風險 1.0%、總開放風險上限 10%、總名目上限 5 倍、最多同時 10 檔；暫停報單可由站內控制開關手動切換。</p>
             </div>
             <span class="badge badge-warn">模擬驗證中，非投資建議</span>
           </div>
@@ -790,7 +791,7 @@
 
       <section class="card">
         <h2>近期排程執行紀錄</h2>
-        <p id="sched-summary" class="subtitle">市場掃描資料已停更。instruments.json、ta.json、events_calendar.json 最後更新時間見下方標示；此頁不再宣稱每小時自動執行。</p>
+        <p id="sched-summary" class="subtitle">市場掃描資料已停更。商品清單、技術指標、事件日曆的最後更新時間見下方標示；此頁不再宣稱每小時自動執行。</p>
         <p id="market-stale-banner" class="subtitle">正在核對市場資料更新時間...</p>
         <div id="run-log-box" class="muted">尚無排程紀錄。</div>
       </section>
@@ -895,7 +896,7 @@
   </main>
 
   <footer class="footer">
-    <span>本站為個人模擬驗證，非投資建議｜控制開關請編輯 repo 內的 <code>control/control.json</code></span>
+    <span>本站為個人模擬驗證，非投資建議｜控制開關由站內設定管理</span>
     <span class="footer-actions">
       <button type="button" id="glossary-toggle-btn" class="footer-link-btn" aria-pressed="true">名詞提示：開</button>
     </span>
@@ -936,8 +937,9 @@
   <script src="./assets/config.js?v=20261127c"></script>
   <script src="./assets/glossary.js?v=20261127c"></script>
   <script src="./assets/flow_tw.js?v=20261127c"></script>
-  <script src="./assets/app.js?v=20261224fix3"></script>
-  <script src="./assets/v2.js?v=20261224fix3"></script>
-  <script src="./assets/strategies.js?v=20261224fix3"></script>
+  <script src="./assets/pnl_reconcile.js?v=20261224fix4"></script>
+  <script src="./assets/app.js?v=20261224fix4"></script>
+  <script src="./assets/v2.js?v=20261224fix4"></script>
+  <script src="./assets/strategies.js?v=20261224fix4"></script>
 </body>
 </html>
