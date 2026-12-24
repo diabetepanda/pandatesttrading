@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-24-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-24T23:31:47Z",
-  "updated_at_taipei": "2026-12-25 07:31",
-  "last_updated_utc": "2026-12-24T23:31:47Z",
-  "last_updated_taipei": "2026-12-25 07:31",
-  "next_update_hint": "約台北時間 07:32（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-24T23:46:50Z",
+  "updated_at_taipei": "2026-12-25 07:46",
+  "last_updated_utc": "2026-12-24T23:46:50Z",
+  "last_updated_taipei": "2026-12-25 07:46",
+  "next_update_hint": "約台北時間 07:47（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,23 +25,28 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
+      "id": "mempool_space",
+      "name": "mempool.space",
+      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+    },
+    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 19.317,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 6,
+    "total_elapsed_sec": 142.574,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 1,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.075,
+        "elapsed_sec": 0.031,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.258,
+        "elapsed_sec": 0.193,
         "raw_count": 30,
         "items_kept": 10,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.092,
+        "elapsed_sec": 0.065,
         "raw_count": 30,
         "items_kept": 3,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.064,
+        "elapsed_sec": 0.027,
         "raw_count": 10,
         "items_kept": 2,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.419,
+        "elapsed_sec": 0.218,
         "raw_count": 18,
         "items_kept": 13,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.462,
+        "elapsed_sec": 0.296,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.107,
+        "elapsed_sec": 0.064,
         "raw_count": 30,
         "items_kept": 21,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.117,
+        "elapsed_sec": 0.074,
         "raw_count": 19,
         "items_kept": 15,
         "error": null
@@ -113,7 +118,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.094,
+        "elapsed_sec": 0.053,
         "raw_count": 37,
         "items_kept": 14,
         "error": null
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.418,
+        "elapsed_sec": 0.355,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.461,
+        "elapsed_sec": 0.589,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.353,
+        "elapsed_sec": 0.396,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.501,
+        "elapsed_sec": 0.589,
         "raw_count": 15,
         "items_kept": 6,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.32,
+        "elapsed_sec": 0.37,
         "raw_count": 20,
         "items_kept": 8,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.866,
+        "elapsed_sec": 0.101,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.464,
+        "elapsed_sec": 0.057,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.149,
+        "elapsed_sec": 0.202,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.075,
+        "elapsed_sec": 0.035,
         "raw_count": 1441,
         "items_kept": 1,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.095,
+        "elapsed_sec": 2.054,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.307,
+        "elapsed_sec": 0.283,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.205,
+        "elapsed_sec": 1.334,
         "raw_count": 6,
         "items_kept": 1,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.353,
+        "elapsed_sec": 0.282,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -238,17 +243,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "ok",
-        "elapsed_sec": 0.54,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 128.383,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.254,
+        "elapsed_sec": 0.029,
         "raw_count": 20,
         "items_kept": 4,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.464,
+        "elapsed_sec": 0.543,
         "raw_count": 40,
         "items_kept": 1,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.306,
+        "elapsed_sec": 0.281,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -313,20 +318,13 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0016,
+        "funding_rate_pct": 0.0019,
         "oi_usd_b": 1.64
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0016,
+        "funding_rate_pct": 0.0017,
         "oi_usd_b": 1.01
       }
-    },
-    "mempool": {
-      "fastest_fee_sat_vb": 2,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 37.6,
-      "tx_count": 92694,
-      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -891,6 +889,49 @@
       "sentiment_reason": "命中：交易所下架公告",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261225-a1a35574fc",
+      "issue": "2026-12-24-PM",
+      "published_at_utc": "2026-12-24T23:19:02Z",
+      "published_at_taipei": "2026-12-25 07:19",
+      "published_at_taipei_iso": "2026-12-25T07:19:02+08:00",
+      "first_seen_at_utc": "2026-12-24T23:46:50Z",
+      "first_seen_at_taipei": "2026-12-25 07:46",
+      "month": "2026-12",
+      "title": "美股耶誕夜收紅 道瓊漲逾400點、台積電ADR小跌0.5%",
+      "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E8%80%B6%E8%AA%95%E5%A4%9C%E6%94%B6%E7%B4%85-%E9%81%93%E7%93%8A%E6%BC%B2%E9%80%BE400%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%B0%8F%E8%B7%8C0-5-231902286.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E8%80%B6%E8%AA%95%E5%A4%9C%E6%94%B6%E7%B4%85-%E9%81%93%E7%93%8A%E6%BC%B2%E9%80%BE400%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%B0%8F%E8%B7%8C0-5-231902286.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261219-9757f4f657",
+        "issue": "2026-12-19-AM",
+        "title": "美股連三漲 道瓊飆逾600點、台積電ADR小跌",
+        "published_at_taipei": "2026-12-19 07:09",
+        "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E9%80%A3%E4%B8%89%E6%BC%B2-%E9%81%93%E7%93%8A%E9%A3%86%E9%80%BE600%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%B0%8F%E8%B7%8C-230941588.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
       ],
       "sentiment_method": "rule"
     },
@@ -11056,6 +11097,49 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261225-a1a35574fc",
+      "issue": "2026-12-24-PM",
+      "published_at_utc": "2026-12-24T23:19:02Z",
+      "published_at_taipei": "2026-12-25 07:19",
+      "published_at_taipei_iso": "2026-12-25T07:19:02+08:00",
+      "first_seen_at_utc": "2026-12-24T23:46:50Z",
+      "first_seen_at_taipei": "2026-12-25 07:46",
+      "month": "2026-12",
+      "title": "美股耶誕夜收紅 道瓊漲逾400點、台積電ADR小跌0.5%",
+      "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E8%80%B6%E8%AA%95%E5%A4%9C%E6%94%B6%E7%B4%85-%E9%81%93%E7%93%8A%E6%BC%B2%E9%80%BE400%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%B0%8F%E8%B7%8C0-5-231902286.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E8%80%B6%E8%AA%95%E5%A4%9C%E6%94%B6%E7%B4%85-%E9%81%93%E7%93%8A%E6%BC%B2%E9%80%BE400%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%B0%8F%E8%B7%8C0-5-231902286.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股",
+        "美股"
+      ],
+      "symbols": [
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261219-9757f4f657",
+        "issue": "2026-12-19-AM",
+        "title": "美股連三漲 道瓊飆逾600點、台積電ADR小跌",
+        "published_at_taipei": "2026-12-19 07:09",
+        "url": "https://tw.news.yahoo.com/%E7%BE%8E%E8%82%A1%E9%80%A3%E4%B8%89%E6%BC%B2-%E9%81%93%E7%93%8A%E9%A3%86%E9%80%BE600%E9%BB%9E-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%B0%8F%E8%B7%8C-230941588.html"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261225-fbcae0bd1d",
       "issue": "2026-12-24-PM",
@@ -155214,200 +155298,6 @@
         "2330"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261218-272c066ba3",
-      "issue": "2026-12-17-PM",
-      "published_at_utc": "2026-12-17T23:40:02Z",
-      "published_at_taipei": "2026-12-18 07:40",
-      "published_at_taipei_iso": "2026-12-18T07:40:02+08:00",
-      "first_seen_at_utc": "2026-12-17T23:45:33Z",
-      "first_seen_at_taipei": "2026-12-18 07:45",
-      "month": "2026-12",
-      "title": "德州砸19億美元養馬斯克！民主黨接管後補助恐生變",
-      "url": "https://news.cnyes.com/news/id/6697580",
-      "canonical_url": "https://news.cnyes.com/news/id/6697580",
-      "source": "鉅亨網（美股）",
-      "source_id": "cnyes_us_stock",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261218-97aaa4c94d",
-      "issue": "2026-12-18-AM",
-      "published_at_utc": "2026-12-17T23:39:32Z",
-      "published_at_taipei": "2026-12-18 07:39",
-      "published_at_taipei_iso": "2026-12-18T07:39:32+08:00",
-      "first_seen_at_utc": "2026-12-18T00:30:08Z",
-      "first_seen_at_taipei": "2026-12-18 08:30",
-      "month": "2026-12",
-      "title": "鴻海子公司爆內鬼竊輝達晶片 謝金河：黃仁勳調查恐達一年、開始算台灣的帳了！",
-      "url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7%E5%AD%90%E5%85%AC%E5%8F%B8%E7%88%86%E5%85%A7%E9%AC%BC%E7%AB%8A%E8%BC%9D%E9%81%94%E6%99%B6%E7%89%87-%E8%AC%9D%E9%87%91%E6%B2%B3-%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AA%BF%E6%9F%A5%E6%81%90%E9%81%94-%E5%B9%B4-%E9%96%8B%E5%A7%8B%E7%AE%97%E5%8F%B0%E7%81%A3%E7%9A%84%E5%B8%B3%E4%BA%86-233932968.html",
-      "canonical_url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7%E5%AD%90%E5%85%AC%E5%8F%B8%E7%88%86%E5%85%A7%E9%AC%BC%E7%AB%8A%E8%BC%9D%E9%81%94%E6%99%B6%E7%89%87-%E8%AC%9D%E9%87%91%E6%B2%B3-%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AA%BF%E6%9F%A5%E6%81%90%E9%81%94-%E5%B9%B4-%E9%96%8B%E5%A7%8B%E7%AE%97%E5%8F%B0%E7%81%A3%E7%9A%84%E5%B8%B3%E4%BA%86-233932968.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "2317"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261218-ff5c040558",
-        "issue": "2026-12-17-PM",
-        "title": "鴻海子公司爆內鬼 盜賣輝達晶片銷陸",
-        "published_at_taipei": "2026-12-18 04:10",
-        "url": "https://tw.news.yahoo.com/%E9%B4%BB%E6%B5%B7%E5%AD%90%E5%85%AC%E5%8F%B8%E7%88%86%E5%85%A7%E9%AC%BC-%E7%9B%9C%E8%B3%A3%E8%BC%9D%E9%81%94%E6%99%B6%E7%89%87%E9%8A%B7%E9%99%B8-201000072.html"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "2317"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261218-9ae77a9cd9",
-      "issue": "2026-12-18-AM",
-      "published_at_utc": "2026-12-17T23:39:00Z",
-      "published_at_taipei": "2026-12-18 07:39",
-      "published_at_taipei_iso": "2026-12-18T07:39:00+08:00",
-      "first_seen_at_utc": "2026-12-18T00:00:34Z",
-      "first_seen_at_taipei": "2026-12-18 08:00",
-      "month": "2026-12",
-      "title": "Waraba Gold Files Technical Reports and Provides Corporate Update",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/waraba-gold-files-technical-reports-233900044.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/waraba-gold-files-technical-reports-233900044.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261217-ad923f22f5",
-        "issue": "2026-12-17-AM",
-        "title": "Inflection Resources Provides Exploration Update",
-        "published_at_taipei": "2026-12-17 19:30",
-        "url": "https://finance.yahoo.com/markets/commodities/articles/inflection-resources-provides-exploration-113000990.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261218-a9a154e012",
-      "issue": "2026-12-17-PM",
-      "published_at_utc": "2026-12-17T23:38:20Z",
-      "published_at_taipei": "2026-12-18 07:38",
-      "published_at_taipei_iso": "2026-12-18T07:38:20+08:00",
-      "first_seen_at_utc": "2026-12-17T23:45:33Z",
-      "first_seen_at_taipei": "2026-12-18 07:45",
-      "month": "2026-12",
-      "title": "Japan core inflation surges to highest in a year as markets brace for BOJ decision",
-      "url": "https://www.cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
-      "canonical_url": "https://cnbc.com/2026/12/18/japan-november-inflation-boj-rates.html",
-      "source": "CNBC",
-      "source_id": "cnbc_top",
-      "category": "總經",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（inflation）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261217-5785040f77",
-        "issue": "2026-12-16-PM",
-        "title": "Canopy Growth Corporation (CGC) Stock Sinks As Market Gains: What You Should Know",
-        "published_at_taipei": "2026-12-17 05:50",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/canopy-growth-corporation-cgc-stock-215004675.html?.tsrc=rss"
-      },
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：surges",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261218-63f75fb293",
-      "issue": "2026-12-17-PM",
-      "published_at_utc": "2026-12-17T23:38:00Z",
-      "published_at_taipei": "2026-12-18 07:38",
-      "published_at_taipei_iso": "2026-12-18T07:38:00+08:00",
-      "first_seen_at_utc": "2026-12-17T23:45:33Z",
-      "first_seen_at_taipei": "2026-12-18 07:45",
-      "month": "2026-12",
-      "title": "In 2016, Billionaire Stanley Druckenmiller Said Gold Was His Largest Currency Bet. $100,000 in Gold Then Nearly Tripled and Held Up in the 2020 and 2022 Selloffs",
-      "url": "https://247wallst.com/personal-finance/2026/12/17/in-2016-billionaire-stanley-druckenmiller-said-gold-was-his-largest-currency-bet-100000-in-gold-then-nearly-tripled-and-held-up-in-the-2020-and-2022-selloffs/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/personal-finance/2026/12/17/in-2016-billionaire-stanley-druckenmiller-said-gold-was-his-largest-currency-bet-100000-in-gold-then-nearly-tripled-and-held-up-in-the-2020-and-2022-selloffs?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "總經",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -155416,8 +155306,8 @@
       "month": "2026-12",
       "date": "2026-12-24",
       "half": "PM",
-      "updated_at_taipei": "2026-12-25 07:31",
-      "count": 269,
+      "updated_at_taipei": "2026-12-25 07:46",
+      "count": 270,
       "star3_count": 15,
       "failed_sources": [
         {
@@ -155434,6 +155324,11 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "mempool_space",
+          "name": "mempool.space",
+          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
