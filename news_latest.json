@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-27-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-27T18:57:19Z",
-  "updated_at_taipei": "2026-12-28 02:57",
-  "last_updated_utc": "2026-12-27T18:57:19Z",
-  "last_updated_taipei": "2026-12-28 02:57",
-  "next_update_hint": "約台北時間 03:02（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-27T19:12:17Z",
+  "updated_at_taipei": "2026-12-28 03:12",
+  "last_updated_utc": "2026-12-27T19:12:17Z",
+  "last_updated_taipei": "2026-12-28 03:12",
+  "next_update_hint": "約台北時間 03:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,15 +25,20 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
+      "id": "mempool_space",
+      "name": "mempool.space",
+      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+    },
+    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 17.685,
-    "sources_ok": 22,
-    "sources_failed": 4,
+    "total_elapsed_sec": 143.153,
+    "sources_ok": 21,
+    "sources_failed": 5,
     "new_items_added": 2,
     "reactions_computed": 40,
     "sources": {
@@ -41,7 +46,7 @@
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.055,
+        "elapsed_sec": 0.036,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.128,
+        "elapsed_sec": 0.06,
         "raw_count": 30,
         "items_kept": 3,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.048,
+        "elapsed_sec": 0.029,
         "raw_count": 30,
         "items_kept": 0,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.104,
+        "elapsed_sec": 0.028,
         "raw_count": 10,
         "items_kept": 3,
         "error": null
@@ -77,16 +82,16 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.223,
+        "elapsed_sec": 0.228,
         "raw_count": 18,
-        "items_kept": 14,
+        "items_kept": 13,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.467,
+        "elapsed_sec": 0.304,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.093,
+        "elapsed_sec": 0.049,
         "raw_count": 30,
         "items_kept": 13,
         "error": null
@@ -104,16 +109,16 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.066,
+        "elapsed_sec": 0.04,
         "raw_count": 19,
-        "items_kept": 5,
+        "items_kept": 6,
         "error": null
       },
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.092,
+        "elapsed_sec": 0.044,
         "raw_count": 36,
         "items_kept": 3,
         "error": null
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.537,
+        "elapsed_sec": 0.458,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.413,
+        "elapsed_sec": 0.549,
         "raw_count": 20,
         "items_kept": 15,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.315,
+        "elapsed_sec": 0.408,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.658,
+        "elapsed_sec": 0.636,
         "raw_count": 15,
         "items_kept": 6,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.338,
+        "elapsed_sec": 0.307,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.557,
+        "elapsed_sec": 0.343,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.235,
+        "elapsed_sec": 0.046,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 2.3,
+        "elapsed_sec": 1.154,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.065,
+        "elapsed_sec": 0.038,
         "raw_count": 1452,
         "items_kept": 1,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.975,
+        "elapsed_sec": 2.163,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.462,
+        "elapsed_sec": 0.274,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 0.991,
+        "elapsed_sec": 1.37,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.486,
+        "elapsed_sec": 0.283,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -238,17 +243,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "ok",
-        "elapsed_sec": 0.508,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 128.379,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.257,
+        "elapsed_sec": 0.031,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.405,
+        "elapsed_sec": 0.506,
         "raw_count": 40,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.389,
+        "elapsed_sec": 0.279,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -276,7 +281,7 @@
   "data_metrics_snapshot": {
     "stablecoins": {
       "total_usd_b": 281.53,
-      "change_1d_usd_m": 139.1,
+      "change_1d_usd_m": 143.6,
       "change_1d_pct": 0.05,
       "alert_key": "stablecoins_supply:up"
     },
@@ -313,20 +318,13 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0019,
+        "funding_rate_pct": 0.0027,
         "oi_usd_b": 1.77
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0025,
-        "oi_usd_b": 1.14
+        "funding_rate_pct": 0.0032,
+        "oi_usd_b": 1.13
       }
-    },
-    "mempool": {
-      "fastest_fee_sat_vb": 2,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 45.5,
-      "tx_count": 173025,
-      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -477,6 +475,86 @@
       "sentiment_reason": "命中：tariff",
       "sentiment_targets": [
         "TSLA"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-6036d9278f",
+      "issue": "2026-12-27-PM",
+      "published_at_utc": "2026-12-27T19:03:00Z",
+      "published_at_taipei": "2026-12-28 03:03",
+      "published_at_taipei_iso": "2026-12-28T03:03:00+08:00",
+      "first_seen_at_utc": "2026-12-27T19:12:17Z",
+      "first_seen_at_taipei": "2026-12-28 03:12",
+      "month": "2026-12",
+      "title": "S&P 500’s 751% shock winner backs Warren Buffett’s will rule",
+      "url": "https://www.thestreet.com/investing/stocks/sp-500-751-winner-moderna-warren-buffett-will-rule?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/investing/stocks/sp-500-751-winner-moderna-warren-buffett-will-rule?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：rally",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-7a07ac1821",
+      "issue": "2026-12-27-PM",
+      "published_at_utc": "2026-12-27T18:59:19Z",
+      "published_at_taipei": "2026-12-28 02:59",
+      "published_at_taipei_iso": "2026-12-28T02:59:19+08:00",
+      "first_seen_at_utc": "2026-12-27T19:12:17Z",
+      "first_seen_at_taipei": "2026-12-28 03:12",
+      "month": "2026-12",
+      "title": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash’s fund takes the crown",
+      "url": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
+      "canonical_url": "https://theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
+      "source": "The Block",
+      "source_id": "theblock",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（etf）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261225-924857e5c6",
+        "issue": "2026-12-25-AM",
+        "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
+        "published_at_taipei": "2026-12-25 16:44",
+        "url": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：inflows",
+      "sentiment_targets": [
+        "BTCUSDT",
+        "ETHUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -3047,6 +3125,86 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261228-6036d9278f",
+      "issue": "2026-12-27-PM",
+      "published_at_utc": "2026-12-27T19:03:00Z",
+      "published_at_taipei": "2026-12-28 03:03",
+      "published_at_taipei_iso": "2026-12-28T03:03:00+08:00",
+      "first_seen_at_utc": "2026-12-27T19:12:17Z",
+      "first_seen_at_taipei": "2026-12-28 03:12",
+      "month": "2026-12",
+      "title": "S&P 500’s 751% shock winner backs Warren Buffett’s will rule",
+      "url": "https://www.thestreet.com/investing/stocks/sp-500-751-winner-moderna-warren-buffett-will-rule?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/investing/stocks/sp-500-751-winner-moderna-warren-buffett-will-rule?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：rally",
+      "sentiment_targets": [
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-7a07ac1821",
+      "issue": "2026-12-27-PM",
+      "published_at_utc": "2026-12-27T18:59:19Z",
+      "published_at_taipei": "2026-12-28 02:59",
+      "published_at_taipei_iso": "2026-12-28T02:59:19+08:00",
+      "first_seen_at_utc": "2026-12-27T19:12:17Z",
+      "first_seen_at_taipei": "2026-12-28 03:12",
+      "month": "2026-12",
+      "title": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash’s fund takes the crown",
+      "url": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
+      "canonical_url": "https://theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
+      "source": "The Block",
+      "source_id": "theblock",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（etf）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261225-924857e5c6",
+        "issue": "2026-12-25-AM",
+        "title": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
+        "published_at_taipei": "2026-12-25 16:44",
+        "url": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：inflows",
+      "sentiment_targets": [
+        "BTCUSDT",
+        "ETHUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261228-b8a5f6a827",
       "issue": "2026-12-27-PM",
@@ -124681,121 +124839,6 @@
         "2330"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261221-351a171232",
-      "issue": "2026-12-20-PM",
-      "published_at_utc": "2026-12-20T19:08:13Z",
-      "published_at_taipei": "2026-12-21 03:08",
-      "published_at_taipei_iso": "2026-12-21T03:08:13+08:00",
-      "first_seen_at_utc": "2026-12-20T19:59:52Z",
-      "first_seen_at_taipei": "2026-12-21 03:59",
-      "month": "2026-12",
-      "title": "Strategy (MSTR) Drew A Death Spiral Warning Over Its 2027 Survival",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/strategy-mstr-drew-death-spiral-190813699.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/strategy-mstr-drew-death-spiral-190813699.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261221-64ccf7c21c",
-      "issue": "2026-12-20-PM",
-      "published_at_utc": "2026-12-20T19:00:00Z",
-      "published_at_taipei": "2026-12-21 03:00",
-      "published_at_taipei_iso": "2026-12-21T03:00:00+08:00",
-      "first_seen_at_utc": "2026-12-20T19:13:43Z",
-      "first_seen_at_taipei": "2026-12-21 03:13",
-      "month": "2026-12",
-      "title": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
-      "url": "https://cointelegraph.com/magazine/hodlers-digest-2026-ai-apocalypse-bitcoin-cycle-vindicated-trump-trumps-everything?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "canonical_url": "https://cointelegraph.com/magazine/hodlers-digest-2026-ai-apocalypse-bitcoin-cycle-vindicated-trump-trumps-everything",
-      "source": "Cointelegraph",
-      "source_id": "cointelegraph",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261221-adc30516ae",
-      "issue": "2026-12-20-PM",
-      "published_at_utc": "2026-12-20T19:00:00Z",
-      "published_at_taipei": "2026-12-21 03:00",
-      "published_at_taipei_iso": "2026-12-21T03:00:00+08:00",
-      "first_seen_at_utc": "2026-12-20T20:13:53Z",
-      "first_seen_at_taipei": "2026-12-21 04:13",
-      "month": "2026-12",
-      "title": "Anthropic’s Nasdaq 100 Moment, Inflation Data, and More to Watch This Week",
-      "url": "https://finance.yahoo.com/m/fc88dff7-0d97-3b03-b58f-263b9961c0e4/anthropic%E2%80%99s-nasdaq-100.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/m/fc88dff7-0d97-3b03-b58f-263b9961c0e4/anthropic%E2%80%99s-nasdaq-100.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "總經",
-      "markets": [
-        "美股",
-        "總經"
-      ],
-      "symbols": [
-        "NAS100"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（inflation）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261219-982c962160",
-        "issue": "2026-12-19-PM",
-        "title": "Anthropic Stock: Why Nasdaq 100 Boost Could Fade As More Shares Unlock",
-        "published_at_taipei": "2026-12-19 21:39",
-        "url": "https://finance.yahoo.com/m/1bdc63c4-c9b5-3d7d-9f40-1f3bffbc224c/anthropic-stock%3A-why-nasdaq.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -124804,8 +124847,8 @@
       "month": "2026-12",
       "date": "2026-12-27",
       "half": "PM",
-      "updated_at_taipei": "2026-12-28 02:57",
-      "count": 69,
+      "updated_at_taipei": "2026-12-28 03:12",
+      "count": 71,
       "star3_count": 4,
       "failed_sources": [
         {
@@ -124822,6 +124865,11 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "mempool_space",
+          "name": "mempool.space",
+          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
