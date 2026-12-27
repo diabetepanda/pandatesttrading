@@ -37,6 +37,14 @@
 
   const DEFENSIVE_SYMBOLS = new Set(["BIL", "SHY", "TLT", "IEF", "VGIT", "VCSH", "TIP", "BTAL", "UUP", "GLD"]);
   const CRYPTO_SPOT_BASES = new Set(["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "ADA", "AVAX", "LINK", "DOT"]);
+  const US_STATE_FILES = {
+    "us-allweather-dual": "strategies/us_allweather_state.json",
+    "us-allweather-v2": "strategies/us_allweather_v2_state.json",
+    "cross-market-momentum": "strategies/cross_market_momentum_state.json",
+    "defense-first-levered-backup": "strategies/defense_first_state.json",
+    "us-macro-dynamic": "strategies/macro_alloc_state.json",
+    "us-inflation-gate-lowcorr": "strategies/inflation_gate_lowcorr_state.json",
+  };
   const WALL_AVATAR_META = {
     "crypto-v2-dual": { avatar: "加密", avCls: "av-crypto" },
     "us-allweather-dual": { avatar: "全天", avCls: "av-us" },
@@ -410,6 +418,16 @@
     return cachedRegistry;
   }
 
+  async function loadUsDividendEvents() {
+    try {
+      const resp = await fetchSoft(`./assets/us_dividend_events.json?t=${Date.now()}`, REQUEST_TIMEOUT_MS);
+      const pack = await resp.json();
+      return (pack && pack.events) || [];
+    } catch (_) {
+      return [];
+    }
+  }
+
   /* ==================== 頂部狀態列更新 ==================== */
   function updateTopbarWithV2(dash) {
     if (!dash || !dash.summary) return;
@@ -730,7 +748,7 @@
     }
 
     headlineEl.textContent =
-      `共追蹤 ${list.length} 個策略：${pendingStratCount} 個策略有尚未執行之目標權重（pending），加密 V2 雙引擎今日新開 ${cryptoNewCount} 筆（已成交）。減碼、平倉、停損不列於可開單。`;
+      `共追蹤 ${list.length} 個策略：${pendingStratCount} 個策略有尚未執行之目標權重，加密 V2 雙引擎今日新開 ${cryptoNewCount} 筆（已成交）。減碼、平倉、停損不列於可開單。`;
 
     if (dateEl) {
       dateEl.textContent = ts?.date_taipei
@@ -803,8 +821,8 @@
     if (metricsEl && dash?.summary) {
       const s = dash.summary;
       metricsEl.innerHTML = `
-        <div class="wl-bmetric"><span>帳戶淨值</span><strong>${fmtExactUsd(s.total_equity_usd)}</strong></div>
-        <div class="wl-bmetric"><span>自 11/16 損益</span><strong class="${ctPnlCls(s.since_day1_net_pnl_usd)}">${fmtExactUsd(s.since_day1_net_pnl_usd, true)} (${fmtExactPct(s.since_day1_return_pct)})</strong></div>
+        <div class="wl-bmetric"><span>帳戶淨值</span><strong>${fmtUsd(s.total_equity_usd)}</strong></div>
+        <div class="wl-bmetric"><span>自 11/16 損益</span><strong class="${ctPnlCls(s.since_day1_net_pnl_usd)}">${fmtSignedUsd(s.since_day1_net_pnl_usd)} (${fmtPct(s.since_day1_return_pct)})</strong></div>
         <div class="wl-bmetric"><span>資料更新</span><strong>${escHtml(dash.updated_at_taipei || "--")}</strong></div>
       `;
     }
@@ -1866,9 +1884,9 @@
             </div>
             <div class="wl-book-head-right">
               <div class="wl-book-metrics tabular">
-                <div class="wl-bmetric"><span>帳戶淨值</span><strong>${fmtExactUsd(ledger.equity_usd)}</strong></div>
-                <div class="wl-bmetric"><span>累計損益</span><strong class="${ctPnlCls(ledger.pnl_usd)}">${fmtExactUsd(ledger.pnl_usd, true)} (${fmtExactPct(ledger.return_pct)})</strong></div>
-                <div class="wl-bmetric"><span>最大回撤</span><strong>${ledger.max_drawdown_pct != null ? `-${fmtRawNum(Math.abs(Number(ledger.max_drawdown_pct)))}%` : "--"}</strong></div>
+                <div class="wl-bmetric"><span>帳戶淨值</span><strong>${fmtUsd(ledger.equity_usd, 2)}</strong></div>
+                <div class="wl-bmetric"><span>累計損益${Number(ledger.dividend_cash_usd) > 0 ? "（含配息）" : ""}</span><strong class="${ctPnlCls(ledger.pnl_usd)}">${fmtSignedUsd(ledger.pnl_usd, 2)} (${fmtPct(ledger.return_pct)})</strong></div>
+                <div class="wl-bmetric"><span>最大回撤</span><strong>${ledger.max_drawdown_pct != null ? (Number(Math.abs(Number(ledger.max_drawdown_pct)).toFixed(2)) === 0 ? "0.00%" : `-${Math.abs(Number(ledger.max_drawdown_pct)).toFixed(2)}%`) : "--"}</strong></div>
                 <div class="wl-bmetric"><span>資料更新</span><strong>${escHtml(updatedStr)}</strong></div>
               </div>
               <a class="ct-back-btn" href="#/strategies/${encodeURIComponent(meta.id)}">策略詳情 →</a>
@@ -1984,8 +2002,8 @@
         const netPnl = filtered.reduce((acc, r) => acc + (Number(r.realized_pnl_usd) || 0), 0);
         const day1Real = dash?.summary?.since_day1_realized_pnl_usd;
         summaryBar.innerHTML =
-          `共 <strong>${filtered.length}</strong> 筆（獲利 ${wins} ／ 虧損 ${losses}，勝率 ${winRate}%）｜` +
-          `自 11/16 已實現收益：<strong class="${ctPnlCls(day1Real)}">${fmtSignedUsd(day1Real)}</strong>`;
+          `<strong>12/19 起平倉列表</strong>共 <strong>${filtered.length}</strong> 筆（獲利 ${wins} ／ 虧損 ${losses}，勝率 ${winRate}%；11/16 至 12/19 紀錄見下方摺疊區）｜` +
+          `<strong>帳戶自 11/16 起已實現收益</strong>：<strong class="${ctPnlCls(day1Real)}">${fmtSignedUsd(day1Real)}</strong>`;
       }
     }
 
@@ -2561,11 +2579,12 @@
 
   async function refreshV2(isBackground = false) {
     // 若使用者正在 #/wall 檢視 K 線且為背景排程刷新，不重繪整塊持倉以免打斷看圖
-    const [dash, pk, state, reg] = await Promise.all([
+    const [dash, pk, state, reg, divEvents] = await Promise.all([
       fetchJsonWithFallback("v2_dashboard.json"),
       fetchJsonWithFallback("v2_pk_twd.json"),
       fetchJsonWithFallback("v2_state.json"),
       loadWallRegistry(),
+      loadUsDividendEvents(),
     ]);
 
     if (dash) {
@@ -2621,6 +2640,15 @@
       }
       try {
         const data = await fetchJsonWithFallback(meta.source_file);
+        const stateFile = US_STATE_FILES[meta.id];
+        if (data && stateFile && window.SignalDeskReconcile) {
+          try {
+            const stratState = await fetchJsonWithFallback(stateFile);
+            if (stratState) {
+              window.SignalDeskReconcile.applyDividendsToLedger(data, stratState, divEvents || []);
+            }
+          } catch (_) {}
+        }
         return { meta, data, error: data ? null : "無法讀取策略檔" };
       } catch (err) {
         return { meta, data: null, error: err?.message || "讀取失敗" };

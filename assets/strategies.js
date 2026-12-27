@@ -1172,8 +1172,8 @@
         </div>
 
         <div class="ct-trader-stats tabular">
-          <div class="ct-tstat"><span>累計收益</span><strong class="${ctPnlCls(c.pnl_usd)}">${fmtSignedUsd(c.pnl_usd, 0)}</strong></div>
-          <div class="ct-tstat"><span>帳戶總值</span><strong>${fmtUsd(c.equity_usd, 0)}</strong></div>
+          <div class="ct-tstat"><span>累計收益</span><strong class="${ctPnlCls(c.pnl_usd)}">${fmtSignedUsd(c.pnl_usd, 2)}</strong></div>
+          <div class="ct-tstat"><span>帳戶總值</span><strong>${fmtUsd(c.equity_usd, 2)}</strong></div>
           <div class="ct-tstat"><span>最大回撤</span><strong>${fmtMdd(mdd)}</strong></div>
           <div class="ct-tstat"><span>目前持倉</span><strong>${nPos != null ? `${nPos} 筆` : "--"}</strong></div>
         </div>

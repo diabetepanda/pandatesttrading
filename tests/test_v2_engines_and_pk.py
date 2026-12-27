@@ -636,12 +636,17 @@ def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
     # 4. Cache-busting version bumped for modified assets
     assert "./assets/style.css?v=20261227v1" in index_html
     assert "./assets/app.js?v=20261224fix4" in index_html
-    assert "./assets/v2.js?v=20261227v1" in index_html
-    assert "./assets/strategies.js?v=20261227v1" in index_html
+    assert "./assets/v2.js?v=20261227v2" in index_html
+    assert "./assets/strategies.js?v=20261227v2" in index_html
     assert "./assets/pnl_reconcile.js?v=20261224fix8" in index_html
     assert "兩數並列" not in v2_js
     assert "損益怎麼加總" not in v2_js
     assert "清帳後" not in v2_js
+    assert "（pending）" not in v2_js
+    assert "applyDividendsToLedger" in v2_js
+    assert "us_dividend_events.json" in v2_js
+    assert "12/19 起平倉列表" in v2_js
+    assert "帳戶自 11/16 起已實現收益" in v2_js
 
     # 5. JS hooks for today summary, PnL hero, closed positions, V1 archive, momentum board, MA50 board, and PK chart
     assert "window.__SIGNAL_DESK_V2__" in app_js
