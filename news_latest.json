@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2026-12-27-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-27T10:11:17Z",
-  "updated_at_taipei": "2026-12-27 18:11",
-  "last_updated_utc": "2026-12-27T10:11:17Z",
-  "last_updated_taipei": "2026-12-27 18:11",
-  "next_update_hint": "約台北時間 18:17（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-27T10:25:54Z",
+  "updated_at_taipei": "2026-12-27 18:25",
+  "last_updated_utc": "2026-12-27T10:25:54Z",
+  "last_updated_taipei": "2026-12-27 18:25",
+  "next_update_hint": "約台北時間 18:32（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,23 +25,28 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
+      "id": "mempool_space",
+      "name": "mempool.space",
+      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+    },
+    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 18.486,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 2,
+    "total_elapsed_sec": 141.157,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 0,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.066,
+        "elapsed_sec": 0.046,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.175,
+        "elapsed_sec": 0.056,
         "raw_count": 30,
         "items_kept": 3,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.044,
+        "elapsed_sec": 0.028,
         "raw_count": 30,
         "items_kept": 0,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.062,
+        "elapsed_sec": 0.025,
         "raw_count": 10,
         "items_kept": 1,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.603,
+        "elapsed_sec": 0.164,
         "raw_count": 20,
         "items_kept": 18,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.396,
+        "elapsed_sec": 0.296,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.113,
+        "elapsed_sec": 0.052,
         "raw_count": 30,
         "items_kept": 14,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.079,
+        "elapsed_sec": 0.041,
         "raw_count": 19,
         "items_kept": 8,
         "error": null
@@ -113,7 +118,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.075,
+        "elapsed_sec": 0.039,
         "raw_count": 36,
         "items_kept": 5,
         "error": null
@@ -122,7 +127,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.611,
+        "elapsed_sec": 0.48,
         "raw_count": 20,
         "items_kept": 7,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.403,
+        "elapsed_sec": 0.276,
         "raw_count": 20,
         "items_kept": 14,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.347,
+        "elapsed_sec": 0.363,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.808,
+        "elapsed_sec": 0.514,
         "raw_count": 15,
         "items_kept": 7,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.357,
+        "elapsed_sec": 0.273,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.449,
+        "elapsed_sec": 0.358,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.182,
+        "elapsed_sec": 0.078,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.305,
+        "elapsed_sec": 0.45,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.061,
+        "elapsed_sec": 0.041,
         "raw_count": 1452,
         "items_kept": 1,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 2.213,
+        "elapsed_sec": 2.065,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.438,
+        "elapsed_sec": 0.283,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.486,
+        "elapsed_sec": 1.318,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.553,
+        "elapsed_sec": 0.281,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -238,17 +243,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "ok",
-        "elapsed_sec": 0.737,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 128.377,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.258,
+        "elapsed_sec": 0.026,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.553,
+        "elapsed_sec": 0.505,
         "raw_count": 40,
         "items_kept": 0,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.341,
+        "elapsed_sec": 0.279,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -291,7 +296,7 @@
       },
       "Solana": {
         "tvl_b": 4.07,
-        "change_1d_pct": -0.79
+        "change_1d_pct": -0.78
       },
       "Tron": {
         "tvl_b": 4.03,
@@ -313,20 +318,13 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0012,
-        "oi_usd_b": 1.75
+        "funding_rate_pct": 0.0009,
+        "oi_usd_b": 1.76
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0014,
-        "oi_usd_b": 1.16
+        "funding_rate_pct": 0.0016,
+        "oi_usd_b": 1.17
       }
-    },
-    "mempool": {
-      "fastest_fee_sat_vb": 2,
-      "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 47.0,
-      "tx_count": 186470,
-      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -124922,128 +124920,6 @@
         "NAS100"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261220-a90f181124",
-      "issue": "2026-12-20-AM",
-      "published_at_utc": "2026-12-20T10:25:01Z",
-      "published_at_taipei": "2026-12-20 18:25",
-      "published_at_taipei_iso": "2026-12-20T18:25:01+08:00",
-      "first_seen_at_utc": "2026-12-20T10:43:12Z",
-      "first_seen_at_taipei": "2026-12-20 18:43",
-      "month": "2026-12",
-      "title": "SpaceX Tried to Buy Tesla and Failed. Jeff Bezos Has a Better Idea for Amazon and Blue Origin.",
-      "url": "https://www.fool.com/investing/2026/12/20/spacex-buy-tesla-failed-jeff-bezos-better-idea-amazon-blue-origin/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/20/spacex-buy-tesla-failed-jeff-bezos-better-idea-amazon-blue-origin?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261220-43e9cb46e3",
-      "issue": "2026-12-20-AM",
-      "published_at_utc": "2026-12-20T10:20:02Z",
-      "published_at_taipei": "2026-12-20 18:20",
-      "published_at_taipei_iso": "2026-12-20T18:20:02+08:00",
-      "first_seen_at_utc": "2026-12-20T10:43:12Z",
-      "first_seen_at_taipei": "2026-12-20 18:43",
-      "month": "2026-12",
-      "title": "Got $500? 1 Cryptocurrency to Buy Hand Over Fist in 2027.",
-      "url": "https://www.fool.com/investing/2026/12/20/got-usd500-1-cryptocurrency-to-buy-hand-over-fist-in-2027/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/20/got-usd500-1-cryptocurrency-to-buy-hand-over-fist-in-2027?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261215-44b0d80ed2",
-        "issue": "2026-12-15-AM",
-        "title": "Is Zcash (ZEC) the Best Cryptocurrency to Buy Before 2027?",
-        "published_at_taipei": "2026-12-15 19:20",
-        "url": "https://www.fool.com/investing/2026/12/15/is-zcash-zec-the-best-cryptocurrency-to-buy-before-2027/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261220-d7992df4c6",
-      "issue": "2026-12-20-AM",
-      "published_at_utc": "2026-12-20T10:16:14Z",
-      "published_at_taipei": "2026-12-20 18:16",
-      "published_at_taipei_iso": "2026-12-20T18:16:14+08:00",
-      "first_seen_at_utc": "2026-12-20T10:43:12Z",
-      "first_seen_at_taipei": "2026-12-20 18:43",
-      "month": "2026-12",
-      "title": "Bitcoin Records Biggest Quantum Migration, Exposure Falls Below 30%",
-      "url": "https://beincrypto.com/bitcoin-quantum-exposure-record-migration-below-30/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-      "canonical_url": "https://beincrypto.com/bitcoin-quantum-exposure-record-migration-below-30?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261219-0028f17121",
-        "issue": "2026-12-18-PM",
-        "title": "Bitcoin's Post-Quantum Upgrade Continues to Move Forward. But Is It a Case of Too Little, Too Late?",
-        "published_at_taipei": "2026-12-19 00:35",
-        "url": "https://www.fool.com/investing/2026/12/18/bitcoins-post-quantum-upgrade-continues-to-move-forward-but-is-it-a-case-of-too-little-too-late/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -125052,7 +124928,7 @@
       "month": "2026-12",
       "date": "2026-12-27",
       "half": "AM",
-      "updated_at_taipei": "2026-12-27 18:11",
+      "updated_at_taipei": "2026-12-27 18:25",
       "count": 59,
       "star3_count": 5,
       "failed_sources": [
@@ -125070,6 +124946,11 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "mempool_space",
+          "name": "mempool.space",
+          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
