@@ -582,11 +582,12 @@ def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
     assert 'id="data-light" class="light light-neutral hidden"' in topbar
     assert 'id="live-light" class="light light-neutral hidden"' in topbar
 
-    # 2. #/wall focuses purely on $100k main account + today summary + Engine 1 & 2 + boards + closed history (NO TWD PK board!)
+    # 2. #/wall shows all-strategy today orders + per-strategy position/history books (Day 1 perf card moved to #/strategies!)
     wall_html = index_html.split('<section id="view-wall"', 1)[1].split('<!-- 單張報單頁 -->', 1)[0]
     assert "v2-today-summary-card" in wall_html
-    assert "v2-upper-main-card" in wall_html
-    assert "v2-pnl-hero" in wall_html
+    assert "v2-upper-main-card" not in wall_html
+    assert "v2-pnl-hero" not in wall_html
+    assert "wl-other-strategies-root" in wall_html
     assert "v2-engine1-section" in wall_html
     assert "v2-engine2-section" in wall_html
     assert "v2-closed-history-section" in wall_html
@@ -596,14 +597,21 @@ def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
     # Strict top-to-bottom order on #/wall
     assert (
         wall_html.index("v2-today-summary-card")
-        < wall_html.index("v2-upper-main-card")
-        < wall_html.index("v2-pnl-hero")
         < wall_html.index("v2-wall-book-section")
         < wall_html.index("v2-closed-history-section")
+        < wall_html.index("wl-other-strategies-root")
         < wall_html.index("v2-wall-advanced-fold")
         < wall_html.index("v2-engine1-section")
         < wall_html.index("v2-engine2-section")
     )
+
+    # 2b. #/strategies has moved Day 1 continuous equity card at top, above strategy cards list
+    strat_html = index_html.split('<section id="view-strategies"', 1)[1].split('<!-- 策略詳情頁', 1)[0]
+    assert "v2-upper-main-card" in strat_html
+    assert "v2-pnl-hero" in strat_html
+    assert "v2-equity-chart-box" in strat_html
+    assert "不是全部策略的總資產" in strat_html
+    assert strat_html.index("v2-upper-main-card") < strat_html.index("strategy-cards")
 
     # 3. #/account overview panel focuses PURELY on Monthly NT$10,000 Active vs Passive PK (NO duplicated $100k main account/holdings!)
     acc_ov = index_html.split('id="account-panel-overview"', 1)[1].split('id="account-panel-stats"', 1)[0]
@@ -626,11 +634,11 @@ def test_two_page_separation_wall_vs_pk_account_and_header_clean() -> None:
         assert required_in_account in acc_ov
 
     # 4. Cache-busting version bumped for modified assets
-    assert "./assets/style.css?v=20261222v5" in index_html
+    assert "./assets/style.css?v=20261227v1" in index_html
     assert "./assets/app.js?v=20261224fix4" in index_html
-    assert "./assets/v2.js?v=20261224fix6" in index_html
-    assert "./assets/strategies.js?v=20261224fix6" in index_html
-    assert "./assets/pnl_reconcile.js?v=20261224fix6" in index_html
+    assert "./assets/v2.js?v=20261227v1" in index_html
+    assert "./assets/strategies.js?v=20261227v1" in index_html
+    assert "./assets/pnl_reconcile.js?v=20261224fix8" in index_html
     assert "兩數並列" not in v2_js
     assert "損益怎麼加總" not in v2_js
     assert "清帳後" not in v2_js

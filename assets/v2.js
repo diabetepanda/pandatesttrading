@@ -12,6 +12,8 @@
   let cachedPk = null;
   let cachedV1Report = null;
   let cachedV1Trades = null;
+  let cachedRegistry = null;
+  let cachedWallStrategies = [];
   let v1ArchiveLoaded = false;
   let v2EquityChart = null;
   let v2PkChart = null;
@@ -21,15 +23,51 @@
   let v1ClosedMode = "settled";  // "settled" | "all"
   let momentumBoardExpanded = false;
 
-  // #/wall 合約持倉與 K 線狀態
-  let wallBookTab = "open";      // "open" | "history"
+  // #/wall 各策略持倉與 K 線狀態
+  let wallBookTab = "open";      // "open" | "history" (加密 V2 雙引擎)
+  const wallStratTabs = {};      // { [strategyId]: "open" | "history" }
   let wallPosFilter = "all";     // "all" | "long" | "short" | "spot" | "carry"
   let wallPosSort = "upnl";      // "upnl" | "roi" | "value"
   let wallSelectedPosKey = null;
+  let wallSelectedStratId = null;
   let wallKlineChart = null;
   let wallKlineReqToken = 0;
   const wallKlineCache = {};
   let wallHistory1dPromise = null;
+
+  const DEFENSIVE_SYMBOLS = new Set(["BIL", "SHY", "TLT", "IEF", "VGIT", "VCSH", "TIP", "BTAL", "UUP", "GLD"]);
+  const CRYPTO_SPOT_BASES = new Set(["BTC", "ETH", "SOL", "BNB", "XRP", "DOGE", "ADA", "AVAX", "LINK", "DOT"]);
+  const WALL_AVATAR_META = {
+    "crypto-v2-dual": { avatar: "加密", avCls: "av-crypto" },
+    "us-allweather-dual": { avatar: "全天", avCls: "av-us" },
+    "us-allweather-v2": { avatar: "進階", avCls: "av-us" },
+    "cross-market-momentum": { avatar: "跨市", avCls: "av-cross" },
+    "defense-first-levered-backup": { avatar: "防禦", avCls: "av-us" },
+    "us-macro-dynamic": { avatar: "宏觀", avCls: "av-us" },
+    "us-inflation-gate-lowcorr": { avatar: "抗通", avCls: "av-us" },
+  };
+  const WALL_EXIT_RULES = {
+    "us-allweather-dual": {
+      engine_a: "每日 1/5 平滑調倉，動能轉弱或跌破 60 日均線後逐步減碼",
+      engine_b: "收盤站回 5 日均線於次日開盤出場（空手停泊超短債則於出現新抄底訊號時切換）",
+    },
+    "us-allweather-v2": {
+      engine_trend: "每日 1/5 平滑調倉，未入選前 2 名或跌破 60 日均線後逐步減碼",
+      engine_crash: "收盤站回 5 日均線於次日開盤出場（空手停泊標的於新訊號出現時切換）",
+    },
+    "cross-market-momentum": {
+      engine_main: "10 批平滑輪動，跌出動能前 4 名或風險開關關閉後逐步減碼",
+    },
+    "defense-first-levered-backup": {
+      engine_main: "21 批平滑調倉，防禦排序下滑或備援條件消失後逐步減碼",
+    },
+    "us-macro-dynamic": {
+      engine_main: "21 批平滑調倉，跌出前 2 名或跌破 126 日均線後改停泊超短債",
+    },
+    "us-inflation-gate-lowcorr": {
+      engine_main: "21 批平滑調倉，抗通膨閘門關閉或跌出低相關三檔後逐步減碼",
+    },
+  };
 
   function escHtml(s) {
     return String(s == null ? "" : s)
@@ -79,6 +117,48 @@
     if (n == null) return "--";
     const sign = signed && n > 0 ? "+" : "";
     return `${sign}${n.toFixed(2)}%`;
+  }
+
+  // 原始檔數值格式化（不四捨五入成另一個數，不自行換算）
+  function fmtRawNum(val) {
+    const n = finiteOrNull(val);
+    if (n == null) return "--";
+    if (Object.is(n, -0) || n === 0) return "0";
+    let s = String(n);
+    if (/e/i.test(s)) s = n.toFixed(16).replace(/0+$/, "").replace(/\.$/, "");
+    const neg = s.startsWith("-");
+    if (neg) s = s.slice(1);
+    const parts = s.split(".");
+    const grouped = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "-" : "") + grouped + (parts[1] ? `.${parts[1]}` : "");
+  }
+
+  function fmtExactUsd(val, signed = false) {
+    const n = finiteOrNull(val);
+    if (n == null) return "--";
+    if (Object.is(n, -0) || n === 0) return "$0.00";
+    const sign = n < 0 ? "-" : (signed && n > 0 ? "+" : "");
+    let s = String(Math.abs(n));
+    if (/e/i.test(s)) s = Math.abs(n).toFixed(16).replace(/0+$/, "").replace(/\.$/, "");
+    const parts = s.split(".");
+    const grouped = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    const frac = parts[1] == null ? "00" : (parts[1].length < 2 ? parts[1].padEnd(2, "0") : parts[1]);
+    return `${sign}$${grouped}.${frac}`;
+  }
+
+  function fmtExactPrice(val) {
+    const n = finiteOrNull(val);
+    if (n == null) return "--";
+    if (n === 0) return "0";
+    return fmtRawNum(n);
+  }
+
+  function fmtExactPct(val, signed = true) {
+    const n = finiteOrNull(val);
+    if (n == null) return "--";
+    if (Object.is(n, -0) || n === 0) return "0%";
+    const sign = signed && n > 0 ? "+" : "";
+    return `${sign}${fmtRawNum(n)}%`;
   }
 
   function fmtPrice(val) {
@@ -319,6 +399,17 @@
     return null;
   }
 
+  async function loadWallRegistry() {
+    if (cachedRegistry) return cachedRegistry;
+    try {
+      const resp = await fetchSoft(`./assets/strategies_registry.json?t=${Date.now()}`, REQUEST_TIMEOUT_MS);
+      cachedRegistry = await resp.json();
+    } catch (_) {
+      cachedRegistry = { strategies: [] };
+    }
+    return cachedRegistry;
+  }
+
   /* ==================== 頂部狀態列更新 ==================== */
   function updateTopbarWithV2(dash) {
     if (!dash || !dash.summary) return;
@@ -368,13 +459,10 @@
     }
   }
 
-  /* ==================== 舊「現在還可以開的單」有資料才顯示，沒資料隱藏 ==================== */
+  /* ==================== 舊「現在還可以開的單」保持隱藏，不用舊 V1 訊號充數 ==================== */
   function syncLegacyOpenNowVisibility() {
     const card = document.getElementById("simple-open-now-card");
-    const grid = document.getElementById("simple-open-now-grid");
-    if (!card || !grid) return;
-    const hasCards = Boolean(grid.querySelector(".open-now-card"));
-    card.classList.toggle("hidden", !hasCards);
+    if (card) card.classList.add("hidden");
   }
 
   function observeLegacyOpenNow() {
@@ -385,34 +473,227 @@
     syncLegacyOpenNowVisibility();
   }
 
-  /* ==================== ① 今天可以開什麼單（簡潔卡片 ＋ 預設收合今日明細） ==================== */
-  function renderTodayActionCard(title, cls, items, emptyNote) {
-    const rowsHtml = items.slice(0, 6).map((it) => `
-      <div class="wl-ac-row">
-        <div class="wl-ac-row-left">
-          <span class="ct-side-tag ${it.tagCls}">${escHtml(it.tagLabel)}</span>
-          <span class="wl-ac-sym">${escHtml(it.symbol)}</span>
+  /* ==================== ① 今天可以開什麼單（全部正在追蹤的策略） ==================== */
+  function buildSymbolNameMap(ledger) {
+    const map = {};
+    if (!ledger) return map;
+    (ledger.positions || []).forEach((p) => {
+      if (p && p.symbol && p.name_zh) map[String(p.symbol).toUpperCase()] = p.name_zh;
+    });
+    (ledger.engines || []).forEach((e) => {
+      const cands = e?.signal?.candidates || [];
+      cands.forEach((c) => {
+        if (c && c.symbol && c.name_zh) map[String(c.symbol).toUpperCase()] = c.name_zh;
+      });
+    });
+    return map;
+  }
+
+  function extractPendingGroups(ledger) {
+    const pending = ledger && ledger.pending;
+    if (!pending || typeof pending !== "object") return [];
+    const groups = [];
+    const engMap = {};
+    (ledger.engines || []).forEach((e) => {
+      if (e && e.id) engMap[e.id] = e.name_zh || e.id;
+    });
+
+    if (pending.weights && typeof pending.weights === "object" && Object.keys(pending.weights).length > 0) {
+      groups.push({
+        label: null,
+        weights: pending.weights,
+        reason: pending.reason_zh || "",
+      });
+    }
+
+    const labelMap = {
+      engine_a: engMap.engine_a || "引擎 A",
+      engine_b: engMap.engine_b || "引擎 B",
+      trend: engMap.engine_trend || "趨勢引擎",
+      crash: engMap.engine_crash || "急跌抄底引擎",
+    };
+
+    Object.keys(pending).forEach((k) => {
+      if (k === "weights" || !k.endsWith("_weights")) return;
+      const wObj = pending[k];
+      if (!wObj || typeof wObj !== "object" || Object.keys(wObj).length === 0) return;
+      const prefix = k.slice(0, -"_weights".length);
+      const reasonKey = `${prefix}_reason_zh`;
+      groups.push({
+        label: labelMap[prefix] || engMap[prefix] || engMap[`engine_${prefix}`] || prefix,
+        weights: wObj,
+        reason: pending[reasonKey] || pending.reason_zh || "",
+      });
+    });
+
+    return groups;
+  }
+
+  function collectCryptoNewOpenActions(dash) {
+    const ts = dash?.today_summary;
+    const actions = Array.isArray(ts?.actions) ? ts.actions : [];
+    const opens = [];
+    actions.forEach((a) => {
+      const act = String(a.action || "").toUpperCase();
+      if (act === "OPEN_LONG") {
+        opens.push({ ...a, tagLabel: "新開做多", tagCls: "ct-side-long" });
+      } else if (act === "OPEN_SHORT") {
+        opens.push({ ...a, tagLabel: "新開做空", tagCls: "ct-side-short" });
+      } else if (act === "SPOT_MA50_ENTRY") {
+        opens.push({ ...a, tagLabel: "現貨進場", tagCls: "ct-side-spot" });
+      } else if (act === "CARRY_ENTRY") {
+        opens.push({ ...a, tagLabel: "套利進場", tagCls: "ct-side-carry" });
+      }
+    });
+    return opens;
+  }
+
+  function renderCryptoTodayOrderCard(meta, dash) {
+    const stratName = meta.name_zh || "加密 V2 雙引擎";
+    const ts = dash?.today_summary;
+    const newOpens = collectCryptoNewOpenActions(dash);
+    const updatedStr = ts?.updated_at_taipei || dash?.updated_at_taipei || "--";
+
+    const badgeHtml = newOpens.length > 0
+      ? `<span class="wl-status-pill wl-sp-executed">今日新開 ${newOpens.length} 筆（已成交）</span>`
+      : `<span class="wl-status-pill wl-sp-none">目前沒有可開的單</span>`;
+
+    const bodyHtml = newOpens.length > 0
+      ? `
+        <div class="wl-order-meta-line tabular">
+          <span>台北 ${escHtml(ts?.date_taipei || "--")}</span>
+          <span>·</span>
+          <span>今日已成交之新開部位（減碼／平倉／停損列於下方今日已執行明細）</span>
         </div>
-        <span class="wl-ac-px tabular">${it.price != null ? fmtPrice(it.price) : "--"}</span>
-      </div>
-    `).join("");
-    const moreHtml = items.length > 6
-      ? `<p class="wl-ac-note tabular">另有 ${items.length - 6} 筆，請展開下方「今日明細」查看。</p>`
-      : "";
+        <div class="wl-ac-items">
+          ${newOpens.map((it) => `
+            <div class="wl-ac-row wl-ac-row-multi">
+              <div class="wl-ac-row-left">
+                <span class="wl-strat-chip">${escHtml(stratName)}</span>
+                <span class="wl-exec-chip">今日新開</span>
+                <span class="ct-side-tag ${it.tagCls}">${escHtml(it.tagLabel)}</span>
+                <span class="wl-ac-sym">${escHtml(it.symbol)}</span>
+              </div>
+              <div class="wl-ac-row-right tabular">
+                <span class="wl-ac-px">成交價 ${fmtExactPrice(it.price)}</span>
+                ${it.turnover_usd != null ? `<span class="wl-ac-sub">成交額 ${fmtExactUsd(it.turnover_usd)}</span>` : ""}
+                ${it.time_taipei ? `<span class="wl-ac-sub">${escHtml(it.time_taipei)}</span>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `
+      : `<p class="wl-no-order-msg">目前沒有可開的單</p>`;
+
     return `
-      <article class="wl-action-card ${cls}">
-        <div class="wl-ac-head">
-          <span class="wl-ac-title">${escHtml(title)}</span>
-          <span class="wl-ac-cnt tabular">${items.length} 筆</span>
+      <article class="wl-strat-order-card ${newOpens.length > 0 ? "is-executed" : "is-empty"}" data-order-strat="${escHtml(meta.id)}">
+        <div class="wl-soc-head">
+          <div class="wl-soc-title-wrap">
+            <h2 class="wl-soc-name">${escHtml(stratName)}</h2>
+            ${badgeHtml}
+          </div>
+          <div class="wl-soc-head-right">
+            <span class="wl-soc-updated tabular">更新 ${escHtml(updatedStr)}</span>
+            <a class="wl-jump-inline" href="#v2-wall-book-section" data-scroll-target="v2-wall-book-section">看持倉 ↓</a>
+          </div>
         </div>
-        ${items.length
-          ? `<div class="wl-ac-items">${rowsHtml}</div>${moreHtml}`
-          : `<p class="wl-ac-note">${escHtml(emptyNote)}</p>`}
+        ${bodyHtml}
       </article>
     `;
   }
 
-  function renderTodaySummary(dash) {
+  function renderStandardTodayOrderCard(meta, ledger, errMsg) {
+    const stratName = meta.name_zh || ledger?.name_zh || meta.id;
+    const targetId = `wl-strat-book-${meta.id}`;
+
+    if (!ledger) {
+      return `
+        <article class="wl-strat-order-card is-empty" data-order-strat="${escHtml(meta.id)}">
+          <div class="wl-soc-head">
+            <div class="wl-soc-title-wrap">
+              <h2 class="wl-soc-name">${escHtml(stratName)}</h2>
+              <span class="wl-status-pill wl-sp-none">暫時無法讀取</span>
+            </div>
+          </div>
+          <p class="wl-no-order-msg">目前沒有可開的單${errMsg ? `（${escHtml(errMsg)}）` : ""}</p>
+        </article>
+      `;
+    }
+
+    const pending = ledger.pending;
+    const groups = extractPendingGroups(ledger);
+    const symNames = buildSymbolNameMap(ledger);
+    const updatedStr = ledger.updated_at_taipei || fmtTaipei(ledger.updated_at_utc) || "--";
+
+    if (!groups.length) {
+      return `
+        <article class="wl-strat-order-card is-empty" data-order-strat="${escHtml(meta.id)}">
+          <div class="wl-soc-head">
+            <div class="wl-soc-title-wrap">
+              <h2 class="wl-soc-name">${escHtml(stratName)}</h2>
+              <span class="wl-status-pill wl-sp-none">目前沒有可開的單</span>
+            </div>
+            <div class="wl-soc-head-right">
+              <span class="wl-soc-updated tabular">更新 ${escHtml(updatedStr)}</span>
+              <a class="wl-jump-inline" href="#${escHtml(targetId)}" data-scroll-target="${escHtml(targetId)}">看持倉 ↓</a>
+            </div>
+          </div>
+          <p class="wl-no-order-msg">目前沒有可開的單</p>
+        </article>
+      `;
+    }
+
+    const signalDate = pending?.signal_date || "--";
+    const monthRebalNote = pending?.month_rebalance === true ? " · 月初再平衡" : "";
+
+    const groupsHtml = groups.map((g) => {
+      const entries = Object.entries(g.weights);
+      const chipsHtml = entries.map(([sym, rawWeight]) => {
+        const up = String(sym).toUpperCase();
+        const zhName = symNames[up] || sym;
+        const isDef = DEFENSIVE_SYMBOLS.has(up);
+        return `
+          <div class="wl-ac-row wl-ac-row-multi">
+            <div class="wl-ac-row-left">
+              <span class="wl-strat-chip">${escHtml(stratName)}</span>
+              <span class="wl-pending-chip">尚未執行</span>
+              <span class="ct-side-tag ${isDef ? "ct-side-defense" : "ct-side-long"}">${isDef ? "避險目標" : "目標權重"}</span>
+              <span class="wl-ac-sym">${escHtml(zhName)}</span>
+            </div>
+            <div class="wl-ac-row-right tabular">
+              <span class="wl-ac-px">權重 ${fmtRawNum(rawWeight)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="wl-pending-group">
+          ${g.label ? `<div class="wl-pending-eng-label">${escHtml(g.label)}</div>` : ""}
+          <div class="wl-ac-items">${chipsHtml}</div>
+          ${g.reason ? `<p class="wl-pending-reason"><strong>原因：</strong>${escHtml(g.reason)}</p>` : ""}
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <article class="wl-strat-order-card is-pending" data-order-strat="${escHtml(meta.id)}">
+        <div class="wl-soc-head">
+          <div class="wl-soc-title-wrap">
+            <h2 class="wl-soc-name">${escHtml(stratName)}</h2>
+            <span class="wl-status-pill wl-sp-pending">尚未執行・目標權重</span>
+          </div>
+          <div class="wl-soc-head-right">
+            <span class="wl-soc-updated tabular">訊號日 ${escHtml(signalDate)}${escHtml(monthRebalNote)} · 更新 ${escHtml(updatedStr)}</span>
+            <a class="wl-jump-inline" href="#${escHtml(targetId)}" data-scroll-target="${escHtml(targetId)}">看持倉 ↓</a>
+          </div>
+        </div>
+        ${groupsHtml}
+      </article>
+    `;
+  }
+
+  function renderTodaySummary(dash, wallStrategies = cachedWallStrategies) {
     const ts = dash?.today_summary;
     const badgeEl = document.getElementById("v2-today-badge");
     const headlineEl = document.getElementById("v2-today-headline");
@@ -427,133 +708,105 @@
     syncLegacyOpenNowVisibility();
     if (!headlineEl) return;
 
-    if (!ts) {
-      const e1 = dash?.engine1 || {};
-      const e2 = dash?.engine2 || {};
-      if (badgeEl) { badgeEl.className = "ct-mtag"; badgeEl.textContent = "今日無新開單"; }
-      headlineEl.textContent = "今天沒有新開的單，目前維持既有多空與現貨倉位。";
-      if (dateEl) dateEl.textContent = dash?.updated_at_taipei ? `台北 ${dash.updated_at_taipei}` : "--";
-      if (e1El) e1El.textContent = `上次換倉：${e1.last_rebal_taipei || "--"}`;
-      if (e2El) e2El.textContent = `上次現貨檢查：${e2.last_spot_rebal_taipei || "--"}`;
-      if (cardsEl) {
-        cardsEl.innerHTML = `<div class="wl-action-card ac-empty"><strong style="color:#f3f6fa;">今天沒有新開的單</strong><p class="wl-ac-note">雙引擎正常巡邏中，每日 12:00（台北時間）同步檢查新開倉與換倉訊號。</p></div>`;
+    const list = Array.isArray(wallStrategies) && wallStrategies.length
+      ? wallStrategies
+      : (dash ? [{ meta: { id: "crypto-v2-dual", name_zh: "加密 V2 雙引擎", adapter: "crypto_v2_dashboard" }, data: dash }] : []);
+
+    let pendingStratCount = 0;
+    let cryptoNewCount = 0;
+
+    const cardsHtml = list.map((item) => {
+      if (item.meta.adapter === "crypto_v2_dashboard") {
+        cryptoNewCount += collectCryptoNewOpenActions(item.data).length;
+        return renderCryptoTodayOrderCard(item.meta, item.data);
       }
-      actionsWrap?.classList.add("hidden");
-      return;
-    }
+      if (extractPendingGroups(item.data).length > 0) pendingStratCount += 1;
+      return renderStandardTodayOrderCard(item.meta, item.data, item.error);
+    }).join("");
 
-    const actions = Array.isArray(ts.actions) ? ts.actions : [];
-    const newLongOrSpot = [];
-    const newShorts = [];
-    const adds = [];
-    const trimsOrCloses = [];
-
-    actions.forEach((a) => {
-      const act = String(a.action || "").toUpperCase();
-      const px = finiteOrNull(a.price);
-      if (act === "OPEN_LONG") {
-        newLongOrSpot.push({ symbol: a.symbol, tagLabel: "做多", tagCls: "ct-side-long", price: px });
-      } else if (act === "SPOT_MA50_ENTRY") {
-        newLongOrSpot.push({ symbol: a.symbol, tagLabel: "現貨", tagCls: "ct-side-spot", price: px });
-      } else if (act === "CARRY_ENTRY") {
-        newLongOrSpot.push({ symbol: a.symbol, tagLabel: "套利收息", tagCls: "ct-side-carry", price: px });
-      } else if (act === "OPEN_SHORT") {
-        newShorts.push({ symbol: a.symbol, tagLabel: "做空", tagCls: "ct-side-short", price: px });
-      } else if (act === "SMOOTH_ADD_LONG" || act === "SMOOTH_ADD_SHORT") {
-        adds.push({
-          symbol: a.symbol,
-          tagLabel: act === "SMOOTH_ADD_SHORT" ? "加空" : "加多",
-          tagCls: act === "SMOOTH_ADD_SHORT" ? "ct-side-short" : "ct-side-long",
-          price: px,
-        });
-      } else {
-        const isStop = act.includes("STOP_LOSS");
-        const isClose = act === "CLOSE" || act === "SPOT_MA50_EXIT" || act === "SMOOTH_FLIP" || act.startsWith("CARRY_CLOSE_");
-        trimsOrCloses.push({
-          symbol: a.symbol,
-          tagLabel: isStop ? "停損" : (isClose ? "平倉" : "減碼"),
-          tagCls: isStop ? "ct-side-short" : (isClose ? "ct-side-spot" : "ct-close-partial"),
-          price: px,
-        });
-      }
-    });
-
-    const totalNew = newLongOrSpot.length + newShorts.length;
     if (badgeEl) {
-      if (totalNew > 0) {
-        badgeEl.className = "ct-list-badge";
-        badgeEl.textContent = `今日新開 ${totalNew} 筆`;
-      } else if (actions.length > 0) {
-        badgeEl.className = "ct-mtag";
-        badgeEl.textContent = `今日調倉 ${actions.length} 筆`;
-      } else {
-        badgeEl.className = "ct-mtag";
-        badgeEl.textContent = "今天沒有新開的單";
-      }
+      badgeEl.className = "ct-list-badge";
+      badgeEl.textContent = `追蹤 ${list.length} 個策略`;
     }
 
-    headlineEl.textContent = totalNew > 0
-      ? `今日 12:00 台北調倉新開 ${totalNew} 筆（做多／現貨 ${newLongOrSpot.length}、做空 ${newShorts.length}），加碼 ${adds.length} 筆、減碼平倉 ${trimsOrCloses.length} 筆。`
-      : (actions.length > 0
-          ? `今天沒有新開的單，雙引擎執行既倉調倉 ${actions.length} 筆。`
-          : "今天沒有新開的單，雙引擎正常巡邏中。");
+    headlineEl.textContent =
+      `共追蹤 ${list.length} 個策略：${pendingStratCount} 個策略有尚未執行之目標權重（pending），加密 V2 雙引擎今日新開 ${cryptoNewCount} 筆（已成交）。減碼、平倉、停損不列於可開單。`;
 
-    if (dateEl) dateEl.textContent = `台北 ${ts.date_taipei || "--"} · 更新 ${fmtShortTaipei(ts.updated_at_taipei || dash.updated_at_taipei)}`;
-    if (e1El) e1El.textContent = ts.engine1_status_zh || "--";
-    if (e2El) e2El.textContent = ts.engine2_status_zh || "--";
+    if (dateEl) {
+      dateEl.textContent = ts?.date_taipei
+        ? `台北 ${ts.date_taipei} · 加密更新 ${fmtShortTaipei(ts.updated_at_taipei || dash?.updated_at_taipei)}`
+        : (dash?.updated_at_taipei ? `台北更新 ${dash.updated_at_taipei}` : "--");
+    }
 
     if (cardsEl) {
-      if (!actions.length) {
-        cardsEl.innerHTML = `<div class="wl-action-card ac-empty"><strong style="color:#f3f6fa;">今天沒有新開的單</strong><p class="wl-ac-note">${escHtml(ts.headline_zh || "今日無新開倉或換倉動作。")}</p></div>`;
-      } else {
-        const trimPreview = trimsOrCloses.slice(0, 4);
-        const trimMore = trimsOrCloses.length > 4
-          ? `<p class="wl-ac-note tabular">共 ${trimsOrCloses.length} 筆減碼／平倉，完整清單已收在下方「今日明細」。</p>`
-          : "";
-        const trimCardHtml = `
-          <article class="wl-action-card ac-trim">
-            <div class="wl-ac-head">
-              <span class="wl-ac-title">減碼／平倉</span>
-              <span class="wl-ac-cnt tabular">${trimsOrCloses.length} 筆</span>
-            </div>
-            ${trimsOrCloses.length
-              ? `<div class="wl-ac-items">${trimPreview.map((it) => `
-                  <div class="wl-ac-row">
-                    <div class="wl-ac-row-left">
-                      <span class="ct-side-tag ${it.tagCls}">${escHtml(it.tagLabel)}</span>
-                      <span class="wl-ac-sym">${escHtml(it.symbol)}</span>
-                    </div>
-                    <span class="wl-ac-px tabular">${it.price != null ? fmtPrice(it.price) : "--"}</span>
-                  </div>`).join("")}</div>${trimMore}`
-              : `<p class="wl-ac-note">今日沒有減碼或平倉</p>`}
-          </article>
-        `;
-
-        cardsEl.innerHTML = [
-          renderTodayActionCard("新開做多／現貨", "ac-long", newLongOrSpot, "今天沒有新開做多或現貨"),
-          renderTodayActionCard("新開做空", "ac-short", newShorts, "今天沒有新開做空"),
-          renderTodayActionCard("順勢加碼", "ac-add", adds, "今天沒有加碼動作"),
-          trimCardHtml,
-        ].join("");
-      }
+      cardsEl.innerHTML = cardsHtml || `<div class="ct-empty-state">目前沒有追蹤中的策略。</div>`;
+      cardsEl.querySelectorAll("[data-scroll-target]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetId = a.getAttribute("data-scroll-target");
+          const target = targetId ? document.getElementById(targetId) : null;
+          if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
     }
 
+    // 加密 V2 雙引擎今日完整已執行動作明細（收在預設收合的摺疊區）
+    const actions = Array.isArray(ts?.actions) ? ts.actions : [];
+    if (e1El) e1El.textContent = ts?.engine1_status_zh || "--";
+    if (e2El) e2El.textContent = ts?.engine2_status_zh || "--";
     if (actionsWrap && actionsTbody) {
       if (actions.length > 0) {
         actionsWrap.classList.remove("hidden");
-        if (foldLabel) foldLabel.textContent = `今日明細（共 ${ts.actions_count || actions.length} 筆，預設收合）`;
+        if (foldLabel) foldLabel.textContent = `加密 V2 雙引擎・今日已執行明細（共 ${ts.actions_count || actions.length} 筆，含加碼／減碼／平倉，預設收合）`;
         actionsTbody.innerHTML = actions.map((a) => `
           <tr>
             <td>${escHtml(a.time_taipei || "--")}</td>
             <td><span class="ct-mtag">${escHtml(a.engine_zh || a.engine)}</span></td>
             <td><strong>${escHtml(a.symbol)}</strong></td>
             <td>${escHtml(a.action_zh || actionZh(a.action))}</td>
-            <td class="ct-muted">${escHtml(a.price != null ? `成交價 ${fmtPrice(a.price)}，成交額 ${fmtUsd(a.turnover_usd)}` : (a.detail_zh || "--"))}</td>
+            <td class="ct-muted">${escHtml(a.price != null ? `成交價 ${fmtExactPrice(a.price)}，成交額 ${fmtExactUsd(a.turnover_usd)}` : (a.detail_zh || "--"))}</td>
           </tr>`).join("");
       } else {
         actionsWrap.classList.add("hidden");
         actionsTbody.innerHTML = "";
       }
+    }
+  }
+
+  function renderWallJumpBar(wallStrategies = cachedWallStrategies) {
+    const bar = document.getElementById("wl-strategy-jumpbar");
+    if (!bar) return;
+    if (!Array.isArray(wallStrategies) || !wallStrategies.length) {
+      bar.innerHTML = "";
+      return;
+    }
+    bar.innerHTML = `<span class="wl-jump-label">各策略開單總覽：</span>` + wallStrategies.map((item) => {
+      const targetId = item.meta.adapter === "crypto_v2_dashboard" ? "v2-wall-book-section" : `wl-strat-book-${item.meta.id}`;
+      return `<button type="button" class="wl-jump-pill" data-jump-target="${escHtml(targetId)}">${escHtml(item.meta.name_zh || item.meta.id)}</button>`;
+    }).join("");
+    bar.querySelectorAll("[data-jump-target]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.getAttribute("data-jump-target"));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  function renderCryptoBookHeader(dash, meta) {
+    const nameEl = document.getElementById("wl-crypto-book-name");
+    const tagsEl = document.getElementById("wl-crypto-book-tags");
+    const metricsEl = document.getElementById("wl-crypto-book-metrics");
+    if (nameEl && meta?.name_zh) nameEl.textContent = meta.name_zh;
+    if (tagsEl && Array.isArray(meta?.market_tags_zh)) {
+      tagsEl.innerHTML = meta.market_tags_zh.map((t) => `<span class="ct-mtag">${escHtml(t)}</span>`).join("");
+    }
+    if (metricsEl && dash?.summary) {
+      const s = dash.summary;
+      metricsEl.innerHTML = `
+        <div class="wl-bmetric"><span>帳戶淨值</span><strong>${fmtExactUsd(s.total_equity_usd)}</strong></div>
+        <div class="wl-bmetric"><span>自 11/16 損益</span><strong class="${ctPnlCls(s.since_day1_net_pnl_usd)}">${fmtExactUsd(s.since_day1_net_pnl_usd, true)} (${fmtExactPct(s.since_day1_return_pct)})</strong></div>
+        <div class="wl-bmetric"><span>資料更新</span><strong>${escHtml(dash.updated_at_taipei || "--")}</strong></div>
+      `;
     }
   }
 
@@ -720,7 +973,6 @@
 
   /* ==================== ③ 主打雙引擎：合約目前持倉 ＋ 點擊展開日線 K 線 ==================== */
   function collectWallOpenPositions(dash) {
-    const equity = finiteOrNull(dash?.summary?.total_equity_usd) || 100000;
     const e1 = dash?.engine1 || {};
     const e2 = dash?.engine2 || {};
     const list = [];
@@ -729,9 +981,11 @@
       const isShort = p.side === "SHORT";
       list.push({
         key: `wl-e1-${p.symbol}-${p.side}-${idx}`,
+        strategyId: "crypto-v2-dual",
         engine: "engine1",
         engine_zh: "強弱配對合約",
         symbol: p.symbol,
+        name_zh: p.symbol,
         side: p.side,
         sideKey: isShort ? "short" : "long",
         sideLabel: isShort ? "做空" : "做多",
@@ -741,7 +995,7 @@
         avg_px: finiteOrNull(p.entry_px),
         last_px: finiteOrNull(p.mark_px),
         notional_usd: finiteOrNull(p.notional_usd),
-        weight_pct: equity > 0 ? ((Number(p.notional_usd || 0) / equity) * 100) : null,
+        weight_pct: finiteOrNull(p.weight_of_equity_pct),
         unrealized_pnl_usd: finiteOrNull(p.unrealized_pnl_usd),
         unrealized_ret_pct: finiteOrNull(p.unrealized_ret_pct),
         stop_px: finiteOrNull(p.stop_px),
@@ -758,9 +1012,11 @@
       const ma50 = finiteOrNull(p.ma50);
       list.push({
         key: `wl-e2s-${sym}-${idx}`,
+        strategyId: "crypto-v2-dual",
         engine: "engine2_spot",
         engine_zh: "現貨 50 日均線",
         symbol: sym,
+        name_zh: sym,
         side: "SPOT",
         sideKey: "spot",
         sideLabel: "現貨",
@@ -770,7 +1026,7 @@
         avg_px: finiteOrNull(p.entry_px),
         last_px: finiteOrNull(p.mark_px),
         notional_usd: finiteOrNull(p.notional_usd),
-        weight_pct: equity > 0 ? ((Number(p.notional_usd || 0) / equity) * 100) : null,
+        weight_pct: finiteOrNull(p.weight_of_equity_pct),
         unrealized_pnl_usd: finiteOrNull(p.unrealized_pnl_usd),
         unrealized_ret_pct: finiteOrNull(p.unrealized_ret_pct),
         stop_px: null,
@@ -778,16 +1034,18 @@
         entry_utc: p.entry_utc,
         entry_taipei: p.entry_taipei,
         why: "現貨 50 日均線引擎判定站上 50 日均線，買進現貨",
-        exitRule: ma50 != null ? `收盤跌破 50 日均線（${fmtPrice(ma50)}）即賣出轉現金` : "收盤跌破 50 日均線即賣出轉現金",
+        exitRule: ma50 != null ? `收盤跌破 50 日均線（${fmtExactPrice(ma50)}）即賣出轉現金` : "收盤跌破 50 日均線即賣出轉現金",
       });
     });
 
     (e2.carry_positions || []).forEach((p, idx) => {
       list.push({
         key: `wl-e2c-${p.symbol}-${idx}`,
+        strategyId: "crypto-v2-dual",
         engine: "engine2_carry",
         engine_zh: "閒錢套利收息",
         symbol: p.symbol,
+        name_zh: p.symbol,
         side: "CARRY",
         sideKey: "carry",
         sideLabel: "套利收息",
@@ -814,13 +1072,13 @@
 
   function tpSlHtmlForPos(p) {
     if (p.stop_px != null) {
-      const distTxt = p.dist_to_sl_pct != null ? `（距現價 ${p.dist_to_sl_pct.toFixed(1)}%）` : "";
-      return `<span class="ct-reason-sl tabular">止損價 ${fmtPrice(p.stop_px)}${distTxt}</span>；無固定止盈價，${escHtml(p.exitRule)}`;
+      const distTxt = p.dist_to_sl_pct != null ? `（距現價 ${fmtExactPct(p.dist_to_sl_pct, false)}）` : "";
+      return `<span class="ct-reason-sl tabular">止損價 ${fmtExactPrice(p.stop_px)}${distTxt}</span>；無固定止盈價，${escHtml(p.exitRule)}`;
     }
     return `沒有固定止盈／止損；${escHtml(p.exitRule)}`;
   }
 
-  /* ---------- 日線 K 線抓取與 LightweightCharts 繪製 ---------- */
+  /* ---------- 日線 K 線抓取與 LightweightCharts 繪製（支援加密與美股 ETF） ---------- */
   function epochMsToYmd(ms) {
     const d = new Date(ms);
     return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
@@ -859,6 +1117,39 @@
     return candles.length >= 2 ? { candles, source: label } : null;
   }
 
+  async function fetchCnbcDailyKlines(symbol) {
+    const now = new Date();
+    const start = new Date(now.getTime() - 200 * 86400000);
+    const fmtYmd = (d) => `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, "0")}${String(d.getUTCDate()).padStart(2, "0")}`;
+    const startStr = `${fmtYmd(start)}000000`;
+    const endStr = `${fmtYmd(new Date(now.getTime() + 2 * 86400000))}000000`;
+    const urls = [
+      `https://ts-api.cnbc.com/harmony/app/bars/${encodeURIComponent(symbol)}/1D/${startStr}/${endStr}/adjusted/EST5EDT.json`,
+      `https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=${encodeURIComponent(symbol)}`,
+      `https://ts-api.cnbc.com/harmony/app/charts/1Y.json?symbol=${encodeURIComponent(symbol)}-US`,
+    ];
+    for (const u of urls) {
+      try {
+        const res = await fetchSoft(u, 7000);
+        const d = await res.json();
+        const bars = (d && d.barData && Array.isArray(d.barData.priceBars)) ? d.barData.priceBars : [];
+        if (!bars.length) continue;
+        const candles = dedupSortCandles(bars.slice(-140).map((b) => {
+          const tt = String(b.tradeTime || "");
+          const ymd = tt.length >= 8
+            ? `${tt.slice(0, 4)}-${tt.slice(4, 6)}-${tt.slice(6, 8)}`
+            : (b.tradeTimeinMills ? epochMsToYmd(Number(b.tradeTimeinMills)) : null);
+          return { time: ymd, open: Number(b.open), high: Number(b.high), low: Number(b.low), close: Number(b.close) };
+        }));
+        if (candles.length >= 2) {
+          const lastDate = candles[candles.length - 1].time.replace(/-/g, "/");
+          return { candles, source: `美股公開日線（CNBC）· 資料至 ${lastDate}` };
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
   async function fetchHistory1dDaily(symbol) {
     try {
       if (!wallHistory1dPromise) {
@@ -872,11 +1163,11 @@
       const arc = await wallHistory1dPromise;
       if (!arc || !arc.symbols) return null;
       const raw = String(symbol || "").toUpperCase();
-      for (const k of [raw, raw.replace(/^1000/, "")]) {
+      for (const k of [raw, raw.replace(/^1000/, ""), `${raw}USDT`]) {
         const entry = arc.symbols[k];
         if (!entry) continue;
         const arr = Array.isArray(entry) ? entry : (Array.isArray(entry.bars) ? entry.bars : []);
-        const candles = dedupSortCandles(arr.slice(-120).map((b) => Array.isArray(b)
+        const candles = dedupSortCandles(arr.slice(-140).map((b) => Array.isArray(b)
           ? { time: typeof b[0] === "number" ? epochMsToYmd(b[0]) : String(b[0]).slice(0, 10), open: b[1], high: b[2], low: b[3], close: b[4] }
           : { time: b.date || String(b.ts_utc || b.t || "").slice(0, 10), open: b.open ?? b.o, high: b.high ?? b.h, low: b.low ?? b.l, close: b.close ?? b.c }
         ));
@@ -888,37 +1179,56 @@
     return null;
   }
 
-  async function loadWallDailyKlines(p) {
+  function isCryptoWallPos(p) {
+    if (p.strategyId === "crypto-v2-dual") return true;
     const sym = String(p.symbol || "").toUpperCase();
-    const cacheKey = `${sym}|${p.quote_kind}`;
+    return sym.endsWith("USDT") || CRYPTO_SPOT_BASES.has(sym);
+  }
+
+  async function loadWallDailyKlines(p) {
+    const rawSym = String(p.symbol || "").toUpperCase();
+    const qKind = p.quote_kind || (isCryptoWallPos(p) ? "spot" : "us");
+    const cacheKey = `${rawSym}|${qKind}`;
     if (wallKlineCache[cacheKey]) return wallKlineCache[cacheKey];
-    const base = sym.replace(/USDT$/, "");
-    const unscaled = base.replace(/^1000/, "");
-    const is1000 = base.startsWith("1000");
 
-    const tries = p.quote_kind === "perp"
-      ? [
-          () => fetchBinanceDaily(`https://fapi.binance.com/fapi/v1/klines?symbol=${encodeURIComponent(sym)}&interval=1d&limit=120`, "Binance 永續日線"),
-          () => fetchOkxDaily(`${base}-USDT-SWAP`, "OKX 永續日線", 1),
-          ...(is1000 ? [() => fetchOkxDaily(`${unscaled}-USDT-SWAP`, "OKX 永續日線（換算 1000x）", 1000)] : []),
-          () => fetchBinanceDaily(`https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(sym)}&interval=1d&limit=120`, "Binance 現貨日線"),
-          () => fetchHistory1dDaily(sym),
-        ]
-      : [
-          () => fetchBinanceDaily(`https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(sym)}&interval=1d&limit=120`, "Binance 現貨日線"),
-          () => fetchOkxDaily(`${base}-USDT`, "OKX 現貨日線", 1),
-          () => fetchBinanceDaily(`https://fapi.binance.com/fapi/v1/klines?symbol=${encodeURIComponent(sym)}&interval=1d&limit=120`, "Binance 永續日線"),
-          () => fetchHistory1dDaily(sym),
-        ];
+    if (isCryptoWallPos(p)) {
+      const sym = rawSym.endsWith("USDT") ? rawSym : `${rawSym}USDT`;
+      const base = sym.replace(/USDT$/, "");
+      const unscaled = base.replace(/^1000/, "");
+      const is1000 = base.startsWith("1000");
 
-    for (const fn of tries) {
-      try {
-        const res = await fn();
-        if (res && res.candles && res.candles.length >= 2) {
-          wallKlineCache[cacheKey] = res;
-          return res;
-        }
-      } catch (_) {}
+      const tries = qKind === "perp"
+        ? [
+            () => fetchBinanceDaily(`https://fapi.binance.com/fapi/v1/klines?symbol=${encodeURIComponent(sym)}&interval=1d&limit=120`, "Binance 永續日線"),
+            () => fetchOkxDaily(`${base}-USDT-SWAP`, "OKX 永續日線", 1),
+            ...(is1000 ? [() => fetchOkxDaily(`${unscaled}-USDT-SWAP`, "OKX 永續日線（換算 1000x）", 1000)] : []),
+            () => fetchBinanceDaily(`https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(sym)}&interval=1d&limit=120`, "Binance 現貨日線"),
+            () => fetchHistory1dDaily(sym),
+          ]
+        : [
+            () => fetchBinanceDaily(`https://data-api.binance.vision/api/v3/klines?symbol=${encodeURIComponent(sym)}&interval=1d&limit=120`, "Binance 現貨日線"),
+            () => fetchOkxDaily(`${base}-USDT`, "OKX 現貨日線", 1),
+            () => fetchBinanceDaily(`https://fapi.binance.com/fapi/v1/klines?symbol=${encodeURIComponent(sym)}&interval=1d&limit=120`, "Binance 永續日線"),
+            () => fetchHistory1dDaily(sym),
+          ];
+
+      for (const fn of tries) {
+        try {
+          const res = await fn();
+          if (res && res.candles && res.candles.length >= 2) {
+            wallKlineCache[cacheKey] = res;
+            return res;
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    let res = await fetchCnbcDailyKlines(rawSym);
+    if (!res) res = await fetchHistory1dDaily(rawSym);
+    if (res && res.candles && res.candles.length >= 2) {
+      wallKlineCache[cacheKey] = res;
+      return res;
     }
     return null;
   }
@@ -931,6 +1241,7 @@
   }
 
   function entryYmdOf(p) {
+    if (p.entry_date && /^\d{4}-\d{2}-\d{2}/.test(String(p.entry_date))) return String(p.entry_date).slice(0, 10);
     if (p.entry_utc && /^\d{4}-\d{2}-\d{2}/.test(String(p.entry_utc))) return String(p.entry_utc).slice(0, 10);
     if (p.entry_taipei) {
       const m = String(p.entry_taipei).match(/^(\d{4})\/(\d{2})\/(\d{2})/);
@@ -940,15 +1251,16 @@
   }
 
   function klineFooterHtml(p) {
+    const openDisplay = p.entry_taipei || (p.entry_date ? String(p.entry_date).replace(/-/g, "/") : fmtTaipei(p.entry_utc));
     return `
       <div>
-        <span><i class="ct-kline-legend-line ct-ll-entry"></i>開倉均價 <strong>${fmtPrice(p.avg_px)}</strong></span>
-        <span style="margin-left:14px;">最新價 <strong>${fmtPrice(p.last_px)}</strong></span>
+        <span><i class="ct-kline-legend-line ct-ll-entry"></i>開倉均價 <strong>${fmtExactPrice(p.avg_px)}</strong></span>
+        <span style="margin-left:14px;">最新價 <strong>${fmtExactPrice(p.last_px)}</strong></span>
         ${p.stop_px != null
-          ? `<span style="margin-left:14px;"><i class="ct-kline-legend-line ct-ll-sl"></i>止損價 <strong class="ct-neg">${fmtPrice(p.stop_px)}</strong></span>`
+          ? `<span style="margin-left:14px;"><i class="ct-kline-legend-line ct-ll-sl"></i>止損價 <strong class="ct-neg">${fmtExactPrice(p.stop_px)}</strong></span>`
           : `<span style="margin-left:14px;color:#64748b;">沒有固定止盈／止損價</span>`}
       </div>
-      <span>開倉時間：<strong>${escHtml(p.entry_taipei || fmtTaipei(p.entry_utc))}</strong></span>
+      <span>開倉時間：<strong>${escHtml(openDisplay)}</strong></span>
     `;
   }
 
@@ -989,7 +1301,7 @@
         lineWidth: 2,
         lineStyle: 2,
         axisLabelVisible: true,
-        title: `開倉均價 ${fmtPrice(p.avg_px)}`,
+        title: `開倉均價 ${fmtExactPrice(p.avg_px)}`,
       });
     }
     if (p.stop_px != null && p.stop_px > 0) {
@@ -999,7 +1311,7 @@
         lineWidth: 2,
         lineStyle: 2,
         axisLabelVisible: true,
-        title: `止損價 ${fmtPrice(p.stop_px)}`,
+        title: `止損價 ${fmtExactPrice(p.stop_px)}`,
       });
     }
 
@@ -1032,7 +1344,7 @@
       const footEl = document.getElementById("ct-kline-mobile-footer");
       if (!modal || !hostEl) return;
 
-      if (titleEl) titleEl.textContent = `${p.symbol}（${p.sideLabel}）· 日線 K 線`;
+      if (titleEl) titleEl.textContent = `${p.name_zh || p.symbol}（${p.sideLabel}）· 日線 K 線`;
       if (subEl) subEl.textContent = "載入日線行情中...";
       if (footEl) footEl.innerHTML = klineFooterHtml(p);
       hostEl.innerHTML = `<div class="ct-kline-msg">載入日線 K 線中...</div>`;
@@ -1129,16 +1441,16 @@
                 <span class="ct-kline-pill">${selected ? "收合 K 線" : "📈 K 線"}</span>
               </div>
               <div class="ct-pos-pnl tabular">
-                <span class="ct-pos-pnl-usd ${ctPnlCls(p.unrealized_pnl_usd)}">${fmtSignedUsd(p.unrealized_pnl_usd)}</span>
-                <span class="ct-pos-pnl-pct ${ctPnlCls(p.unrealized_ret_pct)}">${fmtPct(p.unrealized_ret_pct)}</span>
+                <span class="ct-pos-pnl-usd ${ctPnlCls(p.unrealized_pnl_usd)}">${fmtExactUsd(p.unrealized_pnl_usd, true)}</span>
+                <span class="ct-pos-pnl-pct ${ctPnlCls(p.unrealized_ret_pct)}">${fmtExactPct(p.unrealized_ret_pct)}</span>
               </div>
             </div>
 
             <div class="ct-pos-fields tabular">
-              <div class="ct-pfield"><span>開倉均價</span><strong>${fmtPrice(p.avg_px)}</strong></div>
-              <div class="ct-pfield"><span>最新價</span><strong>${fmtPrice(p.last_px)}</strong></div>
-              <div class="ct-pfield"><span>持倉價值</span><strong>${fmtUsd(p.notional_usd, 0)}</strong></div>
-              <div class="ct-pfield"><span>佔比</span><strong>${p.weight_pct != null ? `${p.weight_pct.toFixed(1)}%` : "--"}</strong></div>
+              <div class="ct-pfield"><span>開倉均價</span><strong>${fmtExactPrice(p.avg_px)}</strong></div>
+              <div class="ct-pfield"><span>最新價</span><strong>${fmtExactPrice(p.last_px)}</strong></div>
+              <div class="ct-pfield"><span>持倉價值</span><strong>${fmtExactUsd(p.notional_usd)}</strong></div>
+              <div class="ct-pfield"><span>引擎佔比</span><strong>${fmtExactPct(p.weight_pct, false)}</strong></div>
               <div class="ct-pfield"><span>開倉時間</span><strong>${escHtml(fmtShortTaipei(p.entry_taipei || p.entry_utc))}</strong></div>
             </div>
 
@@ -1177,8 +1489,10 @@
       btn.addEventListener("click", () => {
         wallPosFilter = btn.getAttribute("data-wl-filter") || "all";
         wallSelectedPosKey = null;
+        wallSelectedStratId = null;
         destroyWallKline();
         renderWallOpenPositions(dash);
+        renderOtherStrategyBooks(cachedWallStrategies);
       });
     });
 
@@ -1198,18 +1512,23 @@
         const mobileNow = window.innerWidth <= 720;
         if (mobileNow) {
           wallSelectedPosKey = key;
+          wallSelectedStratId = "crypto-v2-dual";
           openWallPositionKline(p);
           return;
         }
         if (wallSelectedPosKey === key) {
           wallSelectedPosKey = null;
+          wallSelectedStratId = null;
           destroyWallKline();
           renderWallOpenPositions(dash);
           return;
         }
+        const prevStrat = wallSelectedStratId;
         wallSelectedPosKey = key;
+        wallSelectedStratId = "crypto-v2-dual";
         destroyWallKline();
         renderWallOpenPositions(dash);
+        if (prevStrat && prevStrat !== "crypto-v2-dual") renderOtherStrategyBooks(cachedWallStrategies);
         openWallPositionKline(p);
       });
     });
@@ -1218,8 +1537,420 @@
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         wallSelectedPosKey = null;
+        wallSelectedStratId = null;
         destroyWallKline();
         renderWallOpenPositions(dash);
+      });
+    });
+  }
+
+  /* ==================== 其餘策略獨立開單總覽（目前持倉 ＋ 歷史倉位 ＋ 點擊看 K 線） ==================== */
+  function wallStdWhyOpened(ledger, p) {
+    const id = ledger.id;
+    const sym = String(p.symbol || "").toUpperCase();
+    const eng = (ledger.engines || []).find((e) => e.id === p.engine) || null;
+    const sigReason = String(eng?.signal?.reason_zh || "");
+
+    if (id === "us-allweather-dual") {
+      if (p.engine === "engine_a") {
+        return sym === "BIL"
+          ? "5 檔跨資產動能輪動引擎目前無合格標的，依規則停泊超短債"
+          : "5 檔跨資產動能輪動引擎挑出站上 60 日均線的最強 1 檔";
+      }
+      if (p.engine === "engine_b") {
+        return sym === "BIL"
+          ? "多指數短期超跌反彈引擎目前無抄底訊號，空手資金停泊超短債"
+          : "多指數短期超跌反彈引擎出現急跌抄底訊號買進";
+      }
+    }
+    if (id === "us-allweather-v2") {
+      if (p.engine === "engine_trend") {
+        return sym === "BIL"
+          ? "趨勢引擎合格標的不足，剩餘資金依規則停泊超短債"
+          : "趨勢引擎挑出站上 60 日均線的前 2 名";
+      }
+      if (p.engine === "engine_crash") {
+        return (sym === "BIL" || sym === "GLD")
+          ? "急跌抄底引擎目前無抄底訊號，空手資金依規則停泊避險"
+          : "急跌抄底引擎觸發急跌抄底訊號買進";
+      }
+    }
+    if (id === "cross-market-momentum") {
+      if (sym === "BIL") return "跨市場動能主帳目前依風險開關與輪動規則，將閒置額度停泊超短債";
+      if (["TLT", "GLD", "DBC"].includes(sym)) return "跨市場動能主帳依風險開關與動能規則入選的防禦／輪動標的";
+      return "風險開關開啟，跨市場動能主帳從大池挑出的強勢前 4 名";
+    }
+    if (id === "defense-first-levered-backup") {
+      if (sym === "QLD" || sym === "BTAL") return "防禦優先主帳有防禦標的動能弱於超短債，空出份額依規則轉入備援標的";
+      if (sym === "BIL") return "防禦優先主帳依規則停泊超短債";
+      return "防禦優先主帳從五大防禦標的排序入選";
+    }
+    if (id === "us-macro-dynamic") {
+      if (sym === "BIL") return "動態宏觀配置主帳中入選標的跌破 126 日均線，該份額依規則改放超短債";
+      return "動態宏觀配置主帳從七檔宏觀池挑出的動能前 2 名且站上 126 日均線";
+    }
+    if (id === "us-inflation-gate-lowcorr") {
+      if ((sym === "BIL" || sym === "IEF") && sigReason.includes("閘門關閉")) {
+        return "抗通膨債動能未達正值（閘門關閉），依規則轉入避險短債";
+      }
+      if (sym === "BIL") return "抗通膨閘門主帳合格標的不足 3 檔，剩餘份額依規則停泊超短債";
+      return "抗通膨閘門開啟，從合格池挑出的低相關三檔標的";
+    }
+    if (sigReason) return sigReason;
+    return `${p.engine_zh || "策略主帳"}依既有規則持有之部位`;
+  }
+
+  function wallStdExitRule(ledger, p) {
+    if (p.exit_rule_zh) return p.exit_rule_zh;
+    const byEng = (WALL_EXIT_RULES[ledger.id] || {})[p.engine];
+    if (byEng) return byEng;
+    return "依策略調倉與風控規則自動出場";
+  }
+
+  function wallStdBadge(p) {
+    const side = String(p.side || "").toUpperCase();
+    const sym = String(p.symbol || "").toUpperCase();
+    if (side === "SHORT") return { key: "short", label: "做空", tagCls: "ct-side-short", wrapCls: "is-short" };
+    if (side === "SPOT") return { key: "spot", label: "現貨", tagCls: "ct-side-spot", wrapCls: "is-spot" };
+    if (DEFENSIVE_SYMBOLS.has(sym)) return { key: "defense", label: "避險", tagCls: "ct-side-defense", wrapCls: "is-defense" };
+    return { key: "long", label: "做多", tagCls: "ct-side-long", wrapCls: "is-long" };
+  }
+
+  function normalizeStdWallPositions(meta, ledger) {
+    const rawPos = (ledger.positions || []).filter((p) => String(p.side || "").toUpperCase() !== "CASH" && p.symbol !== "CASH");
+    return rawPos.map((p, idx) => {
+      const badge = wallStdBadge(p);
+      const isCrypto = String(p.symbol || "").toUpperCase().endsWith("USDT") || CRYPTO_SPOT_BASES.has(String(p.symbol || "").toUpperCase());
+      return {
+        key: `wl-std-${meta.id}-${p.engine || "m"}-${p.symbol}-${idx}`,
+        strategyId: meta.id,
+        engine: p.engine || "engine_main",
+        engine_zh: p.engine_zh || "策略主帳",
+        symbol: p.symbol,
+        name_zh: p.name_zh || p.symbol,
+        side: p.side || "LONG",
+        sideKey: badge.key,
+        sideLabel: badge.label,
+        tagCls: badge.tagCls,
+        wrapCls: badge.wrapCls,
+        quote_kind: isCrypto ? "spot" : "us",
+        avg_px: finiteOrNull(p.avg_px),
+        last_px: finiteOrNull(p.last_px),
+        notional_usd: finiteOrNull(p.market_value_usd != null ? p.market_value_usd : p.notional_usd),
+        weight_pct: finiteOrNull(p.weight_pct),
+        unrealized_pnl_usd: finiteOrNull(p.unrealized_pnl_usd),
+        unrealized_ret_pct: finiteOrNull(p.unrealized_ret_pct),
+        stop_px: finiteOrNull(p.stop_px),
+        dist_to_sl_pct: finiteOrNull(p.dist_to_sl_pct),
+        entry_date: p.entry_date,
+        entry_utc: p.entry_utc,
+        entry_taipei: p.entry_taipei,
+        why: wallStdWhyOpened(ledger, p),
+        exitRule: wallStdExitRule(ledger, p),
+      };
+    });
+  }
+
+  function renderStdStrategyHistoryHtml(ledger) {
+    const closedRows = Array.isArray(ledger.closed_positions) ? ledger.closed_positions : [];
+    const trades = Array.isArray(ledger.trade_history)
+      ? ledger.trade_history
+      : (Array.isArray(ledger.trades) ? ledger.trades : []);
+
+    const closedHtml = closedRows.length > 0
+      ? `
+        <div class="wl-hist-bar">
+          <div class="ct-muted" style="font-size:0.82rem;">共 <strong>${closedRows.length}</strong> 筆歷史倉位（直接讀取該策略原始檔）</div>
+        </div>
+        <div class="ct-hist-list">
+          ${closedRows.map((r) => {
+            const badge = wallStdBadge(r);
+            const isPartial = r.close_type === "PARTIAL";
+            const isStop = String(r.close_reason || "").toUpperCase().includes("STOP") || String(r.close_reason_zh || "").includes("停損");
+            const closeLabel = isPartial ? "部分平倉" : (isStop ? "全部平倉・停損" : "全部平倉");
+            const closeCls = isStop ? "ct-close-stop" : (isPartial ? "ct-close-partial" : "ct-close-full");
+            return `
+              <div class="ct-hist-row">
+                <div class="ct-hist-cell ct-h-coin">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong class="ct-hist-main">${escHtml(r.name_zh || r.symbol)}</strong>
+                    <span class="ct-side-tag ${badge.tagCls}">${escHtml(badge.label)}</span>
+                  </div>
+                  <span class="ct-hist-sub">${escHtml(r.engine_zh || r.engine || "--")}</span>
+                </div>
+                <div class="ct-hist-cell ct-h-type">
+                  <span class="ct-close-pill ${closeCls}">${escHtml(closeLabel)}</span>
+                  <span class="ct-hist-sub">${escHtml(r.close_reason_zh || r.close_reason || "--")}</span>
+                </div>
+                <div class="ct-hist-cell ct-h-px tabular">
+                  <span class="ct-hist-main">${fmtExactPrice(r.entry_px)} → ${fmtExactPrice(r.exit_px)}</span>
+                  <span class="ct-hist-sub">開倉價 → 平倉價</span>
+                </div>
+                <div class="ct-hist-cell ct-h-pnl is-right tabular">
+                  <span class="ct-hist-main ${ctPnlCls(r.realized_pnl_usd)}">${fmtExactUsd(r.realized_pnl_usd, true)}</span>
+                  <span class="ct-hist-sub ${ctPnlCls(r.realized_ret_pct)}">${fmtExactPct(r.realized_ret_pct)}</span>
+                </div>
+                <div class="ct-hist-cell ct-h-time is-right tabular">
+                  <span class="ct-hist-main">${escHtml(r.exit_taipei || fmtShortTaipei(r.exit_utc))}</span>
+                  <span class="ct-hist-sub">平倉時間</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `
+      : `<div class="ct-empty-state">目前沒有歷史倉位。</div>`;
+
+    const tradesFoldHtml = trades.length > 0
+      ? `
+        <details class="ct-adv-fold wl-trades-fold" style="margin-top:14px;">
+          <summary>
+            <span>查看全部成交紀錄（${trades.length} 筆）</span>
+            <span style="font-size:0.76rem;color:#38bdf8;">展開 / 收合</span>
+          </summary>
+          <div class="table-wrap" style="margin-top:10px;">
+            <table class="ct-adv-table">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>引擎</th>
+                  <th>標的</th>
+                  <th>方向</th>
+                  <th>數量</th>
+                  <th>成交價</th>
+                  <th>成交額</th>
+                  <th>已實現損益</th>
+                  <th>原因</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${trades.map((t) => `
+                  <tr>
+                    <td>${escHtml(t.date || fmtShortTaipei(t.ts_utc))}</td>
+                    <td>${escHtml(t.engine_zh || t.engine || "--")}</td>
+                    <td><strong>${escHtml(t.name_zh || t.symbol || "--")}</strong></td>
+                    <td>${escHtml(t.side_zh || t.side || "--")}</td>
+                    <td>${fmtRawNum(t.qty)}</td>
+                    <td>${fmtExactPrice(t.price)}</td>
+                    <td>${fmtExactUsd(t.notional_usd)}</td>
+                    <td class="${ctPnlCls(t.realized_pnl_usd)}">${fmtExactUsd(t.realized_pnl_usd, true)}</td>
+                    <td class="wrap">${escHtml(t.reason_zh || "--")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      `
+      : "";
+
+    return `${closedHtml}${tradesFoldHtml}`;
+  }
+
+  function renderOtherStrategyBooks(wallStrategies = cachedWallStrategies) {
+    const root = document.getElementById("wl-other-strategies-root");
+    if (!root) return;
+
+    const others = (wallStrategies || []).filter((item) => item.meta && item.meta.adapter !== "crypto_v2_dashboard");
+    if (!others.length) {
+      root.innerHTML = "";
+      return;
+    }
+
+    const isMobile = window.innerWidth <= 720;
+    const allPosByKey = {};
+
+    root.innerHTML = others.map((item) => {
+      const meta = item.meta;
+      const ledger = item.data;
+      const stratName = meta.name_zh || ledger?.name_zh || meta.id;
+      const av = WALL_AVATAR_META[meta.id] || { avatar: "策略", avCls: "av-us" };
+      const tags = (meta.market_tags_zh || ledger?.market_tags_zh || []).map((t) => `<span class="ct-mtag">${escHtml(t)}</span>`).join("");
+
+      if (!ledger) {
+        return `
+          <section class="ct-book-card wl-strat-book" id="wl-strat-book-${escHtml(meta.id)}" data-strategy-id="${escHtml(meta.id)}">
+            <div class="wl-book-header">
+              <div class="wl-book-head-left">
+                <span class="ct-trader-avatar ${av.avCls}" aria-hidden="true">${escHtml(av.avatar)}</span>
+                <div class="wl-book-title-wrap">
+                  <h2 class="wl-book-name">${escHtml(stratName)}</h2>
+                  <div class="ct-market-tags">${tags}</div>
+                </div>
+              </div>
+              <div class="wl-book-head-right">
+                <a class="ct-back-btn" href="#/strategies/${encodeURIComponent(meta.id)}">策略詳情 →</a>
+              </div>
+            </div>
+            <div class="ct-book-body">
+              <div class="ct-empty-state">資料暫時無法讀取${item.error ? `（${escHtml(item.error)}）` : ""}</div>
+            </div>
+          </section>
+        `;
+      }
+
+      const activeTab = wallStratTabs[meta.id] || "open";
+      const opens = normalizeStdWallPositions(meta, ledger);
+      opens.forEach((p) => { allPosByKey[p.key] = p; });
+      const closedCount = Array.isArray(ledger.closed_positions) ? ledger.closed_positions.length : 0;
+      const updatedStr = ledger.updated_at_taipei || fmtTaipei(ledger.updated_at_utc) || "--";
+
+      const openCardsHtml = opens.length ? opens.map((p) => {
+        const selected = !isMobile && wallSelectedPosKey === p.key;
+        const inlineKline = selected ? `
+          <div class="ct-kline-inline">
+            <div class="ct-kline-bar">
+              <div class="ct-kline-meta">
+                <strong>${escHtml(p.name_zh || p.symbol)} 日線 K 線</strong>
+                <span class="ct-kline-src tabular" id="wl-kline-src-${escHtml(p.key)}">讀取中...</span>
+              </div>
+              <button type="button" class="ct-kline-close-btn" data-wl-std-kline-close="${escHtml(p.key)}">收合 K 線 ✕</button>
+            </div>
+            <div class="ct-kline-chart-host" id="wl-kline-host-${escHtml(p.key)}"><div class="ct-kline-msg">載入日線 K 線中...</div></div>
+            <div class="ct-kline-footer tabular">${klineFooterHtml(p)}</div>
+          </div>` : "";
+
+        const openTimeDisplay = p.entry_taipei || (p.entry_date ? String(p.entry_date).replace(/-/g, "/") : fmtShortTaipei(p.entry_utc));
+        return `
+          <div class="ct-pos-wrap ${p.wrapCls}${selected ? " is-selected" : ""}" data-wl-pos-wrap="${escHtml(p.key)}">
+            <button type="button" class="ct-pos-card" data-wl-std-pos-key="${escHtml(p.key)}" aria-expanded="${selected ? "true" : "false"}">
+              <div class="ct-pos-top">
+                <div class="ct-pos-id">
+                  <span class="ct-pos-symbol">${escHtml(p.name_zh || p.symbol)}</span>
+                  <span class="ct-side-tag ${p.tagCls}">${escHtml(p.sideLabel)}</span>
+                  <span class="ct-eng-chip">${escHtml(p.engine_zh)}</span>
+                  <span class="ct-kline-pill">${selected ? "收合 K 線" : "📈 K 線"}</span>
+                </div>
+                <div class="ct-pos-pnl tabular">
+                  <span class="ct-pos-pnl-usd ${ctPnlCls(p.unrealized_pnl_usd)}">${fmtExactUsd(p.unrealized_pnl_usd, true)}</span>
+                  <span class="ct-pos-pnl-pct ${ctPnlCls(p.unrealized_ret_pct)}">${fmtExactPct(p.unrealized_ret_pct)}</span>
+                </div>
+              </div>
+
+              <div class="ct-pos-fields tabular">
+                <div class="ct-pfield"><span>開倉均價</span><strong>${fmtExactPrice(p.avg_px)}</strong></div>
+                <div class="ct-pfield"><span>最新價</span><strong>${fmtExactPrice(p.last_px)}</strong></div>
+                <div class="ct-pfield"><span>持倉價值</span><strong>${fmtExactUsd(p.notional_usd)}</strong></div>
+                <div class="ct-pfield"><span>佔比</span><strong>${fmtExactPct(p.weight_pct, false)}</strong></div>
+                <div class="ct-pfield"><span>開倉時間</span><strong>${escHtml(openTimeDisplay)}</strong></div>
+              </div>
+
+              <div class="ct-pos-reasons">
+                <div class="ct-reason-row">
+                  <span class="ct-reason-k">為什麼開：</span>
+                  <span class="ct-reason-v">${escHtml(p.why)}</span>
+                </div>
+                <div class="ct-reason-row">
+                  <span class="ct-reason-k">預計止盈／止損：</span>
+                  <span class="ct-reason-v">${tpSlHtmlForPos(p)}</span>
+                </div>
+              </div>
+            </button>
+            ${inlineKline}
+          </div>
+        `;
+      }).join("") : `<div class="ct-empty-state">目前沒有持倉。</div>`;
+
+      return `
+        <section class="ct-book-card wl-strat-book" id="wl-strat-book-${escHtml(meta.id)}" data-strategy-id="${escHtml(meta.id)}" aria-label="${escHtml(stratName)}目前持倉與歷史倉位">
+          <div class="wl-book-header">
+            <div class="wl-book-head-left">
+              <span class="ct-trader-avatar ${av.avCls}" aria-hidden="true">${escHtml(av.avatar)}</span>
+              <div class="wl-book-title-wrap">
+                <div class="wl-book-title-row">
+                  <h2 class="wl-book-name">${escHtml(stratName)}</h2>
+                  <span class="ct-status-dot-pill"><span class="ct-dot"></span>${escHtml(meta.status_zh || "模擬實盤追蹤中")}</span>
+                </div>
+                <div class="ct-market-tags">${tags}</div>
+              </div>
+            </div>
+            <div class="wl-book-head-right">
+              <div class="wl-book-metrics tabular">
+                <div class="wl-bmetric"><span>帳戶淨值</span><strong>${fmtExactUsd(ledger.equity_usd)}</strong></div>
+                <div class="wl-bmetric"><span>累計損益</span><strong class="${ctPnlCls(ledger.pnl_usd)}">${fmtExactUsd(ledger.pnl_usd, true)} (${fmtExactPct(ledger.return_pct)})</strong></div>
+                <div class="wl-bmetric"><span>最大回撤</span><strong>${ledger.max_drawdown_pct != null ? `-${fmtRawNum(Math.abs(Number(ledger.max_drawdown_pct)))}%` : "--"}</strong></div>
+                <div class="wl-bmetric"><span>資料更新</span><strong>${escHtml(updatedStr)}</strong></div>
+              </div>
+              <a class="ct-back-btn" href="#/strategies/${encodeURIComponent(meta.id)}">策略詳情 →</a>
+            </div>
+          </div>
+
+          <div class="ct-book-tabs">
+            <div class="ct-book-tab-group" role="tablist">
+              <button type="button" class="ct-tab-btn${activeTab === "open" ? " is-active" : ""}" data-wl-std-tab="open" data-strat-id="${escHtml(meta.id)}" role="tab" aria-selected="${activeTab === "open" ? "true" : "false"}">
+                目前持倉 <span class="ct-tab-num tabular">${opens.length}</span>
+              </button>
+              <button type="button" class="ct-tab-btn${activeTab === "history" ? " is-active" : ""}" data-wl-std-tab="history" data-strat-id="${escHtml(meta.id)}" role="tab" aria-selected="${activeTab === "history" ? "true" : "false"}">
+                歷史倉位 <span class="ct-tab-num tabular">${closedCount}</span>
+              </button>
+            </div>
+            <span class="ct-book-quote-note tabular">點擊任一倉位展開日線 K 線</span>
+          </div>
+
+          <div class="ct-book-body${activeTab !== "open" ? " hidden" : ""}">
+            <div class="ct-pos-list">${openCardsHtml}</div>
+          </div>
+
+          <div class="ct-book-body${activeTab !== "history" ? " hidden" : ""}">
+            ${renderStdStrategyHistoryHtml(ledger)}
+          </div>
+        </section>
+      `;
+    }).join("");
+
+    // 綁定各策略頁籤切換
+    root.querySelectorAll("[data-wl-std-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sid = btn.getAttribute("data-strat-id");
+        const nextTab = btn.getAttribute("data-wl-std-tab") || "open";
+        if (!sid || wallStratTabs[sid] === nextTab) return;
+        wallStratTabs[sid] = nextTab;
+        if (nextTab !== "open" && wallSelectedStratId === sid) {
+          wallSelectedPosKey = null;
+          wallSelectedStratId = null;
+          destroyWallKline();
+        }
+        renderOtherStrategyBooks(cachedWallStrategies);
+      });
+    });
+
+    // 綁定點擊持倉展開 K 線
+    root.querySelectorAll("[data-wl-std-pos-key]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-wl-std-pos-key");
+        const p = allPosByKey[key];
+        if (!p) return;
+        const mobileNow = window.innerWidth <= 720;
+        if (mobileNow) {
+          wallSelectedPosKey = key;
+          wallSelectedStratId = p.strategyId;
+          openWallPositionKline(p);
+          return;
+        }
+        if (wallSelectedPosKey === key) {
+          wallSelectedPosKey = null;
+          wallSelectedStratId = null;
+          destroyWallKline();
+          renderOtherStrategyBooks(cachedWallStrategies);
+          return;
+        }
+        const prevStrat = wallSelectedStratId;
+        wallSelectedPosKey = key;
+        wallSelectedStratId = p.strategyId;
+        destroyWallKline();
+        if (prevStrat === "crypto-v2-dual" && cachedDash) renderWallOpenPositions(cachedDash);
+        renderOtherStrategyBooks(cachedWallStrategies);
+        openWallPositionKline(p);
+      });
+    });
+
+    root.querySelectorAll("[data-wl-std-kline-close]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        wallSelectedPosKey = null;
+        wallSelectedStratId = null;
+        destroyWallKline();
+        renderOtherStrategyBooks(cachedWallStrategies);
       });
     });
   }
@@ -1695,8 +2426,13 @@
     const wallBox = document.getElementById("v2-equity-chart-box");
     if (wallBox && wallBox.clientWidth > 0) renderV2EquityChart(dash);
 
+    const cryptoMeta = (cachedWallStrategies || []).find((x) => x.meta?.adapter === "crypto_v2_dashboard")?.meta
+      || { id: "crypto-v2-dual", name_zh: "加密 V2 雙引擎", market_tags_zh: ["加密貨幣", "永續合約", "現貨"] };
+    renderCryptoBookHeader(dash, cryptoMeta);
+    renderWallJumpBar(cachedWallStrategies);
     renderWallOpenPositions(dash);
     renderV2ClosedPositions(dash);
+    renderOtherStrategyBooks(cachedWallStrategies);
     renderEngine1Panel(e1, dash.engine1_momentum_board);
     renderEngine2Panel(e2, dash.engine2_ma50_board);
   }
@@ -1825,11 +2561,13 @@
 
   async function refreshV2(isBackground = false) {
     // 若使用者正在 #/wall 檢視 K 線且為背景排程刷新，不重繪整塊持倉以免打斷看圖
-    const [dash, pk, state] = await Promise.all([
+    const [dash, pk, state, reg] = await Promise.all([
       fetchJsonWithFallback("v2_dashboard.json"),
       fetchJsonWithFallback("v2_pk_twd.json"),
       fetchJsonWithFallback("v2_state.json"),
+      loadWallRegistry(),
     ]);
+
     if (dash) {
       const ts = dash.today_summary;
       if (ts && Array.isArray(ts.actions) && Number(ts.actions_count) > ts.actions.length && state) {
@@ -1850,7 +2588,10 @@
           cachedV1Report = report;
           cachedV1Composition = window.SignalDeskReconcile ? window.SignalDeskReconcile.v1Composition(trades, report) : null;
           v1ArchiveLoaded = Boolean(report || trades);
-          if (cachedDash) renderUpperDashboard(cachedDash);
+          if (cachedDash) {
+            renderPnlHero(cachedDash);
+            renderV1ArchivedClosedPositions();
+          }
         }).catch(() => {});
       }
       if (window.SignalDeskReconcile && state) {
@@ -1868,14 +2609,38 @@
           }
         }
       }
+    }
+
+    const metas = Array.isArray(reg?.strategies) && reg.strategies.length
+      ? reg.strategies
+      : [{ id: "crypto-v2-dual", name_zh: "加密 V2 雙引擎", adapter: "crypto_v2_dashboard", source_file: "v2_dashboard.json" }];
+
+    cachedWallStrategies = await Promise.all(metas.map(async (meta) => {
+      if (meta.adapter === "crypto_v2_dashboard") {
+        return { meta, data: dash || cachedDash, error: dash || cachedDash ? null : "無法讀取資料" };
+      }
+      try {
+        const data = await fetchJsonWithFallback(meta.source_file);
+        return { meta, data, error: data ? null : "無法讀取策略檔" };
+      } catch (err) {
+        return { meta, data: null, error: err?.message || "讀取失敗" };
+      }
+    }));
+
+    if (dash) {
       updateTopbarWithV2(dash);
       if (isBackground && wallSelectedPosKey) {
-        renderTodaySummary(dash);
+        renderTodaySummary(dash, cachedWallStrategies);
         renderPnlHero(dash);
       } else {
         renderUpperDashboard(dash);
       }
+    } else if (cachedWallStrategies.length) {
+      renderTodaySummary(cachedDash, cachedWallStrategies);
+      renderWallJumpBar(cachedWallStrategies);
+      renderOtherStrategyBooks(cachedWallStrategies);
     }
+
     if (pk) {
       cachedPk = pk;
       renderPkBoard(pk);
@@ -1897,11 +2662,24 @@
       });
       document.getElementById("wl-panel-open")?.classList.toggle("hidden", wallBookTab !== "open");
       document.getElementById("v2-closed-history-section")?.classList.toggle("hidden", wallBookTab !== "history");
-      if (wallBookTab !== "open") {
+      if (wallBookTab !== "open" && wallSelectedStratId === "crypto-v2-dual") {
         destroyWallKline();
         wallSelectedPosKey = null;
+        wallSelectedStratId = null;
       }
     });
+
+    // 手機版 K 線抽屜關閉時一併清理 wallKlineChart
+    const mClose = document.getElementById("ct-kline-mobile-close");
+    const mModal = document.getElementById("ct-kline-mobile-modal");
+    const clearMobileWallKline = () => {
+      destroyWallKline();
+      wallSelectedPosKey = null;
+      wallSelectedStratId = null;
+    };
+    mClose?.addEventListener("click", clearMobileWallKline);
+    mModal?.addEventListener("click", (e) => { if (e.target === mModal) clearMobileWallKline(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") clearMobileWallKline(); });
 
     document.getElementById("v2-eq-mode-tabs")?.addEventListener("click", (e) => {
       const btn = e.target.closest(".tab");
@@ -1962,7 +2740,8 @@
     });
 
     window.addEventListener("hashchange", () => {
-      setTimeout(() => { rerenderVisibleCharts(); }, 30);
+      setTimeout(() => { rerenderVisibleCharts(); }, 40);
+      setTimeout(() => { rerenderVisibleCharts(); }, 180);
     });
 
     window.addEventListener("resize", () => {
@@ -1988,6 +2767,8 @@
     renderTodaySummary,
     renderPnlHero,
     renderV2ClosedPositions,
+    renderOtherStrategyBooks,
+    rerenderVisibleCharts,
     loadV1ArchiveIfNeeded,
     renderUpperDashboard,
     renderPkBoard,

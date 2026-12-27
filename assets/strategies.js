@@ -2621,7 +2621,12 @@
         }
       }));
       cards = loaded;
-      if (currentRoute().route === "strategies" && !currentRoute().id) renderOverview();
+      if (currentRoute().route === "strategies" && !currentRoute().id) {
+        renderOverview();
+        if (window.__SIGNAL_DESK_V2__ && typeof window.__SIGNAL_DESK_V2__.rerenderVisibleCharts === "function") {
+          requestAnimationFrame(() => window.__SIGNAL_DESK_V2__.rerenderVisibleCharts());
+        }
+      }
     } catch (err) {
       if (!cards.length && !detailLedger) {
         const box = document.getElementById(id ? "strategy-detail-root" : "strategy-cards");

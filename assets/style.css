@@ -6417,3 +6417,402 @@ tr.ta-detail-row > td.ta-detail-cell {
   .wl-pstat-big { font-size: 1.16rem !important; }
   .wl-chart-box { min-height: 210px; }
 }
+
+/* ==================== #/wall 全策略開單總覽與 #/strategies 連續淨值標示 ==================== */
+.wl-scope-banner {
+  margin: 4px 0 0;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: #fbbf24;
+  line-height: 1.45;
+}
+
+.wl-today-strat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wl-strat-order-card {
+  background: #0b0f16;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 12px;
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wl-strat-order-card.is-executed {
+  border-top: 2px solid #00c896;
+}
+
+.wl-strat-order-card.is-pending {
+  border-top: 2px solid #38bdf8;
+}
+
+.wl-strat-order-card.is-empty {
+  border-top: 2px solid #475569;
+}
+
+.wl-soc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.wl-soc-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.wl-soc-name {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #f3f6fa;
+  line-height: 1.35;
+}
+
+.wl-soc-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wl-soc-updated {
+  font-size: 0.72rem;
+  color: #8b949e;
+}
+
+.wl-jump-inline {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: #38bdf8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.wl-jump-inline:hover {
+  text-decoration: underline;
+}
+
+.wl-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.71rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wl-sp-executed {
+  background: rgba(0, 200, 150, 0.16);
+  color: #34d399;
+  border: 1px solid rgba(0, 200, 150, 0.35);
+}
+
+.wl-sp-pending {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.wl-sp-none {
+  background: rgba(148, 163, 184, 0.14);
+  color: #94a3b8;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.wl-order-meta-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.74rem;
+  color: #8b949e;
+}
+
+.wl-ac-row-multi {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+
+.wl-ac-row-left {
+  flex-wrap: wrap;
+}
+
+.wl-ac-row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+.wl-ac-sub {
+  font-size: 0.72rem;
+  color: #8b949e;
+  white-space: nowrap;
+}
+
+.wl-strat-chip {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 2px 7px;
+  border-radius: 5px;
+  max-width: 100%;
+}
+
+.wl-exec-chip {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #34d399;
+  background: rgba(0, 200, 150, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.wl-pending-chip {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  padding: 2px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.wl-pending-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.wl-pending-group:first-of-type {
+  padding-top: 0;
+  border-top: none;
+}
+
+.wl-pending-eng-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.wl-pending-reason {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 7px;
+  padding: 7px 10px;
+  word-break: break-word;
+}
+
+.wl-pending-reason strong {
+  color: #94a3b8;
+}
+
+.wl-no-order-msg {
+  margin: 2px 0 0;
+  padding: 12px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.82rem;
+  color: #94a3b8;
+  text-align: center;
+}
+
+/* 快速跳轉列 */
+.wl-jump-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 11px 14px;
+  background: #10151e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.wl-jump-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.wl-jump-pill {
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: #0b0f16;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.wl-jump-pill:hover {
+  border-color: #38bdf8;
+  color: #f3f6fa;
+}
+
+/* 各策略獨立帳本區塊 */
+.wl-books-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wl-book-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #111722;
+}
+
+.wl-book-head-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  flex: 1 1 280px;
+}
+
+.wl-book-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.wl-book-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wl-book-name {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: #f3f6fa;
+  line-height: 1.3;
+}
+
+.wl-book-head-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.wl-book-metrics {
+  display: flex;
+  align-items: center;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  background: #0b0f16;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 9px;
+  padding: 8px 12px;
+}
+
+.wl-bmetric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wl-bmetric span {
+  font-size: 0.69rem;
+  color: #8b949e;
+}
+
+.wl-bmetric strong {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #f3f6fa;
+  white-space: nowrap;
+}
+
+.wl-trades-fold {
+  background: #0b0f16;
+  padding: 11px 14px;
+}
+
+@media (max-width: 960px) {
+  .wl-today-strat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .wl-book-header {
+    padding: 13px 12px 12px;
+  }
+  .wl-book-name {
+    font-size: 0.96rem;
+  }
+  .wl-book-head-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .wl-book-metrics {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px;
+    padding: 8px 10px;
+  }
+  .wl-bmetric strong {
+    white-space: normal;
+    word-break: break-word;
+  }
+  .wl-strat-order-card {
+    padding: 12px;
+  }
+  .wl-ac-row-right {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+  .wl-ac-px {
+    white-space: normal;
+    word-break: break-all;
+  }
+  .wl-jump-bar {
+    padding: 10px 11px;
+  }
+  .wl-jump-pill {
+    font-size: 0.72rem;
+    padding: 4px 9px;
+    text-align: left;
+  }
+}

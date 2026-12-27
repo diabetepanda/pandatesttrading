@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Signal Desk V2｜真實模擬雙引擎與主動 vs 理財 PK</title>
-  <link rel="stylesheet" href="./assets/style.css?v=20261222v5" />
+  <link rel="stylesheet" href="./assets/style.css?v=20261227v1" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -63,10 +63,10 @@
   <main class="container">
     <section id="fetch-error-box" class="error-box hidden"></section>
 
-    <!-- 頁面 1：首頁「訊號與報單」（交易所跟單風格：今日操作 → 雙起算點績效 → 目前持倉與歷史倉位 → 進階資料） -->
+    <!-- 頁面 1：首頁「訊號與報單」（全策略開單總覽：今天可以開什麼單 → 各策略目前持倉與歷史倉位 → 進階資料） -->
     <section id="view-wall" class="route-view">
       <div class="ct-page-wrap">
-        <!-- (1) 今天可以開什麼單（最上面） -->
+        <!-- (1) 今天可以開什麼單（全部正在追蹤的策略） -->
         <section class="ct-surface wl-today-section" id="v2-today-summary-card">
           <div class="wl-section-bar">
             <div class="wl-section-bar-left">
@@ -75,17 +75,17 @@
             </div>
             <span class="ct-list-updated tabular" id="v2-today-date">--</span>
           </div>
-          <p class="wl-today-sub" id="v2-today-headline">正在讀取今日雙引擎操作摘要...</p>
+          <p class="wl-today-sub" id="v2-today-headline">正在讀取策略專區全部追蹤策略的今日新開與待執行目標...</p>
 
-          <!-- 精簡今日動作卡片（新開做多／現貨、新開做空、加碼、減碼平倉） -->
-          <div id="wl-today-cards" class="wl-today-grid">
-            <div class="ct-empty-state" style="padding:18px;">載入今日操作中...</div>
+          <!-- 全策略可開單／目標權重卡片（依 strategies_registry.json 清單動態產生） -->
+          <div id="wl-today-cards" class="wl-today-strat-grid">
+            <div class="ct-empty-state" style="padding:18px;">載入各策略可開單狀態中...</div>
           </div>
 
-          <!-- 原本 31 筆今日動作明細，收進預設收合的摺疊區 -->
+          <!-- 加密 V2 雙引擎今日完整已執行動作明細（含加碼／減碼／平倉／停損，預設收合） -->
           <details id="v2-today-actions-wrap" class="wl-today-fold hidden">
             <summary>
-              <span id="v2-today-fold-label">今日明細（展開完整紀錄）</span>
+              <span id="v2-today-fold-label">加密 V2 雙引擎・今日已執行明細（預設收合）</span>
               <span class="ct-rules-toggle">展開 / 收合</span>
             </summary>
             <div class="wl-today-fold-body">
@@ -111,200 +111,128 @@
           </details>
         </section>
 
-        <!-- 舊版「現在還可以開的單」：有真實資料才顯示，沒資料自動隱藏不留空白 -->
-        <section class="ct-surface wl-open-now-wrap hidden" id="simple-open-now-card">
-          <div class="wl-section-bar" style="margin-bottom:10px;">
-            <div class="wl-section-bar-left">
-              <h2 class="wl-sec-title">現在還可以開的單</h2>
-              <span class="ct-mtag">每筆虧損上限 1%</span>
-            </div>
-            <button id="simple-copy-all-btn" class="btn btn-sm" type="button">複製全部</button>
-          </div>
-          <div id="simple-open-now-grid" class="simple-grid">
-            <div class="empty-state">目前沒有可以新開的單，等下一個訊號</div>
-          </div>
-          <p class="ct-muted simple-open-disclaimer" style="margin:8px 0 0;font-size:0.76rem;">依過去回測統計，不代表這一單的結果</p>
+        <!-- 舊版 V1 訊號牆掛點：保持隱藏，不以舊 V1 訊號充數 -->
+        <section class="ct-surface wl-open-now-wrap hidden" id="simple-open-now-card" aria-hidden="true">
+          <div id="simple-open-now-grid" class="simple-grid"></div>
         </section>
 
-        <!-- (2) 目前績效（雙起算點並列 ＋ Day 1 連續收益曲線） -->
-        <section class="ct-profile-card" id="v2-upper-main-card">
-          <div class="ct-profile-top">
-            <div class="ct-profile-left">
-              <span class="ct-trader-avatar av-crypto" aria-hidden="true">雙引</span>
-              <h2 class="ct-profile-name">加密雙引擎主帳</h2>
-              <span class="ct-status-dot-pill"><span class="ct-dot"></span>模擬追蹤中</span>
-              <div class="ct-market-tags" style="margin-top:0;">
-                <span class="ct-mtag">加密</span>
-                <span class="ct-mtag">永續合約</span>
-                <span class="ct-mtag">現貨</span>
-              </div>
-            </div>
-            <div class="ct-profile-right">
-              <span class="ct-list-updated tabular" id="v2-updated-badge">資料載入中...</span>
-              <a class="ct-back-btn" href="#/strategies">全部 7 支策略 →</a>
-            </div>
-          </div>
+        <!-- 快速跳轉到各策略開單總覽 -->
+        <nav id="wl-strategy-jumpbar" class="wl-jump-bar" aria-label="快速跳轉策略持倉"></nav>
 
-          <!-- 兩個起算點並列（自 12/19 雙引擎啟動起算 vs 自 Day 1 11/16 連續起算） -->
-          <div class="wl-dual-perf-grid" id="v2-pnl-hero">
-            <div class="wl-perf-box">
-              <div class="wl-perf-box-head">
-                <span class="wl-perf-box-title">自 12/19 雙引擎啟動起算</span>
-                <span id="v2-pnl-v2-base" class="wl-perf-box-base tabular">12/19 啟動本金起算</span>
-              </div>
-              <div class="wl-perf-stats tabular">
-                <div class="wl-pstat">
-                  <span>累計收益率</span>
-                  <strong id="v2-pnl-v2-ret" class="wl-pstat-big">--</strong>
-                </div>
-                <div class="wl-pstat">
-                  <span>累計收益</span>
-                  <strong id="v2-pnl-v2-total">--</strong>
-                </div>
-                <div class="wl-pstat">
-                  <span>帳戶總值</span>
-                  <strong id="v2-pnl-v2-eq">--</strong>
-                </div>
-                <div class="wl-pstat">
-                  <span>最大回撤</span>
-                  <strong id="v2-pnl-v2-mdd">--</strong>
-                </div>
-              </div>
-              <div class="wl-perf-split tabular">
-                <span>已實現 <strong id="v2-pnl-v2-realized">--</strong></span>
-                <span class="wl-split-sep">｜</span>
-                <span>未實現 <strong id="v2-pnl-v2-unrealized">--</strong></span>
-              </div>
-            </div>
-
-            <div class="wl-perf-box wl-perf-box-day1">
-              <div class="wl-perf-box-head">
-                <span class="wl-perf-box-title">自 Day 1（11/16）連續起算</span>
-                <span id="v2-pnl-day1-base" class="wl-perf-box-base tabular">11/16 原始 $100,000 起算</span>
-              </div>
-              <div class="wl-perf-stats tabular">
-                <div class="wl-pstat">
-                  <span>累計收益率</span>
-                  <strong id="v2-pnl-day1-ret" class="wl-pstat-big">--</strong>
-                </div>
-                <div class="wl-pstat">
-                  <span>累計收益</span>
-                  <strong id="v2-pnl-day1-total">--</strong>
-                </div>
-                <div class="wl-pstat">
-                  <span>帳戶總值</span>
-                  <strong id="v2-pnl-day1-eq">--</strong>
-                </div>
-                <div class="wl-pstat">
-                  <span>最大回撤</span>
-                  <strong id="v2-pnl-day1-mdd">--</strong>
-                </div>
-              </div>
-              <div class="wl-perf-split tabular">
-                <span>已實現 <strong id="v2-pnl-day1-realized">--</strong></span>
-                <span class="wl-split-sep">｜</span>
-                <span>未實現 <strong id="v2-pnl-day1-unrealized">--</strong></span>
-              </div>
-            </div>
-          </div>
-          <!-- 乾淨收益曲線（保留 Day 1 連續不斷線，V1→V2 縮成曲線標記） -->
-          <div class="wl-chart-wrap">
-            <div class="ct-chart-head">
-              <h3 class="ct-chart-title">
-                <span>Day 1 連續淨值走勢</span>
-                <span id="v2-equity-chart-note" class="ct-chart-stat">載入中...</span>
-              </h3>
-              <div class="ct-sort-tabs" id="v2-eq-mode-tabs" role="tablist">
-                <button class="ct-sort-btn tab active" data-eq-mode="total" type="button">總淨值</button>
-                <button class="ct-sort-btn tab" data-eq-mode="engines" type="button">雙引擎對照</button>
-              </div>
-            </div>
-            <div id="v2-equity-chart-box" class="wl-chart-box"></div>
-          </div>
-        </section>
-
-        <!-- (3) 主打雙引擎：目前持倉與歷史倉位（與策略專區相同合約介面 ＋ 點擊看 K 線） -->
-        <section class="ct-book-card" id="v2-wall-book-section" aria-label="主打雙引擎目前持倉與歷史倉位">
-          <div class="ct-book-tabs">
-            <div class="ct-book-tab-group" id="wl-book-tabs" role="tablist">
-              <button type="button" class="ct-tab-btn is-active" data-wl-tab="open" role="tab" aria-selected="true">
-                目前持倉 <span class="ct-tab-num tabular" id="wl-open-count">0</span>
-              </button>
-              <button type="button" class="ct-tab-btn" data-wl-tab="history" role="tab" aria-selected="false">
-                歷史倉位 <span class="ct-tab-num tabular" id="wl-closed-count">0</span>
-              </button>
-            </div>
-            <span class="ct-book-quote-note tabular" id="wl-book-meta">點擊任一倉位展開日線 K 線</span>
-          </div>
-
-          <!-- 頁籤 1：目前持倉（預設顯示） -->
-          <div class="ct-book-body" id="wl-panel-open">
-            <div id="wl-open-positions-root">
-              <div class="ct-empty-state">載入目前持倉中...</div>
-            </div>
-          </div>
-
-          <!-- 頁籤 2：歷史倉位（含 V2 已平倉 ＋ V1 封存摺疊區） -->
-          <div class="ct-book-body hidden" id="v2-closed-history-section" aria-label="歷史已平倉倉位紀錄">
-            <div class="wl-hist-bar">
-              <div id="v2-closed-summary-bar" class="ct-muted" style="font-size:0.82rem;">讀取已平倉紀錄中...</div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span id="v2-closed-count-badge" class="ct-mtag hidden">V2 已平倉 0 筆</span>
-                <div class="ct-sort-tabs" id="v2-closed-filter-tabs">
-                  <button class="ct-sort-btn tab active" data-closed-eng="all" type="button">全部</button>
-                  <button class="ct-sort-btn tab" data-closed-eng="engine1" type="button">引擎一</button>
-                  <button class="ct-sort-btn tab" data-closed-eng="engine2" type="button">引擎二</button>
-                </div>
-              </div>
-            </div>
-
-            <div id="v2-closed-positions-cards" class="ct-hist-list">
-              <div class="ct-empty-state">載入歷史倉位中...</div>
-            </div>
-            <!-- 保留原 tbody 掛點確保向下相容 -->
-            <table class="hidden" id="v2-closed-positions-table" aria-hidden="true">
-              <tbody id="v2-closed-positions-tbody"></tbody>
-            </table>
-
-            <!-- V1 舊紀錄保留在歷史倉位裡的摺疊區 -->
-            <details class="ct-adv-fold v1-closed-fold" id="v1-closed-history-fold" style="margin-top:16px;">
-              <summary>
-                <span id="v1-closed-history-summary">查看 V1 封存歷史已平倉紀錄（33 筆結算明細）</span>
-                <span style="font-size:0.76rem;color:#38bdf8;">展開 / 收合</span>
-              </summary>
-              <div class="v1-closed-fold-body" id="v1-closed-history-body" style="margin-top:12px;">
-                <div class="wl-hist-bar" style="margin-bottom:10px;">
-                  <div id="v1-closed-summary-bar" class="ct-muted" style="font-size:0.8rem;">讀取舊版封存資料中...</div>
-                  <div class="ct-sort-tabs" id="v1-closed-mode-tabs">
-                    <button class="ct-sort-btn tab active" data-v1-mode="settled" type="button">12/19 結算（33 筆）</button>
-                    <button class="ct-sort-btn tab" data-v1-mode="all" type="button">V1 全期間</button>
+        <!-- (2) 各策略獨立開單總覽（各策略分帳顯示，不加總成總帳） -->
+        <div id="wl-all-strategies-books" class="wl-books-stack">
+          <!-- 策略 1：加密 V2 雙引擎（保留原本目前持倉、歷史倉位、11/16 起舊平倉摺疊） -->
+          <section class="ct-book-card wl-strat-book" id="v2-wall-book-section" data-strategy-id="crypto-v2-dual" aria-label="加密 V2 雙引擎目前持倉與歷史倉位">
+            <div class="wl-book-header" id="wl-crypto-book-header">
+              <div class="wl-book-head-left">
+                <span class="ct-trader-avatar av-crypto" aria-hidden="true">加密</span>
+                <div class="wl-book-title-wrap">
+                  <div class="wl-book-title-row">
+                    <h2 class="wl-book-name" id="wl-crypto-book-name">加密 V2 雙引擎</h2>
+                    <span class="ct-status-dot-pill"><span class="ct-dot"></span>模擬實盤追蹤中</span>
+                  </div>
+                  <div class="ct-market-tags" id="wl-crypto-book-tags">
+                    <span class="ct-mtag">加密貨幣</span>
+                    <span class="ct-mtag">永續合約</span>
+                    <span class="ct-mtag">現貨</span>
                   </div>
                 </div>
-                <div class="table-wrap">
-                  <table class="ct-adv-table" id="v1-closed-positions-table">
-                    <thead>
-                      <tr>
-                        <th>策略</th>
-                        <th>幣種</th>
-                        <th>方向</th>
-                        <th>進場時間 / 進場價</th>
-                        <th>平倉時間 / 平倉價</th>
-                        <th>持有天數</th>
-                        <th>平倉原因</th>
-                        <th>已實現損益</th>
-                      </tr>
-                    </thead>
-                    <tbody id="v1-closed-positions-tbody">
-                      <tr><td colspan="8" class="ct-muted center">點擊展開後自動載入舊版歷史平倉明細...</td></tr>
-                    </tbody>
-                  </table>
+              </div>
+              <div class="wl-book-head-right">
+                <div class="wl-book-metrics tabular" id="wl-crypto-book-metrics">
+                  <div class="wl-bmetric"><span>帳戶淨值</span><strong>--</strong></div>
+                  <div class="wl-bmetric"><span>自 11/16 損益</span><strong>--</strong></div>
+                </div>
+                <a class="ct-back-btn" href="#/strategies/crypto-v2-dual">策略詳情 →</a>
+              </div>
+            </div>
+
+            <div class="ct-book-tabs">
+              <div class="ct-book-tab-group" id="wl-book-tabs" role="tablist">
+                <button type="button" class="ct-tab-btn is-active" data-wl-tab="open" role="tab" aria-selected="true">
+                  目前持倉 <span class="ct-tab-num tabular" id="wl-open-count">0</span>
+                </button>
+                <button type="button" class="ct-tab-btn" data-wl-tab="history" role="tab" aria-selected="false">
+                  歷史倉位 <span class="ct-tab-num tabular" id="wl-closed-count">0</span>
+                </button>
+              </div>
+              <span class="ct-book-quote-note tabular" id="wl-book-meta">點擊任一倉位展開日線 K 線</span>
+            </div>
+
+            <!-- 頁籤 1：目前持倉（預設顯示） -->
+            <div class="ct-book-body" id="wl-panel-open">
+              <div id="wl-open-positions-root">
+                <div class="ct-empty-state">載入目前持倉中...</div>
+              </div>
+            </div>
+
+            <!-- 頁籤 2：歷史倉位（含 V2 已平倉 ＋ 11/16 起舊平倉摺疊區） -->
+            <div class="ct-book-body hidden" id="v2-closed-history-section" aria-label="歷史已平倉倉位紀錄">
+              <div class="wl-hist-bar">
+                <div id="v2-closed-summary-bar" class="ct-muted" style="font-size:0.82rem;">讀取已平倉紀錄中...</div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span id="v2-closed-count-badge" class="ct-mtag hidden">V2 已平倉 0 筆</span>
+                  <div class="ct-sort-tabs" id="v2-closed-filter-tabs">
+                    <button class="ct-sort-btn tab active" data-closed-eng="all" type="button">全部</button>
+                    <button class="ct-sort-btn tab" data-closed-eng="engine1" type="button">引擎一</button>
+                    <button class="ct-sort-btn tab" data-closed-eng="engine2" type="button">引擎二</button>
+                  </div>
                 </div>
               </div>
-            </details>
-          </div>
-        </section>
 
-        <!-- (4) 頁底「進階資料」摺疊區（引擎規則、排行、舊訊號牆、觀望表、V1 封存全部收於此，預設收合） -->
+              <div id="v2-closed-positions-cards" class="ct-hist-list">
+                <div class="ct-empty-state">載入歷史倉位中...</div>
+              </div>
+              <!-- 保留原 tbody 掛點確保向下相容 -->
+              <table class="hidden" id="v2-closed-positions-table" aria-hidden="true">
+                <tbody id="v2-closed-positions-tbody"></tbody>
+              </table>
+
+              <!-- 11/16 起的舊平倉摺疊區 -->
+              <details class="ct-adv-fold v1-closed-fold" id="v1-closed-history-fold" style="margin-top:16px;">
+                <summary>
+                  <span id="v1-closed-history-summary">查看 V1 封存歷史已平倉紀錄（33 筆結算明細）</span>
+                  <span style="font-size:0.76rem;color:#38bdf8;">展開 / 收合</span>
+                </summary>
+                <div class="v1-closed-fold-body" id="v1-closed-history-body" style="margin-top:12px;">
+                  <div class="wl-hist-bar" style="margin-bottom:10px;">
+                    <div id="v1-closed-summary-bar" class="ct-muted" style="font-size:0.8rem;">讀取舊版封存資料中...</div>
+                    <div class="ct-sort-tabs" id="v1-closed-mode-tabs">
+                      <button class="ct-sort-btn tab active" data-v1-mode="settled" type="button">12/19 結算（33 筆）</button>
+                      <button class="ct-sort-btn tab" data-v1-mode="all" type="button">V1 全期間</button>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="ct-adv-table" id="v1-closed-positions-table">
+                      <thead>
+                        <tr>
+                          <th>策略</th>
+                          <th>幣種</th>
+                          <th>方向</th>
+                          <th>進場時間 / 進場價</th>
+                          <th>平倉時間 / 平倉價</th>
+                          <th>持有天數</th>
+                          <th>平倉原因</th>
+                          <th>已實現損益</th>
+                        </tr>
+                      </thead>
+                      <tbody id="v1-closed-positions-tbody">
+                        <tr><td colspan="8" class="ct-muted center">點擊展開後自動載入舊版歷史平倉明細...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <!-- 其餘策略獨立區塊（依 assets/strategies_registry.json 動態產生） -->
+          <div id="wl-other-strategies-root" class="wl-books-stack">
+            <div class="ct-surface"><div class="ct-empty-state">載入其餘策略持倉與歷史倉位中...</div></div>
+          </div>
+        </div>
+
+        <!-- (3) 頁底「進階資料」摺疊區（預設收合） -->
         <details class="ct-adv-fold" id="v2-wall-advanced-fold">
           <summary>
             <span>進階資料（雙引擎詳細規則與選幣榜、資金費率、舊訊號牆、觀望表與 V1 封存）</span>
@@ -475,9 +403,104 @@
       <div id="signal-detail-root"></div>
     </section>
 
-    <!-- 策略專區：交易所跟單交易員列表 -->
+    <!-- 策略專區：加密雙引擎 11/16 起連續淨值（最上方） ＋ 交易所跟單交易員列表 -->
     <section id="view-strategies" class="route-view hidden">
       <div class="ct-page-wrap">
+        <!-- 從訊號與報單移來的「加密雙引擎從 11/16（Day 1）起的連續淨值」 -->
+        <section class="ct-profile-card" id="v2-upper-main-card" aria-label="加密 V2 雙引擎自 11/16 起連續淨值">
+          <div class="ct-profile-top">
+            <div class="ct-profile-left">
+              <span class="ct-trader-avatar av-crypto" aria-hidden="true">加密</span>
+              <div>
+                <h2 class="ct-profile-name">加密 V2 雙引擎｜自 11/16（Day 1）起連續淨值</h2>
+                <p class="wl-scope-banner">僅為「加密 V2 雙引擎」單一策略自 11/16（Day 1）起的連續淨值，不是全部策略的總資產</p>
+              </div>
+            </div>
+            <div class="ct-profile-right">
+              <span class="ct-list-updated tabular" id="v2-updated-badge">資料載入中...</span>
+              <a class="ct-back-btn" href="#/strategies/crypto-v2-dual">查看策略詳情 →</a>
+            </div>
+          </div>
+
+          <!-- 兩個起算點並列（自 12/19 雙引擎啟動起算 vs 自 Day 1 11/16 連續起算） -->
+          <div class="wl-dual-perf-grid" id="v2-pnl-hero">
+            <div class="wl-perf-box">
+              <div class="wl-perf-box-head">
+                <span class="wl-perf-box-title">自 12/19 雙引擎啟動起算</span>
+                <span id="v2-pnl-v2-base" class="wl-perf-box-base tabular">12/19 啟動本金起算</span>
+              </div>
+              <div class="wl-perf-stats tabular">
+                <div class="wl-pstat">
+                  <span>累計收益率</span>
+                  <strong id="v2-pnl-v2-ret" class="wl-pstat-big">--</strong>
+                </div>
+                <div class="wl-pstat">
+                  <span>累計收益</span>
+                  <strong id="v2-pnl-v2-total">--</strong>
+                </div>
+                <div class="wl-pstat">
+                  <span>帳戶總值</span>
+                  <strong id="v2-pnl-v2-eq">--</strong>
+                </div>
+                <div class="wl-pstat">
+                  <span>最大回撤</span>
+                  <strong id="v2-pnl-v2-mdd">--</strong>
+                </div>
+              </div>
+              <div class="wl-perf-split tabular">
+                <span>已實現 <strong id="v2-pnl-v2-realized">--</strong></span>
+                <span class="wl-split-sep">｜</span>
+                <span>未實現 <strong id="v2-pnl-v2-unrealized">--</strong></span>
+              </div>
+            </div>
+
+            <div class="wl-perf-box wl-perf-box-day1">
+              <div class="wl-perf-box-head">
+                <span class="wl-perf-box-title">自 Day 1（11/16）連續起算</span>
+                <span id="v2-pnl-day1-base" class="wl-perf-box-base tabular">11/16 原始 $100,000 起算</span>
+              </div>
+              <div class="wl-perf-stats tabular">
+                <div class="wl-pstat">
+                  <span>累計收益率</span>
+                  <strong id="v2-pnl-day1-ret" class="wl-pstat-big">--</strong>
+                </div>
+                <div class="wl-pstat">
+                  <span>累計收益</span>
+                  <strong id="v2-pnl-day1-total">--</strong>
+                </div>
+                <div class="wl-pstat">
+                  <span>帳戶總值</span>
+                  <strong id="v2-pnl-day1-eq">--</strong>
+                </div>
+                <div class="wl-pstat">
+                  <span>最大回撤</span>
+                  <strong id="v2-pnl-day1-mdd">--</strong>
+                </div>
+              </div>
+              <div class="wl-perf-split tabular">
+                <span>已實現 <strong id="v2-pnl-day1-realized">--</strong></span>
+                <span class="wl-split-sep">｜</span>
+                <span>未實現 <strong id="v2-pnl-day1-unrealized">--</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day 1 連續淨值走勢（保留總淨值／雙引擎對照切換） -->
+          <div class="wl-chart-wrap">
+            <div class="ct-chart-head">
+              <h3 class="ct-chart-title">
+                <span>加密 V2 雙引擎 Day 1（11/16）起連續淨值走勢</span>
+                <span id="v2-equity-chart-note" class="ct-chart-stat">載入中...</span>
+              </h3>
+              <div class="ct-sort-tabs" id="v2-eq-mode-tabs" role="tablist">
+                <button class="ct-sort-btn tab active" data-eq-mode="total" type="button">總淨值</button>
+                <button class="ct-sort-btn tab" data-eq-mode="engines" type="button">雙引擎對照</button>
+              </div>
+            </div>
+            <div id="v2-equity-chart-box" class="wl-chart-box"></div>
+          </div>
+        </section>
+
         <header class="ct-list-bar">
           <div class="ct-list-bar-left">
             <h1 class="ct-list-title">策略專區</h1>
@@ -937,7 +960,7 @@
   <script src="./assets/flow_tw.js?v=20261127c"></script>
   <script src="./assets/pnl_reconcile.js?v=20261224fix8"></script>
   <script src="./assets/app.js?v=20261224fix4"></script>
-  <script src="./assets/v2.js?v=20261224fix8"></script>
-  <script src="./assets/strategies.js?v=20261224fix8"></script>
+  <script src="./assets/v2.js?v=20261227v1"></script>
+  <script src="./assets/strategies.js?v=20261227v1"></script>
 </body>
 </html>
