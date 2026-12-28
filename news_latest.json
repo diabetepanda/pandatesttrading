@@ -2,31 +2,46 @@
   "version": 1,
   "latest_issue": "2026-12-28-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-28T03:28:34Z",
-  "updated_at_taipei": "2026-12-28 11:28",
-  "last_updated_utc": "2026-12-28T03:28:34Z",
-  "last_updated_taipei": "2026-12-28 11:28",
-  "next_update_hint": "約台北時間 11:32（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-28T03:43:45Z",
+  "updated_at_taipei": "2026-12-28 11:43",
+  "last_updated_utc": "2026-12-28T03:43:45Z",
+  "last_updated_taipei": "2026-12-28 11:43",
+  "next_update_hint": "約台北時間 11:47（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "binance_derivatives",
+      "name": "Binance 永續合約",
+      "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+    },
+    {
+      "id": "bybit_derivatives",
+      "name": "Bybit 永續合約",
+      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+    },
+    {
+      "id": "bybit_announcements",
+      "name": "Bybit 公告",
+      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 23.899,
-    "sources_ok": 25,
-    "sources_failed": 1,
-    "new_items_added": 6,
+    "total_elapsed_sec": 18.246,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 9,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.056,
+        "elapsed_sec": 0.042,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -35,7 +50,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.288,
+        "elapsed_sec": 0.15,
         "raw_count": 30,
         "items_kept": 2,
         "error": null
@@ -44,7 +59,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.096,
+        "elapsed_sec": 0.178,
         "raw_count": 30,
         "items_kept": 0,
         "error": null
@@ -53,7 +68,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.158,
+        "elapsed_sec": 0.052,
         "raw_count": 10,
         "items_kept": 2,
         "error": null
@@ -62,7 +77,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.246,
+        "elapsed_sec": 0.329,
         "raw_count": 19,
         "items_kept": 17,
         "error": null
@@ -71,7 +86,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.449,
+        "elapsed_sec": 0.363,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -80,16 +95,16 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.066,
+        "elapsed_sec": 0.062,
         "raw_count": 30,
-        "items_kept": 13,
+        "items_kept": 14,
         "error": null
       },
       "theblock": {
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.088,
+        "elapsed_sec": 0.047,
         "raw_count": 19,
         "items_kept": 6,
         "error": null
@@ -98,7 +113,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.078,
+        "elapsed_sec": 0.05,
         "raw_count": 36,
         "items_kept": 3,
         "error": null
@@ -107,16 +122,16 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.72,
+        "elapsed_sec": 0.334,
         "raw_count": 20,
-        "items_kept": 14,
+        "items_kept": 12,
         "error": null
       },
       "cnyes_us_stock": {
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 1.008,
+        "elapsed_sec": 0.286,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -125,7 +140,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.467,
+        "elapsed_sec": 0.203,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -134,7 +149,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.877,
+        "elapsed_sec": 0.469,
         "raw_count": 15,
         "items_kept": 10,
         "error": null
@@ -143,7 +158,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.449,
+        "elapsed_sec": 0.339,
         "raw_count": 20,
         "items_kept": 12,
         "error": null
@@ -152,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.641,
+        "elapsed_sec": 0.48,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -161,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.552,
+        "elapsed_sec": 0.072,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -170,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 1.906,
+        "elapsed_sec": 3.057,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -179,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.089,
+        "elapsed_sec": 0.054,
         "raw_count": 1453,
         "items_kept": 0,
         "error": null
@@ -188,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 2.297,
+        "elapsed_sec": 1.885,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -196,17 +211,17 @@
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
-        "status": "ok",
-        "elapsed_sec": 1.619,
-        "raw_count": 6,
+        "status": "failed",
+        "elapsed_sec": 0.345,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
       },
       "okx_derivatives": {
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.516,
+        "elapsed_sec": 0.919,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -214,17 +229,17 @@
       "bybit_derivatives": {
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
-        "status": "ok",
-        "elapsed_sec": 2.426,
-        "raw_count": 6,
+        "status": "failed",
+        "elapsed_sec": 0.34,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
       },
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.976,
+        "elapsed_sec": 1.176,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -233,7 +248,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.374,
+        "elapsed_sec": 0.09,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -242,7 +257,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.524,
+        "elapsed_sec": 0.436,
         "raw_count": 40,
         "items_kept": 0,
         "error": null
@@ -250,11 +265,11 @@
       "bybit_announcements": {
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
-        "status": "ok",
-        "elapsed_sec": 0.569,
-        "raw_count": 20,
-        "items_kept": 1,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 0.325,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
       }
     }
   },
@@ -296,41 +311,21 @@
       "net_flow_usd_m": 0.0,
       "alert_key": "btc_spot_etf:inflow"
     },
-    "binance_derivatives": {
-      "BTCUSDT": {
-        "funding_rate_pct": 0.0023,
-        "oi_24h_pct": 0.68
-      },
-      "ETHUSDT": {
-        "funding_rate_pct": 0.0041,
-        "oi_24h_pct": 1.35
-      }
-    },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0069,
-        "oi_usd_b": 1.67
+        "funding_rate_pct": 0.0073,
+        "oi_usd_b": 1.68
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0034,
+        "funding_rate_pct": 0.0043,
         "oi_usd_b": 1.08
       }
     },
-    "bybit_derivatives": {
-      "BTCUSDT": {
-        "funding_rate_pct": -0.0021,
-        "oi_24h_pct": -2.63
-      },
-      "ETHUSDT": {
-        "funding_rate_pct": 0.0011,
-        "oi_24h_pct": 0.53
-      }
-    },
     "mempool": {
-      "fastest_fee_sat_vb": 2,
+      "fastest_fee_sat_vb": 1,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 42.9,
-      "tx_count": 153447,
+      "mempool_vsize_mb": 42.6,
+      "tx_count": 153267,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -456,6 +451,202 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261228-93caa2678b",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:39:00Z",
+      "published_at_taipei": "2026-12-28 11:39",
+      "published_at_taipei_iso": "2026-12-28T11:39:00+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "台股一度大跌逾800點 市場到底在怕什麼？ 專家揭「三大變數」",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1-%E5%BA%A6%E5%A4%A7%E8%B7%8C%E9%80%BE800%E9%BB%9E-%E5%B8%82%E5%A0%B4%E5%88%B0%E5%BA%95%E5%9C%A8%E6%80%95%E4%BB%80%E9%BA%BC-%E5%B0%88%E5%AE%B6%E6%8F%AD-%E4%B8%89%E5%A4%A7%E8%AE%8A%E6%95%B8-033900746.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1-%E5%BA%A6%E5%A4%A7%E8%B7%8C%E9%80%BE800%E9%BB%9E-%E5%B8%82%E5%A0%B4%E5%88%B0%E5%BA%95%E5%9C%A8%E6%80%95%E4%BB%80%E9%BA%BC-%E5%B0%88%E5%AE%B6%E6%8F%AD-%E4%B8%89%E5%A4%A7%E8%AE%8A%E6%95%B8-033900746.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（命中：通過；命中：重挫）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-df3a690339",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:33:03Z",
+      "published_at_taipei": "2026-12-28 11:33",
+      "published_at_taipei_iso": "2026-12-28T11:33:03+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "鈦昇高雄橋頭新廠1月8日啟用，傳獲日月光與台積電站台",
+      "url": "https://tw.stock.yahoo.com/news/%E9%88%A6%E6%98%87%E9%AB%98%E9%9B%84%E6%A9%8B%E9%A0%AD%E6%96%B0%E5%BB%A01%E6%9C%888%E6%97%A5%E5%95%9F%E7%94%A8-%E5%82%B3%E7%8D%B2%E6%97%A5%E6%9C%88%E5%85%89%E8%88%87%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%AB%99%E5%8F%B0-033303254.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E9%88%A6%E6%98%87%E9%AB%98%E9%9B%84%E6%A9%8B%E9%A0%AD%E6%96%B0%E5%BB%A01%E6%9C%888%E6%97%A5%E5%95%9F%E7%94%A8-%E5%82%B3%E7%8D%B2%E6%97%A5%E6%9C%88%E5%85%89%E8%88%87%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%AB%99%E5%8F%B0-033303254.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330",
+        "3711"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：利多",
+      "sentiment_targets": [
+        "2330",
+        "3711"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-b12c1084a4",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:29:00Z",
+      "published_at_taipei": "2026-12-28 11:29",
+      "published_at_taipei_iso": "2026-12-28T11:29:00+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "川普傳震撼彈：大家都認為台灣是中國一部分 台股震盪千點",
+      "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%82%B3%E9%9C%87%E6%92%BC%E5%BD%88-%E5%A4%A7%E5%AE%B6%E9%83%BD%E8%AA%8D%E7%82%BA%E5%8F%B0%E7%81%A3%E6%98%AF%E4%B8%AD%E5%9C%8B-%E9%83%A8%E5%88%86-%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E5%8D%83%E9%BB%9E-032900543.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%82%B3%E9%9C%87%E6%92%BC%E5%BD%88-%E5%A4%A7%E5%AE%B6%E9%83%BD%E8%AA%8D%E7%82%BA%E5%8F%B0%E7%81%A3%E6%98%AF%E4%B8%AD%E5%9C%8B-%E9%83%A8%E5%88%86-%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E5%8D%83%E9%BB%9E-032900543.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-312cff5ec6",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:28:24Z",
+      "published_at_taipei": "2026-12-28 11:28",
+      "published_at_taipei_iso": "2026-12-28T11:28:24+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
+      "url": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "canonical_url": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam",
+      "source": "Cointelegraph",
+      "source_id": "cointelegraph",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261223-23c50135a5",
+        "issue": "2026-12-22-PM",
+        "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+        "published_at_taipei": "2026-12-23 01:15",
+        "url": "https://cointelegraph.com/news/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：rally",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-575c633a56",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:26:35Z",
+      "published_at_taipei": "2026-12-28 11:26",
+      "published_at_taipei_iso": "2026-12-28T11:26:35+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "Dow, S&P 500, Nasdaq Futures Slip Overnight After Trump Lets Tighter Chip Export Controls Move Forward Without His Signature — INTC, USAR, ANT, IREN Stocks In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/dow-sp500-nasdaq-futures-today-trump-china-chip-export-cuba-iran-fed-minutes/cNdMIN2RaBD?.tsrc=rss",
+      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/dow-sp500-nasdaq-futures-today-trump-china-chip-export-cuba-iran-fed-minutes/cNdMIN2RaBD?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NAS100",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261222-945a3940cc",
+        "issue": "2026-12-22-AM",
+        "title": "Dow, S&P 500 Futures Climb, Nasdaq Futures Slip Overnight As Markets Hope For Santa Claus Rally — SPCX, PLTR, GLD, SKHY In Focus",
+        "published_at_taipei": "2026-12-22 11:39",
+        "url": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-futures-climb-nasdaq-futures-slip-overnight-as-markets-hope-for-santa-claus-rally-spcx-pltr-gld-skhy-in-focus/cNdhRTCRaEH?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261228-796b25e61b",
       "issue": "2026-12-28-AM",
       "published_at_utc": "2026-12-28T03:20:00Z",
@@ -488,6 +679,42 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-80e2adc793",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:14:02Z",
+      "published_at_taipei": "2026-12-28 11:14",
+      "published_at_taipei_iso": "2026-12-28T11:14:02+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "An Equal-Weight ETF Could Hedge Mega-Cap Risk When Investing in the S&P 500 Index (GSPC). Here's the Catch.",
+      "url": "https://www.fool.com/investing/2026/12/27/an-equal-weight-etf-could-hedge-mega-cap-risk-when-investing-in-the-s-and-p-500-index-gspc-here-s-the-catch/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/27/an-equal-weight-etf-could-hedge-mega-cap-risk-when-investing-in-the-s-and-p-500-index-gspc-here-s-the-catch?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（etf）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
       ],
       "sentiment_method": "rule"
     },
@@ -573,6 +800,42 @@
       "title": "【台股盤中】電子股低檔回升 指數震盪逾千點一度翻紅",
       "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD-%E9%9B%BB%E5%AD%90%E8%82%A1%E4%BD%8E%E6%AA%94%E5%9B%9E%E5%8D%87-%E6%8C%87%E6%95%B8%E9%9C%87%E7%9B%AA%E9%80%BE%E5%8D%83%E9%BB%9E-%E5%BA%A6%E7%BF%BB%E7%B4%85-031003882.html",
       "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD-%E9%9B%BB%E5%AD%90%E8%82%A1%E4%BD%8E%E6%AA%94%E5%9B%9E%E5%8D%87-%E6%8C%87%E6%95%B8%E9%9C%87%E7%9B%AA%E9%80%BE%E5%8D%83%E9%BB%9E-%E5%BA%A6%E7%BF%BB%E7%B4%85-031003882.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-4a59a8eab7",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:09:22Z",
+      "published_at_taipei": "2026-12-28 11:09",
+      "published_at_taipei_iso": "2026-12-28T11:09:22+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "電子股低檔回升 台股震盪逾千點指數一度翻紅",
+      "url": "https://tw.news.yahoo.com/%E9%9B%BB%E5%AD%90%E8%82%A1%E4%BD%8E%E6%AA%94%E5%9B%9E%E5%8D%87-%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E9%80%BE%E5%8D%83%E9%BB%9E%E6%8C%87%E6%95%B8-%E5%BA%A6%E7%BF%BB%E7%B4%85-030922397.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E9%9B%BB%E5%AD%90%E8%82%A1%E4%BD%8E%E6%AA%94%E5%9B%9E%E5%8D%87-%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E9%80%BE%E5%8D%83%E9%BB%9E%E6%8C%87%E6%95%B8-%E5%BA%A6%E7%BF%BB%E7%B4%85-030922397.html",
       "source": "Yahoo奇摩股市",
       "source_id": "yahoo_tw_stock",
       "category": "台股",
@@ -780,6 +1043,42 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-35a65133a5",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T02:57:00Z",
+      "published_at_taipei": "2026-12-28 10:57",
+      "published_at_taipei_iso": "2026-12-28T10:57:00+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "12月科技業資安危機連環爆！「1週5家被駭」還被討贖金…鴻海、研華等大廠也受害",
+      "url": "https://tw.news.yahoo.com/12%E6%9C%88%E7%A7%91%E6%8A%80%E6%A5%AD%E8%B3%87%E5%AE%89%E5%8D%B1%E6%A9%9F%E9%80%A3%E7%92%B0%E7%88%86-1%E9%80%B15%E5%AE%B6%E8%A2%AB%E9%A7%AD-%E9%82%84%E8%A2%AB%E8%A8%8E%E8%B4%96%E9%87%91-%E9%B4%BB%E6%B5%B7-%E7%A0%94%E8%8F%AF%E7%AD%89%E5%A4%A7%E5%BB%A0%E4%B9%9F%E5%8F%97%E5%AE%B3-025700162.html",
+      "canonical_url": "https://tw.news.yahoo.com/12%E6%9C%88%E7%A7%91%E6%8A%80%E6%A5%AD%E8%B3%87%E5%AE%89%E5%8D%B1%E6%A9%9F%E9%80%A3%E7%92%B0%E7%88%86-1%E9%80%B15%E5%AE%B6%E8%A2%AB%E9%A7%AD-%E9%82%84%E8%A2%AB%E8%A8%8E%E8%B4%96%E9%87%91-%E9%B4%BB%E6%B5%B7-%E7%A0%94%E8%8F%AF%E7%AD%89%E5%A4%A7%E5%BB%A0%E4%B9%9F%E5%8F%97%E5%AE%B3-025700162.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2317"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2317"
       ],
       "sentiment_method": "rule"
     },
@@ -1275,6 +1574,48 @@
       "sentiment_targets": [
         "TWII",
         "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-396f886833",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T01:40:53Z",
+      "published_at_taipei": "2026-12-28 09:40",
+      "published_at_taipei_iso": "2026-12-28T09:40:53+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "Oil slips as global surplus fears outweigh renewed Middle East tensions",
+      "url": "https://finance.yahoo.com/energy/articles/oil-slips-below-90-iran-014053436.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/oil-slips-below-90-iran-014053436.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [
+        "WTI"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261224-4231d9a3a0",
+        "issue": "2026-12-24-AM",
+        "title": "Oil holds losses as traders weigh Middle East risks against resilient supply",
+        "published_at_taipei": "2026-12-24 10:32",
+        "url": "https://finance.yahoo.com/energy/articles/oil-holds-losses-traders-weigh-023224747.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "WTI"
       ],
       "sentiment_method": "rule"
     },
@@ -3209,6 +3550,202 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20261228-93caa2678b",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:39:00Z",
+      "published_at_taipei": "2026-12-28 11:39",
+      "published_at_taipei_iso": "2026-12-28T11:39:00+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "台股一度大跌逾800點 市場到底在怕什麼？ 專家揭「三大變數」",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1-%E5%BA%A6%E5%A4%A7%E8%B7%8C%E9%80%BE800%E9%BB%9E-%E5%B8%82%E5%A0%B4%E5%88%B0%E5%BA%95%E5%9C%A8%E6%80%95%E4%BB%80%E9%BA%BC-%E5%B0%88%E5%AE%B6%E6%8F%AD-%E4%B8%89%E5%A4%A7%E8%AE%8A%E6%95%B8-033900746.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1-%E5%BA%A6%E5%A4%A7%E8%B7%8C%E9%80%BE800%E9%BB%9E-%E5%B8%82%E5%A0%B4%E5%88%B0%E5%BA%95%E5%9C%A8%E6%80%95%E4%BB%80%E9%BA%BC-%E5%B0%88%E5%AE%B6%E6%8F%AD-%E4%B8%89%E5%A4%A7%E8%AE%8A%E6%95%B8-033900746.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "多空訊號抵銷（命中：通過；命中：重挫）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-df3a690339",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:33:03Z",
+      "published_at_taipei": "2026-12-28 11:33",
+      "published_at_taipei_iso": "2026-12-28T11:33:03+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "鈦昇高雄橋頭新廠1月8日啟用，傳獲日月光與台積電站台",
+      "url": "https://tw.stock.yahoo.com/news/%E9%88%A6%E6%98%87%E9%AB%98%E9%9B%84%E6%A9%8B%E9%A0%AD%E6%96%B0%E5%BB%A01%E6%9C%888%E6%97%A5%E5%95%9F%E7%94%A8-%E5%82%B3%E7%8D%B2%E6%97%A5%E6%9C%88%E5%85%89%E8%88%87%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%AB%99%E5%8F%B0-033303254.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E9%88%A6%E6%98%87%E9%AB%98%E9%9B%84%E6%A9%8B%E9%A0%AD%E6%96%B0%E5%BB%A01%E6%9C%888%E6%97%A5%E5%95%9F%E7%94%A8-%E5%82%B3%E7%8D%B2%E6%97%A5%E6%9C%88%E5%85%89%E8%88%87%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%AB%99%E5%8F%B0-033303254.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2330",
+        "3711"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：利多",
+      "sentiment_targets": [
+        "2330",
+        "3711"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-b12c1084a4",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:29:00Z",
+      "published_at_taipei": "2026-12-28 11:29",
+      "published_at_taipei_iso": "2026-12-28T11:29:00+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "川普傳震撼彈：大家都認為台灣是中國一部分 台股震盪千點",
+      "url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%82%B3%E9%9C%87%E6%92%BC%E5%BD%88-%E5%A4%A7%E5%AE%B6%E9%83%BD%E8%AA%8D%E7%82%BA%E5%8F%B0%E7%81%A3%E6%98%AF%E4%B8%AD%E5%9C%8B-%E9%83%A8%E5%88%86-%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E5%8D%83%E9%BB%9E-032900543.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E5%B7%9D%E6%99%AE%E5%82%B3%E9%9C%87%E6%92%BC%E5%BD%88-%E5%A4%A7%E5%AE%B6%E9%83%BD%E8%AA%8D%E7%82%BA%E5%8F%B0%E7%81%A3%E6%98%AF%E4%B8%AD%E5%9C%8B-%E9%83%A8%E5%88%86-%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E5%8D%83%E9%BB%9E-032900543.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-312cff5ec6",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:28:24Z",
+      "published_at_taipei": "2026-12-28 11:28",
+      "published_at_taipei_iso": "2026-12-28T11:28:24+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
+      "url": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "canonical_url": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam",
+      "source": "Cointelegraph",
+      "source_id": "cointelegraph",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261223-23c50135a5",
+        "issue": "2026-12-22-PM",
+        "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+        "published_at_taipei": "2026-12-23 01:15",
+        "url": "https://cointelegraph.com/news/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+      },
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：rally",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-575c633a56",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:26:35Z",
+      "published_at_taipei": "2026-12-28 11:26",
+      "published_at_taipei_iso": "2026-12-28T11:26:35+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "Dow, S&P 500, Nasdaq Futures Slip Overnight After Trump Lets Tighter Chip Export Controls Move Forward Without His Signature — INTC, USAR, ANT, IREN Stocks In Focus",
+      "url": "https://stocktwits.com/news-articles/markets/equity/dow-sp500-nasdaq-futures-today-trump-china-chip-export-cuba-iran-fed-minutes/cNdMIN2RaBD?.tsrc=rss",
+      "canonical_url": "https://stocktwits.com/news-articles/markets/equity/dow-sp500-nasdaq-futures-today-trump-china-chip-export-cuba-iran-fed-minutes/cNdMIN2RaBD?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "NAS100",
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "核心追蹤標的",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261222-945a3940cc",
+        "issue": "2026-12-22-AM",
+        "title": "Dow, S&P 500 Futures Climb, Nasdaq Futures Slip Overnight As Markets Hope For Santa Claus Rally — SPCX, PLTR, GLD, SKHY In Focus",
+        "published_at_taipei": "2026-12-22 11:39",
+        "url": "https://stocktwits.com/news-articles/markets/equity/dow-s-and-p-500-futures-climb-nasdaq-futures-slip-overnight-as-markets-hope-for-santa-claus-rally-spcx-pltr-gld-skhy-in-focus/cNdhRTCRaEH?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100",
+        "SP500"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261228-796b25e61b",
       "issue": "2026-12-28-AM",
       "published_at_utc": "2026-12-28T03:20:00Z",
@@ -3241,6 +3778,42 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-80e2adc793",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:14:02Z",
+      "published_at_taipei": "2026-12-28 11:14",
+      "published_at_taipei_iso": "2026-12-28T11:14:02+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "An Equal-Weight ETF Could Hedge Mega-Cap Risk When Investing in the S&P 500 Index (GSPC). Here's the Catch.",
+      "url": "https://www.fool.com/investing/2026/12/27/an-equal-weight-etf-could-hedge-mega-cap-risk-when-investing-in-the-s-and-p-500-index-gspc-here-s-the-catch/?.tsrc=rss",
+      "canonical_url": "https://fool.com/investing/2026/12/27/an-equal-weight-etf-could-hedge-mega-cap-risk-when-investing-in-the-s-and-p-500-index-gspc-here-s-the-catch?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [
+        "SP500"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（etf）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "SP500"
       ],
       "sentiment_method": "rule"
     },
@@ -3326,6 +3899,42 @@
       "title": "【台股盤中】電子股低檔回升 指數震盪逾千點一度翻紅",
       "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD-%E9%9B%BB%E5%AD%90%E8%82%A1%E4%BD%8E%E6%AA%94%E5%9B%9E%E5%8D%87-%E6%8C%87%E6%95%B8%E9%9C%87%E7%9B%AA%E9%80%BE%E5%8D%83%E9%BB%9E-%E5%BA%A6%E7%BF%BB%E7%B4%85-031003882.html",
       "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD-%E9%9B%BB%E5%AD%90%E8%82%A1%E4%BD%8E%E6%AA%94%E5%9B%9E%E5%8D%87-%E6%8C%87%E6%95%B8%E9%9C%87%E7%9B%AA%E9%80%BE%E5%8D%83%E9%BB%9E-%E5%BA%A6%E7%BF%BB%E7%B4%85-031003882.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-4a59a8eab7",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T03:09:22Z",
+      "published_at_taipei": "2026-12-28 11:09",
+      "published_at_taipei_iso": "2026-12-28T11:09:22+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "電子股低檔回升 台股震盪逾千點指數一度翻紅",
+      "url": "https://tw.news.yahoo.com/%E9%9B%BB%E5%AD%90%E8%82%A1%E4%BD%8E%E6%AA%94%E5%9B%9E%E5%8D%87-%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E9%80%BE%E5%8D%83%E9%BB%9E%E6%8C%87%E6%95%B8-%E5%BA%A6%E7%BF%BB%E7%B4%85-030922397.html",
+      "canonical_url": "https://tw.news.yahoo.com/%E9%9B%BB%E5%AD%90%E8%82%A1%E4%BD%8E%E6%AA%94%E5%9B%9E%E5%8D%87-%E5%8F%B0%E8%82%A1%E9%9C%87%E7%9B%AA%E9%80%BE%E5%8D%83%E9%BB%9E%E6%8C%87%E6%95%B8-%E5%BA%A6%E7%BF%BB%E7%B4%85-030922397.html",
       "source": "Yahoo奇摩股市",
       "source_id": "yahoo_tw_stock",
       "category": "台股",
@@ -3533,6 +4142,42 @@
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-35a65133a5",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T02:57:00Z",
+      "published_at_taipei": "2026-12-28 10:57",
+      "published_at_taipei_iso": "2026-12-28T10:57:00+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "12月科技業資安危機連環爆！「1週5家被駭」還被討贖金…鴻海、研華等大廠也受害",
+      "url": "https://tw.news.yahoo.com/12%E6%9C%88%E7%A7%91%E6%8A%80%E6%A5%AD%E8%B3%87%E5%AE%89%E5%8D%B1%E6%A9%9F%E9%80%A3%E7%92%B0%E7%88%86-1%E9%80%B15%E5%AE%B6%E8%A2%AB%E9%A7%AD-%E9%82%84%E8%A2%AB%E8%A8%8E%E8%B4%96%E9%87%91-%E9%B4%BB%E6%B5%B7-%E7%A0%94%E8%8F%AF%E7%AD%89%E5%A4%A7%E5%BB%A0%E4%B9%9F%E5%8F%97%E5%AE%B3-025700162.html",
+      "canonical_url": "https://tw.news.yahoo.com/12%E6%9C%88%E7%A7%91%E6%8A%80%E6%A5%AD%E8%B3%87%E5%AE%89%E5%8D%B1%E6%A9%9F%E9%80%A3%E7%92%B0%E7%88%86-1%E9%80%B15%E5%AE%B6%E8%A2%AB%E9%A7%AD-%E9%82%84%E8%A2%AB%E8%A8%8E%E8%B4%96%E9%87%91-%E9%B4%BB%E6%B5%B7-%E7%A0%94%E8%8F%AF%E7%AD%89%E5%A4%A7%E5%BB%A0%E4%B9%9F%E5%8F%97%E5%AE%B3-025700162.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "2317"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "2317"
       ],
       "sentiment_method": "rule"
     },
@@ -4256,6 +4901,48 @@
       "sentiment_targets": [
         "BTCUSDT",
         "ETHUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261228-396f886833",
+      "issue": "2026-12-28-AM",
+      "published_at_utc": "2026-12-28T01:40:53Z",
+      "published_at_taipei": "2026-12-28 09:40",
+      "published_at_taipei_iso": "2026-12-28T09:40:53+08:00",
+      "first_seen_at_utc": "2026-12-28T03:43:45Z",
+      "first_seen_at_taipei": "2026-12-28 11:43",
+      "month": "2026-12",
+      "title": "Oil slips as global surplus fears outweigh renewed Middle East tensions",
+      "url": "https://finance.yahoo.com/energy/articles/oil-slips-below-90-iran-014053436.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/energy/articles/oil-slips-below-90-iran-014053436.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [
+        "WTI"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261224-4231d9a3a0",
+        "issue": "2026-12-24-AM",
+        "title": "Oil holds losses as traders weigh Middle East risks against resilient supply",
+        "published_at_taipei": "2026-12-24 10:32",
+        "url": "https://finance.yahoo.com/energy/articles/oil-holds-losses-traders-weigh-023224747.html?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "WTI"
       ],
       "sentiment_method": "rule"
     },
@@ -124456,268 +125143,6 @@
         "2330"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261221-5bb45b7e95",
-      "issue": "2026-12-21-AM",
-      "published_at_utc": "2026-12-21T03:42:04Z",
-      "published_at_taipei": "2026-12-21 11:42",
-      "published_at_taipei_iso": "2026-12-21T11:42:04+08:00",
-      "first_seen_at_utc": "2026-12-21T04:15:46Z",
-      "first_seen_at_taipei": "2026-12-21 12:15",
-      "month": "2026-12",
-      "title": "Asian stocks rise as AI optimism offsets fresh U.S. chip-export curbs",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-rise-ai-optimism-034204998.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/asian-stocks-rise-ai-optimism-034204998.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股",
-        "加密貨幣"
-      ],
-      "symbols": [
-        "OPUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261219-f03927df3c",
-        "issue": "2026-12-18-PM",
-        "title": "ACN Stock Falls After Earnings. Is AI Eating Accenture’s Business?",
-        "published_at_taipei": "2026-12-19 00:57",
-        "url": "https://247wallst.com/investing/2026/12/18/acn-stock-falls-after-earnings-is-ai-eating-accentures-business/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "OPUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261221-139160f9ee",
-      "issue": "2026-12-21-AM",
-      "published_at_utc": "2026-12-21T03:40:50Z",
-      "published_at_taipei": "2026-12-21 11:40",
-      "published_at_taipei_iso": "2026-12-21T11:40:50+08:00",
-      "first_seen_at_utc": "2026-12-21T03:46:04Z",
-      "first_seen_at_taipei": "2026-12-21 11:46",
-      "month": "2026-12",
-      "title": "【Hot台股】南亞大漲6%後收斂陷200元保衛戰...網歎「別割我的南亞」 分析師：耐心續抱",
-      "url": "https://tw.stock.yahoo.com/news/%E3%80%90hot%E5%8F%B0%E8%82%A1%E3%80%91%E5%8D%97%E4%BA%9E%E5%A4%A7%E6%BC%B26%E5%BE%8C%E6%94%B6%E6%96%82%E9%99%B7200%E5%85%83%E4%BF%9D%E8%A1%9B%E6%88%B0%E7%B6%B2%E6%AD%8E%E3%80%8C%E5%88%A5%E5%89%B2%E6%88%91%E7%9A%84%E5%8D%97%E4%BA%9E%E3%80%8D-%E5%88%86%E6%9E%90%E5%B8%AB%EF%BC%9A%E8%80%90%E5%BF%83%E7%BA%8C%E6%8A%B1-034050610.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E3%80%90hot%E5%8F%B0%E8%82%A1%E3%80%91%E5%8D%97%E4%BA%9E%E5%A4%A7%E6%BC%B26%E5%BE%8C%E6%94%B6%E6%96%82%E9%99%B7200%E5%85%83%E4%BF%9D%E8%A1%9B%E6%88%B0%E7%B6%B2%E6%AD%8E%E3%80%8C%E5%88%A5%E5%89%B2%E6%88%91%E7%9A%84%E5%8D%97%E4%BA%9E%E3%80%8D-%E5%88%86%E6%9E%90%E5%B8%AB%EF%BC%9A%E8%80%90%E5%BF%83%E7%BA%8C%E6%8A%B1-034050610.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：大漲",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261221-cb285ab65a",
-      "issue": "2026-12-21-AM",
-      "published_at_utc": "2026-12-21T03:37:00Z",
-      "published_at_taipei": "2026-12-21 11:37",
-      "published_at_taipei_iso": "2026-12-21T11:37:00+08:00",
-      "first_seen_at_utc": "2026-12-21T03:46:04Z",
-      "first_seen_at_taipei": "2026-12-21 11:46",
-      "month": "2026-12",
-      "title": "〈環球晶股臨會〉徐秀蘭：明年各尺寸產能均售罄、報價全面上漲 營運展望超預期",
-      "url": "https://news.cnyes.com/news/id/6700185",
-      "canonical_url": "https://news.cnyes.com/news/id/6700185",
-      "source": "鉅亨網（台股）",
-      "source_id": "cnyes_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261221-8b17219d1c",
-      "issue": "2026-12-21-AM",
-      "published_at_utc": "2026-12-21T03:34:36Z",
-      "published_at_taipei": "2026-12-21 11:34",
-      "published_at_taipei_iso": "2026-12-21T11:34:36+08:00",
-      "first_seen_at_utc": "2026-12-21T03:46:04Z",
-      "first_seen_at_taipei": "2026-12-21 11:46",
-      "month": "2026-12",
-      "title": "〈焦點股〉00411A、00988A盤中唯二漲逾5% 稱霸主動式ETF",
-      "url": "https://news.cnyes.com/news/id/6700202",
-      "canonical_url": "https://news.cnyes.com/news/id/6700202",
-      "source": "鉅亨網（台股）",
-      "source_id": "cnyes_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "市場重點（etf）",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261221-bd2da0d4ba",
-      "issue": "2026-12-21-AM",
-      "published_at_utc": "2026-12-21T03:33:23Z",
-      "published_at_taipei": "2026-12-21 11:33",
-      "published_at_taipei_iso": "2026-12-21T11:33:23+08:00",
-      "first_seen_at_utc": "2026-12-21T03:46:04Z",
-      "first_seen_at_taipei": "2026-12-21 11:46",
-      "month": "2026-12",
-      "title": "美債6年來恐第5次跑輸現金 華爾街卻喊該進場了、明年報酬率上看兩位數",
-      "url": "https://news.cnyes.com/news/id/6700058",
-      "canonical_url": "https://news.cnyes.com/news/id/6700058",
-      "source": "鉅亨網（總經）",
-      "source_id": "cnyes_macro",
-      "category": "總經",
-      "markets": [
-        "美股",
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261221-6ae5e6529d",
-      "issue": "2026-12-21-AM",
-      "published_at_utc": "2026-12-21T03:29:46Z",
-      "published_at_taipei": "2026-12-21 11:29",
-      "published_at_taipei_iso": "2026-12-21T11:29:46+08:00",
-      "first_seen_at_utc": "2026-12-21T04:01:08Z",
-      "first_seen_at_taipei": "2026-12-21 12:01",
-      "month": "2026-12",
-      "title": "台積電2200元 台股上漲逾千點 調查：過半民眾看好未來半年股市表現",
-      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB2200%E5%85%83-%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%BC%B2%E9%80%BE%E5%8D%83%E9%BB%9E-%E8%AA%BF%E6%9F%A5-%E9%81%8E%E5%8D%8A%E6%B0%91%E7%9C%BE%E7%9C%8B%E5%A5%BD%E6%9C%AA%E4%BE%86%E5%8D%8A%E5%B9%B4%E8%82%A1%E5%B8%82%E8%A1%A8%E7%8F%BE-032946131.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB2200%E5%85%83-%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%BC%B2%E9%80%BE%E5%8D%83%E9%BB%9E-%E8%AA%BF%E6%9F%A5-%E9%81%8E%E5%8D%8A%E6%B0%91%E7%9C%BE%E7%9C%8B%E5%A5%BD%E6%9C%AA%E4%BE%86%E5%8D%8A%E5%B9%B4%E8%82%A1%E5%B8%82%E8%A1%A8%E7%8F%BE-032946131.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII",
-        "2330",
-        "2454",
-        "2308"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TWII",
-        "2330",
-        "2454",
-        "2308"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261221-49e0398547",
-      "issue": "2026-12-21-AM",
-      "published_at_utc": "2026-12-21T03:29:41Z",
-      "published_at_taipei": "2026-12-21 11:29",
-      "published_at_taipei_iso": "2026-12-21T11:29:41+08:00",
-      "first_seen_at_utc": "2026-12-21T04:15:46Z",
-      "first_seen_at_taipei": "2026-12-21 12:15",
-      "month": "2026-12",
-      "title": "中信金股價呈現「KD黃金交叉」站穩5日線挑戰10日線反壓",
-      "url": "https://money.udn.com/money/story/5710/9952782",
-      "canonical_url": "https://money.udn.com/money/story/5710/9952782",
-      "source": "經濟日報",
-      "source_id": "udn_money_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "XAUUSD",
-        "2891"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "bullish",
-      "sentiment_label": "利多",
-      "sentiment_score": 1,
-      "sentiment_reason": "命中：大漲",
-      "sentiment_targets": [
-        "XAUUSD",
-        "2891"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -124726,14 +125151,29 @@
       "month": "2026-12",
       "date": "2026-12-28",
       "half": "AM",
-      "updated_at_taipei": "2026-12-28 11:28",
-      "count": 74,
+      "updated_at_taipei": "2026-12-28 11:43",
+      "count": 83,
       "star3_count": 3,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "binance_derivatives",
+          "name": "Binance 永續合約",
+          "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+        },
+        {
+          "id": "bybit_derivatives",
+          "name": "Bybit 永續合約",
+          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "bybit_announcements",
+          "name": "Bybit 公告",
+          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
         }
       ]
     },
