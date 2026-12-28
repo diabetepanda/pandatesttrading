@@ -10,8 +10,8 @@
   "currency": "USD",
   "timezone_display": "Asia/Taipei",
   "created_at_utc": "2026-12-28T07:30:00Z",
-  "updated_at_utc": "2026-12-28T07:30:00Z",
-  "updated_at_taipei": "2026/12/28 15:30:00",
+  "updated_at_utc": "2026-12-28T07:48:42Z",
+  "updated_at_taipei": "2026/12/28 15:48:42",
   "data_timeframe": {
     "active_interval": "1m",
     "shortest_adapter_interval": "1m",
@@ -28,17 +28,47 @@
     "note_zh": "現有資料轉接器（Binance Vision / OKX / Bybit 等加密公開 API）支援的最短週期為 1 分鐘收盤 K 線（1m），無逐筆（tick）或毫秒級資料，非毫秒級高頻；可選短線週期為 1m / 15m / 1h / 4h。美股／台股／指數現有資料僅支援日線（1d），不納入本區短線交易。"
   },
   "initial_capital_usd": 100000.0,
-  "cash_usd": 100000.0,
-  "margin_used_usd": 0.0,
-  "equity_usd": 100000.0,
+  "cash_usd": 90000.0,
+  "margin_used_usd": 10000.0,
+  "equity_usd": 99980.642664,
   "realized_pnl_usd": 0.0,
-  "unrealized_pnl_usd": 0.0,
-  "net_pnl_usd": 0.0,
-  "return_pct": 0.0,
+  "unrealized_pnl_usd": -19.357336,
+  "net_pnl_usd": -19.357336,
+  "return_pct": -0.0194,
   "total_fees_usd": 0.0,
   "total_slippage_usd": 0.0,
-  "max_drawdown_pct": 0.0,
-  "open_positions": [],
+  "max_drawdown_pct": 0.0194,
+  "open_positions": [
+    {
+      "position_id": "AIST-20261228-0001",
+      "symbol": "ETHUSDT",
+      "display_name": "ETH/USDT",
+      "market": "crypto",
+      "quote_kind": "spot",
+      "timeframe": "15m",
+      "direction": "SHORT",
+      "size_qty": 6.561808959493953,
+      "size_notional_usd": 10000.0,
+      "opened_at_utc": "2026-12-28T07:45:00Z",
+      "opened_at_taipei": "2026/12/28 15:45:00",
+      "entry_price": 1523.97,
+      "mark_price": 1526.92,
+      "open_reason": "ETH/USDT 15 分鐘收盤 1523.97（台北 2026/12/28 15:45）跌破前 20 根最低價 1527.24，且該根成交量 5631.0852 高於前 20 根均量。做空。停損放在這根 K 線高點 1539.68，停利為停損距離的 1.5 倍，即 1500.405。最長持有 4 小時。",
+      "planned_stop_loss": 1539.68,
+      "planned_take_profit": 1500.405,
+      "planned_hold_minutes": 240,
+      "planned_exit_horizon_zh": "預計 4 小時內出場",
+      "entry_fee_usd": 0.0,
+      "entry_slippage_usd": 0.0,
+      "unrealized_pnl_usd": -19.357336,
+      "unrealized_ret_pct": -0.1936
+    }
+  ],
   "closed_trades": [],
-  "equity_curve": []
+  "equity_curve": [
+    {
+      "ts_utc": "2026-12-28T07:45:00Z",
+      "equity_usd": 100000.0
+    }
+  ]
 }
