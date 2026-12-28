@@ -10,8 +10,8 @@
   "currency": "USD",
   "timezone_display": "Asia/Taipei",
   "created_at_utc": "2026-12-28T07:30:00Z",
-  "updated_at_utc": "2026-12-28T16:35:48Z",
-  "updated_at_taipei": "2026/12/29 00:35:48",
+  "updated_at_utc": "2026-12-28T16:47:00Z",
+  "updated_at_taipei": "2026/12/29 00:47:00",
   "data_timeframe": {
     "active_interval": "1m",
     "shortest_adapter_interval": "1m",
@@ -28,19 +28,20 @@
     "note_zh": "現有資料轉接器（Binance Vision / OKX / Bybit 等加密公開 API）支援的最短週期為 1 分鐘收盤 K 線（1m），無逐筆（tick）或毫秒級資料，非毫秒級高頻；可選短線週期為 1m / 15m / 1h / 4h。美股／台股／指數現有資料僅支援日線（1d），不納入本區短線交易。"
   },
   "initial_capital_usd": 100000.0,
-  "cash_usd": 89778.550444,
-  "margin_used_usd": 10000.0,
-  "equity_usd": 99762.677428,
-  "realized_pnl_usd": -221.449556,
-  "unrealized_pnl_usd": -15.873016,
-  "net_pnl_usd": -237.322572,
-  "return_pct": -0.2373,
+  "cash_usd": 99726.963142,
+  "margin_used_usd": 0.0,
+  "equity_usd": 99726.963142,
+  "realized_pnl_usd": -273.036858,
+  "unrealized_pnl_usd": 0.0,
+  "net_pnl_usd": -273.036858,
+  "return_pct": -0.273,
   "total_fees_usd": 0.0,
   "total_slippage_usd": 0.0,
-  "max_drawdown_pct": 0.2373,
-  "open_positions": [
+  "max_drawdown_pct": 0.273,
+  "open_positions": [],
+  "closed_trades": [
     {
-      "position_id": "AIST-20261228-0008",
+      "trade_id": "AIST-20261228-0008",
       "symbol": "XRPUSDT",
       "display_name": "XRP/USDT",
       "market": "crypto",
@@ -51,20 +52,22 @@
       "size_notional_usd": 10000.0,
       "opened_at_utc": "2026-12-28T16:30:00Z",
       "opened_at_taipei": "2026/12/29 00:30:00",
+      "closed_at_utc": "2026-12-28T16:47:00Z",
+      "closed_at_taipei": "2026/12/29 00:47:00",
       "entry_price": 0.756,
-      "mark_price": 0.7572,
+      "exit_price": 0.7599,
       "open_reason": "XRP/USDT 15 分鐘收盤 0.75600000（台北 2026/12/29 00:30）跌破前 20 根最低價 0.7585，且該根成交量 2875542.00000000 高於前 20 根均量 1418786.1949999998。做空。停損放在這根 K 線高點 0.7599，停利為停損距離的 1.5 倍，即 0.75015。最長持有 4 小時。部位名目 10000.0 美元。",
       "planned_stop_loss": 0.7599,
       "planned_take_profit": 0.75015,
       "planned_hold_minutes": 240,
       "planned_exit_horizon_zh": "預計 4 小時內出場",
-      "entry_fee_usd": 0.0,
-      "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": -15.873016,
-      "unrealized_ret_pct": -0.1587
-    }
-  ],
-  "closed_trades": [
+      "actual_exit_reason": "停損。XRP/USDT 在台北 2026/12/29 00:47 的 1 分鐘 K 線第一次碰到停損價，該分鐘開盤尚未穿價，以停損價出場。",
+      "fee_usd": 0.0,
+      "slippage_usd": 0.0,
+      "gross_pnl_usd": -51.587302,
+      "net_pnl_usd": -51.587302,
+      "net_ret_pct": -0.5159
+    },
     {
       "trade_id": "AIST-20261228-0007",
       "symbol": "BTCUSDT",
@@ -330,6 +333,10 @@
     {
       "ts_utc": "2026-12-28T16:30:00Z",
       "equity_usd": 99778.550444
+    },
+    {
+      "ts_utc": "2026-12-28T16:47:00Z",
+      "equity_usd": 99726.963142
     }
   ]
 }
