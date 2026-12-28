@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Signal Desk V2｜真實模擬雙引擎與主動 vs 理財 PK</title>
   <link rel="stylesheet" href="./assets/style.css?v=20261227v1" />
+  <link rel="stylesheet" href="./assets/ai_shortterm.css?v=20261228v1" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -46,6 +47,7 @@
     <nav class="main-nav" aria-label="主導覽">
       <a href="#/wall" class="nav-link" data-route="wall">訊號與報單</a>
       <a href="#/strategies" class="nav-link" data-route="strategies">策略專區</a>
+      <a href="#/ai-shortterm" class="aist-nav-link" data-route="ai-shortterm">AI 短線交易</a>
       <a href="#/account" class="nav-link" data-route="account">主動 vs 理財 PK</a>
       <a href="#/data" class="nav-link" data-route="data">市場與資料</a>
       <a href="#/research" class="nav-link" data-route="research">深度研究</a>
@@ -914,6 +916,13 @@
         </aside>
       </div>
     </section>
+
+    <!-- 獨立專欄：AI 短線交易（交易總管獨立模擬區，100,000 USD 獨立帳本） -->
+    <section id="view-ai-shortterm" class="route-view hidden">
+      <div id="ai-shortterm-root" class="ct-page-wrap">
+        <div class="ct-surface"><p class="ct-muted">AI 短線交易獨立帳本載入中...</p></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -955,6 +964,22 @@
     </div>
   </div>
 
+  <!-- 手機版 AI 短線 K 線全螢幕抽屜 -->
+  <div class="ct-kline-drawer-backdrop" id="aist-kline-mobile-modal" role="dialog" aria-modal="true" aria-labelledby="aist-kline-mobile-title" hidden>
+    <div class="ct-kline-drawer-sheet" role="document">
+      <div class="ct-kline-drawer-head">
+        <div>
+          <h2 class="ct-kline-drawer-title" id="aist-kline-mobile-title">短線 K 線圖</h2>
+          <div class="ct-kline-drawer-sub tabular" id="aist-kline-mobile-sub">載入中...</div>
+        </div>
+        <button type="button" class="ct-kline-close-btn" id="aist-kline-mobile-close" aria-label="關閉短線 K 線圖">✕</button>
+      </div>
+      <div class="ct-sort-tabs aist-mobile-iv-tabs" id="aist-kline-mobile-tabs" role="group" aria-label="切換短線 K 線週期"></div>
+      <div class="ct-kline-chart-host" id="aist-kline-mobile-host"></div>
+      <div class="ct-kline-footer tabular" id="aist-kline-mobile-footer"></div>
+    </div>
+  </div>
+
   <script src="./assets/config.js?v=20261127c"></script>
   <script src="./assets/glossary.js?v=20261127c"></script>
   <script src="./assets/flow_tw.js?v=20261127c"></script>
@@ -962,5 +987,6 @@
   <script src="./assets/app.js?v=20261224fix4"></script>
   <script src="./assets/v2.js?v=20261227v2"></script>
   <script src="./assets/strategies.js?v=20261227v2"></script>
+  <script src="./assets/ai_shortterm.js?v=20261228v1"></script>
 </body>
 </html>
