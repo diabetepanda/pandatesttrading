@@ -3,6 +3,8 @@ name: CI Tests
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'data/**'
   pull_request:
     branches: [main]
 
