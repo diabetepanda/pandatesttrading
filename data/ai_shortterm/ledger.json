@@ -10,8 +10,8 @@
   "currency": "USD",
   "timezone_display": "Asia/Taipei",
   "created_at_utc": "2026-12-28T07:30:00Z",
-  "updated_at_utc": "2026-12-29T02:07:21Z",
-  "updated_at_taipei": "2026/12/29 10:07:21",
+  "updated_at_utc": "2026-12-29T02:13:00Z",
+  "updated_at_taipei": "2026/12/29 10:13:00",
   "data_timeframe": {
     "active_interval": "1m",
     "shortest_adapter_interval": "1m",
@@ -28,19 +28,20 @@
     "note_zh": "現有資料轉接器（Binance Vision / OKX / Bybit 等加密公開 API）支援的最短週期為 1 分鐘收盤 K 線（1m），無逐筆（tick）或毫秒級資料，非毫秒級高頻；可選短線週期為 1m / 15m / 1h / 4h。美股／台股／指數現有資料僅支援日線（1d），不納入本區短線交易。"
   },
   "initial_capital_usd": 100000.0,
-  "cash_usd": 89562.989611,
-  "margin_used_usd": 10000.0,
-  "equity_usd": 99527.881843,
-  "realized_pnl_usd": -437.010389,
-  "unrealized_pnl_usd": -35.107768,
-  "net_pnl_usd": -472.118157,
-  "return_pct": -0.4721,
+  "cash_usd": 99502.233493,
+  "margin_used_usd": 0.0,
+  "equity_usd": 99502.233493,
+  "realized_pnl_usd": -497.766507,
+  "unrealized_pnl_usd": 0.0,
+  "net_pnl_usd": -497.766507,
+  "return_pct": -0.4978,
   "total_fees_usd": 0.0,
   "total_slippage_usd": 0.0,
-  "max_drawdown_pct": 0.4721,
-  "open_positions": [
+  "max_drawdown_pct": 0.4978,
+  "open_positions": [],
+  "closed_trades": [
     {
-      "position_id": "AIST-20261228-0015",
+      "trade_id": "AIST-20261228-0015",
       "symbol": "ETHUSDT",
       "display_name": "ETH/USDT",
       "market": "crypto",
@@ -51,20 +52,22 @@
       "size_notional_usd": 10000.0,
       "opened_at_utc": "2026-12-28T23:45:00Z",
       "opened_at_taipei": "2026/12/29 07:45:00",
+      "closed_at_utc": "2026-12-29T02:13:00Z",
+      "closed_at_taipei": "2026/12/29 10:13:00",
       "entry_price": 1575.15,
-      "mark_price": 1569.62,
+      "exit_price": 1565.58,
       "open_reason": "ETH/USDT 15 分鐘收盤 1575.15000000（台北 2026/12/29 07:45）突破前 20 根最高價 1568.11，且該根成交量 5465.35930000 高於前 20 根均量 2416.810345。做多。停損放在這根 K 線低點 1565.58，停利為停損距離的 1.5 倍，即 1589.5050000000003。最長持有 4 小時。部位名目 10000.0 美元。",
       "planned_stop_loss": 1565.58,
       "planned_take_profit": 1589.5050000000003,
       "planned_hold_minutes": 240,
       "planned_exit_horizon_zh": "預計 4 小時內出場",
-      "entry_fee_usd": 0.0,
-      "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": -35.107768,
-      "unrealized_ret_pct": -0.3511
-    }
-  ],
-  "closed_trades": [
+      "actual_exit_reason": "停損。ETH/USDT 在台北 2026/12/29 10:13 的 1 分鐘 K 線第一次碰到停損價，該分鐘開盤尚未穿價，以停損價出場。",
+      "fee_usd": 0.0,
+      "slippage_usd": 0.0,
+      "gross_pnl_usd": -60.756118,
+      "net_pnl_usd": -60.756118,
+      "net_ret_pct": -0.6076
+    },
     {
       "trade_id": "AIST-20261228-0014",
       "symbol": "BTCUSDT",
@@ -690,6 +693,10 @@
     {
       "ts_utc": "2026-12-29T01:03:00Z",
       "equity_usd": 99551.816072
+    },
+    {
+      "ts_utc": "2026-12-29T02:13:00Z",
+      "equity_usd": 99502.233493
     }
   ]
 }
