@@ -10,8 +10,8 @@
   "currency": "USD",
   "timezone_display": "Asia/Taipei",
   "created_at_utc": "2026-12-28T07:30:00Z",
-  "updated_at_utc": "2026-12-29T18:49:00Z",
-  "updated_at_taipei": "2026/12/30 02:49:00",
+  "updated_at_utc": "2026-12-29T18:51:00Z",
+  "updated_at_taipei": "2026/12/30 02:51:00",
   "data_timeframe": {
     "active_interval": "1m",
     "shortest_adapter_interval": "1m",
@@ -28,19 +28,20 @@
     "note_zh": "現有資料轉接器（Binance Vision / OKX / Bybit 等加密公開 API）支援的最短週期為 1 分鐘收盤 K 線（1m），無逐筆（tick）或毫秒級資料，非毫秒級高頻；可選短線週期為 1m / 15m / 1h / 4h。美股／台股／指數現有資料僅支援日線（1d），不納入本區短線交易。"
   },
   "initial_capital_usd": 100000.0,
-  "cash_usd": 89388.558988,
-  "margin_used_usd": 10000.0,
-  "equity_usd": 99369.864223,
-  "realized_pnl_usd": -611.441012,
-  "unrealized_pnl_usd": -18.694765,
-  "net_pnl_usd": -630.135777,
-  "return_pct": -0.6301,
+  "cash_usd": 99351.169457,
+  "margin_used_usd": 0.0,
+  "equity_usd": 99351.169457,
+  "realized_pnl_usd": -648.830543,
+  "unrealized_pnl_usd": 0.0,
+  "net_pnl_usd": -648.830543,
+  "return_pct": -0.6488,
   "total_fees_usd": 0.0,
   "total_slippage_usd": 0.0,
-  "max_drawdown_pct": 0.647,
-  "open_positions": [
+  "max_drawdown_pct": 0.6488,
+  "open_positions": [],
+  "closed_trades": [
     {
-      "position_id": "AIST-20261229-0031",
+      "trade_id": "AIST-20261229-0031",
       "symbol": "SOLUSDT",
       "display_name": "SOL/USDT",
       "market": "crypto",
@@ -51,20 +52,22 @@
       "size_notional_usd": 10000.0,
       "opened_at_utc": "2026-12-29T18:30:00Z",
       "opened_at_taipei": "2026/12/30 02:30:00",
+      "closed_at_utc": "2026-12-29T18:51:00Z",
+      "closed_at_taipei": "2026/12/30 02:51:00",
       "entry_price": 58.84,
-      "mark_price": 58.95,
+      "exit_price": 59.06,
       "open_reason": "SOL/USDT 15 分鐘收盤 58.84000000（台北 2026/12/30 02:30）跌破前 20 根最低價 58.86，且該根成交量 22523.25300000 高於前 20 根均量 18004.4149。做空。停損放在這根 K 線高點 59.06，停利為停損距離的 1.5 倍，即 58.510000000000005。最長持有 4 小時。部位名目 10000.0 美元。",
       "planned_stop_loss": 59.06,
       "planned_take_profit": 58.510000000000005,
       "planned_hold_minutes": 240,
       "planned_exit_horizon_zh": "預計 4 小時內出場",
-      "entry_fee_usd": 0.0,
-      "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": -18.694765,
-      "unrealized_ret_pct": -0.1869
-    }
-  ],
-  "closed_trades": [
+      "actual_exit_reason": "停損。SOL/USDT 在台北 2026/12/30 02:51 的 1 分鐘 K 線第一次碰到停損價，該分鐘開盤尚未穿價，以停損價出場。",
+      "fee_usd": 0.0,
+      "slippage_usd": 0.0,
+      "gross_pnl_usd": -37.389531,
+      "net_pnl_usd": -37.389531,
+      "net_ret_pct": -0.3739
+    },
     {
       "trade_id": "AIST-20261229-0030",
       "symbol": "SOLUSDT",
@@ -1158,6 +1161,10 @@
     {
       "ts_utc": "2026-12-29T18:30:00Z",
       "equity_usd": 99388.558988
+    },
+    {
+      "ts_utc": "2026-12-29T18:51:00Z",
+      "equity_usd": 99351.169457
     }
   ]
 }
