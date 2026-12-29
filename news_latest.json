@@ -2,55 +2,40 @@
   "version": 1,
   "latest_issue": "2026-12-29-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2026-12-29T18:50:45Z",
-  "updated_at_taipei": "2026-12-30 02:50",
-  "last_updated_utc": "2026-12-29T18:50:45Z",
-  "last_updated_taipei": "2026-12-30 02:50",
-  "next_update_hint": "約台北時間 03:02（每 15 分鐘更新）",
+  "updated_at_utc": "2026-12-29T19:04:36Z",
+  "updated_at_taipei": "2026-12-30 03:04",
+  "last_updated_utc": "2026-12-29T19:04:36Z",
+  "last_updated_taipei": "2026-12-30 03:04",
+  "next_update_hint": "約台北時間 03:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-    },
-    {
-      "id": "binance_derivatives",
-      "name": "Binance 永續合約",
-      "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
-    },
-    {
-      "id": "bybit_derivatives",
-      "name": "Bybit 永續合約",
-      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
-    },
-    {
-      "id": "bybit_announcements",
-      "name": "Bybit 公告",
-      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 20.149,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 4,
+    "total_elapsed_sec": 21.248,
+    "sources_ok": 25,
+    "sources_failed": 1,
+    "new_items_added": 2,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.051,
+        "elapsed_sec": 0.06,
         "raw_count": 20,
-        "items_kept": 0,
+        "items_kept": 1,
         "error": null
       },
       "cnbc_top": {
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.128,
+        "elapsed_sec": 0.171,
         "raw_count": 30,
         "items_kept": 8,
         "error": null
@@ -59,7 +44,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.115,
+        "elapsed_sec": 0.124,
         "raw_count": 30,
         "items_kept": 1,
         "error": null
@@ -68,7 +53,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.155,
+        "elapsed_sec": 0.148,
         "raw_count": 10,
         "items_kept": 3,
         "error": null
@@ -77,7 +62,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.304,
+        "elapsed_sec": 0.238,
         "raw_count": 19,
         "items_kept": 17,
         "error": null
@@ -86,7 +71,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.413,
+        "elapsed_sec": 0.324,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +80,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.118,
+        "elapsed_sec": 0.121,
         "raw_count": 30,
         "items_kept": 22,
         "error": null
@@ -104,16 +89,16 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.082,
-        "raw_count": 19,
-        "items_kept": 12,
+        "elapsed_sec": 0.098,
+        "raw_count": 20,
+        "items_kept": 13,
         "error": null
       },
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.086,
+        "elapsed_sec": 0.063,
         "raw_count": 37,
         "items_kept": 9,
         "error": null
@@ -122,7 +107,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.627,
+        "elapsed_sec": 0.543,
         "raw_count": 20,
         "items_kept": 3,
         "error": null
@@ -131,7 +116,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.594,
+        "elapsed_sec": 0.63,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -140,7 +125,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.631,
+        "elapsed_sec": 0.529,
         "raw_count": 20,
         "items_kept": 4,
         "error": null
@@ -149,7 +134,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.708,
+        "elapsed_sec": 0.806,
         "raw_count": 15,
         "items_kept": 5,
         "error": null
@@ -158,7 +143,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.416,
+        "elapsed_sec": 0.502,
         "raw_count": 20,
         "items_kept": 10,
         "error": null
@@ -167,7 +152,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.402,
+        "elapsed_sec": 0.468,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +161,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.174,
+        "elapsed_sec": 0.116,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +170,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.424,
+        "elapsed_sec": 2.667,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +179,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.044,
+        "elapsed_sec": 0.088,
         "raw_count": 1473,
         "items_kept": 1,
         "error": null
@@ -203,7 +188,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.506,
+        "elapsed_sec": 1.317,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -211,17 +196,17 @@
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
-        "status": "failed",
-        "elapsed_sec": 0.538,
-        "raw_count": 0,
+        "status": "ok",
+        "elapsed_sec": 1.677,
+        "raw_count": 6,
         "items_kept": 0,
-        "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+        "error": null
       },
       "okx_derivatives": {
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.496,
+        "elapsed_sec": 1.379,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -229,17 +214,17 @@
       "bybit_derivatives": {
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
-        "status": "failed",
-        "elapsed_sec": 0.525,
-        "raw_count": 0,
+        "status": "ok",
+        "elapsed_sec": 1.903,
+        "raw_count": 6,
         "items_kept": 0,
-        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        "error": null
       },
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.98,
+        "elapsed_sec": 0.919,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +233,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.207,
+        "elapsed_sec": 0.226,
         "raw_count": 20,
         "items_kept": 0,
         "error": null
@@ -257,19 +242,19 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.538,
+        "elapsed_sec": 0.561,
         "raw_count": 40,
-        "items_kept": 0,
+        "items_kept": 3,
         "error": null
       },
       "bybit_announcements": {
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
-        "status": "failed",
-        "elapsed_sec": 0.387,
-        "raw_count": 0,
+        "status": "ok",
+        "elapsed_sec": 0.568,
+        "raw_count": 20,
         "items_kept": 0,
-        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
+        "error": null
       }
     }
   },
@@ -282,50 +267,70 @@
     },
     "chains_tvl": {
       "Ethereum": {
-        "tvl_b": 32.87,
-        "change_1d_pct": -2.01
+        "tvl_b": 32.79,
+        "change_1d_pct": -2.25
       },
       "Base": {
-        "tvl_b": 4.1,
-        "change_1d_pct": -1.46
+        "tvl_b": 4.09,
+        "change_1d_pct": -1.65
       },
       "Solana": {
-        "tvl_b": 4.06,
-        "change_1d_pct": 0.49
+        "tvl_b": 4.05,
+        "change_1d_pct": 0.4
       },
       "Tron": {
         "tvl_b": 3.97,
-        "change_1d_pct": -1.27
+        "change_1d_pct": -1.35
       },
       "BSC": {
         "tvl_b": 3.54,
-        "change_1d_pct": -0.54
+        "change_1d_pct": -0.65
       },
       "Hyperliquid L1": {
-        "tvl_b": 2.31,
-        "change_1d_pct": -1.01
+        "tvl_b": 2.3,
+        "change_1d_pct": -1.65
       }
     },
     "btc_spot_etf": {
       "date": "Dec 28, 2026",
-      "net_flow_usd_m": 142.3,
+      "net_flow_usd_m": 142.5,
       "alert_key": "btc_spot_etf:inflow"
+    },
+    "binance_derivatives": {
+      "BTCUSDT": {
+        "funding_rate_pct": 0.01,
+        "oi_24h_pct": -0.08
+      },
+      "ETHUSDT": {
+        "funding_rate_pct": 0.0036,
+        "oi_24h_pct": -1.23
+      }
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0095,
+        "funding_rate_pct": 0.0094,
         "oi_usd_b": 1.63
       },
       "ETHUSDT": {
         "funding_rate_pct": 0.0067,
-        "oi_usd_b": 1.05
+        "oi_usd_b": 1.06
+      }
+    },
+    "bybit_derivatives": {
+      "BTCUSDT": {
+        "funding_rate_pct": 0.0056,
+        "oi_24h_pct": -5.54
+      },
+      "ETHUSDT": {
+        "funding_rate_pct": 0.0048,
+        "oi_24h_pct": -3.49
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 4,
-      "half_hour_fee_sat_vb": 3,
-      "mempool_vsize_mb": 51.8,
-      "tx_count": 182057,
+      "fastest_fee_sat_vb": 6,
+      "half_hour_fee_sat_vb": 5,
+      "mempool_vsize_mb": 52.6,
+      "tx_count": 184313,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -783,6 +788,40 @@
         "ETHUSDT",
         "SOLUSDT",
         "TRXUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261230-f3dd2814a3",
+      "issue": "2026-12-29-PM",
+      "published_at_utc": "2026-12-29T18:54:26Z",
+      "published_at_taipei": "2026-12-30 02:54",
+      "published_at_taipei_iso": "2026-12-30T02:54:26+08:00",
+      "first_seen_at_utc": "2026-12-29T19:04:36Z",
+      "first_seen_at_taipei": "2026-12-30 03:04",
+      "month": "2026-12",
+      "title": "Judge halts CFTC approval of single-stock perpetual futures, says agency ‘acted unlawfully’",
+      "url": "https://www.theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
+      "canonical_url": "https://theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
+      "source": "The Block",
+      "source_id": "theblock",
+      "category": "衍生品",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（perpetual）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -2,
+      "sentiment_reason": "反轉：否定「approval」；命中：sued",
+      "sentiment_targets": [
+        "BTCUSDT"
       ],
       "sentiment_method": "rule"
     },
@@ -6513,6 +6552,40 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20261230-75235d51d8",
+      "issue": "2026-12-29-PM",
+      "published_at_utc": "2026-12-29T19:00:00Z",
+      "published_at_taipei": "2026-12-30 03:00",
+      "published_at_taipei_iso": "2026-12-30T03:00:00+08:00",
+      "first_seen_at_utc": "2026-12-29T19:04:36Z",
+      "first_seen_at_taipei": "2026-12-30 03:04",
+      "month": "2026-12",
+      "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "canonical_url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "source": "Federal Reserve",
+      "source_id": "fed_press",
+      "category": "聯準會",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20261230-28da225fbc",
       "issue": "2026-12-29-PM",
       "published_at_utc": "2026-12-29T18:09:07Z",
@@ -9025,6 +9098,74 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20261230-75235d51d8",
+      "issue": "2026-12-29-PM",
+      "published_at_utc": "2026-12-29T19:00:00Z",
+      "published_at_taipei": "2026-12-30 03:00",
+      "published_at_taipei_iso": "2026-12-30T03:00:00+08:00",
+      "first_seen_at_utc": "2026-12-29T19:04:36Z",
+      "first_seen_at_taipei": "2026-12-30 03:04",
+      "month": "2026-12",
+      "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "canonical_url": "https://federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "source": "Federal Reserve",
+      "source_id": "fed_press",
+      "category": "聯準會",
+      "markets": [
+        "總經"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20261230-f3dd2814a3",
+      "issue": "2026-12-29-PM",
+      "published_at_utc": "2026-12-29T18:54:26Z",
+      "published_at_taipei": "2026-12-30 02:54",
+      "published_at_taipei_iso": "2026-12-30T02:54:26+08:00",
+      "first_seen_at_utc": "2026-12-29T19:04:36Z",
+      "first_seen_at_taipei": "2026-12-30 03:04",
+      "month": "2026-12",
+      "title": "Judge halts CFTC approval of single-stock perpetual futures, says agency ‘acted unlawfully’",
+      "url": "https://www.theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
+      "canonical_url": "https://theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
+      "source": "The Block",
+      "source_id": "theblock",
+      "category": "衍生品",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（perpetual）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -2,
+      "sentiment_reason": "反轉：否定「approval」；命中：sued",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20261230-91658e8a69",
       "issue": "2026-12-29-PM",
@@ -125563,212 +125704,6 @@
         "SP500"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261223-a9374594ca",
-      "issue": "2026-12-22-PM",
-      "published_at_utc": "2026-12-22T19:04:01Z",
-      "published_at_taipei": "2026-12-23 03:04",
-      "published_at_taipei_iso": "2026-12-23T03:04:01+08:00",
-      "first_seen_at_utc": "2026-12-22T19:37:50Z",
-      "first_seen_at_taipei": "2026-12-23 03:37",
-      "month": "2026-12",
-      "title": "Why Anthropic Stock Just Dropped Again",
-      "url": "https://www.fool.com/investing/2026/12/22/why-anthropic-stock-just-dropped-again/?.tsrc=rss",
-      "canonical_url": "https://fool.com/investing/2026/12/22/why-anthropic-stock-just-dropped-again?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261217-efe085123d",
-        "issue": "2026-12-16-PM",
-        "title": "Why Micron Stock Popped Again Today",
-        "published_at_taipei": "2026-12-17 00:35",
-        "url": "https://www.fool.com/investing/2026/12/16/why-micron-stock-popped-again-today/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261223-dad510b0f9",
-      "issue": "2026-12-22-PM",
-      "published_at_utc": "2026-12-22T19:03:00Z",
-      "published_at_taipei": "2026-12-23 03:03",
-      "published_at_taipei_iso": "2026-12-23T03:03:00+08:00",
-      "first_seen_at_utc": "2026-12-22T19:23:16Z",
-      "first_seen_at_taipei": "2026-12-23 03:23",
-      "month": "2026-12",
-      "title": "Morgan Stanley sees 4 bottom signals for stocks, 3-month Fed turn",
-      "url": "https://www.thestreet.com/investing/stocks/morgan-stanley-4-bottom-signals-stocks-3-month-fed-turn?.tsrc=rss",
-      "canonical_url": "https://thestreet.com/investing/stocks/morgan-stanley-4-bottom-signals-stocks-3-month-fed-turn?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "聯準會",
-      "markets": [
-        "總經"
-      ],
-      "symbols": [],
-      "importance": 1,
-      "importance_stars": "★",
-      "importance_reason": "一般交易消息",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261218-c69da2a449",
-        "issue": "2026-12-18-AM",
-        "title": "Morgan Stanley rethinks Nvidia stock after key filing",
-        "published_at_taipei": "2026-12-18 12:17",
-        "url": "https://www.thestreet.com/investing/stocks/morgan-stanley-rethinks-nvidia-stock-after-key-filing?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "NAS100"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261223-c9d078fbe5",
-      "issue": "2026-12-22-PM",
-      "published_at_utc": "2026-12-22T19:01:02Z",
-      "published_at_taipei": "2026-12-23 03:01",
-      "published_at_taipei_iso": "2026-12-23T03:01:02+08:00",
-      "first_seen_at_utc": "2026-12-22T19:08:12Z",
-      "first_seen_at_taipei": "2026-12-23 03:08",
-      "month": "2026-12",
-      "title": "Five of the Best-Performing Crypto Stocks of 2026",
-      "url": "https://decrypt.co/385506/five-best-performing-crypto-stocks-2026",
-      "canonical_url": "https://decrypt.co/385506/five-best-performing-crypto-stocks-2026",
-      "source": "Decrypt",
-      "source_id": "decrypt",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261222-946f7e4d80",
-        "issue": "2026-12-21-PM",
-        "title": "Top 10 Best-Performing Crypto Assets of 2026",
-        "published_at_taipei": "2026-12-22 03:01",
-        "url": "https://decrypt.co/385515/top-10-best-performing-crypto-assets-2026"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261223-8a015b6ee2",
-      "issue": "2026-12-22-PM",
-      "published_at_utc": "2026-12-22T19:00:03Z",
-      "published_at_taipei": "2026-12-23 03:00",
-      "published_at_taipei_iso": "2026-12-23T03:00:03+08:00",
-      "first_seen_at_utc": "2026-12-22T19:37:50Z",
-      "first_seen_at_taipei": "2026-12-23 03:37",
-      "month": "2026-12",
-      "title": "Should Google's $200 Billion AI Bill Make You Sell?",
-      "url": "https://www.trefis.com/stock/googl/articles/637548/should-google-s-200-billion-ai-bill-make-you-sell/2026-12-22?.tsrc=rss",
-      "canonical_url": "https://trefis.com/stock/googl/articles/637548/should-google-s-200-billion-ai-bill-make-you-sell/2026-12-22?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261217-22ef1f8f6e",
-        "issue": "2026-12-17-PM",
-        "title": "Google Promised $1.2 Trillion. Can It Walk Away?",
-        "published_at_taipei": "2026-12-17 23:48",
-        "url": "https://www.trefis.com/stock/googl/articles/635987/google-promised-1-2-trillion-can-it-walk-away/2026-12-17?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "GOOGL"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261223-605a4a5178",
-      "issue": "2026-12-22-PM",
-      "published_at_utc": "2026-12-22T19:00:00Z",
-      "published_at_taipei": "2026-12-23 03:00",
-      "published_at_taipei_iso": "2026-12-23T03:00:00+08:00",
-      "first_seen_at_utc": "2026-12-22T19:23:16Z",
-      "first_seen_at_taipei": "2026-12-23 03:23",
-      "month": "2026-12",
-      "title": "Bitmine may be done buying ethereum after reaching 5% goal",
-      "url": "https://finance.yahoo.com/video/bitmine-may-done-buying-ethereum-190000031.html?.tsrc=rss",
-      "canonical_url": "https://finance.yahoo.com/video/bitmine-may-done-buying-ethereum-190000031.html?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "ETHUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261221-14e38630cc",
-        "issue": "2026-12-21-PM",
-        "title": "Bitmine Hits Goal Of Owning 5% Of Ethereum’s Circulating Supply",
-        "published_at_taipei": "2026-12-21 22:34",
-        "url": "https://www.cryptoprowl.com/releases/bitmine-hits-goal-of-owning-5-of-ethereums-circulating-supply-8466?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "ETHUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -125777,29 +125712,14 @@
       "month": "2026-12",
       "date": "2026-12-29",
       "half": "PM",
-      "updated_at_taipei": "2026-12-30 02:50",
-      "count": 222,
+      "updated_at_taipei": "2026-12-30 03:04",
+      "count": 224,
       "star3_count": 11,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
-        },
-        {
-          "id": "binance_derivatives",
-          "name": "Binance 永續合約",
-          "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
-        },
-        {
-          "id": "bybit_derivatives",
-          "name": "Bybit 永續合約",
-          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
-        },
-        {
-          "id": "bybit_announcements",
-          "name": "Bybit 公告",
-          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
         }
       ]
     },
