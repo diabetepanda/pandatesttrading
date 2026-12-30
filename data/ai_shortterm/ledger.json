@@ -10,8 +10,8 @@
   "currency": "USD",
   "timezone_display": "Asia/Taipei",
   "created_at_utc": "2026-12-28T07:30:00Z",
-  "updated_at_utc": "2026-12-30T21:21:27Z",
-  "updated_at_taipei": "2026/12/31 05:21:27",
+  "updated_at_utc": "2026-12-30T21:27:00Z",
+  "updated_at_taipei": "2026/12/31 05:27:00",
   "data_timeframe": {
     "active_interval": "1m",
     "shortest_adapter_interval": "1m",
@@ -28,43 +28,20 @@
     "note_zh": "現有資料轉接器（Binance Vision / OKX / Bybit 等加密公開 API）支援的最短週期為 1 分鐘收盤 K 線（1m），無逐筆（tick）或毫秒級資料，非毫秒級高頻；可選短線週期為 1m / 15m / 1h / 4h。美股／台股／指數現有資料僅支援日線（1d），不納入本區短線交易。"
   },
   "initial_capital_usd": 100000.0,
-  "cash_usd": 79655.304234,
-  "margin_used_usd": 20000.0,
-  "equity_usd": 99619.856973,
-  "realized_pnl_usd": -344.695766,
-  "unrealized_pnl_usd": -35.447261,
-  "net_pnl_usd": -380.143027,
-  "return_pct": -0.3801,
+  "cash_usd": 99563.94101,
+  "margin_used_usd": 0.0,
+  "equity_usd": 99563.94101,
+  "realized_pnl_usd": -436.05899,
+  "unrealized_pnl_usd": 0.0,
+  "net_pnl_usd": -436.05899,
+  "return_pct": -0.4361,
   "total_fees_usd": 0.0,
   "total_slippage_usd": 0.0,
   "max_drawdown_pct": 0.8126,
-  "open_positions": [
+  "open_positions": [],
+  "closed_trades": [
     {
-      "position_id": "AIST-20261230-0046",
-      "symbol": "BTCUSDT",
-      "display_name": "BTC/USDT",
-      "market": "crypto",
-      "quote_kind": "spot",
-      "timeframe": "15m",
-      "direction": "SHORT",
-      "size_qty": 0.20654653369476222,
-      "size_notional_usd": 10000.0,
-      "opened_at_utc": "2026-12-30T18:00:00Z",
-      "opened_at_taipei": "2026/12/31 02:00:00",
-      "entry_price": 48415.24,
-      "mark_price": 48480.0,
-      "open_reason": "BTC/USDT 15 分鐘收盤 48415.24000000（台北 2026/12/31 02:00）跌破前 20 根最低價 48547.11，且該根成交量 252.15320000 高於前 20 根均量 219.8418275。做空。停損放在這根 K 線高點 48619.2，停利為停損距離的 1.5 倍，即 48109.3。最長持有 4 小時。部位名目 10000.0 美元。",
-      "planned_stop_loss": 48619.2,
-      "planned_take_profit": 48109.3,
-      "planned_hold_minutes": 240,
-      "planned_exit_horizon_zh": "預計 4 小時內出場",
-      "entry_fee_usd": 0.0,
-      "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": -13.375954,
-      "unrealized_ret_pct": -0.1338
-    },
-    {
-      "position_id": "AIST-20261230-0048",
+      "trade_id": "AIST-20261230-0048",
       "symbol": "SOLUSDT",
       "display_name": "SOL/USDT",
       "market": "crypto",
@@ -75,20 +52,50 @@
       "size_notional_usd": 10000.0,
       "opened_at_utc": "2026-12-30T18:00:00Z",
       "opened_at_taipei": "2026/12/31 02:00:00",
+      "closed_at_utc": "2026-12-30T21:27:00Z",
+      "closed_at_taipei": "2026/12/31 05:27:00",
       "entry_price": 58.9,
-      "mark_price": 59.03,
+      "exit_price": 59.19,
       "open_reason": "SOL/USDT 15 分鐘收盤 58.90000000（台北 2026/12/31 02:00）跌破前 20 根最低價 59.15，且該根成交量 49783.62100000 高於前 20 根均量 21390.954850000002。做空。停損放在這根 K 線高點 59.19，停利為停損距離的 1.5 倍，即 58.465。最長持有 4 小時。部位名目 10000.0 美元。",
       "planned_stop_loss": 59.19,
       "planned_take_profit": 58.465,
       "planned_hold_minutes": 240,
       "planned_exit_horizon_zh": "預計 4 小時內出場",
-      "entry_fee_usd": 0.0,
-      "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": -22.071307,
-      "unrealized_ret_pct": -0.2207
-    }
-  ],
-  "closed_trades": [
+      "actual_exit_reason": "停損。SOL/USDT 在台北 2026/12/31 05:27 的 1 分鐘 K 線第一次碰到停損價，該分鐘開盤尚未穿價，以停損價出場。",
+      "fee_usd": 0.0,
+      "slippage_usd": 0.0,
+      "gross_pnl_usd": -49.235993,
+      "net_pnl_usd": -49.235993,
+      "net_ret_pct": -0.4924
+    },
+    {
+      "trade_id": "AIST-20261230-0046",
+      "symbol": "BTCUSDT",
+      "display_name": "BTC/USDT",
+      "market": "crypto",
+      "quote_kind": "spot",
+      "timeframe": "15m",
+      "direction": "SHORT",
+      "size_qty": 0.20654653369476222,
+      "size_notional_usd": 10000.0,
+      "opened_at_utc": "2026-12-30T18:00:00Z",
+      "opened_at_taipei": "2026/12/31 02:00:00",
+      "closed_at_utc": "2026-12-30T21:27:00Z",
+      "closed_at_taipei": "2026/12/31 05:27:00",
+      "entry_price": 48415.24,
+      "exit_price": 48619.2,
+      "open_reason": "BTC/USDT 15 分鐘收盤 48415.24000000（台北 2026/12/31 02:00）跌破前 20 根最低價 48547.11，且該根成交量 252.15320000 高於前 20 根均量 219.8418275。做空。停損放在這根 K 線高點 48619.2，停利為停損距離的 1.5 倍，即 48109.3。最長持有 4 小時。部位名目 10000.0 美元。",
+      "planned_stop_loss": 48619.2,
+      "planned_take_profit": 48109.3,
+      "planned_hold_minutes": 240,
+      "planned_exit_horizon_zh": "預計 4 小時內出場",
+      "actual_exit_reason": "停損。BTC/USDT 在台北 2026/12/31 05:27 的 1 分鐘 K 線第一次碰到停損價，該分鐘開盤尚未穿價，以停損價出場。",
+      "fee_usd": 0.0,
+      "slippage_usd": 0.0,
+      "gross_pnl_usd": -42.127231,
+      "net_pnl_usd": -42.127231,
+      "net_ret_pct": -0.4213
+    },
     {
       "trade_id": "AIST-20261230-0047",
       "symbol": "ETHUSDT",
@@ -1834,6 +1841,14 @@
     {
       "ts_utc": "2026-12-30T20:18:00Z",
       "equity_usd": 99638.588541
+    },
+    {
+      "ts_utc": "2026-12-30T21:27:00Z",
+      "equity_usd": 99591.105696
+    },
+    {
+      "ts_utc": "2026-12-30T21:27:00Z",
+      "equity_usd": 99563.94101
     }
   ]
 }
