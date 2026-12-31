@@ -13,15 +13,15 @@
   "currency": "USD",
   "started_date": "2026-12-21",
   "initial_capital_usd": 50000.0,
-  "equity_usd": 49707.7,
-  "pnl_usd": -292.3,
-  "return_pct": -0.58,
-  "max_drawdown_pct": 0.58,
+  "equity_usd": 49620.32,
+  "pnl_usd": -379.68,
+  "return_pct": -0.76,
+  "max_drawdown_pct": 0.76,
   "n_positions": 3,
   "cash_usd": 0.0,
-  "updated_at_utc": "2026-12-31T02:49:52Z",
-  "updated_at_taipei": "2026/12/31 10:49",
-  "last_bar_date": "2026-12-30",
+  "updated_at_utc": "2026-12-31T22:26:36Z",
+  "updated_at_taipei": "2027/01/01 06:26",
+  "last_bar_date": "2026-12-31",
   "launch_fill_note_zh": "啟動日 2026-12-21 美股尚未收盤，改以最近已收盤交易日 2026-12-18 的真實收盤價寫入起始持倉；其後每個交易日收盤計算訊號，次日開盤執行。",
   "sparkline": [
     {
@@ -55,6 +55,10 @@
     {
       "t": "2026-12-30",
       "equity": 49707.703191
+    },
+    {
+      "t": "2026-12-31",
+      "equity": 49620.321999
     }
   ],
   "equity_curve": [
@@ -121,6 +125,14 @@
       "engine_a_equity_usd": 24769.786769,
       "engine_b_equity_usd": 24937.916422,
       "cash_usd": 0.0
+    },
+    {
+      "ts_utc": "2026-12-31T22:26:36Z",
+      "date": "2026-12-31",
+      "equity_usd": 49620.321999,
+      "engine_a_equity_usd": 24671.487995,
+      "engine_b_equity_usd": 24948.834004,
+      "cash_usd": 0.0
     }
   ],
   "positions": [
@@ -131,14 +143,14 @@
       "name_zh": "超短債 BIL",
       "side": "LONG",
       "side_zh": "做多",
-      "qty": 200.114313,
-      "avg_px": 91.3108,
-      "last_px": 91.37,
-      "market_value_usd": 18284.45,
-      "weight_pct": 36.78,
-      "engine_weight_pct": 73.82,
-      "unrealized_pnl_usd": 11.84,
-      "unrealized_ret_pct": 0.06,
+      "qty": 213.635266,
+      "avg_px": 91.3165,
+      "last_px": 91.41,
+      "market_value_usd": 19528.4,
+      "weight_pct": 39.36,
+      "engine_weight_pct": 79.15,
+      "unrealized_pnl_usd": 19.98,
+      "unrealized_ret_pct": 0.1,
       "entry_date": "2026-12-22",
       "entry_utc": "2026-12-22",
       "exit_rule_zh": null
@@ -150,14 +162,14 @@
       "name_zh": "長天期美債 TLT",
       "side": "LONG",
       "side_zh": "做多",
-      "qty": 81.916655,
+      "qty": 66.115021,
       "avg_px": 80.34,
-      "last_px": 79.17,
-      "market_value_usd": 6485.34,
-      "weight_pct": 13.05,
-      "engine_weight_pct": 26.18,
-      "unrealized_pnl_usd": -95.84,
-      "unrealized_ret_pct": -1.46,
+      "last_px": 77.79,
+      "market_value_usd": 5143.09,
+      "weight_pct": 10.36,
+      "engine_weight_pct": 20.85,
+      "unrealized_pnl_usd": -168.59,
+      "unrealized_ret_pct": -3.17,
       "entry_date": "2026-12-18",
       "entry_utc": "2026-12-18",
       "exit_rule_zh": null
@@ -171,12 +183,12 @@
       "side_zh": "做多",
       "qty": 272.933301,
       "avg_px": 91.57,
-      "last_px": 91.37,
-      "market_value_usd": 24937.92,
-      "weight_pct": 50.17,
+      "last_px": 91.41,
+      "market_value_usd": 24948.83,
+      "weight_pct": 50.28,
       "engine_weight_pct": 100.0,
-      "unrealized_pnl_usd": -54.59,
-      "unrealized_ret_pct": -0.22,
+      "unrealized_pnl_usd": -43.67,
+      "unrealized_ret_pct": -0.17,
       "entry_date": "2026-12-18",
       "entry_utc": "2026-12-18",
       "exit_rule_zh": null
@@ -187,63 +199,63 @@
       "id": "engine_a",
       "name_zh": "引擎 A｜5 檔跨資產動能輪動",
       "allocation_pct": 50,
-      "equity_usd": 24769.79,
+      "equity_usd": 24671.49,
       "cash_usd": 0.0,
-      "unrealized_pnl_usd": -84.0,
-      "realized_pnl_usd": -133.23,
+      "unrealized_pnl_usd": -148.61,
+      "realized_pnl_usd": -166.55,
       "weights": {
-        "TLT": 0.2618,
-        "BIL": 0.7382
+        "TLT": 0.2085,
+        "BIL": 0.7915
       },
       "target_weights": {
         "BIL": 1.0
       },
       "signal": {
-        "asof_date": "2026-12-30",
+        "asof_date": "2026-12-31",
         "candidates": [
           {
             "symbol": "GLD",
             "name_zh": "黃金 GLD",
-            "close": 322.23,
-            "ma60": 353.6672,
-            "ret_20": -0.025377,
-            "momentum_score": -1.640032,
+            "close": 326.88,
+            "ma60": 352.744,
+            "ret_20": -0.025432,
+            "momentum_score": -1.643913,
             "eligible": false
           },
           {
             "symbol": "DBC",
             "name_zh": "大宗商品 DBC",
-            "close": 27.51,
-            "ma60": 30.8588,
-            "ret_20": -0.080548,
-            "momentum_score": -7.576507,
+            "close": 28.19,
+            "ma60": 30.7838,
+            "ret_20": -0.066556,
+            "momentum_score": -5.496212,
             "eligible": false
           },
           {
             "symbol": "SPY",
             "name_zh": "美股 SPY",
-            "close": 729.61,
-            "ma60": 740.7283,
-            "ret_20": -0.009555,
-            "momentum_score": -0.738288,
+            "close": 723.41,
+            "ma60": 739.8425,
+            "ret_20": -0.017719,
+            "momentum_score": -1.355948,
             "eligible": false
           },
           {
             "symbol": "EWT",
             "name_zh": "台灣 EWT",
-            "close": 75.65,
-            "ma60": 86.0943,
-            "ret_20": -0.113757,
-            "momentum_score": -3.363681,
+            "close": 75.22,
+            "ma60": 85.5691,
+            "ret_20": -0.091359,
+            "momentum_score": -2.742136,
             "eligible": false
           },
           {
             "symbol": "TLT",
             "name_zh": "長天期美債 TLT",
-            "close": 79.17,
-            "ma60": 79.8552,
-            "ret_20": -0.004862,
-            "momentum_score": -0.920968,
+            "close": 77.79,
+            "ma60": 79.8794,
+            "ret_20": -0.021228,
+            "momentum_score": -3.248475,
             "eligible": false
           }
         ],
@@ -252,18 +264,18 @@
         "target_weights": {
           "BIL": 1.0
         },
-        "bil_60d_return": 0.009377,
+        "bil_60d_return": 0.009708,
         "bil_park_ok": true,
-        "reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.94% > 0.25%，停泊超短債"
+        "reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.97% > 0.25%，停泊超短債"
       }
     },
     {
       "id": "engine_b",
       "name_zh": "引擎 B｜多指數短期超跌反彈",
       "allocation_pct": 50,
-      "equity_usd": 24937.92,
+      "equity_usd": 24948.83,
       "cash_usd": 0.0,
-      "unrealized_pnl_usd": -54.59,
+      "unrealized_pnl_usd": -43.67,
       "realized_pnl_usd": 0.0,
       "weights": {
         "BIL": 1.0
@@ -272,15 +284,15 @@
         "BIL": 1.0
       },
       "signal": {
-        "asof_date": "2026-12-30",
+        "asof_date": "2026-12-31",
         "candidates": [
           {
             "symbol": "SPY",
             "name_zh": "美股 SPY",
-            "close": 729.61,
-            "ma200": 733.9947,
-            "ma5": 735.826,
-            "rsi2": 13.8039,
+            "close": 723.41,
+            "ma200": 734.2946,
+            "ma5": 733.62,
+            "rsi2": 6.0459,
             "held": false,
             "exit_signal": false,
             "entry_signal": false
@@ -288,10 +300,10 @@
           {
             "symbol": "QQQ",
             "name_zh": "那斯達克 QQQ",
-            "close": 669.63,
-            "ma200": 687.8331,
-            "ma5": 676.224,
-            "rsi2": 13.1107,
+            "close": 662.52,
+            "ma200": 688.1446,
+            "ma5": 673.276,
+            "rsi2": 5.1113,
             "held": false,
             "exit_signal": false,
             "entry_signal": false
@@ -299,10 +311,10 @@
           {
             "symbol": "IWM",
             "name_zh": "小型股 IWM",
-            "close": 262.45,
-            "ma200": 278.9119,
-            "ma5": 266.216,
-            "rsi2": 5.8298,
+            "close": 259.94,
+            "ma200": 278.9726,
+            "ma5": 264.85,
+            "rsi2": 2.9152,
             "held": false,
             "exit_signal": false,
             "entry_signal": false
@@ -310,10 +322,10 @@
           {
             "symbol": "EWT",
             "name_zh": "台灣 EWT",
-            "close": 75.65,
-            "ma200": 87.8769,
-            "ma5": 75.716,
-            "rsi2": 33.2215,
+            "close": 75.22,
+            "ma200": 87.9218,
+            "ma5": 75.758,
+            "rsi2": 21.9232,
             "held": false,
             "exit_signal": false,
             "entry_signal": false
@@ -326,26 +338,67 @@
           "BIL": 1.0
         },
         "park": "BIL",
-        "bil_60d_return": 0.009377,
+        "bil_60d_return": 0.009708,
         "bil_park_ok": true,
-        "reason_zh": "目前無超跌反彈持倉；空手資金停泊 BIL（60 日報酬 0.94%）"
+        "reason_zh": "目前無超跌反彈持倉；空手資金停泊 BIL（60 日報酬 0.97%）"
       }
     }
   ],
   "pending": {
-    "signal_date": "2026-12-30",
+    "signal_date": "2026-12-31",
     "engine_a_weights": {
-      "BIL": 0.7905402580009582,
-      "TLT": 0.20945974199904183
+      "TLT": 0.16677024178153743,
+      "BIL": 0.8332297582184627
     },
     "engine_b_weights": {
       "BIL": 1.0
     },
-    "engine_a_reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.94% > 0.25%，停泊超短債",
-    "engine_b_reason_zh": "目前無超跌反彈持倉；空手資金停泊 BIL（60 日報酬 0.94%）",
+    "engine_a_reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.97% > 0.25%，停泊超短債",
+    "engine_b_reason_zh": "目前無超跌反彈持倉；空手資金停泊 BIL（60 日報酬 0.97%）",
     "month_rebalance": false
   },
   "trades": [
+    {
+      "ts_utc": "2026-12-31T22:26:36Z",
+      "date": "2026-12-31",
+      "engine": "engine_a",
+      "engine_zh": "引擎 A",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 13.52095318,
+      "price": 91.400002,
+      "notional_usd": 1235.8151,
+      "cost_usd": 0.370745,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.94% > 0.25%，停泊超短債"
+    },
+    {
+      "ts_utc": "2026-12-31T22:26:36Z",
+      "date": "2026-12-31",
+      "engine": "engine_a",
+      "engine_zh": "引擎 A",
+      "symbol": "TLT",
+      "name_zh": "長天期美債 TLT",
+      "side": "SELL",
+      "side_zh": "賣出",
+      "qty": 15.80163436,
+      "price": 78.254997,
+      "notional_usd": 1236.5569,
+      "cost_usd": 0.370967,
+      "realized_pnl_usd": -33.3174,
+      "reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.94% > 0.25%，停泊超短債",
+      "close_type": "PARTIAL",
+      "entry_px": 80.33999634,
+      "exit_px": 78.25499725,
+      "closed_qty": 15.80163436,
+      "closed_notional_usd": 1236.5569,
+      "fee_usd": 0.370967,
+      "slip_usd": null,
+      "realized_ret_pct": -2.6244,
+      "entry_notional_usd": 1269.5032
+    },
     {
       "ts_utc": "2026-12-30T22:23:09Z",
       "date": "2026-12-30",
@@ -627,6 +680,47 @@
   ],
   "trade_history": [
     {
+      "ts_utc": "2026-12-31T22:26:36Z",
+      "date": "2026-12-31",
+      "engine": "engine_a",
+      "engine_zh": "引擎 A",
+      "symbol": "BIL",
+      "name_zh": "超短債 BIL",
+      "side": "BUY",
+      "side_zh": "買進",
+      "qty": 13.52095318,
+      "price": 91.400002,
+      "notional_usd": 1235.8151,
+      "cost_usd": 0.370745,
+      "realized_pnl_usd": 0.0,
+      "reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.94% > 0.25%，停泊超短債"
+    },
+    {
+      "ts_utc": "2026-12-31T22:26:36Z",
+      "date": "2026-12-31",
+      "engine": "engine_a",
+      "engine_zh": "引擎 A",
+      "symbol": "TLT",
+      "name_zh": "長天期美債 TLT",
+      "side": "SELL",
+      "side_zh": "賣出",
+      "qty": 15.80163436,
+      "price": 78.254997,
+      "notional_usd": 1236.5569,
+      "cost_usd": 0.370967,
+      "realized_pnl_usd": -33.3174,
+      "reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.94% > 0.25%，停泊超短債",
+      "close_type": "PARTIAL",
+      "entry_px": 80.33999634,
+      "exit_px": 78.25499725,
+      "closed_qty": 15.80163436,
+      "closed_notional_usd": 1236.5569,
+      "fee_usd": 0.370967,
+      "slip_usd": null,
+      "realized_ret_pct": -2.6244,
+      "entry_notional_usd": 1269.5032
+    },
+    {
       "ts_utc": "2026-12-30T22:23:09Z",
       "date": "2026-12-30",
       "engine": "engine_a",
@@ -906,6 +1000,29 @@
     }
   ],
   "closed_positions": [
+    {
+      "engine": "engine_a",
+      "engine_zh": "引擎 A",
+      "symbol": "TLT",
+      "name_zh": "長天期美債 TLT",
+      "side": "LONG",
+      "side_zh": "做多",
+      "close_type": "PARTIAL",
+      "close_reason": "無合格動能標的，BIL 近 60 日報酬 0.94% > 0.25%，停泊超短債",
+      "close_reason_zh": "無合格動能標的，BIL 近 60 日報酬 0.94% > 0.25%，停泊超短債",
+      "qty": 15.80163436,
+      "closed_qty": 15.80163436,
+      "entry_px": 80.33999634,
+      "exit_px": 78.25499725,
+      "exit_utc": "2026-12-31T22:26:36Z",
+      "exit_taipei": "2026-12-31",
+      "closed_notional_usd": 1236.5569,
+      "fee_usd": 0.370967,
+      "slip_usd": null,
+      "realized_pnl_usd": -33.3174,
+      "realized_ret_pct": -2.6244,
+      "entry_notional_usd": 1269.5032
+    },
     {
       "engine": "engine_a",
       "engine_zh": "引擎 A",
