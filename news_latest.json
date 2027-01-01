@@ -2,11 +2,11 @@
   "version": 1,
   "latest_issue": "2027-01-01-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2027-01-01T18:44:17Z",
-  "updated_at_taipei": "2027-01-02 02:44",
-  "last_updated_utc": "2027-01-01T18:44:17Z",
-  "last_updated_taipei": "2027-01-02 02:44",
-  "next_update_hint": "約台北時間 02:47（每 15 分鐘更新）",
+  "updated_at_utc": "2027-01-01T18:49:44Z",
+  "updated_at_taipei": "2027-01-02 02:49",
+  "last_updated_utc": "2027-01-01T18:49:44Z",
+  "last_updated_taipei": "2027-01-02 02:49",
+  "next_update_hint": "約台北時間 03:02（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
@@ -25,28 +25,23 @@
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
     },
     {
-      "id": "mempool_space",
-      "name": "mempool.space",
-      "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
-    },
-    {
       "id": "bybit_announcements",
       "name": "Bybit 公告",
       "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 139.935,
-    "sources_ok": 21,
-    "sources_failed": 5,
-    "new_items_added": 0,
+    "total_elapsed_sec": 22.718,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 1,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.145,
+        "elapsed_sec": 0.162,
         "raw_count": 20,
         "items_kept": 2,
         "error": null
@@ -55,7 +50,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.149,
+        "elapsed_sec": 0.2,
         "raw_count": 30,
         "items_kept": 11,
         "error": null
@@ -64,7 +59,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.104,
+        "elapsed_sec": 0.195,
         "raw_count": 30,
         "items_kept": 0,
         "error": null
@@ -73,7 +68,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.038,
+        "elapsed_sec": 0.168,
         "raw_count": 10,
         "items_kept": 0,
         "error": null
@@ -82,16 +77,16 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.162,
+        "elapsed_sec": 0.271,
         "raw_count": 20,
-        "items_kept": 16,
+        "items_kept": 17,
         "error": null
       },
       "coindesk": {
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.362,
+        "elapsed_sec": 0.595,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -100,7 +95,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.077,
+        "elapsed_sec": 0.206,
         "raw_count": 30,
         "items_kept": 24,
         "error": null
@@ -109,7 +104,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.071,
+        "elapsed_sec": 0.177,
         "raw_count": 20,
         "items_kept": 15,
         "error": null
@@ -118,7 +113,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.065,
+        "elapsed_sec": 0.162,
         "raw_count": 33,
         "items_kept": 14,
         "error": null
@@ -127,7 +122,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.304,
+        "elapsed_sec": 0.494,
         "raw_count": 20,
         "items_kept": 10,
         "error": null
@@ -136,7 +131,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.302,
+        "elapsed_sec": 0.702,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -145,7 +140,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.329,
+        "elapsed_sec": 0.47,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -154,7 +149,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.456,
+        "elapsed_sec": 0.599,
         "raw_count": 15,
         "items_kept": 6,
         "error": null
@@ -163,7 +158,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.182,
+        "elapsed_sec": 0.834,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -172,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.083,
+        "elapsed_sec": 0.245,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -181,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.073,
+        "elapsed_sec": 0.293,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -190,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.27,
+        "elapsed_sec": 1.859,
         "raw_count": 6,
         "items_kept": 2,
         "error": null
@@ -199,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.054,
+        "elapsed_sec": 0.126,
         "raw_count": 1483,
         "items_kept": 1,
         "error": null
@@ -208,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.126,
+        "elapsed_sec": 3.426,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -217,7 +212,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.319,
+        "elapsed_sec": 0.472,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -226,7 +221,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 0.963,
+        "elapsed_sec": 1.591,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -235,7 +230,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.31,
+        "elapsed_sec": 0.468,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -243,17 +238,17 @@
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
-        "status": "failed",
-        "elapsed_sec": 128.459,
-        "raw_count": 0,
+        "status": "ok",
+        "elapsed_sec": 0.589,
+        "raw_count": 1,
         "items_kept": 0,
-        "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+        "error": null
       },
       "binance_announcements": {
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.097,
+        "elapsed_sec": 0.275,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -262,7 +257,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.44,
+        "elapsed_sec": 0.615,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -271,7 +266,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.334,
+        "elapsed_sec": 0.379,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -318,13 +313,20 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0035,
+        "funding_rate_pct": 0.0036,
         "oi_usd_b": 1.73
       },
       "ETHUSDT": {
         "funding_rate_pct": 0.0018,
         "oi_usd_b": 1.11
       }
+    },
+    "mempool": {
+      "fastest_fee_sat_vb": 1,
+      "half_hour_fee_sat_vb": 1,
+      "mempool_vsize_mb": 47.6,
+      "tx_count": 185638,
+      "alert_key": "btc_mempool:congested"
     }
   },
   "latest_items": [
@@ -636,6 +638,49 @@
       "sentiment_reason": "安全事件一律偏空（駭客／漏洞風險）",
       "sentiment_targets": [
         "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20270102-a8d83c7d3e",
+      "issue": "2027-01-01-PM",
+      "published_at_utc": "2027-01-01T18:27:01Z",
+      "published_at_taipei": "2027-01-02 02:27",
+      "published_at_taipei_iso": "2027-01-02T02:27:01+08:00",
+      "first_seen_at_utc": "2027-01-01T18:49:44Z",
+      "first_seen_at_taipei": "2027-01-02 02:49",
+      "month": "2027-01",
+      "title": "Billionaire Chris Hohn Has $4.9 Billion Invested in These 2 Railroad Stocks, More Than His Entire Google Stake",
+      "url": "https://247wallst.com/investing/2027/01/01/billionaire-chris-hohn-has-4-9-billion-invested-in-these-2-railroad-stocks-more-than-his-entire-google-stake/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/2027/01/01/billionaire-chris-hohn-has-4-9-billion-invested-in-these-2-railroad-stocks-more-than-his-entire-google-stake?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261231-aa2b88a39f",
+        "issue": "2026-12-30-PM",
+        "title": "Billionaires Quietly Loaded Up on These 5 Stocks Before the Sell-Off",
+        "published_at_taipei": "2026-12-31 04:42",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/billionaires-quietly-loaded-5-stocks-204205872.html?.tsrc=rss"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：tariff",
+      "sentiment_targets": [
+        "GOOGL"
       ],
       "sentiment_method": "rule"
     },
@@ -4532,6 +4577,49 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20270102-a8d83c7d3e",
+      "issue": "2027-01-01-PM",
+      "published_at_utc": "2027-01-01T18:27:01Z",
+      "published_at_taipei": "2027-01-02 02:27",
+      "published_at_taipei_iso": "2027-01-02T02:27:01+08:00",
+      "first_seen_at_utc": "2027-01-01T18:49:44Z",
+      "first_seen_at_taipei": "2027-01-02 02:49",
+      "month": "2027-01",
+      "title": "Billionaire Chris Hohn Has $4.9 Billion Invested in These 2 Railroad Stocks, More Than His Entire Google Stake",
+      "url": "https://247wallst.com/investing/2027/01/01/billionaire-chris-hohn-has-4-9-billion-invested-in-these-2-railroad-stocks-more-than-his-entire-google-stake/?.tsrc=rss",
+      "canonical_url": "https://247wallst.com/investing/2027/01/01/billionaire-chris-hohn-has-4-9-billion-invested-in-these-2-railroad-stocks-more-than-his-entire-google-stake?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "美股",
+        "總經"
+      ],
+      "symbols": [
+        "GOOGL"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261231-aa2b88a39f",
+        "issue": "2026-12-30-PM",
+        "title": "Billionaires Quietly Loaded Up on These 5 Stocks Before the Sell-Off",
+        "published_at_taipei": "2026-12-31 04:42",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/billionaires-quietly-loaded-5-stocks-204205872.html?.tsrc=rss"
+      },
+      "sentiment": "bearish",
+      "sentiment_label": "利空",
+      "sentiment_score": -1,
+      "sentiment_reason": "命中：tariff",
+      "sentiment_targets": [
+        "GOOGL"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20270102-0ffc608b98",
       "issue": "2027-01-01-PM",
@@ -124046,48 +124134,6 @@
         "BTCUSDT"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261226-bd476c7966",
-      "issue": "2026-12-25-PM",
-      "published_at_utc": "2026-12-25T18:47:00Z",
-      "published_at_taipei": "2026-12-26 02:47",
-      "published_at_taipei_iso": "2026-12-26T02:47:00+08:00",
-      "first_seen_at_utc": "2026-12-25T19:20:27Z",
-      "first_seen_at_taipei": "2026-12-26 03:20",
-      "month": "2026-12",
-      "title": "Michael Burry is buying a chip supplier to Google",
-      "url": "https://www.thestreet.com/investing/michael-burry-buying-broadcom-google-chip-supplier?.tsrc=rss",
-      "canonical_url": "https://thestreet.com/investing/michael-burry-buying-broadcom-google-chip-supplier?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "GOOGL"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261224-4e1e7413f0",
-        "issue": "2026-12-24-PM",
-        "title": "Michael Burry Ditched His Nvidia Calls and Bought Broadcom",
-        "published_at_taipei": "2026-12-24 23:53",
-        "url": "https://247wallst.com/investing/2026/12/24/michael-burry-ditched-his-nvidia-calls-and-bought-broadcom/?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "GOOGL"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -124096,8 +124142,8 @@
       "month": "2027-01",
       "date": "2027-01-01",
       "half": "PM",
-      "updated_at_taipei": "2027-01-02 02:44",
-      "count": 106,
+      "updated_at_taipei": "2027-01-02 02:49",
+      "count": 107,
       "star3_count": 8,
       "failed_sources": [
         {
@@ -124114,11 +124160,6 @@
           "id": "bybit_derivatives",
           "name": "Bybit 永續合約",
           "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
-        },
-        {
-          "id": "mempool_space",
-          "name": "mempool.space",
-          "error": "HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
         },
         {
           "id": "bybit_announcements",
