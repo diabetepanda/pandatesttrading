@@ -10,8 +10,8 @@
   "currency": "USD",
   "timezone_display": "Asia/Taipei",
   "created_at_utc": "2026-12-28T07:30:00Z",
-  "updated_at_utc": "2027-01-01T12:09:19Z",
-  "updated_at_taipei": "2027/01/01 20:09:19",
+  "updated_at_utc": "2027-01-01T12:24:43Z",
+  "updated_at_taipei": "2027/01/01 20:24:43",
   "data_timeframe": {
     "active_interval": "1m",
     "shortest_adapter_interval": "1m",
@@ -28,13 +28,13 @@
     "note_zh": "現有資料轉接器（Binance Vision / OKX / Bybit 等加密公開 API）支援的最短週期為 1 分鐘收盤 K 線（1m），無逐筆（tick）或毫秒級資料，非毫秒級高頻；可選短線週期為 1m / 15m / 1h / 4h。美股／台股／指數現有資料僅支援日線（1d），不納入本區短線交易。"
   },
   "initial_capital_usd": 100000.0,
-  "cash_usd": 81231.486492,
-  "margin_used_usd": 20000.0,
-  "equity_usd": 101222.344298,
-  "realized_pnl_usd": 1231.486492,
-  "unrealized_pnl_usd": -9.142194,
-  "net_pnl_usd": 1222.344298,
-  "return_pct": 1.2223,
+  "cash_usd": 91203.516327,
+  "margin_used_usd": 10000.0,
+  "equity_usd": 101187.910512,
+  "realized_pnl_usd": 1203.516327,
+  "unrealized_pnl_usd": -15.605815,
+  "net_pnl_usd": 1187.910512,
+  "return_pct": 1.1879,
   "total_fees_usd": 0.0,
   "total_slippage_usd": 0.0,
   "max_drawdown_pct": 0.8126,
@@ -52,7 +52,7 @@
       "opened_at_utc": "2027-01-01T09:15:00Z",
       "opened_at_taipei": "2027/01/01 17:15:00",
       "entry_price": 49500.78,
-      "mark_price": 49508.27,
+      "mark_price": 49423.53,
       "open_reason": "BTC/USDT 15 分鐘收盤 49500.78000000（台北 2027/01/01 17:15）突破前 20 根最高價 49466.44，且該根成交量 118.93164000 高於前 20 根均量 94.905173。做多。停損放在這根 K 線低點 49392.56，停利為停損距離的 1.5 倍，即 49663.11。最長持有 4 小時。部位名目 10000.0 美元。",
       "planned_stop_loss": 49392.56,
       "planned_take_profit": 49663.11,
@@ -60,11 +60,13 @@
       "planned_exit_horizon_zh": "預計 4 小時內出場",
       "entry_fee_usd": 0.0,
       "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": 1.513107,
-      "unrealized_ret_pct": 0.0151
-    },
+      "unrealized_pnl_usd": -15.605815,
+      "unrealized_ret_pct": -0.1561
+    }
+  ],
+  "closed_trades": [
     {
-      "position_id": "AIST-20270101-0098",
+      "trade_id": "AIST-20270101-0098",
       "symbol": "XRPUSDT",
       "display_name": "XRP/USDT",
       "market": "crypto",
@@ -75,20 +77,22 @@
       "size_notional_usd": 10000.0,
       "opened_at_utc": "2027-01-01T11:00:00Z",
       "opened_at_taipei": "2027/01/01 19:00:00",
+      "closed_at_utc": "2027-01-01T12:16:00Z",
+      "closed_at_taipei": "2027/01/01 20:16:00",
       "entry_price": 0.7508,
-      "mark_price": 0.75,
+      "exit_price": 0.7487,
       "open_reason": "XRP/USDT 15 分鐘收盤 0.75080000（台北 2027/01/01 19:00）突破前 20 根最高價 0.7497，且該根成交量 446551.80000000 高於前 20 根均量 350087.3。做多。停損放在這根 K 線低點 0.7487，停利為停損距離的 1.5 倍，即 0.75395。最長持有 4 小時。部位名目 10000.0 美元。",
       "planned_stop_loss": 0.7487,
       "planned_take_profit": 0.75395,
       "planned_hold_minutes": 240,
       "planned_exit_horizon_zh": "預計 4 小時內出場",
-      "entry_fee_usd": 0.0,
-      "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": -10.655301,
-      "unrealized_ret_pct": -0.1066
-    }
-  ],
-  "closed_trades": [
+      "actual_exit_reason": "停損。XRP/USDT 在台北 2027/01/01 20:16 的 1 分鐘 K 線第一次碰到停損價，該分鐘開盤尚未穿價，以停損價出場。",
+      "fee_usd": 0.0,
+      "slippage_usd": 0.0,
+      "gross_pnl_usd": -27.970165,
+      "net_pnl_usd": -27.970165,
+      "net_ret_pct": -0.2797
+    },
     {
       "trade_id": "AIST-20270101-0097",
       "symbol": "SOLUSDT",
@@ -3562,6 +3566,10 @@
     {
       "ts_utc": "2027-01-01T11:26:00Z",
       "equity_usd": 101269.900172
+    },
+    {
+      "ts_utc": "2027-01-01T12:16:00Z",
+      "equity_usd": 101205.029434
     }
   ]
 }
