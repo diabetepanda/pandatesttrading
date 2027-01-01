@@ -2,17 +2,22 @@
   "version": 1,
   "latest_issue": "2027-01-01-PM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2027-01-01T14:01:00Z",
-  "updated_at_taipei": "2027-01-01 22:01",
-  "last_updated_utc": "2027-01-01T14:01:00Z",
-  "last_updated_taipei": "2027-01-01 22:01",
-  "next_update_hint": "約台北時間 22:02（每 15 分鐘更新）",
+  "updated_at_utc": "2027-01-01T14:15:46Z",
+  "updated_at_taipei": "2027-01-01 22:15",
+  "last_updated_utc": "2027-01-01T14:15:46Z",
+  "last_updated_taipei": "2027-01-01 22:15",
+  "next_update_hint": "約台北時間 22:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "bitbo_btc_etf",
+      "name": "Bitbo BTC 現貨 ETF",
+      "error": "HTTPSConnectionPool(host='bitbo.io', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -31,17 +36,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 19.392,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 7,
+    "total_elapsed_sec": 31.595,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 3,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.065,
+        "elapsed_sec": 0.055,
         "raw_count": 20,
         "items_kept": 2,
         "error": null
@@ -50,7 +55,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.129,
+        "elapsed_sec": 0.16,
         "raw_count": 30,
         "items_kept": 11,
         "error": null
@@ -59,7 +64,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.036,
+        "elapsed_sec": 0.061,
         "raw_count": 30,
         "items_kept": 0,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.117,
+        "elapsed_sec": 0.053,
         "raw_count": 10,
         "items_kept": 3,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.294,
+        "elapsed_sec": 0.186,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.422,
+        "elapsed_sec": 0.352,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.125,
+        "elapsed_sec": 0.081,
         "raw_count": 30,
         "items_kept": 24,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.106,
+        "elapsed_sec": 0.066,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -113,16 +118,16 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.088,
+        "elapsed_sec": 0.069,
         "raw_count": 33,
-        "items_kept": 12,
+        "items_kept": 13,
         "error": null
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.503,
+        "elapsed_sec": 0.3,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.63,
+        "elapsed_sec": 0.384,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.526,
+        "elapsed_sec": 0.425,
         "raw_count": 20,
         "items_kept": 6,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.654,
+        "elapsed_sec": 0.362,
         "raw_count": 15,
         "items_kept": 6,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.384,
+        "elapsed_sec": 0.575,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.427,
+        "elapsed_sec": 0.291,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.107,
+        "elapsed_sec": 0.07,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.965,
+        "elapsed_sec": 3.005,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.041,
+        "elapsed_sec": 0.056,
         "raw_count": 1483,
         "items_kept": 1,
         "error": null
@@ -202,17 +207,17 @@
       "bitbo_btc_etf": {
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
-        "status": "ok",
-        "elapsed_sec": 1.338,
-        "raw_count": 1,
+        "status": "failed",
+        "elapsed_sec": 16.336,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "HTTPSConnectionPool(host='bitbo.io', port=443): Read timed out. (read timeout=8)"
       },
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.332,
+        "elapsed_sec": 0.339,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.203,
+        "elapsed_sec": 0.959,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.366,
+        "elapsed_sec": 0.321,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -239,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.731,
+        "elapsed_sec": 1.158,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.096,
+        "elapsed_sec": 0.112,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.52,
+        "elapsed_sec": 0.436,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.337,
+        "elapsed_sec": 0.313,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -275,9 +280,9 @@
   },
   "data_metrics_snapshot": {
     "stablecoins": {
-      "total_usd_b": 280.53,
-      "change_1d_usd_m": -499.9,
-      "change_1d_pct": -0.18,
+      "total_usd_b": 280.54,
+      "change_1d_usd_m": -488.6,
+      "change_1d_pct": -0.17,
       "alert_key": "stablecoins_supply:down"
     },
     "chains_tvl": {
@@ -306,26 +311,21 @@
         "change_1d_pct": 4.35
       }
     },
-    "btc_spot_etf": {
-      "date": "Dec 30, 2026",
-      "net_flow_usd_m": -19.4,
-      "alert_key": "btc_spot_etf:outflow"
-    },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0024,
-        "oi_usd_b": 1.74
+        "funding_rate_pct": 0.0023,
+        "oi_usd_b": 1.73
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.0004,
-        "oi_usd_b": 1.12
+        "funding_rate_pct": -0.0005,
+        "oi_usd_b": 1.11
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 2,
+      "fastest_fee_sat_vb": 1,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 47.8,
-      "tx_count": 180887,
+      "mempool_vsize_mb": 47.5,
+      "tx_count": 180286,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -437,6 +437,86 @@
       "sentiment_label": "利空",
       "sentiment_score": -3,
       "sentiment_reason": "安全事件一律偏空（駭客／漏洞風險）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20270101-e779467006",
+      "issue": "2027-01-01-PM",
+      "published_at_utc": "2027-01-01T14:06:01Z",
+      "published_at_taipei": "2027-01-01 22:06",
+      "published_at_taipei_iso": "2027-01-01T22:06:01+08:00",
+      "first_seen_at_utc": "2027-01-01T14:15:46Z",
+      "first_seen_at_taipei": "2027-01-01 22:15",
+      "month": "2027-01",
+      "title": "Inflation didn't stop cash beating Bitcoin",
+      "url": "https://www.thestreet.com/crypto/markets/inflation-didnt-stop-cash-beating-bitcoin?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/crypto/markets/inflation-didnt-stop-cash-beating-bitcoin?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "加密貨幣",
+        "總經"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（inflation）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20270101-bbec1c227e",
+      "issue": "2027-01-01-PM",
+      "published_at_utc": "2027-01-01T14:01:03Z",
+      "published_at_taipei": "2027-01-01 22:01",
+      "published_at_taipei_iso": "2027-01-01T22:01:03+08:00",
+      "first_seen_at_utc": "2027-01-01T14:15:46Z",
+      "first_seen_at_taipei": "2027-01-01 22:15",
+      "month": "2027-01",
+      "title": "Crypto Crystal Ball 2027: Can Crypto Make a Comeback?",
+      "url": "https://decrypt.co/385226/crypto-crystal-ball-2027-can-crypto-make-comeback",
+      "canonical_url": "https://decrypt.co/385226/crypto-crystal-ball-2027-can-crypto-make-comeback",
+      "source": "Decrypt",
+      "source_id": "decrypt",
+      "category": "聯準會",
+      "markets": [
+        "加密貨幣",
+        "總經"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261231-057a6ac80b",
+        "issue": "2026-12-31-PM",
+        "title": "Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?",
+        "published_at_taipei": "2026-12-31 22:01",
+        "url": "https://decrypt.co/385228/crypto-crystal-ball-2027-will-congress-ever-pass-clarity-act"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
         "BTCUSDT"
       ],
@@ -2045,6 +2125,46 @@
       "sentiment_method": "rule"
     },
     {
+      "id": "news-20270101-536255dcd9",
+      "issue": "2027-01-01-PM",
+      "published_at_utc": "2027-01-01T13:00:06Z",
+      "published_at_taipei": "2027-01-01 21:00",
+      "published_at_taipei_iso": "2027-01-01T21:00:06+08:00",
+      "first_seen_at_utc": "2027-01-01T14:15:46Z",
+      "first_seen_at_taipei": "2027-01-01 22:15",
+      "month": "2027-01",
+      "title": "Is Trending Stock Marvell Technology, Inc. (MRVL) a Buy Now?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/trending-stock-marvell-technology-inc-130006071.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/trending-stock-marvell-technology-inc-130006071.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261228-47edfe7a6c",
+        "issue": "2026-12-28-PM",
+        "title": "Is Broadcom Stock Still A Buy Right Now?",
+        "published_at_taipei": "2026-12-28 21:40",
+        "url": "https://www.trefis.com/stock/avgo/articles/638948/is-broadcom-stock-still-a-buy-right-now/2026-12-28?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20270101-6348f005fa",
       "issue": "2027-01-01-PM",
       "published_at_utc": "2027-01-01T12:50:17Z",
@@ -2166,6 +2286,86 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20270101-e779467006",
+      "issue": "2027-01-01-PM",
+      "published_at_utc": "2027-01-01T14:06:01Z",
+      "published_at_taipei": "2027-01-01 22:06",
+      "published_at_taipei_iso": "2027-01-01T22:06:01+08:00",
+      "first_seen_at_utc": "2027-01-01T14:15:46Z",
+      "first_seen_at_taipei": "2027-01-01 22:15",
+      "month": "2027-01",
+      "title": "Inflation didn't stop cash beating Bitcoin",
+      "url": "https://www.thestreet.com/crypto/markets/inflation-didnt-stop-cash-beating-bitcoin?.tsrc=rss",
+      "canonical_url": "https://thestreet.com/crypto/markets/inflation-didnt-stop-cash-beating-bitcoin?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "總經",
+      "markets": [
+        "加密貨幣",
+        "總經"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "市場重點（inflation）",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20270101-bbec1c227e",
+      "issue": "2027-01-01-PM",
+      "published_at_utc": "2027-01-01T14:01:03Z",
+      "published_at_taipei": "2027-01-01 22:01",
+      "published_at_taipei_iso": "2027-01-01T22:01:03+08:00",
+      "first_seen_at_utc": "2027-01-01T14:15:46Z",
+      "first_seen_at_taipei": "2027-01-01 22:15",
+      "month": "2027-01",
+      "title": "Crypto Crystal Ball 2027: Can Crypto Make a Comeback?",
+      "url": "https://decrypt.co/385226/crypto-crystal-ball-2027-can-crypto-make-comeback",
+      "canonical_url": "https://decrypt.co/385226/crypto-crystal-ball-2027-can-crypto-make-comeback",
+      "source": "Decrypt",
+      "source_id": "decrypt",
+      "category": "聯準會",
+      "markets": [
+        "加密貨幣",
+        "總經"
+      ],
+      "symbols": [
+        "BTCUSDT"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261231-057a6ac80b",
+        "issue": "2026-12-31-PM",
+        "title": "Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?",
+        "published_at_taipei": "2026-12-31 22:01",
+        "url": "https://decrypt.co/385228/crypto-crystal-ball-2027-will-congress-ever-pass-clarity-act"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20270101-cca255ddbe",
       "issue": "2027-01-01-PM",
@@ -2719,6 +2919,46 @@
         "title": "Bruker's Sales Haven't Caught Up With Its Stock",
         "published_at_taipei": "2026-12-29 06:09",
         "url": "https://www.trefis.com/stock/brkr/articles/638979/bruker-s-sales-haven-t-caught-up-with-its-stock/2026-12-28?.tsrc=rss"
+      },
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "NAS100"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20270101-536255dcd9",
+      "issue": "2027-01-01-PM",
+      "published_at_utc": "2027-01-01T13:00:06Z",
+      "published_at_taipei": "2027-01-01 21:00",
+      "published_at_taipei_iso": "2027-01-01T21:00:06+08:00",
+      "first_seen_at_utc": "2027-01-01T14:15:46Z",
+      "first_seen_at_taipei": "2027-01-01 22:15",
+      "month": "2027-01",
+      "title": "Is Trending Stock Marvell Technology, Inc. (MRVL) a Buy Now?",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/trending-stock-marvell-technology-inc-130006071.html?.tsrc=rss",
+      "canonical_url": "https://finance.yahoo.com/markets/stocks/articles/trending-stock-marvell-technology-inc-130006071.html?.tsrc=rss",
+      "source": "Yahoo Finance",
+      "source_id": "yahoo_finance_us",
+      "category": "美股",
+      "markets": [
+        "美股"
+      ],
+      "symbols": [],
+      "importance": 1,
+      "importance_stars": "★",
+      "importance_reason": "一般交易消息",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": {
+        "id": "news-20261228-47edfe7a6c",
+        "issue": "2026-12-28-PM",
+        "title": "Is Broadcom Stock Still A Buy Right Now?",
+        "published_at_taipei": "2026-12-28 21:40",
+        "url": "https://www.trefis.com/stock/avgo/articles/638948/is-broadcom-stock-still-a-buy-right-now/2026-12-28?.tsrc=rss"
       },
       "sentiment": "neutral",
       "sentiment_label": "中性",
@@ -121637,171 +121877,6 @@
         "SP500"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261225-6dc24dbf5f",
-      "issue": "2026-12-25-PM",
-      "published_at_utc": "2026-12-25T14:15:00Z",
-      "published_at_taipei": "2026-12-25 22:15",
-      "published_at_taipei_iso": "2026-12-25T22:15:00+08:00",
-      "first_seen_at_utc": "2026-12-25T14:19:43Z",
-      "first_seen_at_taipei": "2026-12-25 22:19",
-      "month": "2026-12",
-      "title": "Why Bitcoin’s Strongest Protection May Not Suit Someone With Only $50 of BTC",
-      "url": "https://unchainedcrypto.com/why-bitcoins-strongest-protection-may-not-suit-someone-with-only-50-of-btc/?.tsrc=rss",
-      "canonical_url": "https://unchainedcrypto.com/why-bitcoins-strongest-protection-may-not-suit-someone-with-only-50-of-btc?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261225-5a1a9bf60d",
-      "issue": "2026-12-25-PM",
-      "published_at_utc": "2026-12-25T14:07:33Z",
-      "published_at_taipei": "2026-12-25 22:07",
-      "published_at_taipei_iso": "2026-12-25T22:07:33+08:00",
-      "first_seen_at_utc": "2026-12-25T14:19:43Z",
-      "first_seen_at_taipei": "2026-12-25 22:19",
-      "month": "2026-12",
-      "title": "Tesla Has a 2027 SpaceX Shot—Dan Ives Explains the Math",
-      "url": "https://247wallst.com/investing/2026/12/25/tesla-has-a-2027-spacex-shot-dan-ives-explains-the-math/?.tsrc=rss",
-      "canonical_url": "https://247wallst.com/investing/2026/12/25/tesla-has-a-2027-spacex-shot-dan-ives-explains-the-math?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "美股",
-      "markets": [
-        "美股"
-      ],
-      "symbols": [
-        "TSLA",
-        "SPCX"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261223-9c0692843d",
-        "issue": "2026-12-22-PM",
-        "title": "Morgan Stanley Sees a 2027 Twist for SpaceX and Tesla Stocks",
-        "published_at_taipei": "2026-12-23 01:10",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/morgan-stanley-sees-2027-twist-171050744.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "TSLA",
-        "SPCX"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261225-a0f9ee73d7",
-      "issue": "2026-12-25-PM",
-      "published_at_utc": "2026-12-25T14:07:15Z",
-      "published_at_taipei": "2026-12-25 22:07",
-      "published_at_taipei_iso": "2026-12-25T22:07:15+08:00",
-      "first_seen_at_utc": "2026-12-25T14:34:20Z",
-      "first_seen_at_taipei": "2026-12-25 22:34",
-      "month": "2026-12",
-      "title": "Bitcoin’s Biggest Crashes Ranked — How Long Did BTC Take to Recover?",
-      "url": "https://www.ccn.com/news/crypto/bitcoins-biggest-crashes-ranked-how-long-did-btc-take-recover/?.tsrc=rss",
-      "canonical_url": "https://ccn.com/news/crypto/bitcoins-biggest-crashes-ranked-how-long-did-btc-take-recover?.tsrc=rss",
-      "source": "Yahoo Finance",
-      "source_id": "yahoo_finance_us",
-      "category": "加密貨幣",
-      "markets": [
-        "加密貨幣"
-      ],
-      "symbols": [
-        "BTCUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "核心追蹤標的",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261224-48482d3aeb",
-        "issue": "2026-12-24-PM",
-        "title": "Nvidia's biggest fans keep buying the dip as the pros turn to Micron",
-        "published_at_taipei": "2026-12-24 22:10",
-        "url": "https://finance.yahoo.com/markets/article/nvidias-biggest-fans-keep-buying-the-dip-as-the-pros-turn-to-micron-141000669.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "BTCUSDT"
-      ],
-      "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261225-b455fb90c3",
-      "issue": "2026-12-25-PM",
-      "published_at_utc": "2026-12-25T14:01:03Z",
-      "published_at_taipei": "2026-12-25 22:01",
-      "published_at_taipei_iso": "2026-12-25T22:01:03+08:00",
-      "first_seen_at_utc": "2026-12-25T14:19:43Z",
-      "first_seen_at_taipei": "2026-12-25 22:19",
-      "month": "2026-12",
-      "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp—And a Cold Shoulder",
-      "url": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
-      "canonical_url": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
-      "source": "Decrypt",
-      "source_id": "decrypt",
-      "category": "美股",
-      "markets": [
-        "美股",
-        "加密貨幣"
-      ],
-      "symbols": [
-        "DOGEUSDT"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": {
-        "id": "news-20261221-ddefbc774b",
-        "issue": "2026-12-21-AM",
-        "title": "Tech on Deck to Lift Wall Street Pre-Bell; Asia, Europe Up",
-        "published_at_taipei": "2026-12-21 19:09",
-        "url": "https://finance.yahoo.com/markets/stocks/articles/tech-deck-lift-wall-street-110903561.html?.tsrc=rss"
-      },
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "未命中明確多空關鍵字（中性）",
-      "sentiment_targets": [
-        "DOGEUSDT"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -121810,14 +121885,19 @@
       "month": "2027-01",
       "date": "2027-01-01",
       "half": "PM",
-      "updated_at_taipei": "2027-01-01 22:01",
-      "count": 46,
+      "updated_at_taipei": "2027-01-01 22:15",
+      "count": 49,
       "star3_count": 3,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "bitbo_btc_etf",
+          "name": "Bitbo BTC 現貨 ETF",
+          "error": "HTTPSConnectionPool(host='bitbo.io', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
