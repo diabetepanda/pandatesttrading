@@ -10,8 +10,8 @@
   "currency": "USD",
   "timezone_display": "Asia/Taipei",
   "created_at_utc": "2026-12-28T07:30:00Z",
-  "updated_at_utc": "2026-12-31T23:38:00Z",
-  "updated_at_taipei": "2027/01/01 07:38:00",
+  "updated_at_utc": "2027-01-01T06:35:44Z",
+  "updated_at_taipei": "2027/01/01 14:35:44",
   "data_timeframe": {
     "active_interval": "1m",
     "shortest_adapter_interval": "1m",
@@ -28,17 +28,42 @@
     "note_zh": "現有資料轉接器（Binance Vision / OKX / Bybit 等加密公開 API）支援的最短週期為 1 分鐘收盤 K 線（1m），無逐筆（tick）或毫秒級資料，非毫秒級高頻；可選短線週期為 1m / 15m / 1h / 4h。美股／台股／指數現有資料僅支援日線（1d），不納入本區短線交易。"
   },
   "initial_capital_usd": 100000.0,
-  "cash_usd": 101049.900784,
-  "margin_used_usd": 0.0,
-  "equity_usd": 101049.900784,
+  "cash_usd": 91049.900784,
+  "margin_used_usd": 10000.0,
+  "equity_usd": 101063.764606,
   "realized_pnl_usd": 1049.900784,
-  "unrealized_pnl_usd": 0.0,
-  "net_pnl_usd": 1049.900784,
-  "return_pct": 1.0499,
+  "unrealized_pnl_usd": 13.863822,
+  "net_pnl_usd": 1063.764606,
+  "return_pct": 1.0638,
   "total_fees_usd": 0.0,
   "total_slippage_usd": 0.0,
   "max_drawdown_pct": 0.8126,
-  "open_positions": [],
+  "open_positions": [
+    {
+      "position_id": "AIST-20270101-0088",
+      "symbol": "ETHUSDT",
+      "display_name": "ETH/USDT",
+      "market": "crypto",
+      "quote_kind": "spot",
+      "timeframe": "15m",
+      "direction": "LONG",
+      "size_qty": 6.244964996971192,
+      "size_notional_usd": 10000.0,
+      "opened_at_utc": "2027-01-01T06:30:00Z",
+      "opened_at_taipei": "2027/01/01 14:30:00",
+      "entry_price": 1601.29,
+      "mark_price": 1603.51,
+      "open_reason": "ETH/USDT 15 分鐘收盤 1601.29000000（台北 2027/01/01 14:30）突破前 20 根最高價 1597.26，且該根成交量 2069.04000000 高於前 20 根均量 1303.14623。做多。停損放在這根 K 線低點 1595.31，停利為停損距離的 1.5 倍，即 1610.26。最長持有 4 小時。部位名目 10000.0 美元。",
+      "planned_stop_loss": 1595.31,
+      "planned_take_profit": 1610.26,
+      "planned_hold_minutes": 240,
+      "planned_exit_horizon_zh": "預計 4 小時內出場",
+      "entry_fee_usd": 0.0,
+      "entry_slippage_usd": 0.0,
+      "unrealized_pnl_usd": 13.863822,
+      "unrealized_ret_pct": 0.1386
+    }
+  ],
   "closed_trades": [
     {
       "trade_id": "AIST-20261231-0087",
@@ -3180,6 +3205,10 @@
     },
     {
       "ts_utc": "2026-12-31T23:38:00Z",
+      "equity_usd": 101049.900784
+    },
+    {
+      "ts_utc": "2027-01-01T06:30:00Z",
       "equity_usd": 101049.900784
     }
   ]
