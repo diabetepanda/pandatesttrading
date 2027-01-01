@@ -10,8 +10,8 @@
   "currency": "USD",
   "timezone_display": "Asia/Taipei",
   "created_at_utc": "2026-12-28T07:30:00Z",
-  "updated_at_utc": "2027-01-01T15:16:27Z",
-  "updated_at_taipei": "2027/01/01 23:16:27",
+  "updated_at_utc": "2027-01-01T15:34:13Z",
+  "updated_at_taipei": "2027/01/01 23:34:13",
   "data_timeframe": {
     "active_interval": "1m",
     "shortest_adapter_interval": "1m",
@@ -28,13 +28,13 @@
     "note_zh": "現有資料轉接器（Binance Vision / OKX / Bybit 等加密公開 API）支援的最短週期為 1 分鐘收盤 K 線（1m），無逐筆（tick）或毫秒級資料，非毫秒級高頻；可選短線週期為 1m / 15m / 1h / 4h。美股／台股／指數現有資料僅支援日線（1d），不納入本區短線交易。"
   },
   "initial_capital_usd": 100000.0,
-  "cash_usd": 81189.754072,
-  "margin_used_usd": 20000.0,
-  "equity_usd": 101157.331376,
-  "realized_pnl_usd": 1189.754072,
-  "unrealized_pnl_usd": -32.422696,
-  "net_pnl_usd": 1157.331376,
-  "return_pct": 1.1573,
+  "cash_usd": 91157.300589,
+  "margin_used_usd": 10000.0,
+  "equity_usd": 101172.623733,
+  "realized_pnl_usd": 1157.300589,
+  "unrealized_pnl_usd": 15.323144,
+  "net_pnl_usd": 1172.623733,
+  "return_pct": 1.1726,
   "total_fees_usd": 0.0,
   "total_slippage_usd": 0.0,
   "max_drawdown_pct": 0.8126,
@@ -52,7 +52,7 @@
       "opened_at_utc": "2027-01-01T14:45:00Z",
       "opened_at_taipei": "2027/01/01 22:45:00",
       "entry_price": 48978.2,
-      "mark_price": 49073.42,
+      "mark_price": 48903.15,
       "open_reason": "BTC/USDT 15 分鐘收盤 48978.20000000（台北 2027/01/01 22:45）跌破前 20 根最低價 49155.13，且該根成交量 670.71208000 高於前 20 根均量 96.4124185。做空。停損放在這根 K 線高點 49221.01，停利為停損距離的 1.5 倍，即 48613.984999999986。最長持有 4 小時。部位名目 10000.0 美元。",
       "planned_stop_loss": 49221.01,
       "planned_take_profit": 48613.984999999986,
@@ -60,11 +60,13 @@
       "planned_exit_horizon_zh": "預計 4 小時內出場",
       "entry_fee_usd": 0.0,
       "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": -19.441302,
-      "unrealized_ret_pct": -0.1944
-    },
+      "unrealized_pnl_usd": 15.323144,
+      "unrealized_ret_pct": 0.1532
+    }
+  ],
+  "closed_trades": [
     {
-      "position_id": "AIST-20270101-0104",
+      "trade_id": "AIST-20270101-0104",
       "symbol": "BNBUSDT",
       "display_name": "BNB/USDT",
       "market": "crypto",
@@ -75,20 +77,22 @@
       "size_notional_usd": 10000.0,
       "opened_at_utc": "2027-01-01T14:45:00Z",
       "opened_at_taipei": "2027/01/01 22:45:00",
+      "closed_at_utc": "2027-01-01T15:20:00Z",
+      "closed_at_taipei": "2027/01/01 23:20:00",
       "entry_price": 462.2,
-      "mark_price": 462.8,
+      "exit_price": 463.7,
       "open_reason": "BNB/USDT 15 分鐘收盤 462.20000000（台北 2027/01/01 22:45）跌破前 20 根最低價 462.9，且該根成交量 3377.43300000 高於前 20 根均量 684.66615。做空。停損放在這根 K 線高點 463.7，停利為停損距離的 1.5 倍，即 459.95。最長持有 4 小時。部位名目 10000.0 美元。",
       "planned_stop_loss": 463.7,
       "planned_take_profit": 459.95,
       "planned_hold_minutes": 240,
       "planned_exit_horizon_zh": "預計 4 小時內出場",
-      "entry_fee_usd": 0.0,
-      "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": -12.981393,
-      "unrealized_ret_pct": -0.1298
-    }
-  ],
-  "closed_trades": [
+      "actual_exit_reason": "停損。BNB/USDT 在台北 2027/01/01 23:20 的 1 分鐘 K 線第一次碰到停損價，該分鐘開盤尚未穿價，以停損價出場。",
+      "fee_usd": 0.0,
+      "slippage_usd": 0.0,
+      "gross_pnl_usd": -32.453483,
+      "net_pnl_usd": -32.453483,
+      "net_ret_pct": -0.3245
+    },
     {
       "trade_id": "AIST-20270101-0105",
       "symbol": "XRPUSDT",
@@ -3814,6 +3818,10 @@
     {
       "ts_utc": "2027-01-01T15:00:00Z",
       "equity_usd": 101219.212184
+    },
+    {
+      "ts_utc": "2027-01-01T15:20:00Z",
+      "equity_usd": 101137.859287
     }
   ]
 }
