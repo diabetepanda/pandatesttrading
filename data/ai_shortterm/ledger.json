@@ -10,8 +10,8 @@
   "currency": "USD",
   "timezone_display": "Asia/Taipei",
   "created_at_utc": "2026-12-28T07:30:00Z",
-  "updated_at_utc": "2027-01-01T18:10:10Z",
-  "updated_at_taipei": "2027/01/02 02:10:10",
+  "updated_at_utc": "2027-01-01T18:15:00Z",
+  "updated_at_taipei": "2027/01/02 02:15:00",
   "data_timeframe": {
     "active_interval": "1m",
     "shortest_adapter_interval": "1m",
@@ -28,43 +28,20 @@
     "note_zh": "現有資料轉接器（Binance Vision / OKX / Bybit 等加密公開 API）支援的最短週期為 1 分鐘收盤 K 線（1m），無逐筆（tick）或毫秒級資料，非毫秒級高頻；可選短線週期為 1m / 15m / 1h / 4h。美股／台股／指數現有資料僅支援日線（1d），不納入本區短線交易。"
   },
   "initial_capital_usd": 100000.0,
-  "cash_usd": 81107.725472,
-  "margin_used_usd": 20000.0,
-  "equity_usd": 100992.877991,
-  "realized_pnl_usd": 1107.725472,
-  "unrealized_pnl_usd": -114.847481,
-  "net_pnl_usd": 992.877991,
-  "return_pct": 0.9929,
+  "cash_usd": 100951.507443,
+  "margin_used_usd": 0.0,
+  "equity_usd": 100951.507443,
+  "realized_pnl_usd": 951.507443,
+  "unrealized_pnl_usd": 0.0,
+  "net_pnl_usd": 951.507443,
+  "return_pct": 0.9515,
   "total_fees_usd": 0.0,
   "total_slippage_usd": 0.0,
   "max_drawdown_pct": 0.8126,
-  "open_positions": [
+  "open_positions": [],
+  "closed_trades": [
     {
-      "position_id": "AIST-20270101-0106",
-      "symbol": "SOLUSDT",
-      "display_name": "SOL/USDT",
-      "market": "crypto",
-      "quote_kind": "spot",
-      "timeframe": "15m",
-      "direction": "LONG",
-      "size_qty": 163.15875346712352,
-      "size_notional_usd": 10000.0,
-      "opened_at_utc": "2027-01-01T17:15:00Z",
-      "opened_at_taipei": "2027/01/02 01:15:00",
-      "entry_price": 61.29,
-      "mark_price": 60.87,
-      "open_reason": "SOL/USDT 15 分鐘收盤 61.29000000（台北 2027/01/02 01:15）突破前 20 根最高價 61.2，且該根成交量 31923.14200000 高於前 20 根均量 25344.924300000002。做多。停損放在這根 K 線低點 60.73，停利為停損距離的 1.5 倍，即 62.13。最長持有 4 小時。部位名目 10000.0 美元。",
-      "planned_stop_loss": 60.73,
-      "planned_take_profit": 62.13,
-      "planned_hold_minutes": 240,
-      "planned_exit_horizon_zh": "預計 4 小時內出場",
-      "entry_fee_usd": 0.0,
-      "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": -68.526676,
-      "unrealized_ret_pct": -0.6853
-    },
-    {
-      "position_id": "AIST-20270101-0107",
+      "trade_id": "AIST-20270101-0107",
       "symbol": "XRPUSDT",
       "display_name": "XRP/USDT",
       "market": "crypto",
@@ -75,20 +52,50 @@
       "size_notional_usd": 10000.0,
       "opened_at_utc": "2027-01-01T17:15:00Z",
       "opened_at_taipei": "2027/01/02 01:15:00",
+      "closed_at_utc": "2027-01-01T18:15:00Z",
+      "closed_at_taipei": "2027/01/02 02:15:00",
       "entry_price": 0.7556,
-      "mark_price": 0.7521,
+      "exit_price": 0.7507,
       "open_reason": "XRP/USDT 15 分鐘收盤 0.75560000（台北 2027/01/02 01:15）突破前 20 根最高價 0.7527，且該根成交量 982505.30000000 高於前 20 根均量 648722.4299999999。做多。停損放在這根 K 線低點 0.7507，停利為停損距離的 1.5 倍，即 0.76295。最長持有 4 小時。部位名目 10000.0 美元。",
       "planned_stop_loss": 0.7507,
       "planned_take_profit": 0.76295,
       "planned_hold_minutes": 240,
       "planned_exit_horizon_zh": "預計 4 小時內出場",
-      "entry_fee_usd": 0.0,
-      "entry_slippage_usd": 0.0,
-      "unrealized_pnl_usd": -46.320805,
-      "unrealized_ret_pct": -0.4632
-    }
-  ],
-  "closed_trades": [
+      "actual_exit_reason": "停損。XRP/USDT 在台北 2027/01/02 02:15 的 1 分鐘 K 線第一次碰到停損價，該分鐘開盤已穿價，以開盤價出場。",
+      "fee_usd": 0.0,
+      "slippage_usd": 0.0,
+      "gross_pnl_usd": -64.849127,
+      "net_pnl_usd": -64.849127,
+      "net_ret_pct": -0.6485
+    },
+    {
+      "trade_id": "AIST-20270101-0106",
+      "symbol": "SOLUSDT",
+      "display_name": "SOL/USDT",
+      "market": "crypto",
+      "quote_kind": "spot",
+      "timeframe": "15m",
+      "direction": "LONG",
+      "size_qty": 163.15875346712352,
+      "size_notional_usd": 10000.0,
+      "opened_at_utc": "2027-01-01T17:15:00Z",
+      "opened_at_taipei": "2027/01/02 01:15:00",
+      "closed_at_utc": "2027-01-01T18:18:00Z",
+      "closed_at_taipei": "2027/01/02 02:18:00",
+      "entry_price": 61.29,
+      "exit_price": 60.73,
+      "open_reason": "SOL/USDT 15 分鐘收盤 61.29000000（台北 2027/01/02 01:15）突破前 20 根最高價 61.2，且該根成交量 31923.14200000 高於前 20 根均量 25344.924300000002。做多。停損放在這根 K 線低點 60.73，停利為停損距離的 1.5 倍，即 62.13。最長持有 4 小時。部位名目 10000.0 美元。",
+      "planned_stop_loss": 60.73,
+      "planned_take_profit": 62.13,
+      "planned_hold_minutes": 240,
+      "planned_exit_horizon_zh": "預計 4 小時內出場",
+      "actual_exit_reason": "停損。SOL/USDT 在台北 2027/01/02 02:18 的 1 分鐘 K 線第一次碰到停損價，該分鐘開盤尚未穿價，以停損價出場。",
+      "fee_usd": 0.0,
+      "slippage_usd": 0.0,
+      "gross_pnl_usd": -91.368902,
+      "net_pnl_usd": -91.368902,
+      "net_ret_pct": -0.9137
+    },
     {
       "trade_id": "AIST-20270101-0103",
       "symbol": "BTCUSDT",
@@ -3886,6 +3893,14 @@
     {
       "ts_utc": "2027-01-01T17:15:00Z",
       "equity_usd": 101107.725472
+    },
+    {
+      "ts_utc": "2027-01-01T18:18:00Z",
+      "equity_usd": 100970.035765
+    },
+    {
+      "ts_utc": "2027-01-01T18:15:00Z",
+      "equity_usd": 100951.507443
     }
   ]
 }
