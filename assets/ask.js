@@ -1838,7 +1838,7 @@
       if (isOffTopic(question)) {
         turn.offTopic = true;
         turn.modelLabel = "未呼叫模型";
-        turn.aiText = "這個問題與交易判斷無關，因此禮貌拒答。上方已列出目前的程式計算策略訊號與行情狀態。";
+        turn.aiText = "這個問題與交易判斷無關，因此禮貌拒答。下方可展開本輪程式計算的策略訊號與行情。";
         turn.aiHtml = `<p>${escHtml(turn.aiText)}</p>`;
       } else if (keysAreEmpty()) {
         turn.keysMissing = true;
