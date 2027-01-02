@@ -346,6 +346,43 @@ class Ledger:
             "fills": [f.to_dict() for f in self.fills],
         }
 
+    def reconcile_realized_pnl(self) -> dict[str, float]:
+        """Reconcile per-strategy and retired realized PnL from CLOSED trades/fills.
+
+        Prevents corrupted/zeroed summary dicts (e.g., after a rebase or crash merge)
+        from silently dropping historical realized PnL while closed trades still exist.
+        Returns the adjustment delta per bucket.
+        """
+        closed_trades = [
+            (sid, tr) for sid, tr in self.trades.items() if tr.state == LifecycleState.CLOSED
+        ]
+        if not closed_trades:
+            return {}
+
+        fills_by_sig: dict[str, float] = {}
+        for f in self.fills:
+            fills_by_sig[f.signal_id] = fills_by_sig.get(f.signal_id, 0.0) + float(f.realized_pnl_usd)
+
+        expected_strat: dict[str, float] = {sid: 0.0 for sid in self.STRATEGY_IDS}
+        expected_retired = 0.0
+        for sid, tr in closed_trades:
+            pnl_val = fills_by_sig.get(sid, float(tr.realized_pnl_usd))
+            if tr.strategy in expected_strat:
+                expected_strat[tr.strategy] += pnl_val
+            else:
+                expected_retired += pnl_val
+
+        deltas: dict[str, float] = {}
+        for sid in self.STRATEGY_IDS:
+            prev = float(self.strategy_realized_pnl.get(sid, 0.0))
+            if abs(expected_strat[sid] - prev) > 1e-6:
+                deltas[sid] = expected_strat[sid] - prev
+                self.strategy_realized_pnl[sid] = expected_strat[sid]
+        if abs(expected_retired - float(self.retired_short_term_realized_pnl)) > 1e-6:
+            deltas["retired_short_term"] = expected_retired - float(self.retired_short_term_realized_pnl)
+            self.retired_short_term_realized_pnl = expected_retired
+        return deltas
+
     @classmethod
     def from_dict(cls, data: dict[str, Any], config: dict[str, Any]) -> Ledger:
         led = cls(config)
@@ -361,18 +398,9 @@ class Ledger:
                 led.strategy_realized_pnl[sid] = float(data["strategy_realized_pnl"].get(sid, 0.0))
             if "retired_short_term_realized_pnl" not in data:
                 led.retired_short_term_realized_pnl = float(data["strategy_realized_pnl"].get("S1", 0.0))
-        else:
-            # Reconstruct per-strategy closed realized PnL from closed trades' fills
-            fills_by_sig: dict[str, float] = {}
-            for f in led.fills:
-                fills_by_sig[f.signal_id] = fills_by_sig.get(f.signal_id, 0.0) + f.realized_pnl_usd
-            for sid, tr in led.trades.items():
-                if tr.state == LifecycleState.CLOSED:
-                    pnl_val = fills_by_sig.get(sid, tr.realized_pnl_usd)
-                    if tr.strategy in led.strategy_realized_pnl:
-                        led.strategy_realized_pnl[tr.strategy] += pnl_val
-                    elif is_short_term_strategy(tr.strategy) and "retired_short_term_realized_pnl" not in data:
-                        led.retired_short_term_realized_pnl += pnl_val
+
+        # Always reconcile summary buckets against closed trades/fills when closed trades exist
+        led.reconcile_realized_pnl()
         return led
 
 
@@ -1088,8 +1116,10 @@ class SimulationEngine:
                 raw_single = payload.get("ledger")
                 if isinstance(raw_single, dict):
                     self.ledger = Ledger.from_dict(raw_single, self.config)
-            except Exception:
-                pass
+            except Exception as exc:
+                raise RuntimeError(
+                    f"Refusing to start with empty ledger: failed to load {led_path}: {exc}"
+                ) from exc
 
         self.purge_invalid_signals()
         self.migrate_open_trades_to_backtest_rules()

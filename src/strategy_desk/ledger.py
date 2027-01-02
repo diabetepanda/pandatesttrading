@@ -46,7 +46,9 @@ def _position_rows(engine_key: str, engine: dict[str, Any], engine_eq: float, to
         last = float(p["last_px"])
         avg = float(p["avg_px"])
         mv = qty * last
-        upnl = qty * (last - avg)
+        price_upnl = qty * (last - avg)
+        entry_cost = float(p.get("entry_cost_usd") or 0.0)
+        upnl = price_upnl - entry_cost
         rows.append(
             {
                 "engine": engine_key,
@@ -61,6 +63,8 @@ def _position_rows(engine_key: str, engine: dict[str, Any], engine_eq: float, to
                 "market_value_usd": round(mv, 2),
                 "weight_pct": round((mv / total_eq * 100.0) if total_eq > 0 else 0.0, 2),
                 "engine_weight_pct": round((mv / engine_eq * 100.0) if engine_eq > 0 else 0.0, 2),
+                "price_unrealized_pnl_usd": round(price_upnl, 2),
+                "entry_cost_usd": round(entry_cost, 4),
                 "unrealized_pnl_usd": round(upnl, 2),
                 "unrealized_ret_pct": round(((last / avg) - 1.0) * 100.0, 2) if avg > 0 else 0.0,
                 "entry_date": p.get("entry_date"),
@@ -144,6 +148,8 @@ def build_us_allweather_ledger(state: dict[str, Any], cfg: dict[str, Any], now_u
         },
     }
 
+    total_realized = float(ea.get("realized_pnl_usd") or 0.0) + float(eb.get("realized_pnl_usd") or 0.0)
+    total_unrealized = unrealized_pnl(ea) + unrealized_pnl(eb)
     return {
         "schema": "strategy_ledger_v1",
         "id": cfg["strategy_id"],
@@ -157,6 +163,8 @@ def build_us_allweather_ledger(state: dict[str, Any], cfg: dict[str, Any], now_u
         "initial_capital_usd": round(init_cap, 2),
         "equity_usd": round(equity, 2),
         "pnl_usd": round(pnl, 2),
+        "realized_pnl_usd": round(total_realized, 2),
+        "unrealized_pnl_usd": round(total_unrealized, 2),
         "return_pct": round(ret, 2),
         "max_drawdown_pct": round(float(state.get("max_drawdown_pct") or 0.0), 2),
         "n_positions": n_pos,
@@ -281,7 +289,7 @@ def build_crypto_v2_ledger(dashboard: dict[str, Any]) -> dict[str, Any]:
                 "last_px": p.get("last_spot_px"),
                 "market_value_usd": p.get("notional_usd"),
                 "weight_pct": p.get("weight_of_equity_pct"),
-                "unrealized_pnl_usd": p.get("basis_pnl_usd"),
+                "unrealized_pnl_usd": p.get("unrealized_pnl_usd") if p.get("unrealized_pnl_usd") is not None else p.get("basis_pnl_usd"),
                 "unrealized_ret_pct": p.get("basis_pct"),
                 "acc_funding_usd": p.get("acc_funding_usd"),
                 "entry_utc": p.get("entry_utc"),
@@ -340,6 +348,8 @@ def build_crypto_v2_ledger(dashboard: dict[str, Any]) -> dict[str, Any]:
         "initial_capital_usd": round(init_cap, 2),
         "equity_usd": round(equity, 2),
         "pnl_usd": round(pnl, 2),
+        "realized_pnl_usd": summary.get("since_day1_realized_pnl_usd"),
+        "unrealized_pnl_usd": summary.get("v2_unrealized_pnl_usd"),
         "return_pct": round(ret, 2),
         "max_drawdown_pct": round(mdd, 2),
         "n_positions": n_pos,
@@ -397,7 +407,9 @@ def _generic_position_rows(engine_key: str, engine: dict[str, Any], engine_eq: f
         last = float(p["last_px"])
         avg = float(p["avg_px"])
         mv = qty * last
-        upnl = qty * (last - avg)
+        price_upnl = qty * (last - avg)
+        entry_cost = float(p.get("entry_cost_usd") or 0.0)
+        upnl = price_upnl - entry_cost
         rows.append(
             {
                 "engine": engine_key,
@@ -412,6 +424,8 @@ def _generic_position_rows(engine_key: str, engine: dict[str, Any], engine_eq: f
                 "market_value_usd": round(mv, 2),
                 "weight_pct": round((mv / total_eq * 100.0) if total_eq > 0 else 0.0, 2),
                 "engine_weight_pct": round((mv / engine_eq * 100.0) if engine_eq > 0 else 0.0, 2),
+                "price_unrealized_pnl_usd": round(price_upnl, 2),
+                "entry_cost_usd": round(entry_cost, 4),
                 "unrealized_pnl_usd": round(upnl, 2),
                 "unrealized_ret_pct": round(((last / avg) - 1.0) * 100.0, 2) if avg > 0 else 0.0,
                 "entry_date": p.get("entry_date"),
@@ -531,6 +545,8 @@ def build_generic_strategy_ledger(state: dict[str, Any], cfg: dict[str, Any], no
     target = {}
     if len(engines) == 1:
         target = engines[0].get("target_weights") or {}
+    total_realized = sum(float(state[k].get("realized_pnl_usd") or 0.0) for k in keys)
+    total_unrealized = sum(book_unrealized(state[k]) for k in keys)
     return {
         "schema": "strategy_ledger_v1",
         "id": cfg["strategy_id"],
@@ -544,6 +560,8 @@ def build_generic_strategy_ledger(state: dict[str, Any], cfg: dict[str, Any], no
         "initial_capital_usd": round(init_cap, 2),
         "equity_usd": round(equity, 2),
         "pnl_usd": round(pnl, 2),
+        "realized_pnl_usd": round(total_realized, 2),
+        "unrealized_pnl_usd": round(total_unrealized, 2),
         "return_pct": round(ret, 2),
         "max_drawdown_pct": round(float(state.get("max_drawdown_pct") or 0.0), 2),
         "n_positions": n_pos,

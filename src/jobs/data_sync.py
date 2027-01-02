@@ -129,22 +129,83 @@ def _merge_list_by_id(
     return list(by_key.values()) + extras
 
 
+_ACTIVE_V1_STRATEGY_IDS = ("S2", "S3", "L1", "L2", "L3", "L4")
+
+
 def _merge_single_ledger(rl: dict[str, Any], ll: dict[str, Any]) -> dict[str, Any]:
-    comb_trades = dict(rl.get("trades") or {})
-    comb_trades.update(ll.get("trades") or {})
+    comb_trades: dict[str, Any] = dict(rl.get("trades") or {})
+    for tid, l_tr in (ll.get("trades") or {}).items():
+        r_tr = comb_trades.get(tid)
+        if isinstance(r_tr, dict) and isinstance(l_tr, dict):
+            # Never regress a closed trade back to active/pending during conflict merge.
+            r_state = str(r_tr.get("state") or "").lower()
+            l_state = str(l_tr.get("state") or "").lower()
+            if r_state == "closed" and l_state != "closed":
+                continue
+        comb_trades[tid] = l_tr
+
     comb_orders = dict(rl.get("orders") or {})
     comb_orders.update(ll.get("orders") or {})
     fills_by_id: dict[str, Any] = {}
     for f in (rl.get("fills") or []) + (ll.get("fills") or []):
         fid = str(f.get("fill_id", "")) if isinstance(f, dict) else str(f)
         fills_by_id[fid] = f
+    comb_fills = list(fills_by_id.values())
     comb_re = _merge_list_by_id(rl.get("risk_events") or [], ll.get("risk_events") or [], ("ts_utc", "event_type"))
+
     out = dict(rl)
     out.update(ll)
     out["trades"] = comb_trades
     out["orders"] = comb_orders
-    out["fills"] = list(fills_by_id.values())
+    out["fills"] = comb_fills
     out["risk_events"] = comb_re
+
+    # Preserve peak equity (never zero/regress from a blank local ledger).
+    r_peak = float(rl.get("peak_equity_usd") or 0.0)
+    l_peak = float(ll.get("peak_equity_usd") or 0.0)
+    if max(r_peak, l_peak) > 0:
+        out["peak_equity_usd"] = max(r_peak, l_peak)
+
+    # Recompute strategy_realized_pnl and retired_short_term_realized_pnl deterministically
+    # from merged closed trades/fills so an empty or reset local ledger can never wipe them.
+    closed_trades = [
+        (tid, tr)
+        for tid, tr in comb_trades.items()
+        if isinstance(tr, dict) and str(tr.get("state") or "").lower() == "closed"
+    ]
+    if closed_trades:
+        fills_by_sig: dict[str, float] = {}
+        for f in comb_fills:
+            if isinstance(f, dict) and f.get("signal_id"):
+                sid = str(f["signal_id"])
+                fills_by_sig[sid] = fills_by_sig.get(sid, 0.0) + float(f.get("realized_pnl_usd") or 0.0)
+
+        strat_keys = list(_ACTIVE_V1_STRATEGY_IDS)
+        for src_map in (rl.get("strategy_realized_pnl"), ll.get("strategy_realized_pnl")):
+            if isinstance(src_map, dict):
+                for k in src_map.keys():
+                    if k != "S1" and k not in strat_keys:
+                        strat_keys.append(str(k))
+        strat_pnl = {k: 0.0 for k in strat_keys}
+        retired_pnl = 0.0
+        for tid, tr in closed_trades:
+            sid = str(tr.get("signal_id") or tid)
+            pnl_val = fills_by_sig.get(sid, float(tr.get("realized_pnl_usd") or 0.0))
+            st_id = str(tr.get("strategy") or "")
+            if st_id in strat_pnl:
+                strat_pnl[st_id] += pnl_val
+            else:
+                retired_pnl += pnl_val
+        out["strategy_realized_pnl"] = strat_pnl
+        out["retired_short_term_realized_pnl"] = retired_pnl
+    else:
+        # No closed trades exist yet; keep whichever side has non-zero summary values.
+        r_map = rl.get("strategy_realized_pnl") if isinstance(rl.get("strategy_realized_pnl"), dict) else {}
+        l_map = ll.get("strategy_realized_pnl") if isinstance(ll.get("strategy_realized_pnl"), dict) else {}
+        if r_map and not any(abs(float(v or 0.0)) > 1e-9 for v in l_map.values()):
+            out["strategy_realized_pnl"] = dict(r_map)
+        if abs(float(rl.get("retired_short_term_realized_pnl") or 0.0)) > 1e-9 and abs(float(ll.get("retired_short_term_realized_pnl") or 0.0)) <= 1e-9:
+            out["retired_short_term_realized_pnl"] = float(rl["retired_short_term_realized_pnl"])
     return out
 
 
@@ -224,10 +285,43 @@ def merge_conflicted_content(rel_path: str, remote_text: str, local_text: str) -
             winner_ts = local_obj if str(local_obj.get("updated_at_utc") or "") >= str(remote_obj.get("updated_at_utc") or "") else remote_obj
             return json.dumps({**winner_ts, "strategies": merged_cards}, ensure_ascii=False, indent=2) + "\n"
 
-        if norm in ("v2_state.json", "v2_dashboard.json", "v2_pk_twd.json") and isinstance(remote_obj, dict) and isinstance(local_obj, dict):
+        if norm == "v2_state.json" and isinstance(remote_obj, dict) and isinstance(local_obj, dict):
+            def _v2_score(obj: dict[str, Any]) -> tuple[int, str]:
+                e1 = obj.get("engine1") or {}
+                e2 = obj.get("engine2") or {}
+                hist_len = (
+                    len(e1.get("trades") or [])
+                    + len(e1.get("closed_positions") or [])
+                    + len(e2.get("trades") or [])
+                    + len(e2.get("closed_positions") or [])
+                )
+                ts = str(
+                    e1.get("last_step_utc")
+                    or e2.get("last_step_utc")
+                    or obj.get("updated_at_utc")
+                    or obj.get("created_at_utc")
+                    or ""
+                )
+                return (hist_len, ts)
+
+            winner = local_obj if _v2_score(local_obj) >= _v2_score(remote_obj) else remote_obj
+            return json.dumps(winner, ensure_ascii=False, indent=2) + "\n"
+
+        if norm in ("v2_dashboard.json", "v2_pk_twd.json") and isinstance(remote_obj, dict) and isinstance(local_obj, dict):
             r_ts = str(remote_obj.get("updated_at_utc") or remote_obj.get("created_at_utc") or "")
             l_ts = str(local_obj.get("updated_at_utc") or local_obj.get("created_at_utc") or "")
             winner = local_obj if l_ts >= r_ts else remote_obj
+            return json.dumps(winner, ensure_ascii=False, indent=2) + "\n"
+
+        if norm.startswith("strategies/") and norm.endswith("_state.json") and isinstance(remote_obj, dict) and isinstance(local_obj, dict):
+            def _strat_score(obj: dict[str, Any]) -> tuple[int, str, str]:
+                return (
+                    len(obj.get("trades") or []),
+                    str(obj.get("last_bar_date") or ""),
+                    str(obj.get("updated_at_utc") or ""),
+                )
+
+            winner = local_obj if _strat_score(local_obj) >= _strat_score(remote_obj) else remote_obj
             return json.dumps(winner, ensure_ascii=False, indent=2) + "\n"
 
         if norm == "news_index.json" and isinstance(remote_obj, dict) and isinstance(local_obj, dict):

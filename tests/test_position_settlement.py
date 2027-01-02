@@ -43,11 +43,12 @@ def test_us_paper_partial_and_full_close_fields() -> None:
     assert full["exit_px"] == pytest.approx(90.0)
     assert partial["closed_qty"] == pytest.approx(4.0)
     assert full["closed_qty"] == pytest.approx(6.0)
-    expected_partial = 4.0 * (110.0 - 100.0) - (4.0 * 110.0 * 0.0003)
-    expected_full = 6.0 * (90.0 - 100.0) - (6.0 * 90.0 * 0.0003)
+    expected_partial = 4.0 * (110.0 - 100.0) - (4.0 * 100.0 * 0.0003) - (4.0 * 110.0 * 0.0003)
+    expected_full = 6.0 * (90.0 - 100.0) - (6.0 * 100.0 * 0.0003) - (6.0 * 90.0 * 0.0003)
     assert partial["realized_pnl_usd"] == pytest.approx(expected_partial, abs=1e-4)
     assert full["realized_pnl_usd"] == pytest.approx(expected_full, abs=1e-4)
     assert partial["realized_ret_pct"] == pytest.approx(expected_partial / 400.0 * 100.0, abs=1e-3)
+    assert (10000.0 + state["engine_main"]["realized_pnl_usd"]) == pytest.approx(state["equity_usd"], abs=1e-6)
 
     rows = collect_us_closed_positions(state["trades"])
     assert len(rows) == 2
@@ -65,7 +66,10 @@ def test_us_allweather_sell_records_entry_and_close_type() -> None:
     rec = state["trades"][-1]
     assert rec["close_type"] == "PARTIAL"
     assert rec["entry_px"] == pytest.approx(200.0)
-    assert rec["realized_pnl_usd"] == pytest.approx(2.0 * 10.0 - 2.0 * 210.0 * 0.0003, abs=1e-4)
+    assert rec["realized_pnl_usd"] == pytest.approx(
+        2.0 * 10.0 - 2.0 * 200.0 * 0.0003 - 2.0 * 210.0 * 0.0003,
+        abs=1e-4,
+    )
 
 
 def test_derive_us_entry_px_from_existing_realized_identity() -> None:

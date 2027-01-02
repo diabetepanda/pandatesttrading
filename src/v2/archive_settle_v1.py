@@ -258,9 +258,17 @@ def archive_and_settle_v1(
     for dname in V1_ARCHIVE_DIRS:
         _copy_if_exists(data_dir / dname, pre_dir / dname)
 
-    # Step 2: Load V1 SimulationEngine and inspect active trades
+    # Step 2: Load V1 SimulationEngine, reconcile realized PnL from raw trades/fills, and inspect active trades
     engine = SimulationEngine(config, out_dir=data_dir)
     engine.load_state()
+    engine.ledger.reconcile_realized_pnl()
+    pre_closed_count = sum(
+        1 for tr in engine.ledger.trades.values() if tr.state == LifecycleState.CLOSED
+    )
+    pre_realized_total = (
+        sum(float(v) for v in engine.ledger.strategy_realized_pnl.values())
+        + float(engine.ledger.retired_short_term_realized_pnl)
+    )
     pre_equity = float(engine.ledger.compute_equity(engine.latest_marks))
     active_trades = [
         tr for tr in engine.ledger.trades.values() if tr.state == LifecycleState.ACTIVE
@@ -326,7 +334,27 @@ def archive_and_settle_v1(
     if remaining_active:
         raise RuntimeError(f"Expected 0 active V1 trades after settlement, found {len(remaining_active)}")
 
+    # Verify exact V1 settlement equations before writing handoff report
+    v1_init_cap = float(config.get("account", {}).get("initial_capital_usd", 100000.0))
     final_equity = float(engine.ledger.compute_equity(engine.latest_marks))
+    v1_total_realized = final_equity - v1_init_cap
+    expected_from_delta = pre_realized_total + total_settled_pnl
+    if abs(expected_from_delta - v1_total_realized) > 1e-3:
+        raise AssertionError(
+            f"V1 settlement continuity mismatch: pre_realized+settled={expected_from_delta:.6f} "
+            f"vs equity-initial={v1_total_realized:.6f}"
+        )
+    if pre_closed_count > 0:
+        closed_trades_sum = sum(
+            float(tr.realized_pnl_usd)
+            for tr in engine.ledger.trades.values()
+            if tr.state == LifecycleState.CLOSED
+        )
+        if abs(closed_trades_sum - v1_total_realized) > 1e-3:
+            raise AssertionError(
+                f"V1 settlement realized PnL mismatch: closed_trades_sum={closed_trades_sum:.6f} "
+                f"vs equity-initial={v1_total_realized:.6f}"
+            )
     final_by_strategy = {
         sid: round(float(engine.ledger.compute_strategy_realized_equity(sid)), 6)
         for sid in engine.ledger.STRATEGY_IDS
@@ -344,7 +372,6 @@ def archive_and_settle_v1(
         bucket_hours=4,
     )
 
-    v1_init_cap = float(config.get("account", {}).get("initial_capital_usd", 100000.0))
     report = {
         "settled_at_utc": now_iso,
         "v1_start_ts_utc": v1_history[0]["ts_utc"] if v1_history else "2026-11-16T06:40:07Z",

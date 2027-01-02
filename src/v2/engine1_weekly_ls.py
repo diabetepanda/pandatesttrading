@@ -1095,10 +1095,9 @@ def step_engine1(
             }
         )
 
-    state["trades"] = state["trades"][-500:]
-    state["closed_positions"] = state["closed_positions"][-500:]
-    state["funding_events"] = state["funding_events"][-1000:]
-    state["stop_events"] = state["stop_events"][-200:]
+    # Keep complete closed_positions and trades history so realized PnL always reconciles exactly.
+    state["funding_events"] = state["funding_events"][-10000:]
+    state["stop_events"] = state["stop_events"][-500:]
     state["latest_momentum_board"] = build_engine1_momentum_board(
         sig_ts_ms=latest_closed_bar_ts,
         pool_top40=snapshot["pool_top40"],

@@ -391,19 +391,23 @@ def _sell(
     qty = min(float(qty), float(pos["qty"]))
     if qty <= 1e-12:
         return
+    old_q = float(pos["qty"])
     notional = qty * px
     cost = notional * cost_rate
     avg = float(pos["avg_px"])
-    realized = qty * (px - avg) - cost
+    pos_entry_cost = float(pos.get("entry_cost_usd") or 0.0)
+    alloc_entry_cost = pos_entry_cost * (qty / old_q) if old_q > 1e-15 else 0.0
+    realized = qty * (px - avg) - alloc_entry_cost - cost
     engine["cash_usd"] = float(engine["cash_usd"]) + notional - cost
     engine["cost_usd"] = float(engine.get("cost_usd") or 0.0) + cost
     engine["realized_pnl_usd"] = float(engine.get("realized_pnl_usd") or 0.0) + realized
-    remain = float(pos["qty"]) - qty
+    remain = old_q - qty
     if remain <= 1e-10:
         engine["positions"].pop(symbol, None)
         remain = 0.0
     else:
         pos["qty"] = remain
+        pos["entry_cost_usd"] = max(0.0, pos_entry_cost - alloc_entry_cost)
     _record_trade(
         state,
         ts_utc=ts_utc,
@@ -423,6 +427,7 @@ def _sell(
             remain_qty=remain,
             cost_usd=cost,
             realized_pnl_usd=realized,
+            entry_cost_usd=alloc_entry_cost,
         ),
     )
 
@@ -463,6 +468,7 @@ def _buy(
             "qty": qty,
             "avg_px": px,
             "last_px": px,
+            "entry_cost_usd": cost,
             "entry_date": date,
         }
     else:
@@ -471,6 +477,7 @@ def _buy(
         pos["avg_px"] = (old_q * float(pos["avg_px"]) + qty * px) / new_q
         pos["qty"] = new_q
         pos["last_px"] = px
+        pos["entry_cost_usd"] = float(pos.get("entry_cost_usd") or 0.0) + cost
     _record_trade(
         state,
         ts_utc=ts_utc,
@@ -842,5 +849,5 @@ def step_to_latest(
 def unrealized_pnl(engine: dict[str, Any]) -> float:
     total = 0.0
     for p in engine.get("positions", {}).values():
-        total += float(p["qty"]) * (float(p["last_px"]) - float(p["avg_px"]))
+        total += float(p["qty"]) * (float(p["last_px"]) - float(p["avg_px"])) - float(p.get("entry_cost_usd") or 0.0)
     return total

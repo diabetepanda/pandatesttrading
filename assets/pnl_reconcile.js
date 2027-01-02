@@ -332,7 +332,7 @@
     const v2RealizedField = finiteOrNull(s.v2_realized_pnl_usd);
     const v2UnrealizedField = finiteOrNull(s.v2_unrealized_pnl_usd);
     const totalEq = finiteOrNull(s.total_equity_usd);
-    const v2Start = finiteOrNull(s.v2_start_equity_usd != null ? s.v2_start_equity_usd : h.v2_final_equity_usd);
+    const v2Start = finiteOrNull(s.v2_start_equity_usd != null ? s.v2_start_equity_usd : h.v1_final_equity_usd);
     const v1Init = finiteOrNull(s.v1_initial_capital_usd != null ? s.v1_initial_capital_usd : h.v1_initial_capital_usd) || 100000;
     const day1RealizedField = finiteOrNull(s.since_day1_realized_pnl_usd);
 
@@ -341,7 +341,7 @@
     const e2Carry = Array.isArray(dash && dash.engine2 && dash.engine2.carry_positions) ? dash.engine2.carry_positions : [];
     const posUnrealSum = e1Pos.reduce((acc, p) => acc + num(p.unrealized_pnl_usd), 0)
       + e2Spot.reduce((acc, p) => acc + num(p.unrealized_pnl_usd), 0)
-      + e2Carry.reduce((acc, p) => acc + num(p.basis_pnl_usd), 0);
+      + e2Carry.reduce((acc, p) => acc + num(p.unrealized_pnl_usd != null ? p.unrealized_pnl_usd : p.basis_pnl_usd), 0);
 
     const v2Eq1Gap = v2RealizedField != null ? v2RealizedField - v2ClosedSum : null;
     const v2Eq2Expected = v2Start != null && v2UnrealizedField != null ? v2Start + v2ClosedSum + v2UnrealizedField : null;
@@ -459,7 +459,9 @@
       .reduce((acc, t) => acc + num(t.realized_pnl_usd), 0);
 
     const hasAccountRealized = finiteOrNull(ledger && ledger.realized_pnl_usd) != null;
-    const eq1Gap = stTrades.length ? sumClosed - sellRealized : 0;
+    const eq1Gap = hasAccountRealized
+      ? sumClosed - Number(ledger.realized_pnl_usd)
+      : (stTrades.length ? sumClosed - sellRealized : 0);
     const eq1Ok = Math.abs(eq1Gap) <= 0.05;
 
     const eq2Expected = init != null ? init + sumClosed + sumUnreal : null;
@@ -473,7 +475,7 @@
         label: "等式① 逐筆交易加總＝已實現損益",
         ok: eq1Ok,
         text: hasAccountRealized
-          ? `平倉 ${closed.length} 筆加總 ${fmtSignedUsd(sumClosed)} vs 帳面已實現 ${fmtSignedUsd(ledger.realized_pnl_usd)}`
+          ? `平倉 ${closed.length} 筆加總 ${fmtSignedUsd(sumClosed)} vs 帳面已實現 ${fmtSignedUsd(ledger.realized_pnl_usd)}（差 ${fmtSignedUsd(eq1Gap)}）`
           : `原始檔未提供帳戶層級 realized_pnl_usd 欄位；由平倉明細 ${closed.length} 筆加總得 ${fmtSignedUsd(sumClosed)}（與成交紀錄 SELL 加總 ${fmtSignedUsd(sellRealized)} 差 ${fmtSignedUsd(eq1Gap)}）`,
       },
       {

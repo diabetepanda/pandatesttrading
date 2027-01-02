@@ -736,7 +736,6 @@ def step_engine2(
                     continue
                 c = _charge_carry_cost(state, abs(dq), s_px, p_px, is_cb=False)
                 pos["qty"] = new_q
-                pos["rebal_cost_usd"] = float(pos.get("rebal_cost_usd", 0.0)) + c["cost_tot"]
                 pos["n_rebals"] = int(pos.get("n_rebals", 0)) + 1
                 trade_rec = {
                     "ts_utc": now_iso,
@@ -754,7 +753,27 @@ def step_engine2(
                 }
                 if new_q + 1e-12 < old_q:
                     closed_qty = old_q - new_q
-                    entry_spot_px = float(pos.get("entry_spot_px") or 0.0) or None
+                    close_frac = closed_qty / max(1e-15, old_q)
+                    keep_ratio = new_q / max(1e-15, old_q)
+                    rel_spot = float(pos.get("acc_spot_pnl_usd", 0.0)) * close_frac
+                    rel_perp = float(pos.get("acc_perp_pnl_usd", 0.0)) * close_frac
+                    rel_basis = rel_spot + rel_perp
+                    rel_fund = float(pos.get("acc_funding_usd", 0.0)) * close_frac
+                    rel_entry_cost = float(pos.get("entry_cost_usd", 0.0)) * close_frac
+                    rel_rebal_cost = float(pos.get("rebal_cost_usd", 0.0)) * close_frac
+                    part_total_cost = rel_entry_cost + rel_rebal_cost + c["cost_tot"]
+                    part_net_pnl = rel_basis + rel_fund - part_total_cost
+                    # Scale remaining open position accumulators proportionally; this trim's
+                    # transaction cost is already booked into part_total_cost above.
+                    pos["acc_spot_pnl_usd"] = float(pos.get("acc_spot_pnl_usd", 0.0)) * keep_ratio
+                    pos["acc_perp_pnl_usd"] = float(pos.get("acc_perp_pnl_usd", 0.0)) * keep_ratio
+                    pos["acc_funding_usd"] = float(pos.get("acc_funding_usd", 0.0)) * keep_ratio
+                    pos["entry_cost_usd"] = float(pos.get("entry_cost_usd", 0.0)) * keep_ratio
+                    pos["rebal_cost_usd"] = float(pos.get("rebal_cost_usd", 0.0)) * keep_ratio
+
+                    entry_spot_px = float(pos.get("entry_spot_px") or s_px)
+                    entry_notl = closed_qty * entry_spot_px
+                    ret_pct = (part_net_pnl / entry_notl * 100.0) if entry_notl > 1e-9 else 0.0
                     closed_rec = enrich_closed_record(
                         {
                             "engine": "engine2_carry",
@@ -764,20 +783,23 @@ def step_engine2(
                             "side_zh": "期現套利",
                             "qty": round(closed_qty, 8),
                             "entry_utc": pos.get("entry_utc"),
-                            "entry_px": None if entry_spot_px is None else round(entry_spot_px, 8),
+                            "entry_px": round(entry_spot_px, 8),
                             "exit_utc": now_iso,
                             "exit_px": round(s_px, 8),
                             "holding_days": _calc_holding_days_iso(pos.get("entry_utc"), now_iso),
                             "close_reason": f"CARRY_{r_lbl}",
                             "close_reason_zh": "縮減套利部位",
                             "close_type": "PARTIAL",
+                            "price_pnl_usd": round(rel_basis, 4),
+                            "funding_pnl_usd": round(rel_fund, 4),
+                            "total_cost_usd": round(part_total_cost, 4),
                             "fee_usd": round(c["fee_tot"], 6),
                             "slip_usd": round(c["slip_tot"], 6),
                             "closed_qty": round(closed_qty, 8),
                             "closed_notional_usd": round(closed_qty * s_px, 4),
-                            # Engine does not book a separate realized line on carry scale-down.
-                            "realized_pnl_usd": None,
-                            "realized_ret_pct": None,
+                            "entry_notional_usd": round(entry_notl, 2),
+                            "realized_pnl_usd": round(part_net_pnl, 4),
+                            "realized_ret_pct": round(ret_pct, 2),
                         },
                         close_type="PARTIAL",
                     )
@@ -791,10 +813,13 @@ def step_engine2(
                             "closed_notional_usd": closed_rec.get("closed_notional_usd"),
                             "fee_usd": closed_rec.get("fee_usd"),
                             "slip_usd": closed_rec.get("slip_usd"),
-                            "realized_pnl_usd": None,
-                            "realized_ret_pct": None,
+                            "realized_pnl_usd": closed_rec.get("realized_pnl_usd"),
+                            "realized_ret_pct": closed_rec.get("realized_ret_pct"),
                         }
                     )
+                else:
+                    # Carry scale-up: keep cost in rebal_cost_usd until future scale-down or full close.
+                    pos["rebal_cost_usd"] = float(pos.get("rebal_cost_usd", 0.0)) + c["cost_tot"]
                 state["trades"].append(trade_rec)
 
     # 4B. Execute Daily Spot MA50 Orders (only when changed >= $1)
@@ -1154,10 +1179,10 @@ def step_engine2(
             }
         )
 
-    state["trades"] = state["trades"][-500:]
-    state["closed_positions"] = state.setdefault("closed_positions", [])[-500:]
-    state["funding_events"] = state["funding_events"][-1000:]
-    state["cb_events"] = state["cb_events"][-200:]
+    # Keep complete closed_positions and trades history so realized PnL always reconciles exactly.
+    state.setdefault("closed_positions", [])
+    state["funding_events"] = state["funding_events"][-10000:]
+    state["cb_events"] = state["cb_events"][-500:]
     state["latest_ma50_board"] = build_engine2_ma50_board(
         sig_ts_ms=latest_closed_bar_ts,
         ranked_perp_symbols=snapshot["ranked_perp_symbols"],

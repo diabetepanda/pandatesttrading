@@ -334,7 +334,7 @@ def _collect_v2_closed_positions(v2_state: dict[str, Any]) -> tuple[list[dict[st
                 "realized_pnl_usd": (
                     None
                     if ("realized_pnl_usd" in raw and raw.get("realized_pnl_usd") is None)
-                    else round(float(raw.get("realized_pnl_usd") or 0.0), 2)
+                    else round(float(raw.get("realized_pnl_usd") or 0.0), 4)
                 ),
                 "realized_ret_pct": (
                     None
@@ -559,7 +559,10 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
             e1_long_notl += notl
         else:
             e1_short_notl += notl
-        unreal_pnl = qty * (mark - entry)
+        price_unreal_pnl = qty * (mark - entry)
+        acc_funding = float(p.get("acc_funding_usd", 0.0))
+        entry_cost = float(p.get("entry_cost_usd", 0.0))
+        unreal_pnl = price_unreal_pnl + acc_funding - entry_cost
         e1_unreal_pnl += unreal_pnl
         ret_pct = ((mark / entry - 1.0) * 100.0 if qty > 0 else (1.0 - mark / entry) * 100.0) if entry > 0 else 0.0
         stop_px = p.get("stop_px")
@@ -576,9 +579,11 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
                 "dist_to_sl_pct": round(dist_to_sl_pct, 2) if dist_to_sl_pct is not None else None,
                 "notional_usd": round(notl, 2),
                 "weight_of_equity_pct": round((notl / e1_eq * 100.0) if e1_eq > 0 else 0.0, 2),
+                "price_unrealized_pnl_usd": round(price_unreal_pnl, 2),
+                "entry_cost_usd": round(entry_cost, 4),
                 "unrealized_pnl_usd": round(unreal_pnl, 2),
                 "unrealized_ret_pct": round(ret_pct, 2),
-                "acc_funding_usd": round(float(p.get("acc_funding_usd", 0.0)), 4),
+                "acc_funding_usd": round(acc_funding, 4),
                 "entry_utc": p.get("entry_utc"),
                 "entry_taipei": fmt_taipei(p.get("entry_utc")),
             }
@@ -608,7 +613,9 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
         mark = float(p["last_px"])
         notl = qty * mark
         e2_spot_notl += notl
-        unreal_pnl = qty * (mark - entry)
+        price_unreal_pnl = qty * (mark - entry)
+        entry_cost = float(p.get("entry_cost_usd", 0.0))
+        unreal_pnl = price_unreal_pnl - entry_cost
         e2_spot_unreal_pnl += unreal_pnl
         ret_pct = ((mark / entry - 1.0) * 100.0) if entry > 0 else 0.0
         ma_info = ma_by_sym.get(sym, {})
@@ -622,6 +629,8 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
                 "ma50": ma_info.get("ma50"),
                 "notional_usd": round(notl, 2),
                 "weight_of_equity_pct": round((notl / e2_eq * 100.0) if e2_eq > 0 else 0.0, 2),
+                "price_unrealized_pnl_usd": round(price_unreal_pnl, 2),
+                "entry_cost_usd": round(entry_cost, 4),
                 "unrealized_pnl_usd": round(unreal_pnl, 2),
                 "unrealized_ret_pct": round(ret_pct, 2),
                 "entry_utc": p.get("entry_utc"),
@@ -643,7 +652,9 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
         e2_carry_perp_notl += p_notl
         basis_pct = ((p_px - s_px) / s_px * 100.0) if s_px > 0 else 0.0
         basis_pnl = float(p.get("acc_spot_pnl_usd", 0.0)) + float(p.get("acc_perp_pnl_usd", 0.0))
-        open_carry_unreal = qty * (s_px - float(p["entry_spot_px"])) - qty * (p_px - float(p["entry_perp_px"]))
+        acc_funding = float(p.get("acc_funding_usd", 0.0))
+        carry_cost = float(p.get("entry_cost_usd", 0.0)) + float(p.get("rebal_cost_usd", 0.0))
+        open_carry_unreal = basis_pnl + acc_funding - carry_cost
         e2_carry_unreal_pnl += open_carry_unreal
         diag = carry_diag_by_sym.get(sym, {})
         e2_carry_out.append(
@@ -660,8 +671,10 @@ def build_v2_dashboard_payload(v2_state: dict[str, Any], now_utc: datetime) -> d
                 "notional_usd": round(0.5 * (s_notl + p_notl), 2),
                 "weight_of_equity_pct": round((s_notl / e2_eq * 100.0) if e2_eq > 0 else 0.0, 2),
                 "avg_7d_rate_8h_pct": round(float(diag.get("avg_7d_rate_8h", p.get("entry_avg_8h", 0.0))) * 100.0, 4),
-                "acc_funding_usd": round(float(p.get("acc_funding_usd", 0.0)), 4),
+                "acc_funding_usd": round(acc_funding, 4),
                 "basis_pnl_usd": round(basis_pnl, 4),
+                "entry_cost_usd": round(carry_cost, 4),
+                "unrealized_pnl_usd": round(open_carry_unreal, 2),
                 "entry_utc": p.get("entry_utc"),
                 "entry_taipei": fmt_taipei(p.get("entry_utc")),
             }

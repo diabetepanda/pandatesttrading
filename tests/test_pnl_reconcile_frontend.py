@@ -82,20 +82,33 @@ if (Math.abs(day1 - Number(c.since_day1_net_pnl_usd)) > 1e-8) throw new Error('d
 if (Math.abs((c.engine1_realized_pnl_usd + c.engine2_realized_pnl_usd) - c.v2_realized_pnl_usd) > 1e-9) throw new Error('v2 realized identity');
 if (!(v1.trade_count > 0) || !(v1.closed_count > 0)) throw new Error('v1 trades missing');
 if (R.decSub(R.decSub(v1.trade_sum_usd, v1.equity_realized_usd), v1.uncleared_gap_usd) !== '0') throw new Error('v1 gap ' + v1.uncleared_gap_usd);
-if (String(v1.equity_realized_usd) !== '2265.694565') throw new Error('v1 equity realized ' + v1.equity_realized_usd);
+if (String(v1.equity_realized_usd) !== '2774.5981') throw new Error('v1 equity realized ' + v1.equity_realized_usd);
 if (String(v1.trade_sum_usd) !== '2774.5981') throw new Error('v1 trade sum ' + v1.trade_sum_usd);
+if (String(v1.uncleared_gap_usd) !== '0') throw new Error('v1 uncleared gap must be 0, got ' + v1.uncleared_gap_usd);
 
-// Strict reconciliation checks
+// Strict reconciliation checks on repaired live books: all must reconcile cleanly
 const cryptoRec = R.reconcileCryptoAccount(dash, state, trades, report);
-if (cryptoRec.ok !== false) throw new Error('crypto account has known V1+V2 gap and must flag not-ok');
-if (!(Math.abs(cryptoRec.v1_gap_usd + 508.903535) < 0.05)) throw new Error('unexpected v1 gap ' + cryptoRec.v1_gap_usd);
+if (cryptoRec.ok !== true) throw new Error('repaired crypto account must reconcile cleanly: ' + JSON.stringify(cryptoRec));
+if (!(Math.abs(cryptoRec.v1_gap_usd) < 0.01)) throw new Error('unexpected v1 gap ' + cryptoRec.v1_gap_usd);
+if (cryptoRec.null_realized_count !== 0) throw new Error('crypto closed_positions must have 0 null realized rows');
 
 const stdRec = R.reconcileStandardAccount(defenseDash, defenseState);
-if (stdRec.ok !== false) throw new Error('defense_first omits buy_cost from Eq2 and must flag not-ok');
-if (!(Math.abs(stdRec.residual_after_buy_cost_usd) < 0.05)) throw new Error('buy_cost residual too large ' + stdRec.residual_after_buy_cost_usd);
+if (stdRec.ok !== true) throw new Error('repaired defense_first account must reconcile cleanly: ' + JSON.stringify(stdRec));
 
 const aistRec = R.reconcileAiShortTermAccount(aistLedger);
 if (aistRec.ok !== true) throw new Error('AI shortterm ledger must reconcile cleanly: ' + JSON.stringify(aistRec));
+
+// Tamper checks: broken books must still flag ok === false in red
+const tamperedDash = JSON.parse(JSON.stringify(dash));
+tamperedDash.summary.v2_realized_pnl_usd = Number(tamperedDash.summary.v2_realized_pnl_usd) - 25.0;
+if (R.reconcileCryptoAccount(tamperedDash, state, trades, report).ok !== false) {
+  throw new Error('tampered crypto realized_pnl must flag not-ok');
+}
+const tamperedStd = JSON.parse(JSON.stringify(defenseDash));
+tamperedStd.equity_usd = Number(tamperedStd.equity_usd) + 15.0;
+if (R.reconcileStandardAccount(tamperedStd, defenseState).ok !== false) {
+  throw new Error('tampered standard strategy equity must flag not-ok');
+}
 """
 
     if is_jsc:

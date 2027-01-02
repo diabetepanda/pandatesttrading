@@ -50,17 +50,21 @@ def us_close_fields(
     remain_qty: float,
     cost_usd: float,
     realized_pnl_usd: float,
+    entry_cost_usd: float = 0.0,
 ) -> dict[str, Any]:
-    """Settlement fields for a US/cross-market sell. Cost stays the existing combined 3 bps charge."""
+    """Settlement fields for a US/cross-market sell, including allocated entry cost."""
     entry_notional = abs(closed_qty) * float(avg_px)
     close_type = "FULL" if remain_qty <= 1e-10 else "PARTIAL"
+    total_cost = float(entry_cost_usd) + float(cost_usd)
     return {
         "close_type": close_type,
         "entry_px": round(float(avg_px), 8),
         "exit_px": round(float(exit_px), 8),
         "closed_qty": round(float(closed_qty), 8),
         "closed_notional_usd": round(abs(closed_qty) * float(exit_px), 4),
+        "entry_cost_usd": round(float(entry_cost_usd), 6),
         "fee_usd": round(float(cost_usd), 6),
+        "total_cost_usd": round(total_cost, 6),
         "slip_usd": None,
         "realized_pnl_usd": round(float(realized_pnl_usd), 4),
         "realized_ret_pct": realized_ret_pct(realized_pnl_usd, entry_notional),
@@ -80,10 +84,11 @@ def derive_us_entry_px(trade: dict[str, Any]) -> float | None:
     px = _finite(trade.get("exit_px") if trade.get("exit_px") is not None else trade.get("price"))
     realized = _finite(trade.get("realized_pnl_usd"))
     cost = _finite(trade.get("cost_usd") if trade.get("cost_usd") is not None else trade.get("fee_usd"))
+    entry_cost = _finite(trade.get("entry_cost_usd")) or 0.0
     if qty is None or px is None or realized is None or cost is None or abs(qty) <= 1e-12:
         return None
-    # realized = qty * (px - avg) - cost  => avg = px - (realized + cost) / qty
-    avg = px - ((realized + cost) / qty)
+    # realized = qty * (px - avg) - entry_cost - cost  => avg = px - (realized + entry_cost + cost) / qty
+    avg = px - ((realized + entry_cost + cost) / qty)
     if avg <= 0:
         return None
     return avg
@@ -166,7 +171,11 @@ def collect_us_closed_positions(trades: list[dict[str, Any]]) -> list[dict[str, 
                 "closed_notional_usd": t.get("closed_notional_usd")
                 if t.get("closed_notional_usd") is not None
                 else (round(abs(sold) * px, 4) if px else None),
+                "entry_cost_usd": _finite(t.get("entry_cost_usd")),
                 "fee_usd": cost,
+                "total_cost_usd": _finite(t.get("total_cost_usd"))
+                if t.get("total_cost_usd") is not None
+                else (round((_finite(t.get("entry_cost_usd")) or 0.0) + (cost or 0.0), 6) if cost is not None else None),
                 "slip_usd": t.get("slip_usd"),
                 "realized_pnl_usd": realized,
                 "realized_ret_pct": ret,
