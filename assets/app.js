@@ -5602,6 +5602,12 @@
       if (window.__SIGNAL_DESK_STRATEGIES__ && typeof window.__SIGNAL_DESK_STRATEGIES__.refreshStrategies === "function") {
         window.__SIGNAL_DESK_STRATEGIES__.refreshStrategies();
       }
+    } else if (route === "ask") {
+      document.getElementById("view-ask")?.classList.remove("hidden");
+      document.querySelector('.nav-link[data-route="ask"]')?.classList.add("active");
+      if (window.SignalDeskAsk && typeof window.SignalDeskAsk.onShow === "function") {
+        window.SignalDeskAsk.onShow();
+      }
     } else {
       document.getElementById("view-wall")?.classList.remove("hidden");
       document.querySelector('.nav-link[data-route="wall"]')?.classList.add("active");

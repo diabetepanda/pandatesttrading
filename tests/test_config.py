@@ -1239,10 +1239,10 @@ def test_navigation_restructure_routes_and_subtabs() -> None:
     macro_nav = macro_html.split('<nav class="main-nav"', 1)[1].split("</nav>", 1)[0]
     idx_links = re.findall(r'<a\s[^>]*class="nav-link[^"]*"[^>]*>(.*?)</a>', idx_nav)
     macro_links = re.findall(r'<a\s[^>]*class="nav-link[^"]*"[^>]*>(.*?)</a>', macro_nav)
-    expected_labels = ["訊號與報單", "策略專區", "主動 vs 理財 PK", "市場與資料", "深度研究", "消息面", "宏觀數據"]
+    expected_labels = ["訊號與報單", "策略專區", "AI 問答", "主動 vs 理財 PK", "市場與資料", "深度研究", "消息面", "宏觀數據"]
     assert idx_links == expected_labels, f"Unexpected index.html nav items: {idx_links}"
     assert macro_links == expected_labels, f"Unexpected macro.html nav items: {macro_links}"
-    for target in ("./index.html#/wall", "./index.html#/strategies", "./index.html#/account", "./index.html#/data", "./index.html#/research", "./index.html#/news", "./macro.html"):
+    for target in ("./index.html#/wall", "./index.html#/strategies", "./index.html#/ask", "./index.html#/account", "./index.html#/data", "./index.html#/research", "./index.html#/news", "./macro.html"):
         assert target in macro_nav
 
     # 2. Merged #view-wall and #view-account 4 subpanels

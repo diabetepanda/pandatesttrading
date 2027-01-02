@@ -6,6 +6,7 @@
   <title>Signal Desk V2｜真實模擬雙引擎與主動 vs 理財 PK</title>
   <link rel="stylesheet" href="./assets/style.css?v=20270102r1" />
   <link rel="stylesheet" href="./assets/ai_shortterm.css?v=20270102r1" />
+  <link rel="stylesheet" href="./assets/ask.css?v=20270102ask" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -48,6 +49,7 @@
       <a href="#/wall" class="nav-link" data-route="wall">訊號與報單</a>
       <a href="#/strategies" class="nav-link" data-route="strategies">策略專區</a>
       <a href="#/ai-shortterm" class="aist-nav-link" data-route="ai-shortterm">AI 短線交易</a>
+      <a href="#/ask" class="nav-link" data-route="ask">AI 問答</a>
       <a href="#/account" class="nav-link" data-route="account">主動 vs 理財 PK</a>
       <a href="#/data" class="nav-link" data-route="data">市場與資料</a>
       <a href="#/research" class="nav-link" data-route="research">深度研究</a>
@@ -926,6 +928,50 @@
         <div class="ct-surface"><p class="ct-muted">AI 短線交易獨立帳本載入中...</p></div>
       </div>
     </section>
+
+    <!-- AI 問答：策略訊號由程式計算，綜合判斷才呼叫模型 -->
+    <section id="view-ask" class="route-view hidden">
+      <div class="ct-page-wrap ask-page">
+        <section class="ct-surface">
+          <h1>AI 問答</h1>
+          <p class="ask-lead">可詢問現在哪個策略有進場訊號、能不能開單、目前持倉與下一步。策略訊號由程式依原始資料與公開行情計算；AI 只根據事實包做綜合判斷。</p>
+          <div id="ask-key-banner" class="ask-key-banner hidden"></div>
+          <p id="ask-status" class="ask-status">尚未提問時，下方會先列出最新策略訊號與行情。</p>
+        </section>
+
+        <section class="ct-surface">
+          <form id="ask-form" class="ask-form">
+            <label for="ask-input">請輸入問題（最多 500 字）</label>
+            <textarea id="ask-input" maxlength="500" placeholder="例如：現在能開哪個單？"></textarea>
+            <div class="ask-form-row">
+              <button type="submit" class="btn btn-primary" id="ask-submit">送出</button>
+              <span id="ask-count" class="ask-count">0 / 500</span>
+            </div>
+          </form>
+          <div class="ask-examples" aria-label="範例問題">
+            <button type="button" class="btn" data-ask-example="現在哪個策略有進場訊號？">現在哪個策略有進場訊號？</button>
+            <button type="button" class="btn" data-ask-example="現在能開哪個單？">現在能開哪個單？</button>
+            <button type="button" class="btn" data-ask-example="目前持倉和下一步？">目前持倉和下一步？</button>
+          </div>
+        </section>
+
+        <section class="ct-surface">
+          <h2>目前策略訊號與行情</h2>
+          <div id="ask-live-signals"><p class="ask-muted">載入中...</p></div>
+        </section>
+
+        <div id="ask-answer"></div>
+
+        <details class="ask-fold">
+          <summary>事實包原文</summary>
+          <pre id="ask-fact-pack">尚未產生</pre>
+        </details>
+        <details class="ask-fold">
+          <summary>依據清單</summary>
+          <ul id="ask-source-list" class="ask-source-list"></ul>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -984,6 +1030,7 @@
   </div>
 
   <script src="./assets/config.js?v=20261127c"></script>
+  <script src="./assets/ask_config.js?v=20270102ask"></script>
   <script src="./assets/glossary.js?v=20261127c"></script>
   <script src="./assets/flow_tw.js?v=20261127c"></script>
   <script src="./assets/pnl_reconcile.js?v=20270102r1"></script>
@@ -991,5 +1038,6 @@
   <script src="./assets/v2.js?v=20270102r1"></script>
   <script src="./assets/strategies.js?v=20270102r1"></script>
   <script src="./assets/ai_shortterm.js?v=20270102r1"></script>
+  <script src="./assets/ask.js?v=20270102ask"></script>
 </body>
 </html>
