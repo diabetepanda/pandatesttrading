@@ -641,9 +641,9 @@
     if (typeof node === "string") {
       const t = node.trim();
       if (/^-?\d+(\.\d+)?$/.test(t)) bag.push(Number(t));
-      const matches = t.match(/-?\d+(?:\.\d+)?/g) || [];
+      const matches = t.match(/-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|-?\d+(?:\.\d+)?/g) || [];
       matches.forEach((m) => {
-        const n = Number(m);
+        const n = Number(m.replace(/,/g, ""));
         if (Number.isFinite(n)) bag.push(n);
       });
       return;
