@@ -2,17 +2,22 @@
   "version": 1,
   "latest_issue": "2027-01-02-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2027-01-02T04:48:04Z",
-  "updated_at_taipei": "2027-01-02 12:48",
-  "last_updated_utc": "2027-01-02T04:48:04Z",
-  "last_updated_taipei": "2027-01-02 12:48",
-  "next_update_hint": "約台北時間 13:02（每 15 分鐘更新）",
+  "updated_at_utc": "2027-01-02T05:03:12Z",
+  "updated_at_taipei": "2027-01-02 13:03",
+  "last_updated_utc": "2027-01-02T05:03:12Z",
+  "last_updated_taipei": "2027-01-02 13:03",
+  "next_update_hint": "約台北時間 13:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "decrypt",
+      "name": "Decrypt",
+      "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
     },
     {
       "id": "binance_derivatives",
@@ -31,17 +36,17 @@
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 15.293,
-    "sources_ok": 22,
-    "sources_failed": 4,
-    "new_items_added": 0,
+    "total_elapsed_sec": 35.188,
+    "sources_ok": 21,
+    "sources_failed": 5,
+    "new_items_added": 1,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.057,
+        "elapsed_sec": 0.09,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -50,16 +55,16 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.129,
+        "elapsed_sec": 0.154,
         "raw_count": 30,
-        "items_kept": 11,
+        "items_kept": 10,
         "error": null
       },
       "cnbc_economy": {
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.052,
+        "elapsed_sec": 0.191,
         "raw_count": 30,
         "items_kept": 0,
         "error": null
@@ -68,7 +73,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.102,
+        "elapsed_sec": 0.131,
         "raw_count": 10,
         "items_kept": 1,
         "error": null
@@ -77,7 +82,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.374,
+        "elapsed_sec": 0.268,
         "raw_count": 19,
         "items_kept": 17,
         "error": null
@@ -86,7 +91,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.305,
+        "elapsed_sec": 0.538,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -95,7 +100,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.1,
+        "elapsed_sec": 0.141,
         "raw_count": 30,
         "items_kept": 24,
         "error": null
@@ -104,7 +109,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.081,
+        "elapsed_sec": 0.124,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -112,17 +117,17 @@
       "decrypt": {
         "name": "Decrypt",
         "kind": "rss",
-        "status": "ok",
-        "elapsed_sec": 0.059,
-        "raw_count": 33,
-        "items_kept": 10,
-        "error": null
+        "status": "failed",
+        "elapsed_sec": 16.358,
+        "raw_count": 0,
+        "items_kept": 0,
+        "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
       },
       "cnyes_tw_stock": {
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.625,
+        "elapsed_sec": 0.534,
         "raw_count": 20,
         "items_kept": 10,
         "error": null
@@ -131,7 +136,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.511,
+        "elapsed_sec": 0.496,
         "raw_count": 20,
         "items_kept": 10,
         "error": null
@@ -140,7 +145,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.495,
+        "elapsed_sec": 0.31,
         "raw_count": 20,
         "items_kept": 5,
         "error": null
@@ -149,7 +154,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.637,
+        "elapsed_sec": 0.428,
         "raw_count": 15,
         "items_kept": 7,
         "error": null
@@ -158,7 +163,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.329,
+        "elapsed_sec": 0.507,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -167,7 +172,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.157,
+        "elapsed_sec": 0.203,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -176,7 +181,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.084,
+        "elapsed_sec": 0.23,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -185,7 +190,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 0.307,
+        "elapsed_sec": 3.508,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -194,7 +199,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.045,
+        "elapsed_sec": 0.061,
         "raw_count": 1485,
         "items_kept": 1,
         "error": null
@@ -203,7 +208,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.273,
+        "elapsed_sec": 1.238,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -212,7 +217,7 @@
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.588,
+        "elapsed_sec": 0.525,
         "raw_count": 0,
         "items_kept": 0,
         "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
@@ -221,7 +226,7 @@
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.608,
+        "elapsed_sec": 1.025,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -230,7 +235,7 @@
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
         "status": "failed",
-        "elapsed_sec": 0.457,
+        "elapsed_sec": 0.459,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
@@ -239,7 +244,7 @@
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.733,
+        "elapsed_sec": 0.566,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -248,7 +253,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.199,
+        "elapsed_sec": 0.334,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -257,7 +262,7 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.571,
+        "elapsed_sec": 0.467,
         "raw_count": 40,
         "items_kept": 2,
         "error": null
@@ -266,7 +271,7 @@
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
         "status": "failed",
-        "elapsed_sec": 0.363,
+        "elapsed_sec": 0.35,
         "raw_count": 0,
         "items_kept": 0,
         "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
@@ -313,19 +318,19 @@
     },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": -0.0041,
+        "funding_rate_pct": -0.0031,
         "oi_usd_b": 1.6
       },
       "ETHUSDT": {
-        "funding_rate_pct": 0.0022,
+        "funding_rate_pct": 0.0028,
         "oi_usd_b": 1.03
       }
     },
     "mempool": {
-      "fastest_fee_sat_vb": 1,
+      "fastest_fee_sat_vb": 2,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 47.7,
-      "tx_count": 183245,
+      "mempool_vsize_mb": 48.2,
+      "tx_count": 184797,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -384,6 +389,44 @@
         "AVAXUSDT",
         "ARBUSDT",
         "OPUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20270102-a508cf42d2",
+      "issue": "2027-01-02-AM",
+      "published_at_utc": "2027-01-02T05:01:39Z",
+      "published_at_taipei": "2027-01-02 13:01",
+      "published_at_taipei_iso": "2027-01-02T13:01:39+08:00",
+      "first_seen_at_utc": "2027-01-02T05:03:12Z",
+      "first_seen_at_taipei": "2027-01-02 13:03",
+      "month": "2027-01",
+      "title": "新年首波避險風暴！美伊局勢急升溫，比特幣一度失守 4.7 萬美元、鏈上油價衝上 95 美元",
+      "url": "https://news.cnyes.com/news/id/6711716",
+      "canonical_url": "https://news.cnyes.com/news/id/6711716",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT",
+        "WTI"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT",
+        "WTI"
       ],
       "sentiment_method": "rule"
     },
@@ -1603,6 +1646,44 @@
     }
   ],
   "recent_7d_items": [
+    {
+      "id": "news-20270102-a508cf42d2",
+      "issue": "2027-01-02-AM",
+      "published_at_utc": "2027-01-02T05:01:39Z",
+      "published_at_taipei": "2027-01-02 13:01",
+      "published_at_taipei_iso": "2027-01-02T13:01:39+08:00",
+      "first_seen_at_utc": "2027-01-02T05:03:12Z",
+      "first_seen_at_taipei": "2027-01-02 13:03",
+      "month": "2027-01",
+      "title": "新年首波避險風暴！美伊局勢急升溫，比特幣一度失守 4.7 萬美元、鏈上油價衝上 95 美元",
+      "url": "https://news.cnyes.com/news/id/6711716",
+      "canonical_url": "https://news.cnyes.com/news/id/6711716",
+      "source": "鉅亨網（加密）",
+      "source_id": "cnyes_crypto",
+      "category": "加密貨幣",
+      "markets": [
+        "加密貨幣"
+      ],
+      "symbols": [
+        "BTCUSDT",
+        "WTI"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "BTCUSDT",
+        "WTI"
+      ],
+      "sentiment_method": "rule"
+    },
     {
       "id": "news-20270102-26dd521737",
       "issue": "2027-01-02-AM",
@@ -121669,42 +121750,6 @@
         "TWII"
       ],
       "sentiment_method": "rule"
-    },
-    {
-      "id": "news-20261226-ae2f53bca9",
-      "issue": "2026-12-26-AM",
-      "published_at_utc": "2026-12-26T04:55:00Z",
-      "published_at_taipei": "2026-12-26 12:55",
-      "published_at_taipei_iso": "2026-12-26T12:55:00+08:00",
-      "first_seen_at_utc": "2026-12-26T05:06:40Z",
-      "first_seen_at_taipei": "2026-12-26 13:06",
-      "month": "2026-12",
-      "title": "下周台股挫咧等？川普點頭簽晶片管制法夜盤急殺 分析師喊V轉上看42000點",
-      "url": "https://tw.stock.yahoo.com/news/%E4%B8%8B%E5%91%A8%E5%8F%B0%E8%82%A1%E6%8C%AB%E5%92%A7%E7%AD%89-%E5%B7%9D%E6%99%AE%E9%BB%9E%E9%A0%AD%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E5%A4%9C%E7%9B%A4%E6%80%A5%E6%AE%BA-%E5%88%86%E6%9E%90%E5%B8%AB%E5%96%8Av%E8%BD%89%E4%B8%8A%E7%9C%8B42000%E9%BB%9E-045500827.html",
-      "canonical_url": "https://tw.stock.yahoo.com/news/%E4%B8%8B%E5%91%A8%E5%8F%B0%E8%82%A1%E6%8C%AB%E5%92%A7%E7%AD%89-%E5%B7%9D%E6%99%AE%E9%BB%9E%E9%A0%AD%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E5%A4%9C%E7%9B%A4%E6%80%A5%E6%AE%BA-%E5%88%86%E6%9E%90%E5%B8%AB%E5%96%8Av%E8%BD%89%E4%B8%8A%E7%9C%8B42000%E9%BB%9E-045500827.html",
-      "source": "Yahoo奇摩股市",
-      "source_id": "yahoo_tw_stock",
-      "category": "台股",
-      "markets": [
-        "台股"
-      ],
-      "symbols": [
-        "TWII"
-      ],
-      "importance": 2,
-      "importance_stars": "★★",
-      "importance_reason": "追蹤標的相關",
-      "is_data_alert": false,
-      "metrics": null,
-      "followup_of": null,
-      "sentiment": "neutral",
-      "sentiment_label": "中性",
-      "sentiment_score": 0,
-      "sentiment_reason": "多空訊號抵銷（命中：通過；反轉：否定「利多」）",
-      "sentiment_targets": [
-        "TWII"
-      ],
-      "sentiment_method": "rule"
     }
   ],
   "recent_issues": [
@@ -121713,14 +121758,19 @@
       "month": "2027-01",
       "date": "2027-01-02",
       "half": "AM",
-      "updated_at_taipei": "2027-01-02 12:48",
-      "count": 33,
+      "updated_at_taipei": "2027-01-02 13:03",
+      "count": 34,
       "star3_count": 1,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "decrypt",
+          "name": "Decrypt",
+          "error": "HTTPSConnectionPool(host='decrypt.co', port=443): Read timed out. (read timeout=8)"
         },
         {
           "id": "binance_derivatives",
