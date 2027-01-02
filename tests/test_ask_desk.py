@@ -350,3 +350,70 @@ if (A.isOffTopic('現在能開哪個單？')) throw new Error('trading question'
 console.log('ok');
 """
     )
+
+
+def test_intent_symbol_detection_and_followup_inheritance() -> None:
+    out = _run_node(
+        ASK_BOOT + """
+const r1 = A.detectIntentAndSymbols('現在能不能開 DOGE 多單？', []);
+if (!r1.symbols.includes('DOGEUSDT')) throw new Error('missing DOGEUSDT: ' + JSON.stringify(r1));
+if (!r1.intents.includes('trade_entry')) throw new Error('missing trade_entry');
+
+const r2 = A.detectIntentAndSymbols('那止損放哪？', r1.symbols);
+if (!r2.symbols.includes('DOGEUSDT') || !r2.inheritedFromPrev) throw new Error('followup failed: ' + JSON.stringify(r2));
+
+const r3 = A.detectIntentAndSymbols('我目前持倉賺多少？', []);
+if (!r3.intents.includes('positions')) throw new Error('missing positions intent');
+
+const r4 = A.detectIntentAndSymbols('比特幣跟以太坊怎麼看？', []);
+if (!r4.symbols.includes('BTCUSDT') || !r4.symbols.includes('ETHUSDT')) throw new Error('zh alias failed');
+
+const r5 = A.detectIntentAndSymbols('哪個策略回測最好？', []);
+if (!r5.intents.includes('backtest')) throw new Error('missing backtest intent');
+console.log('ok');
+"""
+    )
+    assert out.strip() == "ok"
+
+
+def test_multiturn_messages_and_openrouter_headers() -> None:
+    out = _run_node(
+        ASK_BOOT + """
+(async () => {
+  const history = [
+    { question: '現在能不能開 BTC 多單？', aiText: '目前觀望，BTCUSDT 尚未突破。', keysMissing: false, offTopic: false, fallback: false },
+    { question: '無效輪', aiText: '金鑰未設定', keysMissing: true, offTopic: false, fallback: false },
+  ];
+  const factPack = { generated_at_taipei: '2027/01/02 15:00:00', query_context: { intents: ['trade_entry'], mentioned_symbols: ['BTCUSDT'] } };
+  const msgs = A.buildMessagesForTurn('那止損放哪？', factPack, history);
+  if (msgs.length !== 4) throw new Error('expected 4 messages, got ' + msgs.length);
+  if (msgs[1].role !== 'user' || msgs[1].content !== '現在能不能開 BTC 多單？') throw new Error('bad turn1 user');
+  if (msgs[2].role !== 'assistant' || !msgs[2].content.includes('目前觀望')) throw new Error('bad turn1 assistant');
+  if (!msgs[3].content.includes('那止損放哪？') || !msgs[3].content.includes('BTCUSDT')) throw new Error('bad turn2 user');
+
+  let capturedHeaders = null;
+  let capturedBody = null;
+  const fakeKey = Buffer.from('sk-or-test-key'.split('').reverse().join(''), 'utf8').toString('base64');
+  const res = await A.callModelsInOrder(msgs, {
+    config: { OPENROUTER_API_KEY: fakeKey, ARKA_API_KEY: '', NVIDIA_API_KEY: '', ZAI_API_KEY: '' },
+    fetchImpl: async (url, init) => {
+      capturedHeaders = init.headers;
+      capturedBody = JSON.parse(init.body);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({ choices: [{ message: { content: '測試回答' } }] }),
+      };
+    },
+  });
+  if (!res.ok) throw new Error('call failed');
+  if (!capturedHeaders['HTTP-Referer'] || !capturedHeaders['X-Title']) {
+    throw new Error('missing OpenRouter headers: ' + JSON.stringify(capturedHeaders));
+  }
+  if (capturedBody.model !== 'z-ai/glm-5.3:free') throw new Error('wrong first model: ' + capturedBody.model);
+  if (capturedBody.messages.length !== 4) throw new Error('history not sent');
+  console.log('ok');
+})().catch((e) => { console.error(e); process.exit(1); });
+"""
+    )
+    assert out.strip() == "ok"
