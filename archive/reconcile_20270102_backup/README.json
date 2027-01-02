@@ -1,0 +1,154 @@
+{
+  "reconciled_at_utc": "2027-01-02T09:43:34Z",
+  "backup_dir": "archive/reconcile_20270102_backup/",
+  "backed_up_files": [
+    "v2_state.json",
+    "v2_dashboard.json",
+    "v2_pk_twd.json",
+    "equity_curve.json",
+    "archive/v1/ledgers_state.json",
+    "archive/v1/v1_settlement_report.json",
+    "archive/v1/v1_equity_history.json",
+    "strategies/crypto_v2_dual.json",
+    "strategies/index.json",
+    "strategies/us_allweather_state.json",
+    "strategies/us_allweather_dual.json",
+    "strategies/cross_market_momentum_state.json",
+    "strategies/cross_market_momentum.json",
+    "strategies/defense_first_state.json",
+    "strategies/defense_first.json",
+    "strategies/macro_alloc_state.json",
+    "strategies/macro_alloc.json",
+    "strategies/inflation_gate_lowcorr_state.json",
+    "strategies/inflation_gate_lowcorr.json",
+    "strategies/us_allweather_v2_state.json",
+    "strategies/us_allweather_v2.json"
+  ],
+  "summary_zh": "依原始成交紀錄與策略既定公式重算 7 個資料分支帳戶（加密 V2 雙引擎含 V1 歷史，與 6 個美股／跨市場策略）。未新增、刪除或更動任何一筆交易的數量、成交價或策略參數；僅修復程式漏記之已實現損益與買進／開倉成本歸屬。",
+  "v1_archive": {
+    "old_final_equity_usd": 102265.694565,
+    "new_final_equity_usd": 102774.5981,
+    "old_realized_pnl_usd": 2265.694565,
+    "new_realized_pnl_usd": 2774.5981,
+    "delta_usd": 508.903535,
+    "closed_trades_count": 129,
+    "strategy_realized_pnl": {
+      "S2": 1807.4443,
+      "S3": 187.2449,
+      "L1": 1045.0603,
+      "L2": -113.1902,
+      "L3": -135.7189,
+      "L4": 0.0
+    },
+    "retired_s1_realized_pnl": -16.2423
+  },
+  "crypto_v2_dual": {
+    "before": {
+      "total_equity_usd": 100311.25,
+      "v2_start_equity_usd": 102265.69,
+      "v2_realized_pnl_usd": -3999.64,
+      "v2_unrealized_pnl_usd": 2045.2,
+      "since_day1_realized_pnl_usd": -1733.95,
+      "since_day1_net_pnl_usd": 311.25,
+      "v2_closed_count": 360,
+      "v2_closed_sum_usd": -3954.67
+    },
+    "after": {
+      "total_equity_usd": 100820.16,
+      "v2_start_equity_usd": 102774.6,
+      "v2_realized_pnl_usd": -3961.43,
+      "v2_unrealized_pnl_usd": 2006.99,
+      "since_day1_realized_pnl_usd": -1186.83,
+      "since_day1_net_pnl_usd": 820.16,
+      "v2_closed_count": 360,
+      "v2_closed_sum_usd": -3961.4323,
+      "day1_closed_sum_usd": -1186.8342
+    }
+  },
+  "us_strategies": {
+    "us-allweather-dual": {
+      "before": {
+        "equity_usd": 49620.32,
+        "realized_pnl_usd": -166.55,
+        "unrealized_pnl_usd": -192.28
+      },
+      "after": {
+        "equity_usd": 49620.32,
+        "realized_pnl_usd": -172.46,
+        "unrealized_pnl_usd": -207.22,
+        "closed_sum_usd": -172.4555,
+        "open_unreal_sum_usd": -207.23
+      }
+    },
+    "cross-market-momentum": {
+      "before": {
+        "equity_usd": 49479.47,
+        "realized_pnl_usd": -305.55,
+        "unrealized_pnl_usd": -194.08
+      },
+      "after": {
+        "equity_usd": 49479.47,
+        "realized_pnl_usd": -311.55,
+        "unrealized_pnl_usd": -208.98,
+        "closed_sum_usd": -311.546,
+        "open_unreal_sum_usd": -208.98
+      }
+    },
+    "defense-first-levered-backup": {
+      "before": {
+        "equity_usd": 49932.17,
+        "realized_pnl_usd": 0.67,
+        "unrealized_pnl_usd": -52.78
+      },
+      "after": {
+        "equity_usd": 49932.17,
+        "realized_pnl_usd": -0.06,
+        "unrealized_pnl_usd": -67.77,
+        "closed_sum_usd": -0.0607,
+        "open_unreal_sum_usd": -67.78
+      }
+    },
+    "us-macro-dynamic": {
+      "before": {
+        "equity_usd": 49856.5,
+        "realized_pnl_usd": -3.62,
+        "unrealized_pnl_usd": -122.86
+      },
+      "after": {
+        "equity_usd": 49856.5,
+        "realized_pnl_usd": -5.64,
+        "unrealized_pnl_usd": -137.86,
+        "closed_sum_usd": -5.6442,
+        "open_unreal_sum_usd": -137.85
+      }
+    },
+    "us-allweather-v2": {
+      "before": {
+        "equity_usd": 49509.38,
+        "realized_pnl_usd": -233.17,
+        "unrealized_pnl_usd": -234.26
+      },
+      "after": {
+        "equity_usd": 49509.38,
+        "realized_pnl_usd": -241.44,
+        "unrealized_pnl_usd": -249.18,
+        "closed_sum_usd": -241.4378,
+        "open_unreal_sum_usd": -249.18
+      }
+    },
+    "us-inflation-gate-lowcorr": {
+      "before": {
+        "equity_usd": 49892.22,
+        "realized_pnl_usd": 0.0,
+        "unrealized_pnl_usd": -92.79
+      },
+      "after": {
+        "equity_usd": 49892.22,
+        "realized_pnl_usd": 0.0,
+        "unrealized_pnl_usd": -107.78,
+        "closed_sum_usd": 0,
+        "open_unreal_sum_usd": -107.78
+      }
+    }
+  }
+}
