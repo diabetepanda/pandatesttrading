@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Signal Desk V2｜真實模擬雙引擎與主動 vs 理財 PK</title>
-  <link rel="stylesheet" href="./assets/style.css?v=20261227v1" />
-  <link rel="stylesheet" href="./assets/ai_shortterm.css?v=20261228v1" />
+  <link rel="stylesheet" href="./assets/style.css?v=20270102r1" />
+  <link rel="stylesheet" href="./assets/ai_shortterm.css?v=20270102r1" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -115,6 +115,7 @@
 
         <!-- 舊版 V1 訊號牆掛點：保持隱藏，不以舊 V1 訊號充數 -->
         <section class="ct-surface wl-open-now-wrap hidden" id="simple-open-now-card" aria-hidden="true">
+          <button id="simple-copy-all-btn" class="hidden" type="button" aria-hidden="true"></button>
           <div id="simple-open-now-grid" class="simple-grid"></div>
         </section>
 
@@ -148,6 +149,7 @@
                 <a class="ct-back-btn" href="#/strategies/crypto-v2-dual">策略詳情 →</a>
               </div>
             </div>
+            <div class="wl-book-audit-pad" id="wl-crypto-audit-strip"></div>
 
             <div class="ct-book-tabs">
               <div class="ct-book-tab-group" id="wl-book-tabs" role="tablist">
@@ -425,6 +427,7 @@
           </div>
 
           <!-- 兩個起算點並列（自 12/19 雙引擎啟動起算 vs 自 Day 1 11/16 連續起算） -->
+          <div id="v2-upper-audit-strip" style="margin-bottom:10px;"></div>
           <div class="wl-dual-perf-grid" id="v2-pnl-hero">
             <div class="wl-perf-box">
               <div class="wl-perf-box-head">
@@ -983,10 +986,10 @@
   <script src="./assets/config.js?v=20261127c"></script>
   <script src="./assets/glossary.js?v=20261127c"></script>
   <script src="./assets/flow_tw.js?v=20261127c"></script>
-  <script src="./assets/pnl_reconcile.js?v=20261224fix8"></script>
-  <script src="./assets/app.js?v=20261224fix4"></script>
-  <script src="./assets/v2.js?v=20261227v2"></script>
-  <script src="./assets/strategies.js?v=20261227v2"></script>
-  <script src="./assets/ai_shortterm.js?v=20261228v1"></script>
+  <script src="./assets/pnl_reconcile.js?v=20270102r1"></script>
+  <script src="./assets/app.js?v=20270102r1"></script>
+  <script src="./assets/v2.js?v=20270102r1"></script>
+  <script src="./assets/strategies.js?v=20270102r1"></script>
+  <script src="./assets/ai_shortterm.js?v=20270102r1"></script>
 </body>
 </html>

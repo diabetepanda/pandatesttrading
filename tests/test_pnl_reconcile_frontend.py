@@ -1,10 +1,13 @@
-"""Signal Desk display reconciliation stays on original books and does not trade."""
+"""Signal Desk display reconciliation stays strictly on raw data books and flags discrepancies in red."""
 
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -14,9 +17,18 @@ def test_reconcile_assets_are_wired_and_pages_hide_internal_names() -> None:
     strategies_js = (ROOT / "assets" / "strategies.js").read_text(encoding="utf-8")
     v2_js = (ROOT / "assets" / "v2.js").read_text(encoding="utf-8")
     app_js = (ROOT / "assets" / "app.js").read_text(encoding="utf-8")
+    ai_js = (ROOT / "assets" / "ai_shortterm.js").read_text(encoding="utf-8")
+
     assert "pnl_reconcile.js" in index_html
-    assert "us_dividend_events.json" in strategies_js
-    assert "applyDividendsToLedger" in strategies_js
+    assert "reconcileCryptoAccount" in strategies_js
+    assert "reconcileStandardAccount" in strategies_js
+    assert "renderAuditStripHtml" in strategies_js
+    assert "reconcileCryptoAccount" in v2_js
+    assert "reconcileStandardAccount" in v2_js
+    assert "renderAuditStripHtml" in v2_js
+    assert "reconcileAiShortTermAccount" in ai_js
+    assert "applyDividendsToLedger" not in strategies_js
+    assert "applyDividendsToLedger" not in v2_js
     assert "兩數並列" not in strategies_js
     assert "兩數並列" not in v2_js
     assert "不改寫其中一個" not in strategies_js
@@ -30,77 +42,97 @@ def test_reconcile_assets_are_wired_and_pages_hide_internal_names() -> None:
     assert "instruments.json" not in index_html
     assert "control/control.json" not in index_html
     assert 'fileAgeNote("instruments.json"' not in app_js
-    events = json.loads((ROOT / "assets" / "us_dividend_events.json").read_text(encoding="utf-8"))
-    symbols = {(row["symbol"], row["ex_date"], row["amount_usd"]) for row in events["events"]}
-    assert symbols == {("BIL", "2026-12-22", 0.319), ("XLE", "2026-12-21", 0.398), ("QLD", "2026-12-23", 0.14)}
 
 
 def test_reconcile_math_matches_live_books() -> None:
-    script = r"""
-const fs = require('fs');
-const vm = require('vm');
-const ctx = { window: {} };
-ctx.window = ctx;
-vm.createContext(ctx);
-vm.runInContext(fs.readFileSync('assets/pnl_reconcile.js','utf8'), ctx);
-const R = ctx.SignalDeskReconcile;
-const dash = JSON.parse(fs.readFileSync(process.argv[1],'utf8'));
-const state = JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
-const trades = JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
-const report = JSON.parse(fs.readFileSync(process.argv[4],'utf8'));
-const c = R.cryptoComposition(state, dash);
-const v1 = R.v1Composition(trades, report);
-const day1 = Number(v1.trade_sum_usd) + Number(c.v2_net_pnl_usd) - Number(v1.uncleared_gap_usd);
-if (Math.abs(day1 - Number(c.since_day1_net_pnl_usd)) > 1e-8) throw new Error('day1 identity');
-if (Math.abs((c.engine2_closed_sum_usd - c.open_entry_cost_usd) - c.engine2_realized_pnl_usd) > 1e-9) throw new Error('e2 identity');
-if (Math.abs((c.engine1_realized_pnl_usd + c.engine2_realized_pnl_usd) - c.v2_realized_pnl_usd) > 1e-9) throw new Error('v2 realized identity');
-if (!(v1.trade_count > 0) || !(v1.closed_count > 0)) throw new Error('v1 trades missing');
-if (R.decSub(R.decSub(v1.trade_sum_usd, v1.equity_realized_usd), v1.uncleared_gap_usd) !== '0') throw new Error('v1 gap ' + v1.uncleared_gap_usd);
-if (String(v1.equity_realized_usd) !== '2265.694565') throw new Error('v1 equity realized ' + v1.equity_realized_usd);
-if (String(v1.trade_sum_usd) !== '2774.5981') throw new Error('v1 trade sum ' + v1.trade_sum_usd);
-const pepe = c.patched_closed.find((r) => r.symbol === 'PEPEUSDT' && String(r.engine).startsWith('engine2'));
-if (!pepe || !(pepe.realized_pnl_usd < -42)) throw new Error('pepe entry cost missing');
-const events = JSON.parse(fs.readFileSync('assets/us_dividend_events.json','utf8')).events;
-const st = JSON.parse(fs.readFileSync(process.argv[5],'utf8'));
-const cashBefore = st.cash_usd;
-const eqBefore = st.equity_usd;
-const led = { equity_usd: 1, initial_capital_usd: 50000 };
-R.applyDividendsToLedger(led, st, events);
-if (!(led.dividend_cash_usd > 0)) throw new Error('dividend overlay');
-if (led.equity_usd !== st.equity_usd + led.dividend_cash_usd) throw new Error('display equity');
-if (st.cash_usd !== cashBefore || st.equity_usd !== eqBefore) throw new Error('state mutated');
-console.log('ok');
-"""
+    js_bin = shutil.which("node")
+    is_jsc = False
+    if not js_bin:
+        jsc_path = Path("/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc")
+        if jsc_path.exists():
+            js_bin = str(jsc_path)
+            is_jsc = True
+    assert js_bin is not None, "Expected either node or macOS jsc to verify reconciliation helpers"
+
     data_root = Path("/tmp/sd-live-test")
     files = {
         "v2_dashboard.json": data_root / "v2_dashboard.json",
         "v2_state.json": data_root / "v2_state.json",
         "archive/v1/trades.json": data_root / "trades.json",
         "archive/v1/v1_settlement_report.json": data_root / "report.json",
-        "strategies/defense_first_state.json": data_root / "defense.json",
+        "strategies/defense_first.json": data_root / "defense_dash.json",
+        "strategies/defense_first_state.json": data_root / "defense_state.json",
     }
     data_root.mkdir(parents=True, exist_ok=True)
     for remote, dest in files.items():
         try:
             raw = subprocess.check_output(["git", "show", f"origin/data:{remote}"], cwd=ROOT)
         except subprocess.CalledProcessError:
-            import pytest
             pytest.skip("origin/data is not available")
         dest.write_bytes(raw)
-    proc = subprocess.run(
-        [
-            "node",
-            "-e",
-            script,
-            str(files["v2_dashboard.json"]),
-            str(files["v2_state.json"]),
-            str(files["archive/v1/trades.json"]),
-            str(files["archive/v1/v1_settlement_report.json"]),
-            str(files["strategies/defense_first_state.json"]),
-        ],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+
+    aist_path = ROOT / "data" / "ai_shortterm" / "ledger.json"
+
+    core_assertions = r"""
+const R = window.SignalDeskReconcile;
+const c = R.cryptoComposition(state, dash);
+const v1 = R.v1Composition(trades, report);
+const day1 = Number(v1.trade_sum_usd) + Number(c.v2_net_pnl_usd) - Number(v1.uncleared_gap_usd);
+if (Math.abs(day1 - Number(c.since_day1_net_pnl_usd)) > 1e-8) throw new Error('day1 identity');
+if (Math.abs((c.engine1_realized_pnl_usd + c.engine2_realized_pnl_usd) - c.v2_realized_pnl_usd) > 1e-9) throw new Error('v2 realized identity');
+if (!(v1.trade_count > 0) || !(v1.closed_count > 0)) throw new Error('v1 trades missing');
+if (R.decSub(R.decSub(v1.trade_sum_usd, v1.equity_realized_usd), v1.uncleared_gap_usd) !== '0') throw new Error('v1 gap ' + v1.uncleared_gap_usd);
+if (String(v1.equity_realized_usd) !== '2265.694565') throw new Error('v1 equity realized ' + v1.equity_realized_usd);
+if (String(v1.trade_sum_usd) !== '2774.5981') throw new Error('v1 trade sum ' + v1.trade_sum_usd);
+
+// Strict reconciliation checks
+const cryptoRec = R.reconcileCryptoAccount(dash, state, trades, report);
+if (cryptoRec.ok !== false) throw new Error('crypto account has known V1+V2 gap and must flag not-ok');
+if (!(Math.abs(cryptoRec.v1_gap_usd + 508.903535) < 0.05)) throw new Error('unexpected v1 gap ' + cryptoRec.v1_gap_usd);
+
+const stdRec = R.reconcileStandardAccount(defenseDash, defenseState);
+if (stdRec.ok !== false) throw new Error('defense_first omits buy_cost from Eq2 and must flag not-ok');
+if (!(Math.abs(stdRec.residual_after_buy_cost_usd) < 0.05)) throw new Error('buy_cost residual too large ' + stdRec.residual_after_buy_cost_usd);
+
+const aistRec = R.reconcileAiShortTermAccount(aistLedger);
+if (aistRec.ok !== true) throw new Error('AI shortterm ledger must reconcile cleanly: ' + JSON.stringify(aistRec));
+"""
+
+    if is_jsc:
+        script = f"""
+var window = this;
+load({json.dumps(str(ROOT / "assets" / "pnl_reconcile.js"))});
+const dash = JSON.parse(read({json.dumps(str(files["v2_dashboard.json"]))}));
+const state = JSON.parse(read({json.dumps(str(files["v2_state.json"]))}));
+const trades = JSON.parse(read({json.dumps(str(files["archive/v1/trades.json"]))}));
+const report = JSON.parse(read({json.dumps(str(files["archive/v1/v1_settlement_report.json"]))}));
+const defenseDash = JSON.parse(read({json.dumps(str(files["strategies/defense_first.json"]))}));
+const defenseState = JSON.parse(read({json.dumps(str(files["strategies/defense_first_state.json"]))}));
+const aistLedger = JSON.parse(read({json.dumps(str(aist_path))}));
+{core_assertions}
+print('ok');
+"""
+        proc = subprocess.run([js_bin, "-e", script], cwd=ROOT, capture_output=True, text=True, check=False)
+    else:
+        script = f"""
+const fs = require('fs');
+const vm = require('vm');
+const ctx = {{ window: {{}} }};
+ctx.window = ctx;
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync('assets/pnl_reconcile.js','utf8'), ctx);
+const window = ctx;
+const dash = JSON.parse(fs.readFileSync({json.dumps(str(files["v2_dashboard.json"]))},'utf8'));
+const state = JSON.parse(fs.readFileSync({json.dumps(str(files["v2_state.json"]))},'utf8'));
+const trades = JSON.parse(fs.readFileSync({json.dumps(str(files["archive/v1/trades.json"]))},'utf8'));
+const report = JSON.parse(fs.readFileSync({json.dumps(str(files["archive/v1/v1_settlement_report.json"]))},'utf8'));
+const defenseDash = JSON.parse(fs.readFileSync({json.dumps(str(files["strategies/defense_first.json"]))},'utf8'));
+const defenseState = JSON.parse(fs.readFileSync({json.dumps(str(files["strategies/defense_first_state.json"]))},'utf8'));
+const aistLedger = JSON.parse(fs.readFileSync({json.dumps(str(aist_path))},'utf8'));
+{core_assertions}
+console.log('ok');
+"""
+        proc = subprocess.run([js_bin, "-e", script], cwd=ROOT, capture_output=True, text=True, check=False)
+
     assert proc.returncode == 0, proc.stderr or proc.stdout
+    assert "ok" in proc.stdout

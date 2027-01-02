@@ -1070,6 +1070,8 @@
   }
 
   function applyMacroDisplayFixes(doc) {
+    // 嚴格保持原始 data/macro.json 數值，絕不以硬編碼覆寫利率或偽造決議紀錄；
+    // 若偵測到原始利率欄位過期，僅標記 data_status="stale" 並於畫面上紅字警示。
     if (!doc) return doc;
     const fed = (doc.indicators || []).find((c) => c && c.id === "FED_RATE") || null;
     const fwRange = String((doc.fedwatch && doc.fedwatch.current_range) || "");
@@ -1077,104 +1079,17 @@
     const staleWatch = fwRange.includes("3.75") || JSON.stringify(doc.fedwatch || {}).includes("升 2 碼以上 92%");
     if (!staleFed && !staleWatch) return doc;
 
-    const corrected = "4.00%–4.25%";
     if (fed && staleFed) {
-      fed.value_str = corrected;
-      fed.period = "2026年12月";
       fed.data_status = "stale";
       fed.updating = true;
-      fed.change_str = "資料過期後依 2026-12-09 決議更正顯示";
-      fed.sub_info = `FOMC 決議目標區間已於 2026-12-09 升至 ${corrected}。原始資料仍寫 3.75%–4.00%、期間 2026年10月，該筆已過期。`;
-      fed.prev_str = "3.75%–4.00%（前次決議，原始資料）";
-      fed.consensus_str = null;
-      fed.consensus_source = null;
-      fed.surprise = "高於前值";
-      fed.surprise_basis = "prev";
-      fed.release_date_taipei = "2026-12-10 03:00";
-      fed.updating_notice = "利率資料已過期，顯示已依 2026-12-09 決議更正";
+      fed.updating_notice = "原始資料過期（仍為舊期數值，不以寫死數字替代）";
     }
-    if (fed && fed.next_release && fed.next_release.note) {
-      fed.next_release.note = replaceAllText(fed.next_release.note, "升 2 碼以上 92%", "升降息機率已過期（基準利率已改，無法依新基準重算）");
-      fed.next_release.note = replaceAllText(fed.next_release.note, "3.75%–4.00%", corrected);
-    }
-
-    const rewrite = (s) => {
-      let out = String(s == null ? "" : s);
-      out = replaceAllText(out, "目前聯邦基金利率位於 3.75%–4.00%", `目前聯邦基金利率位於 ${corrected}`);
-      out = replaceAllText(out, "基準利率 3.75%–4.00%", `基準利率 ${corrected}`);
-      out = replaceAllText(out, "3.75%–4.00%", corrected);
-      out = replaceAllText(out, "1/28 升 2 碼以上 92%", "1/28 升降息機率已過期");
-      out = replaceAllText(out, "升 2 碼以上 92%｜升 1 碼 8%", "升降息機率已過期（無法依新基準重算）");
-      out = replaceAllText(out, "升 2 碼以上 92%", "升降息機率已過期");
-      out = replaceAllText(out, "升 2 碼以上 100%", "升降息機率已過期");
-      return out;
-    };
-
-    if (doc.overview) {
-      doc.overview.stance_desc = rewrite(doc.overview.stance_desc);
-      (doc.overview.asset_impacts || []).forEach((it) => {
-        if (it && it.note) it.note = rewrite(it.note);
-      });
-    }
-    if (doc.calendar && Array.isArray(doc.calendar.upcoming)) {
-      doc.calendar.upcoming.forEach((ev) => {
-        if (ev && ev.note) ev.note = rewrite(ev.note);
-      });
-    }
-    if (doc.calendar) {
-      const past = Array.isArray(doc.calendar.past) ? doc.calendar.past : [];
-      const hasDec = past.some((ev) => ev && (ev.id === "fomc-2026-12" || String(ev.period || "") === "2026-12"));
-      if (!hasDec) {
-        past.unshift({
-          id: "fomc-2026-12",
-          title: "FOMC 利率決議（2026年12月）",
-          indicator_id: "FED_RATE",
-          period: "2026-12",
-          stars: 3,
-          time_utc: "2026-12-09T19:00:00Z",
-          time_taipei: "2026-12-10 03:00",
-          time_taipei_iso: "2026-12-10T03:00:00+08:00",
-          short_taipei: "12/10（四）03:00",
-          actual_str: "升息 1 碼至 4.00%–4.25%",
-          prev_str: "3.75%–4.00%",
-          consensus_str: null,
-          surprise: "高於前值",
-          reactions: {},
-          note: "顯示用更正：決議日為 2026-12-09。原始資料尚未寫入此筆。",
-        });
-        doc.calendar.past = past;
-      }
-    }
-    if (fed && Array.isArray(fed.history_rows)) {
-      const hasDecRow = fed.history_rows.some((r) => r && (String(r.period || "").includes("2026-12") || String(r.actual_str || "").includes("4.00%–4.25%")));
-      if (!hasDecRow) {
-        fed.history_rows.unshift({
-          period: "2026-12",
-          period_zh: "2026年12月",
-          release_taipei: "2026-12-10 03:00",
-          release_utc: "2026-12-09T19:00:00Z",
-          actual_str: "升息 1 碼至 4.00%–4.25%",
-          prev_str: "3.75%–4.00%",
-          consensus_str: null,
-          surprise: "高於前值",
-          reactions: {},
-          note: "顯示用更正：2026-12-09 決議",
-        });
-      }
-    }
-    if (doc.fedwatch) {
-      doc.fedwatch.current_range = corrected;
+    if (doc.fedwatch && staleWatch) {
       doc.fedwatch.data_status = "stale";
       doc.fedwatch.updating = true;
-      (doc.fedwatch.meetings || []).forEach((m) => {
-        if (!m) return;
-        m.current_range = corrected;
-        m.summary_text = "升降息機率已過期：原機率以 3.75%–4.00% 為基準，無法依 4.00%–4.25% 重算，不另編新機率。";
-        m.probabilities = {};
-      });
     }
     doc.status = "stale";
-    doc._display_fed_corrected = true;
+    doc._display_fed_stale = true;
     return doc;
   }
 
@@ -1189,9 +1104,9 @@
     const light = document.getElementById("macro-data-light");
     const updList = cachedMacro.updating_indicators || [];
     if (light) {
-      if (cachedMacro._display_fed_corrected || cachedMacro.status === "stale") {
-        light.className = "light light-warn";
-        light.textContent = "宏觀資料：利率資料已過期，已更正顯示";
+      if (cachedMacro._display_fed_stale || cachedMacro.status === "stale") {
+        light.className = "light light-danger";
+        light.textContent = "宏觀資料：部分原始指標已過期（紅字警示，不捏造數值）";
       } else if (updList.length > 0) {
         light.className = "light light-warn";
         light.textContent = `宏觀資料：部分更新中 (${updList.length})`;
@@ -1203,10 +1118,12 @@
 
     const banner = document.getElementById("macro-updating-banner");
     if (banner) {
-      if (cachedMacro._display_fed_corrected || cachedMacro.status === "stale") {
-        banner.textContent = "聯邦基金利率原始資料已過期：仍為 3.75%–4.00%／2026年10月。顯示已改為 2026-12-09 決議後的 4.00%–4.25%。升降息機率無法依新基準重算，已標示過期，未另編新機率。";
+      if (cachedMacro._display_fed_stale || cachedMacro.status === "stale") {
+        banner.className = "alert-banner alert-danger";
+        banner.textContent = "⚠️ 原始資料過期警示：macro.json 內的聯邦基金利率與 FedWatch 仍為舊期數值（來源未更新），本頁保留原始檔案值並紅字標示，絕不以寫死數字取代。";
         banner.classList.remove("hidden");
       } else if (updList.length > 0) {
+        banner.className = "alert-banner";
         banner.textContent = `⚠️ 部分指標來源暫時無法連線（${updList.join("、")}），已保留前次更新資料並標示「資料更新中」。`;
         banner.classList.remove("hidden");
       } else {

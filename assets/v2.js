@@ -820,11 +820,31 @@
     }
     if (metricsEl && dash?.summary) {
       const s = dash.summary;
+      const openCnt = (dash.engine1?.positions || []).length
+        + (dash.engine2?.spot_positions || []).length
+        + (dash.engine2?.carry_positions || []).length;
+      const cleanPts = prepareCleanCurvePoints(dash.equity_curve?.points || []);
+      const d1Mdd = cleanPts.length ? calcCurveMaxDrawdownPct(cleanPts) : finiteOrNull(s.v2_max_drawdown_pct);
+      const rec = dash._reconcile || (window.SignalDeskReconcile
+        ? window.SignalDeskReconcile.reconcileCryptoAccount(dash, cachedState, cachedV1Trades, cachedV1Report)
+        : null);
       metricsEl.innerHTML = `
         <div class="wl-bmetric"><span>帳戶淨值</span><strong>${fmtUsd(s.total_equity_usd)}</strong></div>
-        <div class="wl-bmetric"><span>自 11/16 損益</span><strong class="${ctPnlCls(s.since_day1_net_pnl_usd)}">${fmtSignedUsd(s.since_day1_net_pnl_usd)} (${fmtPct(s.since_day1_return_pct)})</strong></div>
-        <div class="wl-bmetric"><span>資料更新</span><strong>${escHtml(dash.updated_at_taipei || "--")}</strong></div>
+        <div class="wl-bmetric"><span>累計損益（自 11/16）</span><strong class="${ctPnlCls(s.since_day1_net_pnl_usd)}">${fmtSignedUsd(s.since_day1_net_pnl_usd)}</strong></div>
+        <div class="wl-bmetric"><span>報酬率</span><strong class="${ctPnlCls(s.since_day1_return_pct)}">${fmtPct(s.since_day1_return_pct)}</strong></div>
+        <div class="wl-bmetric"><span>最大回撤</span><strong>${d1Mdd != null ? `-${Math.abs(d1Mdd).toFixed(2)}%` : "無資料"}</strong></div>
+        <div class="wl-bmetric"><span>持倉數</span><strong>${openCnt} 筆</strong></div>
+        <div class="wl-bmetric"><span>最後更新（台北）</span><strong>${escHtml(dash.updated_at_taipei || "無資料")}</strong></div>
       `;
+      const auditHost = document.getElementById("wl-crypto-audit-strip");
+      if (auditHost && window.SignalDeskReconcile) {
+        auditHost.innerHTML = window.SignalDeskReconcile.renderAuditStripHtml({
+          nature_zh: "紙上模擬，沒有在交易所下單",
+          source_branch: "data",
+          source_path: "v2_dashboard.json",
+          reconcile: rec,
+        });
+      }
     }
   }
 
@@ -843,17 +863,22 @@
     const v2Net = finiteOrNull(s.v2_net_pnl_usd);
     const v2Ret = finiteOrNull(s.v2_return_pct);
     const v2Unreal = s.v2_unrealized_pnl_usd != null ? Number(s.v2_unrealized_pnl_usd) : fallbackUnreal;
-    const v2Real = s.v2_realized_pnl_usd != null ? Number(s.v2_realized_pnl_usd) : (v2Net != null ? Math.round((v2Net - v2Unreal) * 100) / 100 : null);
+    const v2Real = s.v2_realized_pnl_usd != null ? Number(s.v2_realized_pnl_usd) : null;
     const v2Mdd = finiteOrNull(s.v2_max_drawdown_pct);
 
     const v1Init = Number(s.v1_initial_capital_usd ?? h?.v1_initial_capital_usd ?? 100000);
-    const d1Net = s.since_day1_net_pnl_usd != null ? Number(s.since_day1_net_pnl_usd) : (eq != null ? Math.round((eq - v1Init) * 100) / 100 : null);
+    const d1Net = s.since_day1_net_pnl_usd != null ? Number(s.since_day1_net_pnl_usd) : null;
     const d1Ret = finiteOrNull(s.since_day1_return_pct);
     const d1Unreal = s.since_day1_unrealized_pnl_usd != null ? Number(s.since_day1_unrealized_pnl_usd) : v2Unreal;
-    const d1Real = s.since_day1_realized_pnl_usd != null ? Number(s.since_day1_realized_pnl_usd) : (d1Net != null ? Math.round((d1Net - d1Unreal) * 100) / 100 : null);
+    const d1Real = s.since_day1_realized_pnl_usd != null ? Number(s.since_day1_realized_pnl_usd) : null;
 
     const cleanPts = prepareCleanCurvePoints(dash.equity_curve?.points || []);
     const d1Mdd = calcCurveMaxDrawdownPct(cleanPts);
+
+    const rec = window.SignalDeskReconcile
+      ? window.SignalDeskReconcile.reconcileCryptoAccount(dash, cachedState, cachedV1Trades, cachedV1Report)
+      : null;
+    dash._reconcile = rec;
 
     const setText = (id, text, cls) => {
       const el = document.getElementById(id);
@@ -862,12 +887,15 @@
       if (cls != null) el.className = cls;
     };
 
+    const v2RealBad = rec && !rec.eq1_ok;
+    const d1RealBad = rec && (!rec.eq1_ok || (rec.day1_eq1_gap_usd != null && Math.abs(rec.day1_eq1_gap_usd) > 0.05));
+
     setText("v2-pnl-v2-base", `基準 ${fmtUsd(s.v2_start_equity_usd)}`);
     setText("v2-pnl-v2-ret", fmtPct(v2Ret), `wl-pstat-big ${ctPnlCls(v2Ret)}`);
     setText("v2-pnl-v2-total", fmtSignedUsd(v2Net), ctPnlCls(v2Net));
     setText("v2-pnl-v2-eq", fmtUsd(eq));
-    setText("v2-pnl-v2-mdd", v2Mdd != null ? `-${Math.abs(v2Mdd).toFixed(2)}%` : "--");
-    setText("v2-pnl-v2-realized", fmtSignedUsd(v2Real), ctPnlCls(v2Real));
+    setText("v2-pnl-v2-mdd", v2Mdd != null ? `-${Math.abs(v2Mdd).toFixed(2)}%` : "無資料");
+    setText("v2-pnl-v2-realized", v2Real != null ? `${fmtSignedUsd(v2Real)}${v2RealBad ? "（對帳異常）" : ""}` : "無資料", v2RealBad ? "recon-danger" : ctPnlCls(v2Real));
     setText("v2-pnl-v2-unrealized", fmtSignedUsd(v2Unreal), ctPnlCls(v2Unreal));
 
     setText("v2-pnl-day1-base", `原始 ${fmtUsd(v1Init, 0)}`);
@@ -875,8 +903,19 @@
     setText("v2-pnl-day1-total", fmtSignedUsd(d1Net), ctPnlCls(d1Net));
     setText("v2-pnl-day1-eq", fmtUsd(eq));
     setText("v2-pnl-day1-mdd", `-${Math.abs(d1Mdd).toFixed(2)}%`);
-    setText("v2-pnl-day1-realized", fmtSignedUsd(d1Real), ctPnlCls(d1Real));
+    setText("v2-pnl-day1-realized", d1Real != null ? `${fmtSignedUsd(d1Real)}${d1RealBad ? "（對帳異常）" : ""}` : "無資料", d1RealBad ? "recon-danger" : ctPnlCls(d1Real));
     setText("v2-pnl-day1-unrealized", fmtSignedUsd(d1Unreal), ctPnlCls(d1Unreal));
+
+    const upperAudit = document.getElementById("v2-upper-audit-strip");
+    if (upperAudit && window.SignalDeskReconcile) {
+      upperAudit.innerHTML = window.SignalDeskReconcile.renderAuditStripHtml({
+        nature_zh: "紙上模擬，沒有在交易所下單",
+        source_branch: "data",
+        source_path: "v2_dashboard.json",
+        reconcile: rec,
+      });
+    }
+    renderCryptoBookHeader(dash, (cachedWallStrategies[0] && cachedWallStrategies[0].meta) || null);
   }
 
   function renderSingleLineEquityChart(boxId, dash, existingChartRef, mode = "total", markerLabelOverride = null) {
@@ -1329,7 +1368,17 @@
         lineWidth: 2,
         lineStyle: 2,
         axisLabelVisible: true,
-        title: `止損價 ${fmtExactPrice(p.stop_px)}`,
+        title: `停損價 ${fmtExactPrice(p.stop_px)}`,
+      });
+    }
+    if (p.tp_px != null && p.tp_px > 0) {
+      series.createPriceLine({
+        price: p.tp_px,
+        color: "#00c896",
+        lineWidth: 2,
+        lineStyle: 2,
+        axisLabelVisible: true,
+        title: `停利價 ${fmtExactPrice(p.tp_px)}`,
       });
     }
 
@@ -1464,22 +1513,23 @@
               </div>
             </div>
 
-            <div class="ct-pos-fields tabular">
-              <div class="ct-pfield"><span>開倉均價</span><strong>${fmtExactPrice(p.avg_px)}</strong></div>
-              <div class="ct-pfield"><span>最新價</span><strong>${fmtExactPrice(p.last_px)}</strong></div>
-              <div class="ct-pfield"><span>持倉價值</span><strong>${fmtExactUsd(p.notional_usd)}</strong></div>
-              <div class="ct-pfield"><span>引擎佔比</span><strong>${fmtExactPct(p.weight_pct, false)}</strong></div>
-              <div class="ct-pfield"><span>開倉時間</span><strong>${escHtml(fmtShortTaipei(p.entry_taipei || p.entry_utc))}</strong></div>
+            <div class="ct-pos-fields ct-pos-fields-wide tabular">
+              <div class="ct-pfield"><span>進場時間（台北）</span><strong>${escHtml(fmtShortTaipei(p.entry_taipei || p.entry_utc) || "無資料")}</strong></div>
+              <div class="ct-pfield"><span>進場價</span><strong>${fmtExactPrice(p.avg_px)}</strong></div>
+              <div class="ct-pfield"><span>標記價</span><strong>${fmtExactPrice(p.last_px)}</strong></div>
+              <div class="ct-pfield"><span>停損</span><strong class="${p.stop_px != null ? "ct-neg" : "ct-muted"}">${p.stop_px != null ? fmtExactPrice(p.stop_px) : "無固定停損"}</strong></div>
+              <div class="ct-pfield"><span>停利</span><strong class="${p.tp_px != null ? "ct-pos" : "ct-muted"}">${p.tp_px != null ? fmtExactPrice(p.tp_px) : "無固定停利"}</strong></div>
+              <div class="ct-pfield"><span>預計出場時間</span><strong>${escHtml(p.exit_rule_zh || "每日 12:00 依規則檢核")}</strong></div>
             </div>
 
             <div class="ct-pos-reasons">
               <div class="ct-reason-row">
-                <span class="ct-reason-k">為什麼開：</span>
-                <span class="ct-reason-v">${escHtml(p.why)}</span>
+                <span class="ct-reason-k">開倉原因：</span>
+                <span class="ct-reason-v">${escHtml(p.why || "無資料")}</span>
               </div>
               <div class="ct-reason-row">
-                <span class="ct-reason-k">預計止盈／止損：</span>
-                <span class="ct-reason-v">${tpSlHtmlForPos(p)}</span>
+                <span class="ct-reason-k">持倉價值／佔比：</span>
+                <span class="ct-reason-v tabular">${fmtExactUsd(p.notional_usd)}（${fmtExactPct(p.weight_pct, false)}）｜${tpSlHtmlForPos(p)}</span>
               </div>
             </div>
           </button>
@@ -1572,8 +1622,8 @@
     if (id === "us-allweather-dual") {
       if (p.engine === "engine_a") {
         return sym === "BIL"
-          ? "5 檔跨資產動能輪動引擎目前無合格標的，依規則停泊超短債"
-          : "5 檔跨資產動能輪動引擎挑出站上 60 日均線的最強 1 檔";
+          ? "5 檔跨資產動能配置引擎目前無合格標的，依規則停泊超短債"
+          : "5 檔跨資產動能配置引擎挑出站上 60 日均線的最強 1 檔";
       }
       if (p.engine === "engine_b") {
         return sym === "BIL"
@@ -1678,46 +1728,62 @@
     const closedHtml = closedRows.length > 0
       ? `
         <div class="wl-hist-bar">
-          <div class="ct-muted" style="font-size:0.82rem;">共 <strong>${closedRows.length}</strong> 筆歷史倉位（直接讀取該策略原始檔）</div>
+          <div class="ct-muted" style="font-size:0.82rem;">共 <strong>${closedRows.length}</strong> 筆歷史倉位（直接讀取原始檔；點擊每筆可展開證據）</div>
         </div>
         <div class="ct-hist-list">
-          ${closedRows.map((r) => {
+          ${closedRows.map((r, idx) => {
             const badge = wallStdBadge(r);
             const isPartial = r.close_type === "PARTIAL";
             const isStop = String(r.close_reason || "").toUpperCase().includes("STOP") || String(r.close_reason_zh || "").includes("停損");
             const closeLabel = isPartial ? "部分平倉" : (isStop ? "全部平倉・停損" : "全部平倉");
             const closeCls = isStop ? "ct-close-stop" : (isPartial ? "ct-close-partial" : "ct-close-full");
+            const tid = r.trade_id || `${String(ledger.id || "STRAT").toUpperCase().slice(0, 6)}-${String(closedRows.length - idx).padStart(3, "0")}`;
+            const pnlVal = finiteOrNull(r.realized_pnl_usd);
             return `
-              <div class="ct-hist-row">
-                <div class="ct-hist-cell ct-h-coin">
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <strong class="ct-hist-main">${escHtml(r.name_zh || r.symbol)}</strong>
-                    <span class="ct-side-tag ${badge.tagCls}">${escHtml(badge.label)}</span>
+              <div class="ct-hist-card">
+                <div class="ct-hist-row">
+                  <div class="ct-hist-cell ct-h-coin">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span class="aist-id-chip tabular">${escHtml(tid)}</span>
+                      <strong class="ct-hist-main">${escHtml(r.name_zh || r.symbol)}</strong>
+                      <span class="ct-side-tag ${badge.tagCls}">${escHtml(badge.label)}</span>
+                    </div>
+                    <span class="ct-hist-sub">${escHtml(r.engine_zh || r.engine || "無資料")}</span>
                   </div>
-                  <span class="ct-hist-sub">${escHtml(r.engine_zh || r.engine || "--")}</span>
+                  <div class="ct-hist-cell ct-h-type">
+                    <span class="ct-close-pill ${closeCls}">${escHtml(closeLabel)}</span>
+                    <span class="ct-hist-sub">${escHtml(r.close_reason_zh || r.close_reason || "無資料")}</span>
+                  </div>
+                  <div class="ct-hist-cell ct-h-px tabular">
+                    <span class="ct-hist-main">${fmtExactPrice(r.entry_px)} → ${fmtExactPrice(r.exit_px)}</span>
+                    <span class="ct-hist-sub">進場價 → 出場價</span>
+                  </div>
+                  <div class="ct-hist-cell ct-h-pnl is-right tabular">
+                    <span class="ct-hist-main ${pnlVal == null ? "recon-danger" : ctPnlCls(pnlVal)}">${pnlVal == null ? "無資料" : fmtExactUsd(pnlVal, true)}</span>
+                    <span class="ct-hist-sub ${ctPnlCls(r.realized_ret_pct)}">${r.realized_ret_pct != null ? fmtExactPct(r.realized_ret_pct) : "無資料"}</span>
+                  </div>
+                  <div class="ct-hist-cell ct-h-time is-right tabular">
+                    <span class="ct-hist-main">${escHtml(r.exit_taipei || fmtShortTaipei(r.exit_utc) || "無資料")}</span>
+                    <span class="ct-hist-sub">出場時間（進場：${escHtml(r.entry_taipei || fmtShortTaipei(r.entry_utc) || "無資料")}）</span>
+                  </div>
                 </div>
-                <div class="ct-hist-cell ct-h-type">
-                  <span class="ct-close-pill ${closeCls}">${escHtml(closeLabel)}</span>
-                  <span class="ct-hist-sub">${escHtml(r.close_reason_zh || r.close_reason || "--")}</span>
-                </div>
-                <div class="ct-hist-cell ct-h-px tabular">
-                  <span class="ct-hist-main">${fmtExactPrice(r.entry_px)} → ${fmtExactPrice(r.exit_px)}</span>
-                  <span class="ct-hist-sub">開倉價 → 平倉價</span>
-                </div>
-                <div class="ct-hist-cell ct-h-pnl is-right tabular">
-                  <span class="ct-hist-main ${ctPnlCls(r.realized_pnl_usd)}">${fmtExactUsd(r.realized_pnl_usd, true)}</span>
-                  <span class="ct-hist-sub ${ctPnlCls(r.realized_ret_pct)}">${fmtExactPct(r.realized_ret_pct)}</span>
-                </div>
-                <div class="ct-hist-cell ct-h-time is-right tabular">
-                  <span class="ct-hist-main">${escHtml(r.exit_taipei || fmtShortTaipei(r.exit_utc))}</span>
-                  <span class="ct-hist-sub">平倉時間</span>
-                </div>
+                <details class="ct-evidence-fold">
+                  <summary>展開交易證據與原始欄位</summary>
+                  <div class="ct-evidence-grid tabular">
+                    <div><span>平倉數量</span><strong>${fmtRawNum(r.closed_qty != null ? r.closed_qty : r.qty)}</strong></div>
+                    <div><span>進場名目</span><strong>${r.entry_notional_usd != null ? fmtExactUsd(r.entry_notional_usd) : "無資料"}</strong></div>
+                    <div><span>平倉名目</span><strong>${r.closed_notional_usd != null ? fmtExactUsd(r.closed_notional_usd) : "無資料"}</strong></div>
+                    <div><span>賣出成本</span><strong>${r.fee_usd != null ? fmtExactUsd(r.fee_usd) : "無資料"}</strong></div>
+                    <div><span>進場時間</span><strong>${escHtml(r.entry_taipei || fmtShortTaipei(r.entry_utc) || "無資料")}</strong></div>
+                    <div><span>出場時間</span><strong>${escHtml(r.exit_taipei || fmtShortTaipei(r.exit_utc) || "無資料")}</strong></div>
+                  </div>
+                </details>
               </div>
             `;
           }).join("")}
         </div>
       `
-      : `<div class="ct-empty-state">目前沒有歷史倉位。</div>`;
+      : `<div class="ct-empty-state">無資料（目前沒有歷史倉位）</div>`;
 
     const tradesFoldHtml = trades.length > 0
       ? `
@@ -1845,29 +1911,39 @@
                 </div>
               </div>
 
-              <div class="ct-pos-fields tabular">
-                <div class="ct-pfield"><span>開倉均價</span><strong>${fmtExactPrice(p.avg_px)}</strong></div>
-                <div class="ct-pfield"><span>最新價</span><strong>${fmtExactPrice(p.last_px)}</strong></div>
-                <div class="ct-pfield"><span>持倉價值</span><strong>${fmtExactUsd(p.notional_usd)}</strong></div>
-                <div class="ct-pfield"><span>佔比</span><strong>${fmtExactPct(p.weight_pct, false)}</strong></div>
-                <div class="ct-pfield"><span>開倉時間</span><strong>${escHtml(openTimeDisplay)}</strong></div>
+              <div class="ct-pos-fields ct-pos-fields-wide tabular">
+                <div class="ct-pfield"><span>進場時間</span><strong>${escHtml(openTimeDisplay || "無資料")}</strong></div>
+                <div class="ct-pfield"><span>進場價</span><strong>${fmtExactPrice(p.avg_px)}</strong></div>
+                <div class="ct-pfield"><span>標記價</span><strong>${fmtExactPrice(p.last_px)}</strong></div>
+                <div class="ct-pfield"><span>停損</span><strong class="${p.stop_px != null ? "ct-neg" : "ct-muted"}">${p.stop_px != null ? fmtExactPrice(p.stop_px) : "無固定停損"}</strong></div>
+                <div class="ct-pfield"><span>停利</span><strong class="${p.tp_px != null ? "ct-pos" : "ct-muted"}">${p.tp_px != null ? fmtExactPrice(p.tp_px) : "無固定停利"}</strong></div>
+                <div class="ct-pfield"><span>預計出場時間</span><strong>${escHtml(p.exit_rule_zh || "美股收盤依規則換倉")}</strong></div>
               </div>
 
               <div class="ct-pos-reasons">
                 <div class="ct-reason-row">
-                  <span class="ct-reason-k">為什麼開：</span>
-                  <span class="ct-reason-v">${escHtml(p.why)}</span>
+                  <span class="ct-reason-k">開倉原因：</span>
+                  <span class="ct-reason-v">${escHtml(p.why || "無資料")}</span>
                 </div>
                 <div class="ct-reason-row">
-                  <span class="ct-reason-k">預計止盈／止損：</span>
-                  <span class="ct-reason-v">${tpSlHtmlForPos(p)}</span>
+                  <span class="ct-reason-k">持倉價值／佔比：</span>
+                  <span class="ct-reason-v tabular">${fmtExactUsd(p.notional_usd)}（${fmtExactPct(p.weight_pct, false)}）｜${tpSlHtmlForPos(p)}</span>
                 </div>
               </div>
             </button>
             ${inlineKline}
           </div>
         `;
-      }).join("") : `<div class="ct-empty-state">目前沒有持倉。</div>`;
+      }).join("") : `<div class="ct-empty-state">無資料（目前沒有持倉）</div>`;
+
+      const stdAuditHtml = window.SignalDeskReconcile
+        ? window.SignalDeskReconcile.renderAuditStripHtml({
+            nature_zh: "紙上模擬，沒有在交易所下單",
+            source_branch: "data",
+            source_path: meta.source_file || `strategies/${meta.id}.json`,
+            reconcile: ledger._reconcile || window.SignalDeskReconcile.reconcileStandardAccount(ledger, null),
+          })
+        : "";
 
       return `
         <section class="ct-book-card wl-strat-book" id="wl-strat-book-${escHtml(meta.id)}" data-strategy-id="${escHtml(meta.id)}" aria-label="${escHtml(stratName)}目前持倉與歷史倉位">
@@ -1877,7 +1953,7 @@
               <div class="wl-book-title-wrap">
                 <div class="wl-book-title-row">
                   <h2 class="wl-book-name">${escHtml(stratName)}</h2>
-                  <span class="ct-status-dot-pill"><span class="ct-dot"></span>${escHtml(meta.status_zh || "模擬實盤追蹤中")}</span>
+                  <span class="ct-status-dot-pill"><span class="ct-dot"></span>紙上模擬</span>
                 </div>
                 <div class="ct-market-tags">${tags}</div>
               </div>
@@ -1885,13 +1961,16 @@
             <div class="wl-book-head-right">
               <div class="wl-book-metrics tabular">
                 <div class="wl-bmetric"><span>帳戶淨值</span><strong>${fmtUsd(ledger.equity_usd, 2)}</strong></div>
-                <div class="wl-bmetric"><span>累計損益${Number(ledger.dividend_cash_usd) > 0 ? "（含配息）" : ""}</span><strong class="${ctPnlCls(ledger.pnl_usd)}">${fmtSignedUsd(ledger.pnl_usd, 2)} (${fmtPct(ledger.return_pct)})</strong></div>
-                <div class="wl-bmetric"><span>最大回撤</span><strong>${ledger.max_drawdown_pct != null ? (Number(Math.abs(Number(ledger.max_drawdown_pct)).toFixed(2)) === 0 ? "0.00%" : `-${Math.abs(Number(ledger.max_drawdown_pct)).toFixed(2)}%`) : "--"}</strong></div>
-                <div class="wl-bmetric"><span>資料更新</span><strong>${escHtml(updatedStr)}</strong></div>
+                <div class="wl-bmetric"><span>累計損益</span><strong class="${ctPnlCls(ledger.pnl_usd)}">${fmtSignedUsd(ledger.pnl_usd, 2)}</strong></div>
+                <div class="wl-bmetric"><span>報酬率</span><strong class="${ctPnlCls(ledger.return_pct)}">${fmtPct(ledger.return_pct)}</strong></div>
+                <div class="wl-bmetric"><span>最大回撤</span><strong>${ledger.max_drawdown_pct != null ? (Number(Math.abs(Number(ledger.max_drawdown_pct)).toFixed(2)) === 0 ? "0.00%" : `-${Math.abs(Number(ledger.max_drawdown_pct)).toFixed(2)}%`) : "無資料"}</strong></div>
+                <div class="wl-bmetric"><span>持倉數</span><strong>${opens.length} 筆</strong></div>
+                <div class="wl-bmetric"><span>最後更新（台北）</span><strong>${escHtml(updatedStr)}</strong></div>
               </div>
               <a class="ct-back-btn" href="#/strategies/${encodeURIComponent(meta.id)}">策略詳情 →</a>
             </div>
           </div>
+          <div class="wl-book-audit-pad">${stdAuditHtml}</div>
 
           <div class="ct-book-tabs">
             <div class="ct-book-tab-group" role="tablist">
@@ -1996,22 +2075,26 @@
       if (allRows.length === 0) {
         summaryBar.innerHTML = "V2 自 <strong>2026/12/19</strong> 啟動，目前尚無已平倉倉位。";
       } else {
-        const wins = filtered.filter((r) => Number(r.realized_pnl_usd) > 0).length;
-        const losses = filtered.filter((r) => Number(r.realized_pnl_usd) < 0).length;
-        const winRate = filtered.length ? ((wins / filtered.length) * 100).toFixed(1) : "0.0";
-        const netPnl = filtered.reduce((acc, r) => acc + (Number(r.realized_pnl_usd) || 0), 0);
+        const wins = filtered.filter((r) => finiteOrNull(r.realized_pnl_usd) != null && Number(r.realized_pnl_usd) > 0).length;
+        const losses = filtered.filter((r) => finiteOrNull(r.realized_pnl_usd) != null && Number(r.realized_pnl_usd) < 0).length;
+        const nullCnt = filtered.filter((r) => finiteOrNull(r.realized_pnl_usd) == null).length;
+        const validCnt = filtered.length - nullCnt;
+        const winRate = validCnt ? ((wins / validCnt) * 100).toFixed(1) : "0.0";
+        const netPnl = filtered.reduce((acc, r) => acc + (finiteOrNull(r.realized_pnl_usd) || 0), 0);
         const day1Real = dash?.summary?.since_day1_realized_pnl_usd;
+        const rec = dash?._reconcile;
+        const bad = rec && !rec.ok;
         summaryBar.innerHTML =
-          `<strong>12/19 起平倉列表</strong>共 <strong>${filtered.length}</strong> 筆（獲利 ${wins} ／ 虧損 ${losses}，勝率 ${winRate}%；11/16 至 12/19 紀錄見下方摺疊區）｜` +
-          `<strong>帳戶自 11/16 起已實現收益</strong>：<strong class="${ctPnlCls(day1Real)}">${fmtSignedUsd(day1Real)}</strong>`;
+          `<strong>12/19 起平倉列表</strong>共 <strong>${filtered.length}</strong> 筆（獲利 ${wins} ／ 虧損 ${losses}${nullCnt ? ` ／ <span class="recon-danger">無資料 ${nullCnt}</span>` : ""}，勝率 ${winRate}%，列表加總 <strong class="${ctPnlCls(netPnl)}">${fmtSignedUsd(netPnl)}</strong>；11/16 至 12/19 紀錄見下方摺疊區）｜` +
+          `<strong>帳戶自 11/16 起已實現收益</strong>：<strong class="${bad ? "recon-danger" : ctPnlCls(day1Real)}">${fmtSignedUsd(day1Real)}${bad ? "（與逐筆加總對帳異常）" : ""}</strong>`;
       }
     }
 
     if (cardsBox) {
       if (!filtered.length) {
-        cardsBox.innerHTML = `<div class="ct-empty-state">${allRows.length === 0 ? "目前尚無已平倉紀錄。" : "此篩選條件下尚無已平倉紀錄。"}</div>`;
+        cardsBox.innerHTML = `<div class="ct-empty-state">${allRows.length === 0 ? "無資料（目前尚無已平倉紀錄）" : "此篩選條件下尚無已平倉紀錄。"}</div>`;
       } else {
-        cardsBox.innerHTML = filtered.map((r) => {
+        cardsBox.innerHTML = filtered.map((r, idx) => {
           const isShort = r.side === "SHORT";
           const isSpot = r.side === "SPOT" || String(r.side_zh || "").includes("現貨");
           const isCarry = r.side === "CARRY" || String(r.side_zh || "").includes("套利");
@@ -2021,36 +2104,53 @@
           const isStop = String(r.close_reason || "").includes("STOP") || String(r.close_reason_zh || "").includes("停損");
           const closeLabel = isPartial ? "部分平倉" : (isStop ? "全部平倉・停損" : "全部平倉");
           const closeCls = isStop ? "ct-close-stop" : (isPartial ? "ct-close-partial" : "ct-close-full");
+          const engPrefix = r.engine === "engine1" ? "V2-E1" : (r.engine === "engine2_carry" ? "V2-CA" : "V2-E2");
+          const tid = r.trade_id || `${engPrefix}-${String(filtered.length - idx).padStart(3, "0")}`;
+          const pnlVal = finiteOrNull(r.realized_pnl_usd);
 
           return `
-            <div class="ct-hist-row">
-              <div class="ct-hist-cell ct-h-coin">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <strong class="ct-hist-main">${escHtml(r.symbol)}</strong>
-                  <span class="ct-side-tag ${sideCls}">${escHtml(sideLabel)}</span>
+            <div class="ct-hist-card${pnlVal == null ? " is-recon-fail" : ""}">
+              <div class="ct-hist-row">
+                <div class="ct-hist-cell ct-h-coin">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="aist-id-chip tabular">${escHtml(tid)}</span>
+                    <strong class="ct-hist-main">${escHtml(r.symbol)}</strong>
+                    <span class="ct-side-tag ${sideCls}">${escHtml(sideLabel)}</span>
+                  </div>
+                  <span class="ct-hist-sub">${escHtml(r.engine_zh || r.engine)}</span>
                 </div>
-                <span class="ct-hist-sub">${escHtml(r.engine_zh || r.engine)}</span>
-              </div>
 
-              <div class="ct-hist-cell ct-h-type">
-                <span class="ct-close-pill ${closeCls}">${escHtml(closeLabel)}</span>
-                <span class="ct-hist-sub">${escHtml(r.close_reason_zh || actionZh(r.close_reason))}</span>
-              </div>
+                <div class="ct-hist-cell ct-h-type">
+                  <span class="ct-close-pill ${closeCls}">${escHtml(closeLabel)}</span>
+                  <span class="ct-hist-sub">${escHtml(r.close_reason_zh || actionZh(r.close_reason))}</span>
+                </div>
 
-              <div class="ct-hist-cell ct-h-px tabular">
-                <span class="ct-hist-main">${fmtPrice(r.entry_px)} → ${fmtPrice(r.exit_px)}</span>
-                <span class="ct-hist-sub">開倉價 → 平倉價</span>
-              </div>
+                <div class="ct-hist-cell ct-h-px tabular">
+                  <span class="ct-hist-main">${fmtPrice(r.entry_px)} → ${fmtPrice(r.exit_px)}</span>
+                  <span class="ct-hist-sub">進場價 → 出場價</span>
+                </div>
 
-              <div class="ct-hist-cell ct-h-pnl is-right tabular">
-                <span class="ct-hist-main ${ctPnlCls(r.realized_pnl_usd)}">${fmtSignedUsd(r.realized_pnl_usd)}</span>
-                <span class="ct-hist-sub ${ctPnlCls(r.realized_ret_pct)}">${fmtPct(r.realized_ret_pct)}</span>
-              </div>
+                <div class="ct-hist-cell ct-h-pnl is-right tabular">
+                  <span class="ct-hist-main ${pnlVal == null ? "recon-danger" : ctPnlCls(pnlVal)}">${pnlVal == null ? "無資料（原檔缺值）" : fmtSignedUsd(pnlVal)}</span>
+                  <span class="ct-hist-sub ${ctPnlCls(r.realized_ret_pct)}">${r.realized_ret_pct != null ? fmtPct(r.realized_ret_pct) : "無資料"}</span>
+                </div>
 
-              <div class="ct-hist-cell ct-h-time is-right tabular">
-                <span class="ct-hist-main">${escHtml(fmtShortTaipei(r.exit_taipei || r.exit_utc))}</span>
-                <span class="ct-hist-sub">平倉時間（台北）</span>
+                <div class="ct-hist-cell ct-h-time is-right tabular">
+                  <span class="ct-hist-main">${escHtml(fmtShortTaipei(r.exit_taipei || r.exit_utc))}</span>
+                  <span class="ct-hist-sub">進場 ${escHtml(fmtShortTaipei(r.entry_taipei || r.entry_utc) || "無資料")}</span>
+                </div>
               </div>
+              <details class="ct-evidence-fold">
+                <summary>展開交易證據與原始欄位</summary>
+                <div class="ct-evidence-grid tabular">
+                  <div><span>進場時間（台北）</span><strong>${escHtml(r.entry_taipei || fmtTaipei(r.entry_utc) || "無資料")}</strong></div>
+                  <div><span>出場時間（台北）</span><strong>${escHtml(r.exit_taipei || fmtTaipei(r.exit_utc) || "無資料")}</strong></div>
+                  <div><span>平倉數量</span><strong>${fmtRawNum(r.closed_qty != null ? r.closed_qty : r.qty)}</strong></div>
+                  <div><span>持倉天數</span><strong>${r.holding_days != null ? `${r.holding_days} 天` : "無資料"}</strong></div>
+                  <div><span>累計資金費</span><strong>${r.funding_pnl_usd != null ? fmtSignedUsd(r.funding_pnl_usd) : "無資料"}</strong></div>
+                  <div><span>手續費＋滑價（原檔）</span><strong>${r.total_cost_usd != null ? fmtUsd(r.total_cost_usd, 4) : (r.fee_usd != null ? fmtUsd((Number(r.fee_usd) || 0) + (Number(r.slip_usd) || 0), 4) : "無資料")}</strong></div>
+                </div>
+              </details>
             </div>
           `;
         }).join("");
@@ -2608,25 +2708,18 @@
           cachedV1Composition = window.SignalDeskReconcile ? window.SignalDeskReconcile.v1Composition(trades, report) : null;
           v1ArchiveLoaded = Boolean(report || trades);
           if (cachedDash) {
+            if (window.SignalDeskReconcile) {
+              cachedDash._reconcile = window.SignalDeskReconcile.reconcileCryptoAccount(cachedDash, cachedState, cachedV1Trades, cachedV1Report);
+            }
             renderPnlHero(cachedDash);
+            renderV2ClosedPositions(cachedDash);
             renderV1ArchivedClosedPositions();
           }
         }).catch(() => {});
       }
-      if (window.SignalDeskReconcile && state) {
-        const comp = window.SignalDeskReconcile.cryptoComposition(state, dash);
-        if (comp) {
-          dash.summary = dash.summary || {};
-          dash.summary.total_equity_usd = comp.total_equity_usd;
-          dash.summary.since_day1_net_pnl_usd = comp.since_day1_net_pnl_usd;
-          dash.summary.v2_net_pnl_usd = comp.v2_net_pnl_usd;
-          dash.summary.v2_realized_pnl_usd = comp.v2_realized_pnl_usd;
-          dash.summary.v2_unrealized_pnl_usd = comp.v2_unrealized_pnl_usd;
-          dash.summary.since_day1_unrealized_pnl_usd = comp.v2_unrealized_pnl_usd;
-          if (dash.summary.since_day1_realized_pnl_usd == null) {
-            dash.summary.since_day1_realized_pnl_usd = comp.since_day1_net_pnl_usd - comp.v2_unrealized_pnl_usd;
-          }
-        }
+      // 嚴格保持 v2_dashboard.json 原始數值，不以 v2_state.json 覆寫 summary；改執行唯讀對帳檢核並紅字揭露異常
+      if (window.SignalDeskReconcile) {
+        dash._reconcile = window.SignalDeskReconcile.reconcileCryptoAccount(dash, state, cachedV1Trades, cachedV1Report);
       }
     }
 
@@ -2641,13 +2734,15 @@
       try {
         const data = await fetchJsonWithFallback(meta.source_file);
         const stateFile = US_STATE_FILES[meta.id];
-        if (data && stateFile && window.SignalDeskReconcile) {
-          try {
-            const stratState = await fetchJsonWithFallback(stateFile);
-            if (stratState) {
-              window.SignalDeskReconcile.applyDividendsToLedger(data, stratState, divEvents || []);
-            }
-          } catch (_) {}
+        if (data && window.SignalDeskReconcile) {
+          let stratState = null;
+          if (stateFile) {
+            try {
+              stratState = await fetchJsonWithFallback(stateFile);
+            } catch (_) {}
+          }
+          // 嚴格顯示原始 strategies/*.json 數值，不再疊加靜態除息覆寫淨值；僅做唯讀對帳檢核
+          data._reconcile = window.SignalDeskReconcile.reconcileStandardAccount(data, stratState);
         }
         return { meta, data, error: data ? null : "無法讀取策略檔" };
       } catch (err) {

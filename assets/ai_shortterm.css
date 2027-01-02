@@ -310,3 +310,233 @@
     padding: 10px;
   }
 }
+
+
+/* ==================== AI 短線 Binance 即時核對與展開證據 ==================== */
+.aist-id-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #93c5fd;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.aist-verify-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.aist-verify-banner.is-ok {
+  background: rgba(0, 200, 150, 0.1);
+  border: 1px solid rgba(0, 200, 150, 0.35);
+  color: #6ee7b7;
+}
+
+.aist-verify-banner.is-fail {
+  background: rgba(255, 82, 99, 0.12);
+  border: 1px solid rgba(255, 82, 99, 0.45);
+  color: #ff6b7a;
+}
+
+.aist-verify-banner.is-loading {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #7dd3fc;
+}
+
+.aist-vbadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.aist-vbadge.is-ok {
+  background: rgba(0, 200, 150, 0.15);
+  border: 1px solid rgba(0, 200, 150, 0.4);
+  color: #34d399;
+}
+
+.aist-vbadge.is-fail {
+  background: rgba(255, 82, 99, 0.16);
+  border: 1px solid rgba(255, 82, 99, 0.55);
+  color: #ff5263;
+}
+
+.aist-vbadge.is-loading {
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #94a3b8;
+}
+
+.aist-evidence-fold {
+  border-radius: 9px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  background: #0b1018;
+  padding: 8px 12px;
+}
+
+.aist-evidence-fold > summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #38bdf8;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.aist-evidence-fold > summary::-webkit-details-marker {
+  display: none;
+}
+
+.aist-evidence-fold > summary::after {
+  content: "展開 ▾";
+  font-size: 0.74rem;
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+
+.aist-evidence-fold[open] > summary::after {
+  content: "收合 ▴";
+}
+
+.aist-evidence-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aist-ev-verdict {
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.81rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aist-ev-verdict.is-ok {
+  background: rgba(0, 200, 150, 0.12);
+  border: 1px solid rgba(0, 200, 150, 0.4);
+  color: #6ee7b7;
+}
+
+.aist-ev-verdict.is-fail {
+  background: rgba(255, 82, 99, 0.14);
+  border: 1px solid rgba(255, 82, 99, 0.55);
+  color: #ff6b7a;
+}
+
+.aist-ev-verdict.is-fail ul {
+  margin: 4px 0 0 18px;
+  padding: 0;
+}
+
+.aist-ev-verdict.is-loading {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+}
+
+.aist-ev-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.aist-ev-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.aist-ev-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 10px;
+}
+
+.aist-ev-kv {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aist-ev-kv span {
+  font-size: 0.71rem;
+  color: #94a3b8;
+}
+
+.aist-ev-kv strong {
+  font-size: 0.8rem;
+  color: #f8fafc;
+  word-break: break-word;
+}
+
+.aist-ev-formula {
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  background: #0d1420;
+  border-left: 3px solid #38bdf8;
+  padding: 7px 10px;
+  border-radius: 5px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.aist-api-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aist-api-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  padding: 4px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.aist-api-link:hover {
+  background: rgba(56, 189, 248, 0.2);
+  color: #e0f2fe;
+}
+
+@media (max-width: 720px) {
+  .aist-ev-kv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .aist-api-link {
+    width: 100%;
+    justify-content: center;
+  }
+}

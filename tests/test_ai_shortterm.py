@@ -26,18 +26,23 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_seed_ledger_is_clean_isolated_and_unfabricated() -> None:
     ledger = load_ledger(ROOT / "data" / "ai_shortterm" / "ledger.json")
+    validate_ledger(ledger)
     assert ledger["schema"] == LEDGER_SCHEMA_VERSION
     assert ledger["isolated_from_main_strategies"] is True
     assert ledger["auto_execution"] is False
     assert ledger["short_term_only"] is True
     assert float(ledger["initial_capital_usd"]) == DEFAULT_INITIAL_CAPITAL_USD == 100_000.0
-    assert float(ledger["cash_usd"]) == 100_000.0
-    assert float(ledger["equity_usd"]) == 100_000.0
-    assert float(ledger["realized_pnl_usd"]) == 0.0
-    assert float(ledger["unrealized_pnl_usd"]) == 0.0
-    assert float(ledger["net_pnl_usd"]) == 0.0
-    assert ledger["open_positions"] == []
-    assert ledger["closed_trades"] == []
+    # 兩條對帳等式必須嚴格成立：逐筆加總＝已實現、初始＋已實現＋未實現＝淨值
+    closed_sum = sum(float(t["net_pnl_usd"]) for t in ledger["closed_trades"])
+    open_unreal_sum = sum(float(p["unrealized_pnl_usd"]) for p in ledger["open_positions"])
+    assert closed_sum == pytest.approx(float(ledger["realized_pnl_usd"]), abs=1e-4)
+    assert open_unreal_sum == pytest.approx(float(ledger["unrealized_pnl_usd"]), abs=1e-4)
+    assert float(ledger["initial_capital_usd"]) + float(ledger["realized_pnl_usd"]) + float(ledger["unrealized_pnl_usd"]) == pytest.approx(
+        float(ledger["equity_usd"]), abs=1e-4
+    )
+    assert float(ledger["cash_usd"]) + float(ledger["margin_used_usd"]) + float(ledger["unrealized_pnl_usd"]) == pytest.approx(
+        float(ledger["equity_usd"]), abs=1e-4
+    )
     assert ledger["data_timeframe"]["active_interval"] == "1m"
     assert ledger["data_timeframe"]["shortest_adapter_interval"] == "1m"
     assert ledger["data_timeframe"]["shortest_active_schedule_interval"] == "4h"
@@ -257,6 +262,9 @@ def test_isolated_from_existing_seven_strategies_and_ui_wiring() -> None:
         "台北時間",
         "無逐筆 / 毫秒級資料・非毫秒級高頻",
         "LightweightCharts",
+        "data-api.binance.vision/api/v3/klines",
+        "與 Binance 原始資料核對：一致",
+        "與 Binance 原始資料核對：不一致",
     ):
         assert required_label in aist_js, f"Missing UI label in ai_shortterm.js: {required_label}"
 

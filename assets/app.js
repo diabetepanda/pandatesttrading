@@ -5501,18 +5501,13 @@
     }
     const evTbody = document.getElementById("events-tbody");
     if (evTbody) {
-      const evs = (cachedEvents?.events || []).map((ev) => {
-        if (ev && ev.id === "fomc-2026-12" && String(ev.time_utc || "").startsWith("2026-12-16")) {
-          return { ...ev, time_utc: "2026-12-09T19:00:00Z" };
-        }
-        return ev;
-      });
+      const evs = Array.isArray(cachedEvents?.events) ? cachedEvents.events : [];
       evTbody.innerHTML = evs.length === 0
-        ? '<tr><td colspan="3" class="muted center">目前尚無經濟事件資料。</td></tr>'
+        ? '<tr><td colspan="3" class="muted center">無資料</td></tr>'
         : evs.map((ev) => `
             <tr>
               <td data-label="事件名稱"><strong>${escapeHtml(ev.title)}</strong></td>
-              <td data-label="貨幣／影響市場">${escapeHtml(Array.isArray(ev.currencies) ? ev.currencies.join(", ") : (ev.currency || "--"))}</td>
+              <td data-label="貨幣／影響市場">${escapeHtml(Array.isArray(ev.currencies) ? ev.currencies.join(", ") : (ev.currency || "無資料"))}</td>
               <td data-label="時間 (台北時間)">${formatTaipeiTime(ev.time_utc)}</td>
             </tr>
           `).join("");
