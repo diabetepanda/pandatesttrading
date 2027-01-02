@@ -825,10 +825,39 @@
     return fetchJson(`./assets/ask_research_summary.json?t=${Date.now()}`);
   }
 
+  async function loadOkxDerivativesForSymbol(symbol) {
+    const baseCoin = String(symbol || "").toUpperCase().replace(/USDT$/, "");
+    if (!baseCoin) return null;
+    const instId = `${baseCoin}-USDT-SWAP`;
+    const fundingUrl = `https://www.okx.com/api/v5/public/funding-rate?instId=${encodeURIComponent(instId)}`;
+    const oiUrl = `https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=${encodeURIComponent(instId)}`;
+    const [fundingRes, oiRes] = await Promise.all([
+      fetchJson(fundingUrl, 8000).catch(() => null),
+      fetchJson(oiUrl, 8000).catch(() => null),
+    ]);
+    const f0 = fundingRes && fundingRes.data && fundingRes.data[0] ? fundingRes.data[0] : null;
+    const o0 = oiRes && oiRes.data && oiRes.data[0] ? oiRes.data[0] : null;
+    if (!f0 && !o0) return null;
+    return {
+      inst_id: instId,
+      funding_rate: f0 ? f0.fundingRate : null,
+      funding_time_taipei: f0 && f0.fundingTime ? formatTaipeiFromMs(Number(f0.fundingTime)) : null,
+      next_funding_time_taipei: f0 && f0.nextFundingTime ? formatTaipeiFromMs(Number(f0.nextFundingTime)) : null,
+      funding_ts_taipei: f0 && f0.ts ? formatTaipeiFromMs(Number(f0.ts)) : null,
+      funding_source: f0 ? fundingUrl : null,
+      open_interest_contracts: o0 ? o0.oi : null,
+      open_interest_ccy: o0 ? o0.oiCcy : null,
+      open_interest_usd: o0 ? o0.oiUsd : null,
+      open_interest_ts_taipei: o0 && o0.ts ? formatTaipeiFromMs(Number(o0.ts)) : null,
+      open_interest_source: o0 ? oiUrl : null,
+    };
+  }
+
   async function loadMarketSymbol(symbol, nowMs) {
     const base = "https://data-api.binance.vision/api/v3";
-    const [ticker, ...klineRowsList] = await Promise.all([
+    const [ticker, derivatives, ...klineRowsList] = await Promise.all([
       fetchJson(`${base}/ticker/24hr?symbol=${encodeURIComponent(symbol)}`),
+      loadOkxDerivativesForSymbol(symbol),
       ...INTERVALS.map((iv) =>
         fetchJson(`${base}/klines?symbol=${encodeURIComponent(symbol)}&interval=${iv.key}&limit=80`)
       ),
@@ -854,6 +883,7 @@
       price_change_percent_24h: ticker.priceChangePercent,
       ticker_close_time_taipei: formatTaipeiFromMs(ticker.closeTime),
       ticker_source: `${base}/ticker/24hr?symbol=${symbol}`,
+      okx_derivatives: derivatives,
       frames: frames,
     };
   }
@@ -977,6 +1007,8 @@
       { name: "data/ai_shortterm/ledger.json", time: aiLedger.updated_at_taipei || aiLedger.updated_at_utc },
       { name: "https://data-api.binance.vision/api/v3/klines", time: taipeiNowParts(new Date(nowMs)).stamp },
       { name: "https://data-api.binance.vision/api/v3/ticker/24hr", time: taipeiNowParts(new Date(nowMs)).stamp },
+      { name: "https://www.okx.com/api/v5/public/funding-rate", time: taipeiNowParts(new Date(nowMs)).stamp },
+      { name: "https://www.okx.com/api/v5/public/open-interest", time: taipeiNowParts(new Date(nowMs)).stamp },
       { name: "assets/ask_research_summary.json", time: "靜態摘要" },
       { name: "assets/pnl_reconcile.js", time: "前端對帳程式" },
     ];
@@ -1209,7 +1241,9 @@
           <dt>最新價</dt><dd>${escHtml(m.last_price)}</dd>
           <dt>24 小時漲跌幅</dt><dd>${escHtml(m.price_change_percent_24h)}%</dd>
           <dt>行情時間</dt><dd>${escHtml(m.ticker_close_time_taipei)}</dd>
-          <dt>來源</dt><dd>${escHtml(m.ticker_source)}</dd>
+          <dt>OKX 資金費率</dt><dd>${escHtml(m.okx_derivatives && m.okx_derivatives.funding_rate != null ? m.okx_derivatives.funding_rate + "（下次結算 " + (m.okx_derivatives.funding_time_taipei || "--") + "）" : "無")}</dd>
+          <dt>OKX 未平倉量 (OI)</dt><dd>${escHtml(m.okx_derivatives && m.okx_derivatives.open_interest_usd != null ? m.okx_derivatives.open_interest_ccy + " / $" + m.okx_derivatives.open_interest_usd + "（台北 " + (m.okx_derivatives.open_interest_ts_taipei || "--") + "）" : "無")}</dd>
+          <dt>來源</dt><dd>${escHtml(m.ticker_source)}${m.okx_derivatives ? " + OKX public/funding-rate & open-interest" : ""}</dd>
         </dl>
         <p>${rows}</p>
       </article>`);
@@ -1344,11 +1378,15 @@
         const sigText = sig
           ? `15m 突破訊號：${sig.has_signal ? "有（" + sig.direction + "）" : "無"}｜${sig.conclusion}`
           : "15m 突破訊號：資料不足";
+        const d = m.okx_derivatives || null;
+        const derivHtml = d
+          ? `<br>OKX 資金費率 <strong>${escHtml(d.funding_rate ?? "無")}</strong>（下次結算 ${escHtml(d.funding_time_taipei || d.next_funding_time_taipei || "--")}）<br>OKX 未平倉量（OI）：<strong>${escHtml(d.open_interest_ccy ?? "無")}</strong>（約 <strong>${escHtml(d.open_interest_usd ?? "無")}</strong>）<br><span class="ask-muted">衍生品來源：OKX public/funding-rate &amp; open-interest（台北 ${escHtml(d.open_interest_ts_taipei || d.funding_ts_taipei || "--")}）</span>`
+          : "";
         cards.push(`<div class="ask-focus-card">
           <strong>${escHtml(sym)} 即時行情</strong>（${escHtml(m.ticker_close_time_taipei || "--")}）<br>
           最新價 <strong>${escHtml(m.last_price)}</strong>｜24h 漲跌 <strong>${escHtml(m.price_change_percent_24h)}%</strong><br>
           趨勢：15m ${escHtml(f15.close_vs_sma20 || "--")} · 1h ${escHtml(f1h.close_vs_sma20 || "--")} · 4h ${escHtml(f4h.close_vs_sma20 || "--")} · 日線 ${escHtml(f1d.close_vs_sma20 || "--")}<br>
-          ${escHtml(sigText)}
+          ${escHtml(sigText)}${derivHtml}
         </div>`);
       });
     }
