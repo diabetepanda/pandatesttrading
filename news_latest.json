@@ -2,31 +2,46 @@
   "version": 1,
   "latest_issue": "2027-01-02-AM",
   "is_current_issue_updating": true,
-  "updated_at_utc": "2027-01-02T09:48:52Z",
-  "updated_at_taipei": "2027-01-02 17:48",
-  "last_updated_utc": "2027-01-02T09:48:52Z",
-  "last_updated_taipei": "2027-01-02 17:48",
-  "next_update_hint": "約台北時間 18:02（每 15 分鐘更新）",
+  "updated_at_utc": "2027-01-02T10:02:59Z",
+  "updated_at_taipei": "2027-01-02 18:02",
+  "last_updated_utc": "2027-01-02T10:02:59Z",
+  "last_updated_taipei": "2027-01-02 18:02",
+  "next_update_hint": "約台北時間 18:17（每 15 分鐘更新）",
   "status": "partial",
   "failed_sources": [
     {
       "id": "coindesk",
       "name": "CoinDesk",
       "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "id": "binance_derivatives",
+      "name": "Binance 永續合約",
+      "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+    },
+    {
+      "id": "bybit_derivatives",
+      "name": "Bybit 永續合約",
+      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+    },
+    {
+      "id": "bybit_announcements",
+      "name": "Bybit 公告",
+      "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
     }
   ],
   "fetch_report": {
-    "total_elapsed_sec": 23.566,
-    "sources_ok": 25,
-    "sources_failed": 1,
-    "new_items_added": 1,
+    "total_elapsed_sec": 19.053,
+    "sources_ok": 22,
+    "sources_failed": 4,
+    "new_items_added": 2,
     "reactions_computed": 40,
     "sources": {
       "fed_press": {
         "name": "Federal Reserve",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.091,
+        "elapsed_sec": 0.131,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -35,7 +50,7 @@
         "name": "CNBC",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.254,
+        "elapsed_sec": 0.125,
         "raw_count": 30,
         "items_kept": 10,
         "error": null
@@ -44,7 +59,7 @@
         "name": "CNBC Economy",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.058,
+        "elapsed_sec": 0.037,
         "raw_count": 30,
         "items_kept": 0,
         "error": null
@@ -53,7 +68,7 @@
         "name": "MarketWatch",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.08,
+        "elapsed_sec": 0.107,
         "raw_count": 10,
         "items_kept": 1,
         "error": null
@@ -62,7 +77,7 @@
         "name": "Yahoo Finance",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.404,
+        "elapsed_sec": 0.263,
         "raw_count": 19,
         "items_kept": 17,
         "error": null
@@ -71,7 +86,7 @@
         "name": "CoinDesk",
         "kind": "rss",
         "status": "failed",
-        "elapsed_sec": 0.494,
+        "elapsed_sec": 0.529,
         "raw_count": 0,
         "items_kept": 0,
         "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
@@ -80,7 +95,7 @@
         "name": "Cointelegraph",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.154,
+        "elapsed_sec": 0.102,
         "raw_count": 30,
         "items_kept": 23,
         "error": null
@@ -89,7 +104,7 @@
         "name": "The Block",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.136,
+        "elapsed_sec": 0.117,
         "raw_count": 20,
         "items_kept": 16,
         "error": null
@@ -98,7 +113,7 @@
         "name": "Decrypt",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.074,
+        "elapsed_sec": 0.113,
         "raw_count": 33,
         "items_kept": 10,
         "error": null
@@ -107,7 +122,7 @@
         "name": "鉅亨網（台股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.678,
+        "elapsed_sec": 0.62,
         "raw_count": 20,
         "items_kept": 11,
         "error": null
@@ -116,7 +131,7 @@
         "name": "鉅亨網（美股）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.632,
+        "elapsed_sec": 0.573,
         "raw_count": 20,
         "items_kept": 9,
         "error": null
@@ -125,7 +140,7 @@
         "name": "鉅亨網（總經）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.421,
+        "elapsed_sec": 0.413,
         "raw_count": 20,
         "items_kept": 2,
         "error": null
@@ -134,7 +149,7 @@
         "name": "鉅亨網（加密）",
         "kind": "cnyes",
         "status": "ok",
-        "elapsed_sec": 0.68,
+        "elapsed_sec": 0.67,
         "raw_count": 15,
         "items_kept": 10,
         "error": null
@@ -143,7 +158,7 @@
         "name": "經濟日報",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.229,
+        "elapsed_sec": 0.391,
         "raw_count": 20,
         "items_kept": 13,
         "error": null
@@ -152,7 +167,7 @@
         "name": "Yahoo奇摩股市",
         "kind": "rss",
         "status": "ok",
-        "elapsed_sec": 0.233,
+        "elapsed_sec": 0.452,
         "raw_count": 50,
         "items_kept": 25,
         "error": null
@@ -161,7 +176,7 @@
         "name": "DefiLlama 穩定幣",
         "kind": "defillama_stablecoins",
         "status": "ok",
-        "elapsed_sec": 0.193,
+        "elapsed_sec": 0.291,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -170,7 +185,7 @@
         "name": "DefiLlama 公鏈 TVL",
         "kind": "defillama_chains",
         "status": "ok",
-        "elapsed_sec": 2.578,
+        "elapsed_sec": 2.079,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -179,7 +194,7 @@
         "name": "DefiLlama 安全事件",
         "kind": "defillama_hacks",
         "status": "ok",
-        "elapsed_sec": 0.093,
+        "elapsed_sec": 0.059,
         "raw_count": 1485,
         "items_kept": 1,
         "error": null
@@ -188,7 +203,7 @@
         "name": "Bitbo BTC 現貨 ETF",
         "kind": "bitbo_btc_etf",
         "status": "ok",
-        "elapsed_sec": 1.876,
+        "elapsed_sec": 1.378,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -196,17 +211,17 @@
       "binance_derivatives": {
         "name": "Binance 永續合約",
         "kind": "binance_derivatives",
-        "status": "ok",
-        "elapsed_sec": 1.369,
-        "raw_count": 6,
+        "status": "failed",
+        "elapsed_sec": 0.55,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
       },
       "okx_derivatives": {
         "name": "OKX 永續合約",
         "kind": "okx_derivatives",
         "status": "ok",
-        "elapsed_sec": 1.448,
+        "elapsed_sec": 1.391,
         "raw_count": 6,
         "items_kept": 0,
         "error": null
@@ -214,17 +229,17 @@
       "bybit_derivatives": {
         "name": "Bybit 永續合約",
         "kind": "bybit_derivatives",
-        "status": "ok",
-        "elapsed_sec": 1.982,
-        "raw_count": 6,
+        "status": "failed",
+        "elapsed_sec": 1.137,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
       },
       "mempool_space": {
         "name": "mempool.space",
         "kind": "mempool",
         "status": "ok",
-        "elapsed_sec": 0.879,
+        "elapsed_sec": 0.748,
         "raw_count": 1,
         "items_kept": 0,
         "error": null
@@ -233,7 +248,7 @@
         "name": "Binance 公告",
         "kind": "binance_announcements",
         "status": "ok",
-        "elapsed_sec": 0.204,
+        "elapsed_sec": 0.263,
         "raw_count": 20,
         "items_kept": 1,
         "error": null
@@ -242,19 +257,19 @@
         "name": "OKX 公告",
         "kind": "okx_announcements",
         "status": "ok",
-        "elapsed_sec": 0.573,
+        "elapsed_sec": 0.515,
         "raw_count": 40,
-        "items_kept": 2,
+        "items_kept": 1,
         "error": null
       },
       "bybit_announcements": {
         "name": "Bybit 公告",
         "kind": "bybit_announcements",
-        "status": "ok",
-        "elapsed_sec": 0.546,
-        "raw_count": 20,
+        "status": "failed",
+        "elapsed_sec": 0.402,
+        "raw_count": 0,
         "items_kept": 0,
-        "error": null
+        "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
       }
     }
   },
@@ -296,41 +311,21 @@
       "net_flow_usd_m": -18.4,
       "alert_key": "btc_spot_etf:outflow"
     },
-    "binance_derivatives": {
-      "BTCUSDT": {
-        "funding_rate_pct": 0.0032,
-        "oi_24h_pct": -1.76
-      },
-      "ETHUSDT": {
-        "funding_rate_pct": 0.0021,
-        "oi_24h_pct": -1.78
-      }
-    },
     "okx_derivatives": {
       "BTCUSDT": {
-        "funding_rate_pct": 0.0049,
+        "funding_rate_pct": 0.0042,
         "oi_usd_b": 1.61
       },
       "ETHUSDT": {
-        "funding_rate_pct": -0.0003,
+        "funding_rate_pct": -0.0007,
         "oi_usd_b": 1.05
-      }
-    },
-    "bybit_derivatives": {
-      "BTCUSDT": {
-        "funding_rate_pct": -0.0079,
-        "oi_24h_pct": 0.48
-      },
-      "ETHUSDT": {
-        "funding_rate_pct": -0.0097,
-        "oi_24h_pct": 1.84
       }
     },
     "mempool": {
       "fastest_fee_sat_vb": 2,
       "half_hour_fee_sat_vb": 1,
-      "mempool_vsize_mb": 48.8,
-      "tx_count": 188175,
+      "mempool_vsize_mb": 49.4,
+      "tx_count": 189617,
       "alert_key": "btc_mempool:congested"
     }
   },
@@ -535,6 +530,42 @@
         "AVAXUSDT",
         "ARBUSDT",
         "OPUSDT"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20270102-889ef99006",
+      "issue": "2027-01-02-AM",
+      "published_at_utc": "2027-01-02T09:45:00Z",
+      "published_at_taipei": "2027-01-02 17:45",
+      "published_at_taipei_iso": "2027-01-02T17:45:00+08:00",
+      "first_seen_at_utc": "2027-01-02T10:02:59Z",
+      "first_seen_at_taipei": "2027-01-02 18:02",
+      "month": "2027-01",
+      "title": "台股修正滿足迎「慢牛行情」！上市櫃獲利挑戰10兆大關 法人喊2027年上看55000點",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%BF%AE%E6%AD%A3%E6%BB%BF%E8%B6%B3%E8%BF%8E-%E6%85%A2%E7%89%9B%E8%A1%8C%E6%83%85-%E4%B8%8A%E5%B8%82%E6%AB%83%E7%8D%B2%E5%88%A9%E6%8C%91%E6%88%B010%E5%85%86%E5%A4%A7%E9%97%9C-%E6%B3%95%E4%BA%BA%E5%96%8A2027%E5%B9%B4%E4%B8%8A%E7%9C%8B55000%E9%BB%9E-094500669.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%BF%AE%E6%AD%A3%E6%BB%BF%E8%B6%B3%E8%BF%8E-%E6%85%A2%E7%89%9B%E8%A1%8C%E6%83%85-%E4%B8%8A%E5%B8%82%E6%AB%83%E7%8D%B2%E5%88%A9%E6%8C%91%E6%88%B010%E5%85%86%E5%A4%A7%E9%97%9C-%E6%B3%95%E4%BA%BA%E5%96%8A2027%E5%B9%B4%E4%B8%8A%E7%9C%8B55000%E9%BB%9E-094500669.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
       ],
       "sentiment_method": "rule"
     },
@@ -977,6 +1008,44 @@
       "sentiment_score": 0,
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20270102-73fc3da1ee",
+      "issue": "2027-01-02-AM",
+      "published_at_utc": "2027-01-02T07:35:07Z",
+      "published_at_taipei": "2027-01-02 15:35",
+      "published_at_taipei_iso": "2027-01-02T15:35:07+08:00",
+      "first_seen_at_utc": "2027-01-02T10:02:59Z",
+      "first_seen_at_taipei": "2027-01-02 18:02",
+      "month": "2027-01",
+      "title": "台積電、0050竟有山寨版！假投資APP連股價都是真的 詐團最新套路：先教你防詐",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB-0050%E7%AB%9F%E6%9C%89%E5%B1%B1%E5%AF%A8%E7%89%88-%E5%81%87%E6%8A%95%E8%B3%87app%E9%80%A3%E8%82%A1%E5%83%B9%E9%83%BD%E6%98%AF%E7%9C%9F%E7%9A%84-%E8%A9%90%E5%9C%98%E6%9C%80%E6%96%B0%E5%A5%97%E8%B7%AF-%E5%85%88%E6%95%99%E4%BD%A0%E9%98%B2%E8%A9%90-073507760.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB-0050%E7%AB%9F%E6%9C%89%E5%B1%B1%E5%AF%A8%E7%89%88-%E5%81%87%E6%8A%95%E8%B3%87app%E9%80%A3%E8%82%A1%E5%83%B9%E9%83%BD%E6%98%AF%E7%9C%9F%E7%9A%84-%E8%A9%90%E5%9C%98%E6%9C%80%E6%96%B0%E5%A5%97%E8%B7%AF-%E5%85%88%E6%95%99%E4%BD%A0%E9%98%B2%E8%A9%90-073507760.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII",
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：大漲",
+      "sentiment_targets": [
+        "TWII",
         "2330"
       ],
       "sentiment_method": "rule"
@@ -2581,6 +2650,42 @@
   ],
   "recent_7d_items": [
     {
+      "id": "news-20270102-889ef99006",
+      "issue": "2027-01-02-AM",
+      "published_at_utc": "2027-01-02T09:45:00Z",
+      "published_at_taipei": "2027-01-02 17:45",
+      "published_at_taipei_iso": "2027-01-02T17:45:00+08:00",
+      "first_seen_at_utc": "2027-01-02T10:02:59Z",
+      "first_seen_at_taipei": "2027-01-02 18:02",
+      "month": "2027-01",
+      "title": "台股修正滿足迎「慢牛行情」！上市櫃獲利挑戰10兆大關 法人喊2027年上看55000點",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%BF%AE%E6%AD%A3%E6%BB%BF%E8%B6%B3%E8%BF%8E-%E6%85%A2%E7%89%9B%E8%A1%8C%E6%83%85-%E4%B8%8A%E5%B8%82%E6%AB%83%E7%8D%B2%E5%88%A9%E6%8C%91%E6%88%B010%E5%85%86%E5%A4%A7%E9%97%9C-%E6%B3%95%E4%BA%BA%E5%96%8A2027%E5%B9%B4%E4%B8%8A%E7%9C%8B55000%E9%BB%9E-094500669.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%BF%AE%E6%AD%A3%E6%BB%BF%E8%B6%B3%E8%BF%8E-%E6%85%A2%E7%89%9B%E8%A1%8C%E6%83%85-%E4%B8%8A%E5%B8%82%E6%AB%83%E7%8D%B2%E5%88%A9%E6%8C%91%E6%88%B010%E5%85%86%E5%A4%A7%E9%97%9C-%E6%B3%95%E4%BA%BA%E5%96%8A2027%E5%B9%B4%E4%B8%8A%E7%9C%8B55000%E9%BB%9E-094500669.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "neutral",
+      "sentiment_label": "中性",
+      "sentiment_score": 0,
+      "sentiment_reason": "未命中明確多空關鍵字（中性）",
+      "sentiment_targets": [
+        "TWII"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
       "id": "news-20270102-85da5f22d3",
       "issue": "2027-01-02-AM",
       "published_at_utc": "2027-01-02T09:32:00Z",
@@ -3233,6 +3338,44 @@
       "sentiment_score": 0,
       "sentiment_reason": "未命中明確多空關鍵字（中性）",
       "sentiment_targets": [
+        "2330"
+      ],
+      "sentiment_method": "rule"
+    },
+    {
+      "id": "news-20270102-73fc3da1ee",
+      "issue": "2027-01-02-AM",
+      "published_at_utc": "2027-01-02T07:35:07Z",
+      "published_at_taipei": "2027-01-02 15:35",
+      "published_at_taipei_iso": "2027-01-02T15:35:07+08:00",
+      "first_seen_at_utc": "2027-01-02T10:02:59Z",
+      "first_seen_at_taipei": "2027-01-02 18:02",
+      "month": "2027-01",
+      "title": "台積電、0050竟有山寨版！假投資APP連股價都是真的 詐團最新套路：先教你防詐",
+      "url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB-0050%E7%AB%9F%E6%9C%89%E5%B1%B1%E5%AF%A8%E7%89%88-%E5%81%87%E6%8A%95%E8%B3%87app%E9%80%A3%E8%82%A1%E5%83%B9%E9%83%BD%E6%98%AF%E7%9C%9F%E7%9A%84-%E8%A9%90%E5%9C%98%E6%9C%80%E6%96%B0%E5%A5%97%E8%B7%AF-%E5%85%88%E6%95%99%E4%BD%A0%E9%98%B2%E8%A9%90-073507760.html",
+      "canonical_url": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB-0050%E7%AB%9F%E6%9C%89%E5%B1%B1%E5%AF%A8%E7%89%88-%E5%81%87%E6%8A%95%E8%B3%87app%E9%80%A3%E8%82%A1%E5%83%B9%E9%83%BD%E6%98%AF%E7%9C%9F%E7%9A%84-%E8%A9%90%E5%9C%98%E6%9C%80%E6%96%B0%E5%A5%97%E8%B7%AF-%E5%85%88%E6%95%99%E4%BD%A0%E9%98%B2%E8%A9%90-073507760.html",
+      "source": "Yahoo奇摩股市",
+      "source_id": "yahoo_tw_stock",
+      "category": "台股",
+      "markets": [
+        "台股"
+      ],
+      "symbols": [
+        "TWII",
+        "2330"
+      ],
+      "importance": 2,
+      "importance_stars": "★★",
+      "importance_reason": "追蹤標的相關",
+      "is_data_alert": false,
+      "metrics": null,
+      "followup_of": null,
+      "sentiment": "bullish",
+      "sentiment_label": "利多",
+      "sentiment_score": 1,
+      "sentiment_reason": "命中：大漲",
+      "sentiment_targets": [
+        "TWII",
         "2330"
       ],
       "sentiment_method": "rule"
@@ -122839,14 +122982,29 @@
       "month": "2027-01",
       "date": "2027-01-02",
       "half": "AM",
-      "updated_at_taipei": "2027-01-02 17:48",
-      "count": 59,
+      "updated_at_taipei": "2027-01-02 18:02",
+      "count": 61,
       "star3_count": 5,
       "failed_sources": [
         {
           "id": "coindesk",
           "name": "CoinDesk",
           "error": "429 Client Error: Too Many Requests for url: https://www.coindesk.com/arc/outboundfeeds/rss/"
+        },
+        {
+          "id": "binance_derivatives",
+          "name": "Binance 永續合約",
+          "error": "451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex"
+        },
+        {
+          "id": "bybit_derivatives",
+          "name": "Bybit 永續合約",
+          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/market/tickers?category=linear"
+        },
+        {
+          "id": "bybit_announcements",
+          "name": "Bybit 公告",
+          "error": "403 Client Error: Forbidden for url: https://api.bybit.com/v5/announcements/index?locale=en-US&type=new_crypto&limit=10"
         }
       ]
     },
