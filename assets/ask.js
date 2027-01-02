@@ -119,8 +119,11 @@
     "依問題意圖作答：若問能不能開單或某幣種走勢，必須包含：偏多/偏空/觀望、建議的商品與方向（也可建議不開）、具體理由、主要風險、失效條件；若問持倉賺多少或帳戶狀態，直接列出各帳戶淨值、已實現/未實現損益與主要持倉；若問哪個策略回測最好，直接依據事實包的 research 摘要給出結論與關鍵指標。",
     "需要說明出處時，只用中文描述來源與資料時間，例如「幣安一小時 K 線」「OKX 模擬盤帳戶」「AI 短線帳戶帳本」，不要寫英文欄位名或檔案路徑。",
     "禁止在回答中使用任何英文欄位名稱或英文狀態值，例如 close、high、low、side、volume、has_signal、stop_px、tp_px、true、false、cash；一律改用中文說法，例如收盤價、最高價、最低價、方向、成交量、停損價、停利價、是、否、現金。",
+    "加密 V2 雙引擎帳戶的淨值、已實現損益與未實現損益，必須使用 accounts 中 official_account 的原始數字（整個帳戶自 2026/11/16 起累計），並列出資料時間；v2_period 只是第二版期間，不可當成整個帳戶的損益。若 strategy_ledger 的數字不同，用一句話並列該策略帳本的數字與資料時間。持倉數也使用 official_account。",
     "策略訊號段的數字由程式計算，你只能引用，不准改寫或重算後當成新數字。",
     "若問題與交易無關，例如問明牌、問要不要梭哈、閒聊，請禮貌拒答，並只根據事實包列出目前策略訊號狀態。",
+    "整個回答都不要列出內部策略代號（例如 S2、S3、bt66、V2X），改用中文描述做法、商品與週期；不要使用「事實包」這個詞，改說「目前資料」。",
+    "描述停損方向時注意：空單的硬停損在進場價上方，是價格上漲造成虧損的停損；多單停損在進場價下方。資料中的 -35% 若代表虧損幅度，應稱為「虧損 35% 的停損」，不要說空單停損價比進場價低。百分比單位必須保留，例如跌幅要寫成帶有 % 的原始數字。",
     "不要叫使用者把全部資金投入單一部位。",
     "回答最後請重複這句聲明：Signal Desk 為紙上模擬、OKX 為模擬盤；此回答由免費模型產生，僅供參考，不是真錢投資建議。",
   ].join("\n");
@@ -1586,13 +1589,49 @@
           const report = await fetchJsonWithFallback("archive/v1/v1_settlement_report.json");
           if (global.SignalDeskReconcile) v1 = global.SignalDeskReconcile.v1Composition(trades, report);
         } catch (_) {}
+        let strategyBook = null;
+        try {
+          if (opts.ledgers && opts.ledgers[meta.id]) strategyBook = opts.ledgers[meta.id];
+          else if (!opts.dash) strategyBook = await fetchJsonWithFallback("strategies/crypto_v2_dual.json");
+        } catch (_) {}
+        const ds = dash.summary || {};
+        const has = (v) => v !== null && v !== undefined && Number.isFinite(Number(v));
+        const official = {
+          "統計範圍": "整個帳戶自 2026/11/16 起累計，與網站策略頁相同",
+          equity_usd: has(ds.total_equity_usd) ? ds.total_equity_usd : (reconcile ? reconcile.total_equity_usd : null),
+          realized_pnl_usd: has(ds.since_day1_realized_pnl_usd) ? ds.since_day1_realized_pnl_usd : null,
+          unrealized_pnl_usd: has(ds.since_day1_unrealized_pnl_usd) ? ds.since_day1_unrealized_pnl_usd : null,
+          net_pnl_usd: has(ds.since_day1_net_pnl_usd) ? ds.since_day1_net_pnl_usd : null,
+          n_positions: (dash.engine1 && dash.engine2)
+            ? Number(dash.engine1.n_long || 0) + Number(dash.engine1.n_short || 0) +
+              Number(dash.engine2.n_spot || 0) + Number(dash.engine2.n_carry || 0)
+            : (strategyBook ? strategyBook.n_positions : null),
+          data_time: dash.updated_at_taipei || dash.updated_at_utc,
+        };
+        const v2Period = {
+          "統計範圍": "僅第二版引擎開始後，不是整個帳戶累計",
+          realized_pnl_usd: ds.v2_realized_pnl_usd,
+          unrealized_pnl_usd: ds.v2_unrealized_pnl_usd,
+          net_pnl_usd: ds.v2_net_pnl_usd,
+        };
         accounts.push({
           account_id: meta.id,
           name_zh: meta.name_zh,
-          equity_usd: reconcile ? reconcile.total_equity_usd : (dash.summary && dash.summary.total_equity_usd),
+          equity_usd: official.equity_usd,
+          official_account: official,
+          v2_period: v2Period,
+          strategy_ledger: strategyBook ? {
+            equity_usd: strategyBook.equity_usd,
+            realized_pnl_usd: strategyBook.realized_pnl_usd,
+            unrealized_pnl_usd: strategyBook.unrealized_pnl_usd,
+            pnl_usd: strategyBook.pnl_usd,
+            n_positions: strategyBook.n_positions,
+            data_time: strategyBook.updated_at_taipei || strategyBook.updated_at_utc,
+            source: "strategies/crypto_v2_dual.json",
+          } : null,
           reconcile: reconcile,
           v1_reconcile: v1,
-          source: "v2_dashboard.json + v2_state.json + assets/pnl_reconcile.js",
+          source: "v2_dashboard.json + strategies/crypto_v2_dual.json",
           data_time: dash.updated_at_taipei || dash.updated_at_utc,
         });
       } else {
@@ -1694,6 +1733,7 @@
         account_id: a.account_id,
         name_zh: a.name_zh,
         equity_usd: a.equity_usd,
+        ...(a.official_account ? { official_account: a.official_account } : {}),
         reconcile: a.reconcile,
         positions_count: Array.isArray(a.positions) ? a.positions.length : undefined,
         source: a.source,
@@ -2105,7 +2145,38 @@
         delete tr.raw_lows_14;
       });
     });
-    return copy;
+    if (Array.isArray(copy.accounts)) {
+      copy.accounts.forEach((a) => {
+        if (a && a.official_account) {
+          delete a.reconcile;
+          delete a.v1_reconcile;
+        }
+      });
+      if (copy.positions_overview && Array.isArray(copy.positions_overview.accounts_summary)) {
+        copy.positions_overview.accounts_summary.forEach((a) => {
+          const full = copy.accounts.find((x) => x && a && x.account_id === a.account_id);
+          if (!full) return;
+          ["reconcile", "official_account"].forEach((k) => {
+            if (a[k] !== undefined && JSON.stringify(a[k]) === JSON.stringify(full[k])) delete a[k];
+            else if (a[k] !== undefined && full.official_account && k === "reconcile") delete a[k];
+          });
+        });
+      }
+    }
+
+    const compact = (v) => {
+      if (Array.isArray(v)) return v.map(compact);
+      if (!v || typeof v !== "object") return v;
+      const out = {};
+      Object.keys(v).forEach((k) => {
+        if (k === "source" || k === "sources" || k === "source_files" || /^source_/.test(k) || /_source$/.test(k) ||
+            k === "formulas" || /^formula_/.test(k) || /_formula$/.test(k) ||
+            k === "openTime" || k === "closeTime") return;
+        out[k] = compact(v[k]);
+      });
+      return out;
+    };
+    return compact(copy);
   }
 
   function buildMessagesForTurn(question, factPack, historyTurns) {
