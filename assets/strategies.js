@@ -1884,7 +1884,11 @@
     const dash = ledger.raw_dashboard || {};
     const s = dash.summary || {};
     const net = finiteOrNull(ledger.base_pnl_usd != null ? ledger.base_pnl_usd : s.since_day1_net_pnl_usd);
-    const unreal = finiteOrNull(c ? c.v2_unrealized_pnl_usd : (s.since_day1_unrealized_pnl_usd != null ? s.since_day1_unrealized_pnl_usd : s.v2_unrealized_pnl_usd));
+    const unreal = finiteOrNull(
+      s.since_day1_unrealized_pnl_usd != null
+        ? s.since_day1_unrealized_pnl_usd
+        : (s.v2_unrealized_pnl_usd != null ? s.v2_unrealized_pnl_usd : (c ? c.v2_unrealized_pnl_usd : null))
+    );
     let realized = finiteOrNull(s.since_day1_realized_pnl_usd);
     if (realized == null && net != null && unreal != null) realized = net - unreal;
     return { net, unreal, realized };
