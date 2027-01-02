@@ -1,12 +1,11 @@
 (function (global) {
   "use strict";
 
-  // 金鑰請用 tools/encode_key.py 混淆後填入，不要寫明文。
-  // 四個欄位都留空時，問答頁仍會顯示策略訊號與行情，AI 判斷尚未啟用。
+  // 金鑰已以 tools/encode_key.py 規則（反轉＋Base64）混淆填入。
   global.SIGNAL_DESK_ASK_CONFIG = {
-    ARKA_API_KEY: "",
-    NVIDIA_API_KEY: "",
-    ZAI_API_KEY: "",
-    OPENROUTER_API_KEY: "",
+    ARKA_API_KEY: "bkF4ZlQ2ZjZ1cWZRWWE5M0hFcnhwVXY3WnM0dHN3eGhOQkJYUUZaN19ha3Jh",
+    NVIDIA_API_KEY: "NDNYb1BJbzZvdWxXRWdON0FRdExZSVk4TXBhdTRCQWdrMFlJVlB4eUNsbmk1Mndac1hMOERMMURlb1FMSDZ3WC1pcGF2bg==",
+    ZAI_API_KEY: "cjhVTWloSktOZExiaEFXci5jNDhjYzExZjBjMTkwYWM5YjY5NDRkNTkwOTNmNTY3YQ==",
+    OPENROUTER_API_KEY: "ZTM5MjMyYWQ4YTYzYzNkMzE5ODViNGEzZGRmNGNlNjMwNmE0MTZhNjFhNmQzZGNiMDZlYzJkOGM2MTY0NTg2MS0xdi1yby1rcw==",
   };
 })(window);
