@@ -4,7 +4,7 @@
   const CFG = global.SIGNAL_DESK_CONFIG || {};
   const DATA_BASE = CFG.DATA_BASE || "https://raw.githubusercontent.com/diabetepanda/pandatesttrading/data";
   const REQUEST_TIMEOUT_MS = Math.max(CFG.REQUEST_TIMEOUT_MS || 0, 12000);
-  const LLM_TIMEOUT_MS = 20000;
+  const LLM_TIMEOUT_MS = 90000;
   const CORS_SKIP_TIMEOUT_MS = 1000;
   const MAX_QUESTION_CHARS = 500;
   const RATE_PER_MINUTE = 5;
@@ -83,6 +83,10 @@
   const SYSTEM_PROMPT = [
     "你是 Signal Desk 的專屬交易問答助手。全程使用繁體中文（台灣用語），時間一律用台北時間（Asia/Taipei）。",
     "先講結論、用大白話，禁用 BT021、S2 等代號當策略主名，要直接講清楚做法、商品與週期。",
+    "回答的第一句必須是一句明確結論。若問能不能開單，第一句只能是「結論：可以開…」、「結論：不建議開…」或「結論：觀望…」其中一種，並接一句最主要的原因；其他問題第一句也要直接回答問題本身。",
+    "只能使用繁體中文（台灣用語），不可出現簡體字。",
+    "用一般人看得懂的說法，不要輸出 JSON、程式碼區塊或欄位名稱原文；數字照事實包原值引用，不要自己四捨五入或換算。",
+    "回答精簡：通常 3 到 8 行，先結論，再列理由、風險與失效條件。\n引用數字時必須逐字照抄事實包裡的原始數字，不可四捨五入、不可刪減小數位；例如事實包是 86.09466000 就寫 86.09466000，不要寫成 86.09。\n不要在回答裡標註資料路徑或欄位名稱，例如不要寫【strategy_signals[0]】、has_signal、trigger_values 這類英文欄位。",
     "你支援多輪連續對話：若使用者追問（例如「那止損放哪？」「換 ETH 呢？」），請結合前幾輪對話脈絡，但所有價格、持倉、損益與指標數字一律以本輪最新「事實包」JSON 為準。",
     "你只能根據使用者訊息裡附上的「事實包」JSON 回答，不得使用事實包以外的知識來補充價格、新聞、未提供的行情或部位。事實包沒有的東西就明確說沒有，不准編造。",
     "依問題意圖作答：若問能不能開單或某幣種走勢，必須包含：偏多/偏空/觀望、建議的商品與方向（也可建議不開）、具體理由、主要風險、失效條件；若問持倉賺多少或帳戶狀態，直接列出各帳戶淨值、已實現/未實現損益與主要持倉；若問哪個策略回測最好，直接依據事實包的 research 摘要給出結論與關鍵指標。",
@@ -696,7 +700,63 @@
     return escapedHtml.replace(/\*\*([^\n*]+?)\*\*/g, "<strong>$1</strong>");
   }
 
+
+  function renderMdBlocks(out) {
+    const lines = String(out || "").split(/\r?\n/);
+    const blocks = [];
+    let listItems = [];
+    let listTag = "ul";
+    let tableRows = [];
+    const inline = (s) => formatInlineMarkdownSafe(s)
+      .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>")
+      .replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    const flushList = () => {
+      if (listItems.length) {
+        blocks.push("<" + listTag + ">" + listItems.join("") + "</" + listTag + ">");
+        listItems = [];
+      }
+    };
+    const flushTable = () => {
+      if (!tableRows.length) return;
+      const rows = tableRows.filter((r) => !/^\|?\s*:?-{2,}/.test(r.replace(/\|/g, "|").trim()) || !/^[\s|:-]+$/.test(r));
+      const html = rows.map((r, i) => {
+        const cells = r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+        const tag = i === 0 ? "th" : "td";
+        return "<tr>" + cells.map((c) => "<" + tag + ">" + inline(c) + "</" + tag + ">").join("") + "</tr>";
+      }).join("");
+      blocks.push('<div class="ask-table-wrap"><table class="ask-md-table">' + html + "</table></div>");
+      tableRows = [];
+    };
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed) { flushList(); flushTable(); continue; }
+      if (/^\|.*\|$/.test(trimmed)) { flushList(); tableRows.push(trimmed); continue; }
+      flushTable();
+      if (/^```/.test(trimmed)) { continue; }
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) { flushList(); blocks.push("<hr>"); continue; }
+      const heading = trimmed.match(/^#{1,6}\s+(.*)$/);
+      if (heading) { flushList(); blocks.push('<p class="ask-md-h">' + inline(heading[1]) + "</p>"); continue; }
+      const quote = trimmed.match(/^&gt;\s?(.*)$/);
+      if (quote) { flushList(); blocks.push('<blockquote class="ask-md-quote">' + inline(quote[1]) + "</blockquote>"); continue; }
+      const bullet = trimmed.match(/^[-*•]\s+(.*)$/);
+      const numbered = trimmed.match(/^\d+[.)]\s+(.*)$/);
+      if (bullet || numbered) {
+        const tag = bullet ? "ul" : "ol";
+        if (listItems.length && listTag !== tag) flushList();
+        listTag = tag;
+        listItems.push("<li>" + inline((bullet || numbered)[1]) + "</li>");
+      } else {
+        flushList();
+        blocks.push("<p>" + inline(trimmed) + "</p>");
+      }
+    }
+    flushList();
+    flushTable();
+    return blocks.join("") || String(out || "").replace(/\n/g, "<br>");
+  }
+
   function renderCheckedAnswerHtml(text, factPack) {
+    text = String(text || "").replace(/【[^】]*(?:_|\[)[^】]*】/g, "");
     const checks = checkAnswerNumbers(text, factPack);
     const bad = new Set(checks.filter((c) => !c.found).map((c) => c.raw));
     const re = /(?<![A-Za-z0-9_])\$?\d+(?:,\d{3})*(?:\.\d+)?%?(?![A-Za-z0-9_])/g;
@@ -714,31 +774,7 @@
       last = m.index + raw.length;
     }
     out += escHtml(String(text || "").slice(last));
-    const lines = out.split(/\r?\n/);
-    const blocks = [];
-    let listItems = [];
-    const flushList = () => {
-      if (listItems.length) {
-        blocks.push("<ul>" + listItems.join("") + "</ul>");
-        listItems = [];
-      }
-    };
-    for (const line of lines) {
-      const trimmed = line.trim();
-      if (!trimmed) {
-        flushList();
-        continue;
-      }
-      const bullet = trimmed.match(/^(?:[-*•]|\d+\.)\s+(.*)$/);
-      if (bullet) {
-        listItems.push("<li>" + formatInlineMarkdownSafe(bullet[1]) + "</li>");
-      } else {
-        flushList();
-        blocks.push("<p>" + formatInlineMarkdownSafe(trimmed) + "</p>");
-      }
-    }
-    flushList();
-    return blocks.join("") || out.replace(/\n/g, "<br>");
+    return renderMdBlocks(out);
   }
 
   function detectIntentAndSymbols(question, prevSymbols) {
@@ -1180,6 +1216,121 @@
     return lines.map((line) => escHtml(line)).join("<br>");
   }
 
+
+  function isKnownLevel(v) {
+    if (v == null || v === "") return false;
+    const s = String(v).trim();
+    if (!s) return false;
+    return !/資料未提供|無訊號故無|缺值|網頁無此資料|^無$|^--$|^null$|^undefined$/.test(s);
+  }
+
+  function fmtNum(v) {
+    if (v == null || v === "") return "";
+    return String(v);
+  }
+
+  function fmtWeight(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return String(v);
+    return (n * 100).toFixed(1).replace(/\.0$/, "") + "%";
+  }
+
+  function compactWeights(weights) {
+    if (!weights || typeof weights !== "object") return "";
+    return Object.keys(weights)
+      .filter((k) => Number(weights[k]) !== 0)
+      .map((k) => k + " " + fmtWeight(weights[k]))
+      .join("、");
+  }
+
+  function renderCompactOverviewHtml(factPack) {
+    const rows = [];
+    (factPack.strategy_signals || []).forEach((s) => {
+      const bits = [];
+      if (s.strategy_id === "crypto-v2-dual") {
+        const tv = s.trigger_values || {};
+        const opens = (tv.new_opens || []).map((a) => escHtml(a.symbol) + " " + escHtml(a.tagLabel || a.action) + " @ " + escHtml(a.price));
+        if (opens.length && !String(s.signal_label || "").includes("今日新開")) bits.push("今日新開：" + opens.join("；"));
+        if (tv.n_long != null || tv.n_short != null) bits.push("持倉 " + escHtml(tv.n_long || 0) + " 多 / " + escHtml(tv.n_short || 0) + " 空");
+      } else {
+        const groups = s.pending_groups || [];
+        if (groups.length) {
+          groups.forEach((g) => {
+            const w = compactWeights(g.weights);
+            if (w) bits.push((g.label ? escHtml(g.label) + "：" : "目標：") + escHtml(w));
+          });
+        } else if ((s.symbols || []).length) {
+          bits.push("持有 " + escHtml((s.symbols || []).join("、")));
+        }
+      }
+      if (isKnownLevel(s.stop_loss)) bits.push("停損 " + escHtml(s.stop_loss));
+      if (isKnownLevel(s.take_profit)) bits.push("停利 " + escHtml(s.take_profit));
+      rows.push(
+        '<div class="ask-ov-row">' +
+          '<div class="ask-ov-main"><strong>' + escHtml(s.strategy_name) + '</strong>' +
+          '<span class="ask-pill ' + (s.has_signal ? "ask-pill-yes" : "ask-pill-no") + '">' + (s.has_signal ? "有訊號" : "無新訊號") + "</span></div>" +
+          '<div class="ask-ov-sub">' + escHtml(s.signal_label || "") + (s.direction ? "｜" + escHtml(s.direction) : "") + "</div>" +
+          (bits.length ? '<div class="ask-ov-sub">' + bits.join("｜") + "</div>" : "") +
+          '<div class="ask-ov-time">資料時間 ' + escHtml(s.data_time || "--") + "</div>" +
+        "</div>"
+      );
+    });
+
+    const aiRows = (factPack.ai_shortterm_signals || []).map((s) => {
+      const tv = s.trigger_values || {};
+      const bits = [];
+      if (tv.close != null) bits.push("15m 收盤 " + escHtml(tv.close));
+      if (s.has_signal && isKnownLevel(s.stop_loss)) bits.push("停損 " + escHtml(s.stop_loss));
+      if (s.has_signal && isKnownLevel(s.take_profit)) bits.push("停利 " + escHtml(s.take_profit));
+      return (
+        '<div class="ask-ov-row ask-ov-row-sm">' +
+          '<div class="ask-ov-main"><strong>' + escHtml(s.symbol) + "</strong>" +
+          '<span class="ask-pill ' + (s.has_signal ? "ask-pill-yes" : "ask-pill-no") + '">' + (s.has_signal ? "有訊號・" + escHtml(s.direction) : "無訊號") + "</span></div>" +
+          (bits.length ? '<div class="ask-ov-sub">' + bits.join("｜") + "</div>" : "") +
+        "</div>"
+      );
+    });
+
+    const mkt = Object.keys(factPack.market || {}).map((sym) => {
+      const m = factPack.market[sym] || {};
+      if (m.error) return '<div class="ask-ov-chip"><strong>' + escHtml(sym) + "</strong><span>行情讀取失敗</span></div>";
+      const d = m.okx_derivatives || {};
+      const chg = m.price_change_percent_24h;
+      const chgCls = Number(chg) > 0 ? "ask-up" : Number(chg) < 0 ? "ask-down" : "";
+      return (
+        '<div class="ask-ov-chip"><strong>' + escHtml(sym.replace(/USDT$/, "")) + "</strong>" +
+        "<span>" + escHtml(m.last_price) + '</span>' +
+        '<span class="' + chgCls + '">' + escHtml(chg) + "%</span>" +
+        (d.funding_rate != null ? '<span class="ask-ov-fund">資金費率 ' + escHtml(d.funding_rate) + "</span>" : "") +
+        "</div>"
+      );
+    });
+
+    const accts = [];
+    const po = factPack.positions_overview || {};
+    const ai = po.ai_shortterm || {};
+    if (ai.equity_usd != null) {
+      accts.push(
+        '<div class="ask-ov-row ask-ov-row-sm"><div class="ask-ov-main"><strong>AI 短線交易</strong><span>淨值 $' + escHtml(fmtNum(ai.equity_usd)) + "</span></div>" +
+        '<div class="ask-ov-sub">總損益 ' + escHtml(fmtNum(ai.net_pnl_usd)) + "（已實現 " + escHtml(fmtNum(ai.realized_pnl_usd)) + " / 未實現 " + escHtml(fmtNum(ai.unrealized_pnl_usd)) + "）｜持倉 " + escHtml(ai.open_positions_count) + " 筆</div></div>"
+      );
+    }
+    (factPack.accounts || []).forEach((a) => {
+      accts.push(
+        '<div class="ask-ov-row ask-ov-row-sm"><div class="ask-ov-main"><strong>' + escHtml(a.name_zh) + "</strong><span>淨值 $" + escHtml(fmtNum(a.equity_usd)) + "</span></div></div>"
+      );
+    });
+
+    return (
+      '<p class="ask-muted">資料時間（台北）：' + escHtml(factPack.generated_at_taipei) + "。由程式依原始資料與公開行情計算。</p>" +
+      '<div class="ask-ov-list">' + rows.join("") + "</div>" +
+      (aiRows.length ? '<h3 class="ask-ov-h">AI 短線 15 分鐘放量突破</h3><div class="ask-ov-list ask-ov-grid">' + aiRows.join("") + "</div>" : "") +
+      (mkt.length ? '<h3 class="ask-ov-h">當下行情（最新價｜24h 漲跌）</h3><div class="ask-ov-chips">' + mkt.join("") + "</div>" : "") +
+      (accts.length ? '<h3 class="ask-ov-h">帳戶</h3><div class="ask-ov-list">' + accts.join("") + "</div>" : "") +
+      '<details class="ask-part-fold ask-ov-detail"><summary>展開完整明細（觸發條件、指標、對帳）</summary><div class="ask-part-fold-body">' + renderSignalsHtml(factPack) + "</div></details>"
+    );
+  }
+
   function renderSignalsHtml(factPack) {
     const parts = [];
     parts.push(`<p class="ask-muted">資料時間（台北）：${escHtml(factPack.generated_at_taipei)}。本段由程式計算，不經過語言模型。</p>`);
@@ -1194,8 +1345,8 @@
           <dt>方向</dt><dd>${escHtml(s.direction)}</dd>
           <dt>商品</dt><dd>${escHtml((s.symbols || []).join("、") || "無")}</dd>
           <dt>觸發條件實際數值</dt><dd>${formatTriggerHtml(s)}</dd>
-          <dt>停損</dt><dd>${escHtml(s.stop_loss)}</dd>
-          <dt>停利</dt><dd>${escHtml(s.take_profit)}</dd>
+          ${isKnownLevel(s.stop_loss) ? '<dt>停損</dt><dd>' + escHtml(s.stop_loss) + '</dd>' : ""}
+          ${isKnownLevel(s.take_profit) ? '<dt>停利</dt><dd>' + escHtml(s.take_profit) + '</dd>' : ""}
           <dt>資料來源</dt><dd>${escHtml(s.source)}</dd>
           <dt>資料時間</dt><dd>${escHtml(s.data_time || "--")}</dd>
         </dl>
@@ -1217,8 +1368,8 @@
           <dt>前 20 根最低</dt><dd>${escHtml(tv.prev20_low)}</dd>
           <dt>成交量</dt><dd>${escHtml(tv.volume)}</dd>
           <dt>平均量</dt><dd>${escHtml(tv.prev20_avg_volume)}</dd>
-          <dt>停損</dt><dd>${escHtml(s.stop_loss == null ? "無訊號故無新建停損" : s.stop_loss)}</dd>
-          <dt>停利</dt><dd>${escHtml(s.take_profit == null ? "無訊號故無新建停利" : s.take_profit)}</dd>
+          ${s.has_signal && isKnownLevel(s.stop_loss) ? '<dt>停損</dt><dd>' + escHtml(s.stop_loss) + '</dd>' : ""}
+          ${s.has_signal && isKnownLevel(s.take_profit) ? '<dt>停利</dt><dd>' + escHtml(s.take_profit) + '</dd>' : ""}
           <dt>結論</dt><dd>${escHtml(s.conclusion)}</dd>
           <dt>資料來源</dt><dd>${escHtml(s.source)}</dd>
           <dt>資料時間</dt><dd>${escHtml(s.data_time || "--")}</dd>
@@ -1266,7 +1417,7 @@
   }
 
   function fallbackListHtml(factPack) {
-    return `<p>全部模型都沒有成功回答。以下改以程式條列策略訊號與行情數據：</p>${renderSignalsHtml(factPack)}`;
+    return `<p>這次 AI 沒有成功回答（模型忙碌、限流或逾時）。下面是程式依即時資料算出的策略訊號與行情，可先參考；稍後再問一次通常就能得到 AI 回答。</p>${renderCompactOverviewHtml(factPack)}`;
   }
 
   async function callOneProvider(provider, apiKey, messages, fetchImpl) {
@@ -1338,6 +1489,33 @@
     return { ok: false, attempts: attempts };
   }
 
+
+  function slimFactPackForModel(factPack) {
+    const copy = JSON.parse(JSON.stringify(factPack || {}));
+    const strip = (rec) => {
+      if (!rec || typeof rec !== "object") return;
+      if (Array.isArray(rec.patched_closed)) {
+        rec.patched_closed_count = rec.patched_closed.length;
+        delete rec.patched_closed;
+      }
+    };
+    (copy.accounts || []).forEach((a) => strip(a && a.reconcile));
+    (((copy.positions_overview || {}).accounts_summary) || []).forEach((a) => strip(a && a.reconcile));
+    Object.keys(copy.market || {}).forEach((sym) => {
+      const frames = copy.market[sym] && copy.market[sym].frames;
+      if (!frames) return;
+      Object.keys(frames).forEach((k) => {
+        const tr = frames[k] && frames[k].trend;
+        if (!tr) return;
+        delete tr.raw_closes_20;
+        delete tr.raw_closes_50;
+        delete tr.raw_highs_14;
+        delete tr.raw_lows_14;
+      });
+    });
+    return copy;
+  }
+
   function buildMessagesForTurn(question, factPack, historyTurns) {
     const msgs = [{ role: "system", content: SYSTEM_PROMPT }];
     const recent = (Array.isArray(historyTurns) ? historyTurns : [])
@@ -1354,7 +1532,7 @@
       `相關幣種：${(qc.mentioned_symbols || []).join("、") || "未指定（預設核心幣種）"}`,
       "",
       "最新事實包（所有數字請以此為準）：",
-      JSON.stringify(factPack),
+      JSON.stringify(slimFactPackForModel(factPack)),
     ].join("\n");
     msgs.push({ role: "user", content: header });
     return msgs;
@@ -1455,18 +1633,19 @@
               <strong>Signal Desk 助手</strong>
               <span class="${badgeClass}">${escHtml(turn.modelLabel)}</span>
             </div>
-            <section class="ask-part" id="${isLatest ? "ask-answer-signals" : "ask-answer-signals-" + idx}">
-              <h3 class="ask-part-title">1. 程式計算策略訊號與即時數據（不經過 LLM）</h3>
-              ${turn.focusedHtml}
-              <details class="ask-part-fold">
-                <summary>展開完整程式訊號與行情明細</summary>
-                <div class="ask-part-fold-body">${turn.signalsHtml}</div>
-              </details>
-            </section>
             <section class="ask-part" id="${isLatest ? "ask-answer-ai" : "ask-answer-ai-" + idx}">
-              <h3 class="ask-part-title">2. AI 綜合判斷（LLM）</h3>
               <div class="ask-ai-body">${turn.aiHtml}</div>
             </section>
+            <details class="ask-part-fold" id="${isLatest ? "ask-answer-signals" : "ask-answer-signals-" + idx}">
+              <summary>本輪程式計算的策略訊號與即時數據（不經 AI）</summary>
+              <div class="ask-part-fold-body">
+                ${turn.focusedHtml}
+                <details class="ask-part-fold">
+                  <summary>展開完整程式訊號與行情明細</summary>
+                  <div class="ask-part-fold-body">${turn.signalsHtml}</div>
+                </details>
+              </div>
+            </details>
             <details class="ask-turn-details">
               <summary>查看本輪事實包與資料來源（${(turn.factPack.sources || []).length} 項）</summary>
               <pre>${escHtml(JSON.stringify(turn.factPack, null, 2))}</pre>
@@ -1478,13 +1657,33 @@
       .join("");
   }
 
+  function showPendingTurn(question) {
+    const answerRoot = document.getElementById("ask-answer");
+    if (!answerRoot) return;
+    removePendingTurn();
+    if (!conversationTurns.length) answerRoot.innerHTML = "";
+    const wrap = document.createElement("div");
+    wrap.className = "ask-turn ask-turn-pending";
+    wrap.id = "ask-pending-turn";
+    wrap.innerHTML = '<div class="ask-msg-user"><div>' + escHtml(question) + '</div></div>' +
+      '<div class="ask-msg-ai"><div class="ask-ai-head"><strong>Signal Desk 助手</strong></div>' +
+      '<p class="ask-typing"><span></span><span></span><span></span> 正在抓取即時數據並整理回答…</p></div>';
+    answerRoot.appendChild(wrap);
+    if (typeof wrap.scrollIntoView === "function") wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function removePendingTurn() {
+    const el = document.getElementById("ask-pending-turn");
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  }
+
   function clearConversation() {
     conversationTurns = [];
     lastMentionedSymbols = [];
     renderConversationThread();
     setStatus("已開始新對話。");
     const fold = document.getElementById("ask-overview-fold");
-    if (fold) fold.open = true;
+    if (fold) fold.open = false;
   }
 
   function getConversationHistory() {
@@ -1558,7 +1757,7 @@
     try {
       lastFactPack = await buildFactPack();
       lastSignalsHtml = renderSignalsHtml(lastFactPack);
-      if (live) live.innerHTML = lastSignalsHtml;
+      if (live) live.innerHTML = renderCompactOverviewHtml(lastFactPack);
       const packEl = document.getElementById("ask-fact-pack");
       if (packEl) packEl.textContent = JSON.stringify(lastFactPack, null, 2);
       const srcEl = document.getElementById("ask-source-list");
@@ -1599,6 +1798,7 @@
     if (submitBtn) submitBtn.disabled = true;
     const symHint = detected.symbols.length ? `（含 ${detected.symbols.join("、")}）` : "";
     setStatus(`正在即時抓取最新行情、持倉與策略訊號${symHint}...`);
+    showPendingTurn(question);
 
     try {
       lastFactPack = await buildFactPack({
@@ -1611,7 +1811,7 @@
       }
       lastSignalsHtml = renderSignalsHtml(lastFactPack);
       const live = document.getElementById("ask-live-signals");
-      if (live) live.innerHTML = lastSignalsHtml;
+      if (live) live.innerHTML = renderCompactOverviewHtml(lastFactPack);
       const fold = document.getElementById("ask-overview-fold");
       if (fold) fold.open = false;
       recordRateLimit();
@@ -1682,6 +1882,8 @@
       }
       setStatus(`回答完成（台北 ${turn.timestampTaipei}）`);
     } catch (err) {
+      removePendingTurn();
+      if (!conversationTurns.length) renderConversationThread();
       setStatus(`提問失敗：${err && err.message ? err.message : err}`);
     } finally {
       asking = false;

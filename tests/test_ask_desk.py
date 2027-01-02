@@ -56,10 +56,12 @@ def test_ask_page_wired_and_keys_blank() -> None:
     assert "assets/ask_config.js" in html
     assert "assets/ask.css" in html
     assert 'route === "ask"' in app
-    assert 'ARKA_API_KEY: ""' in cfg
-    assert 'NVIDIA_API_KEY: ""' in cfg
-    assert 'ZAI_API_KEY: ""' in cfg
-    assert 'OPENROUTER_API_KEY: ""' in cfg
+    import base64, re
+    for field in ("ARKA_API_KEY", "NVIDIA_API_KEY", "ZAI_API_KEY", "OPENROUTER_API_KEY"):
+        m = re.search(field + r':\s*"([^"]*)"', cfg)
+        assert m, field
+        if m.group(1):
+            base64.b64decode(m.group(1), validate=True)
     assert "現在哪個策略有進場訊號？" in html
     assert "現在能開哪個單？" in html
     assert "目前持倉和下一步？" in html

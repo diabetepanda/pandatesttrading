@@ -6,7 +6,7 @@
   <title>Signal Desk V2｜真實模擬雙引擎與主動 vs 理財 PK</title>
   <link rel="stylesheet" href="./assets/style.css?v=20270102r1" />
   <link rel="stylesheet" href="./assets/ai_shortterm.css?v=20270102r1" />
-  <link rel="stylesheet" href="./assets/ask.css?v=20270102ask4" />
+  <link rel="stylesheet" href="./assets/ask.css?v=20270102ask6" />
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -947,11 +947,6 @@
           <p id="ask-status" class="ask-status">正在載入最新策略訊號與行情...</p>
         </section>
 
-        <details class="ask-fold ask-overview-fold" id="ask-overview-fold" open>
-          <summary>目前策略訊號與行情總覽（程式計算，不經 LLM）</summary>
-          <div id="ask-live-signals" class="ask-overview-body"><p class="ask-muted">載入中...</p></div>
-        </details>
-
         <section class="ct-surface ask-chat-shell">
           <div id="ask-answer" class="ask-chat-thread" role="log" aria-live="polite"></div>
 
@@ -967,7 +962,7 @@
             <form id="ask-form" class="ask-form">
               <label for="ask-input" class="sr-only">請輸入問題（最多 500 字）</label>
               <div class="ask-input-row">
-                <textarea id="ask-input" maxlength="500" rows="2" placeholder="輸入任何交易問題，例如：現在能不能開 DOGE 多單？或接著追問止損放哪..."></textarea>
+                <textarea id="ask-input" maxlength="500" rows="2" placeholder="輸入問題，例如：現在能不能開 DOGE 多單？"></textarea>
                 <button type="submit" class="btn btn-primary ask-send-btn" id="ask-submit">送出</button>
               </div>
               <div class="ask-form-meta">
@@ -977,6 +972,11 @@
             </form>
           </div>
         </section>
+
+        <details class="ask-fold ask-overview-fold" id="ask-overview-fold">
+          <summary>策略訊號與行情一覽（程式計算，不經 AI）</summary>
+          <div id="ask-live-signals" class="ask-overview-body"><p class="ask-muted">載入中...</p></div>
+        </details>
 
         <details class="ask-fold">
           <summary>最新一輪事實包原文（供核對數字）</summary>
@@ -1046,7 +1046,7 @@
   </div>
 
   <script src="./assets/config.js?v=20261127c"></script>
-  <script src="./assets/ask_config.js?v=20270102ask4"></script>
+  <script src="./assets/ask_config.js?v=20270102ask6"></script>
   <script src="./assets/glossary.js?v=20261127c"></script>
   <script src="./assets/flow_tw.js?v=20261127c"></script>
   <script src="./assets/pnl_reconcile.js?v=20270102r1"></script>
@@ -1054,6 +1054,6 @@
   <script src="./assets/v2.js?v=20270102r1"></script>
   <script src="./assets/strategies.js?v=20270102r1"></script>
   <script src="./assets/ai_shortterm.js?v=20270102r1"></script>
-  <script src="./assets/ask.js?v=20270102ask4"></script>
+  <script src="./assets/ask.js?v=20270102ask6"></script>
 </body>
 </html>
