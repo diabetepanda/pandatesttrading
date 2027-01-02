@@ -786,7 +786,9 @@
     const q = String(question || "").trim();
     if (!q) return false;
     if (/明牌|梭哈|簽牌|樂透|運勢|你好嗎|吃什麼|天氣/.test(q)) return true;
-    const trading = /開|單|策略|持倉|訊號|倉|多|空|BTC|ETH|SOL|BNB|XRP|進場|出場|停損|停利|行情|帳戶|對帳|突破|放量|權重|配置|下一步/;
+    const detected = detectIntentAndSymbols(q, lastMentionedSymbols);
+    if (detected.symbols.length > 0 || detected.inheritedFromPrev) return false;
+    const trading = /開|單|策略|持倉|訊號|倉|多|空|BTC|ETH|SOL|BNB|XRP|DOGE|USDT|進場|出場|停損|止損|停利|行情|帳戶|對帳|突破|放量|權重|配置|下一步|回測|賺|虧|賠|損益|淨值|費率|未平倉|OI|趨勢|K線|k線|風險|失效|目標|理由|買|賣|現價|價格|走勢|幣|比特|以太|狗狗|索拉納|部位|餘額|績效|勝率|夏普|報酬/;
     if (!trading.test(q) && q.length <= 40) return true;
     return false;
   }

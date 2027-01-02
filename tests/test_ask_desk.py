@@ -347,6 +347,8 @@ def test_offtopic_detects_lottery_and_all_in() -> None:
 if (!A.isOffTopic('給我明牌')) throw new Error('mingpai');
 if (!A.isOffTopic('要不要梭哈')) throw new Error('allin');
 if (A.isOffTopic('現在能開哪個單？')) throw new Error('trading question');
+if (A.isOffTopic('那止損放哪？')) throw new Error('stop loss followup falsely off-topic');
+if (A.isOffTopic('DOGE 怎麼看？')) throw new Error('DOGE question falsely off-topic');
 console.log('ok');
 """
     )
