@@ -57,7 +57,7 @@ def test_ask_page_wired_and_keys_blank() -> None:
     assert "assets/ask.css" in html
     assert 'route === "ask"' in app
     import base64, re
-    for field in ("ARKA_API_KEY", "NVIDIA_API_KEY", "ZAI_API_KEY", "OPENROUTER_API_KEY"):
+    for field in ("ARKA_API_KEY", "NVIDIA_API_KEY", "ZAI_API_KEY", "OPENROUTER_API_KEY", "DAHL_API_KEY", "AGNES_API_KEY", "KILO_API_KEY"):
         m = re.search(field + r':\s*"([^"]*)"', cfg)
         assert m, field
         if m.group(1):
@@ -318,8 +318,9 @@ def test_cors_endpoints_skip_within_one_second() -> None:
   });
   const openrouter = A.PROVIDERS.filter((p) => p.keyField === 'OPENROUTER_API_KEY');
   if (openrouter.length !== 3) throw new Error('openrouter count');
-  if (A.PROVIDERS[0].model !== 'z-ai/glm-5.3:free') throw new Error('first model');
-  if (A.PROVIDERS[3].id !== 'arka') throw new Error('arka not after openrouter');
+  if (A.PROVIDERS[0].model !== 'deepseek-ai/DeepSeek-V4-Flash-0731') throw new Error('first model');
+  if (A.PROVIDERS[3].model !== 'z-ai/glm-5.3:free') throw new Error('openrouter not after new providers');
+  if (A.PROVIDERS[6].id !== 'arka') throw new Error('arka not after openrouter');
 
   function enc(plain) {
     return Buffer.from(plain.split('').reverse().join(''), 'utf8').toString('base64');

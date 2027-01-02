@@ -36,23 +36,29 @@ OKX_DIR="$TMP_DIR/okx-demo-trader"
 clone_repo "diabetepanda/pandatesttrading" "$PANDA_REPO_URL" "$PANDA_DIR"
 clone_repo "diabetepanda/okx-demo-trader" "$OKX_REPO_URL" "$OKX_DIR"
 
-# Parse YAML, obfuscate (reverse + base64), and write both ask_config.js files without ever printing values.
-FILLED_NAMES="$(python3 - "$SECRETS_FILE" "$PANDA_DIR/assets/ask_config.js" "$OKX_DIR/site/ask_config.js" <<'PYEOF'
+# Parse YAML, obfuscate (reverse + base64), and update each ask_config.js without printing values.
+cat > "$TMP_DIR/fill.py" <<'PYEOF'
 import base64
 import json
+import os
 import re
 import sys
+import time
 from pathlib import Path
 
 secrets_path = Path(sys.argv[1])
-panda_cfg_path = Path(sys.argv[2])
-okx_cfg_path = Path(sys.argv[3])
+cfg_path = Path(sys.argv[2])
+label = sys.argv[3]
+fallback_path = Path(sys.argv[4]) if len(sys.argv) > 4 else None
 
 TARGET_KEYS = [
     "ARKA_API_KEY",
     "NVIDIA_API_KEY",
     "ZAI_API_KEY",
     "OPENROUTER_API_KEY",
+    "DAHL_API_KEY",
+    "AGNES_API_KEY",
+    "KILO_API_KEY",
 ]
 
 raw_map = {}
@@ -66,53 +72,94 @@ for line in secrets_path.read_text(encoding="utf-8").splitlines():
     k, v = m.group(1), m.group(2).strip()
     if k not in TARGET_KEYS:
         continue
-    if len(v) >= 2 and ((v[0] == '"' and v[-1] == '"') or (v[0] == "'" and v[-1] == "'")):
-        v = v[1:-1]
+    if v[:1] in ("'", '"'):
+        q = v[0]
+        quoted = re.match(re.escape(q) + r"(.*)" + re.escape(q) + r"\s*(?:#.*)?$", v)
+        if quoted:
+            v = quoted.group(1)
     elif "#" in v:
         v = v.split("#", 1)[0].strip()
-    if v:
+    if v and v not in ("null", "Null", "NULL", "~"):
         raw_map[k] = v
 
-def encode_key(plain: str) -> str:
+def encode_key(plain):
     return base64.b64encode(plain[::-1].encode("utf-8")).decode("ascii")
 
-encoded = {k: (encode_key(raw_map[k]) if k in raw_map else "") for k in TARGET_KEYS}
-filled = [k for k in TARGET_KEYS if encoded[k]]
+def pattern(k):
+    return re.compile(r'(?m)^([ \t]*)' + re.escape(k) + r'[ \t]*:[ \t]*("(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\')([ \t]*,?)')
 
-panda_lines = [
-    "(function (global) {",
-    '  "use strict";',
-    "",
-    "  // 金鑰已以 tools/encode_key.py 規則（反轉＋Base64）混淆填入。",
-    "  global.SIGNAL_DESK_ASK_CONFIG = {",
-    f'    ARKA_API_KEY: {json.dumps(encoded["ARKA_API_KEY"])},',
-    f'    NVIDIA_API_KEY: {json.dumps(encoded["NVIDIA_API_KEY"])},',
-    f'    ZAI_API_KEY: {json.dumps(encoded["ZAI_API_KEY"])},',
-    f'    OPENROUTER_API_KEY: {json.dumps(encoded["OPENROUTER_API_KEY"])},',
-    "  };",
-    "})(window);",
-    "",
-]
+def existing(text, k):
+    m = pattern(k).search(text)
+    if not m:
+        return None
+    literal = m.group(2)
+    value = json.loads(literal) if literal[0] == '"' else literal[1:-1]
+    return value
 
-okx_lines = [
-    "/* AI 問答金鑰設定（已以 tools/encode_key.py 規則混淆填入）。 */",
-    "window.OKX_ASK_CONFIG = {",
-    f'  ARKA_API_KEY: {json.dumps(encoded["ARKA_API_KEY"])},',
-    f'  NVIDIA_API_KEY: {json.dumps(encoded["NVIDIA_API_KEY"])},',
-    f'  ZAI_API_KEY: {json.dumps(encoded["ZAI_API_KEY"])},',
-    f'  OPENROUTER_API_KEY: {json.dumps(encoded["OPENROUTER_API_KEY"])},',
-    "};",
-    "",
-]
+original = cfg_path.read_text(encoding="utf-8")
+text = original
+fallback = fallback_path.read_text(encoding="utf-8") if fallback_path else ""
+filled = []
 
-panda_cfg_path.write_text("\n".join(panda_lines), encoding="utf-8")
-okx_cfg_path.write_text("\n".join(okx_lines), encoding="utf-8")
-print(",".join(filled) if filled else "NONE")
+for k in TARGET_KEYS:
+    m = pattern(k).search(text)
+    current = existing(text, k)
+    if current:
+        value = current
+        message = f"{label}: {k} -> existing value preserved"
+    elif k in raw_map:
+        value = encode_key(raw_map[k])
+        message = f"{label}: {k} -> {k}"
+    elif fallback and existing(fallback, k):
+        value = existing(fallback, k)
+        message = f"{label}: {k} -> preserved from okx-demo-trader(main)"
+    else:
+        value = ""
+        message = f"{label}: {k} -> not found (left empty)"
+    if value:
+        filled.append(k)
+    print(message, file=sys.stderr)
+
+    if m:
+        if not current and value:
+            text = text[:m.start(2)] + json.dumps(value) + text[m.end(2):]
+    else:
+        close = re.search(r"(?m)^[ \t]*\};[ \t]*$", text)
+        if not close:
+            sys.exit(f"ERROR: cannot locate configuration object in {label}")
+        before = text[:close.start()].rstrip()
+        if not before.endswith((",", "{")):
+            before += ","
+        indent = "    " if label.startswith("pandatesttrading") else "  "
+        text = before + "\n" + f"{indent}{k}: {json.dumps(value)},\n" + text[close.start():]
+
+if text != original:
+    cfg_path.write_text(text, encoding="utf-8")
+    html_path = cfg_path.parent / "index.html"
+    if html_path.parent.name == "assets":
+        html_path = html_path.parent.parent / "index.html"
+    if html_path.is_file():
+        html = html_path.read_text(encoding="utf-8")
+        version = str(time.time_ns())
+        new_html = re.sub(r'(ask_config\.js\?v=)[^"\']+', lambda m: m.group(1) + version, html)
+        if new_html != html:
+            html_path.write_text(new_html, encoding="utf-8")
+
+print(",".join(filled))
 PYEOF
-)"
 
-if [ "$FILLED_NAMES" = "NONE" ]; then
-  echo "ERROR: none of ARKA_API_KEY, NVIDIA_API_KEY, ZAI_API_KEY, OPENROUTER_API_KEY found in $SECRETS_FILE" >&2
+fill_config() {
+  python3 "$TMP_DIR/fill.py" "$SECRETS_FILE" "$@"
+}
+
+PANDA_FILLED="$(fill_config "$PANDA_DIR/assets/ask_config.js" "pandatesttrading(main)")"
+OKX_FILLED="$(fill_config "$OKX_DIR/site/ask_config.js" "okx-demo-trader(main)")"
+FILLED_NAMES="$PANDA_FILLED"
+if [ -z "$FILLED_NAMES" ]; then
+  FILLED_NAMES="$OKX_FILLED"
+fi
+if [ -z "$FILLED_NAMES" ]; then
+  echo "ERROR: none of ARKA_API_KEY, NVIDIA_API_KEY, ZAI_API_KEY, OPENROUTER_API_KEY, DAHL_API_KEY, AGNES_API_KEY, KILO_API_KEY found in $SECRETS_FILE" >&2
   exit 1
 fi
 
@@ -123,6 +170,11 @@ commit_and_push() {
   local msg="$4"
   git -C "$repo_dir" checkout --quiet "$branch"
   git -C "$repo_dir" add "$file_rel"
+  case "$file_rel" in
+    assets/ask_config.js) git -C "$repo_dir" add index.html ;;
+    site/ask_config.js) git -C "$repo_dir" add site/index.html ;;
+    ask_config.js) git -C "$repo_dir" add index.html ;;
+  esac
   if git -C "$repo_dir" diff --cached --quiet; then
     echo "unchanged:$(git -C "$repo_dir" rev-parse --short HEAD)"
     return 0
@@ -146,7 +198,7 @@ if git -C "$OKX_DIR" ls-remote --exit-code --heads origin data >/dev/null 2>&1; 
   cp "$OKX_DIR/site/ask_config.js" "$TMP_DIR/okx_ask_config.js"
   git -C "$OKX_DIR" fetch --quiet origin data:refs/remotes/origin/data
   git -C "$OKX_DIR" checkout --quiet -B data origin/data
-  cp "$TMP_DIR/okx_ask_config.js" "$OKX_DIR/ask_config.js"
+  fill_config "$OKX_DIR/ask_config.js" "okx-demo-trader(data)" "$TMP_DIR/okx_ask_config.js" >/dev/null
   OKX_DATA_COMMIT="$(commit_and_push "$OKX_DIR" "data" "ask_config.js" "chore(ask): sync obfuscated AI Q&A keys to GitHub Pages data branch")"
 fi
 
